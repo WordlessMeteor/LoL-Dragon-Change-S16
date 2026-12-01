@@ -84,47 +84,46 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var o = k(n(1)),
-                i = S(n(5)),
-                s = S(n(16)),
-                a = S(n(41)),
-                r = S(n(42)),
-                l = S(n(43)),
-                c = S(n(6)),
-                m = S(n(8)),
-                u = S(n(46)),
-                d = S(n(3)),
-                p = S(n(12)),
+            var o = x(n(1)),
+                i = E(n(5)),
+                s = E(n(16)),
+                a = E(n(41)),
+                r = E(n(42)),
+                l = E(n(43)),
+                c = E(n(6)),
+                m = E(n(8)),
+                u = E(n(46)),
+                d = E(n(3)),
+                p = E(n(12)),
                 h = n(10),
                 g = n(47),
                 b = n(11),
-                f = k(n(48)),
-                y = S(n(49)),
-                _ = S(n(51)),
-                v = S(n(52)),
-                E = S(n(74));
+                f = x(n(48)),
+                y = E(n(49)),
+                _ = E(n(51)),
+                v = E(n(52));
 
-            function S(e) {
+            function E(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
 
-            function x(e) {
+            function S(e) {
                 if ("function" != typeof WeakMap) return null;
                 var t = new WeakMap,
                     n = new WeakMap;
-                return (x = function(e) {
+                return (S = function(e) {
                     return e ? n : t
                 })(e)
             }
 
-            function k(e, t) {
+            function x(e, t) {
                 if (!t && e && e.__esModule) return e;
                 if (null === e || "object" != typeof e && "function" != typeof e) return {
                     default: e
                 };
-                var n = x(t);
+                var n = S(t);
                 if (n && n.has(e)) return n.get(e);
                 var o = {},
                     i = Object.defineProperty && Object.getOwnPropertyDescriptor;
@@ -134,10 +133,10 @@
                         a && (a.get || a.set) ? Object.defineProperty(o, s, a) : o[s] = e[s]
                     } return o.default = e, n && n.set(e, o), o
             }
-            const A = "/lol-summoner/v1/current-summoner",
-                C = o.default.getProvider().getSocket(),
-                P = o.Navigation.getFullPageModalManager(),
-                T = o.UIKit.getModalManager();
+            const k = "/lol-summoner/v1/current-summoner",
+                A = o.default.getProvider().getSocket(),
+                C = o.Navigation.getFullPageModalManager(),
+                P = o.UIKit.getModalManager();
             e.exports = class {
                 constructor() {
                     this._currentParty = null, this._currentPlayer = null, this._selected = null, this._application = null, this._lastGameflowPhase = null, this._factoryRegistered = !1, this._restoreNavigationState = null, this._applicationRegisteredPromise = null, this._partyCreatedCallback = null, this._partyDestroyedCallback = null, this._phantomLobbyRecoveryEnabled = !1, this._npeQueue = null, this._summonerLevel = null, this._coopAiRoutingExperimentEnabled = null, this._maxLevelForExperiments = null, this._npeModeSelected = null, this._lobbiesObserver = !1, this._gameflowObserver = !1, this._queues = m.default, this._platformConfigSingleton = p.default, this._showingState = r.default.create();
@@ -145,7 +144,7 @@
                     y.default.set("viewportApiKey", e), this._screenRoot = o.Viewport.main().getScreenRoot(e, "rcp-fe-lol-parties"), this._connectViewportIsShowing(), this._connectToPatcher(), this._requirements = {
                         login: !1,
                         summoner: !1
-                    }, this._binding = o.dataBinding.bindTo((0, o.getProvider)().getSocket()), this._binding.addObserver(A, this, this._updateSummoner), this._binding.observe("/lol-client-config/v3/client-config/lol.client_settings.lobby.phantom_lobby_recovery_enabled", this, this._handlePhantomLobbyRecoveryConfig), this._binding.observe("/lol-npe-rewards/v1/get_poro_experiments", this, this._handleExperimentUpdated), this._binding.observe("/lol-settings/v2/account/LCUPreferences/lol-npe-first-touch", this, this._handleNpeFirstTouchUpdated), this._readyCheckNotifications = new _.default, this._suppressNavigateHomeOnce = !1
+                    }, this._binding = o.dataBinding.bindTo((0, o.getProvider)().getSocket()), this._binding.addObserver(k, this, this._updateSummoner), this._binding.observe("/lol-client-config/v3/client-config/lol.client_settings.lobby.phantom_lobby_recovery_enabled", this, this._handlePhantomLobbyRecoveryConfig), this._binding.observe("/lol-npe-rewards/v1/get_poro_experiments", this, this._handleExperimentUpdated), this._binding.observe("/lol-settings/v2/account/LCUPreferences/lol-npe-first-touch", this, this._handleNpeFirstTouchUpdated), this._readyCheckNotifications = new _.default, this._suppressNavigateHomeOnce = !1
                 }
                 show() {
                     return new Promise(((e, t) => {
@@ -266,18 +265,18 @@
                             subScreen: "friends-list-party-invite",
                             buttonClicked: "accept-invite"
                         };
-                        if (d.default.launchTFT(e)) return E.default.gameInviteAccept(), Promise.resolve();
+                        if (d.default.launchTFT(e)) return Promise.resolve();
                         o.logger.warn("[PartyAPI] TFT full launch callback not registered; falling through to lobby accept.")
                     }
                     return this._binding.post(`/lol-lobby/v2/received-invitations/${t}/accept`).then((() => {
-                        E.default.gameInviteAccept(), this.showParty(), "TFT" === e?.gameConfig?.gameMode && o.Navigation.sendTFTScreenLoadTelemetryEvent({
+                        this.showParty(), "TFT" === e?.gameConfig?.gameMode && o.Navigation.sendTFTScreenLoadTelemetryEvent({
                             path: "/rcp-fe-lol-parties/root-component/parties-root tft-lobby",
                             screen: "game-lobby",
                             subScreen: "TFT-game-lobby"
                         })
                     })).catch((e => {
                         let n = "";
-                        switch (o.logger.error(`Error accepting game invite, id: ${t} error: ${e}`), E.default.logError("gameInviteAccept", e.translationKey, e.translationKey), e.status) {
+                        switch (o.logger.error(`Error accepting game invite, id: ${t} error: ${e}`), e.status) {
                             case 403:
                                 n = o.tra.get("parties_game_invite_system_message_game_full");
                                 break;
@@ -373,7 +372,7 @@
                     this._requirements = o.lodash.assign(this._requirements, e), this._requirements.summoner && (this._clearBindings(), this._handleNewSession(this._requirements.summoner))
                 }
                 _clearBindings() {
-                    this._binding.removeObserver(A, this)
+                    this._binding.removeObserver(k, this)
                 }
                 _handleNewSession(e) {
                     this._currentPlayer = e, this._lobbiesObserver = new i.default(this._currentPlayer, this._partyCreated.bind(this), this._partyDestroyed.bind(this), this._partyKicked.bind(this), this._partyTimeout.bind(this), this._partyGameStartError.bind(this), this._partyServiceShutdown.bind(this), this._partyServiceUnavailable.bind(this)), this._gameflowObserver = new s.default(this._gameflowPhaseChanged.bind(this))
@@ -397,7 +396,7 @@
                     this._ensureSelectedExists(), this._selected.isUpdatingSelection || (this.hide(), this._suppressNavigateHomeOnce ? this._suppressNavigateHomeOnce = !1 : this.navigateHomeIfPartyEndedInLobby(), this._currentParty = null), this._partyDestroyedCallback && (this._partyDestroyedCallback(), this._partyDestroyedCallback = null)
                 }
                 navigateHomeIfPartyEndedInLobby() {
-                    return (0, o.dataBinding)("/lol-gameflow", C).get("/v1/gameflow-phase").then((e => {
+                    return (0, o.dataBinding)("/lol-gameflow", A).get("/v1/gameflow-phase").then((e => {
                         if ("Lobby" === e || "None" === e) {
                             const e = 6130;
                             if (this._selected.get("queueId") === e) return;
@@ -479,7 +478,7 @@
                             })
                         }))
                     }), (e => {
-                        o.logger.error("FAILED TO SHOW GAME SELECT", e), n(75)(), o.datadogRum.stopOperationWithError(o.datadogRum.XP_CGL_PREGAME_PLAY_GAME_SELECT, e)
+                        o.logger.error("FAILED TO SHOW GAME SELECT", e), n(74)(), o.datadogRum.stopOperationWithError(o.datadogRum.XP_CGL_PREGAME_PLAY_GAME_SELECT, e)
                     }))
                 }
                 _showTftLobby() {
@@ -542,7 +541,7 @@
                 }
                 _registerApplication() {
                     return this._factoryRegistered ? Promise.resolve() : new Promise((e => {
-                        n(76).registerPartyApplication().then((() => {
+                        n(75).registerPartyApplication().then((() => {
                             this._factoryRegistered = !0, e()
                         }))
                     }))
@@ -621,7 +620,7 @@
                     if (n) {
                         let n = "";
                         n = "TFT" === e ? o.tra.get("tft_tutorial_close") : t.confirmLabel ? t.confirmLabel : o.tra.get("tutorial_one_page_confirm_button_text");
-                        c = T.add({
+                        c = P.add({
                             type: "DialogAlert",
                             data: {
                                 contents: l,
@@ -630,7 +629,7 @@
                                 dismissibleType: "inside"
                             }
                         }).okPromise
-                    } else P.open({
+                    } else C.open({
                         data: {
                             contents: l
                         }
@@ -3551,74 +3550,6 @@
             }, e.exports = t.default
         }, (e, t, n) => {
             "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.default = void 0;
-            var o = function(e, t) {
-                if (!t && e && e.__esModule) return e;
-                if (null === e || "object" != typeof e && "function" != typeof e) return {
-                    default: e
-                };
-                var n = i(t);
-                if (n && n.has(e)) return n.get(e);
-                var o = {},
-                    s = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var a in e)
-                    if ("default" !== a && Object.prototype.hasOwnProperty.call(e, a)) {
-                        var r = s ? Object.getOwnPropertyDescriptor(e, a) : null;
-                        r && (r.get || r.set) ? Object.defineProperty(o, a, r) : o[a] = e[a]
-                    } o.default = e, n && n.set(e, o);
-                return o
-            }(n(1));
-
-            function i(e) {
-                if ("function" != typeof WeakMap) return null;
-                var t = new WeakMap,
-                    n = new WeakMap;
-                return (i = function(e) {
-                    return e ? n : t
-                })(e)
-            }
-            var s = new class {
-                constructor() {
-                    const e = o.default.getProvider().getSocket();
-                    this._telemetryBinding = (0, o.dataBinding)("/telemetry", e), this._startSessionTime = !1
-                }
-                beginSession() {
-                    this._startSessionTime = new Date
-                }
-                sendTelemetryEvent(e, t) {
-                    const n = this._startSessionTime ? new Date - this._startSessionTime : -1,
-                        o = Object.assign(t, {
-                            plugin: "rcp-fe-lol-parties",
-                            sessionTime: n.toString()
-                        });
-                    this._logDradisEvent(e, o)
-                }
-                _sendDetailedEvent(e, t, n, o, i) {
-                    (i = i || {}).eventContext = e, i.eventType = t, i.eventAction = n, this._logDradisEvent(o, i)
-                }
-                _logDradisEvent(e, t) {
-                    this._telemetryBinding.post(`/v1/events/${e}`, t)
-                }
-                logError(e, t, n) {
-                    const o = {
-                        action: e,
-                        errorDescription: t,
-                        errorData: n
-                    };
-                    return this._sendDetailedEvent("app", "general", "error", "social_panel", o)
-                }
-                gameInviteAccept() {
-                    this._sendDetailedEvent("gamePanel", "gameInvite", "accept", "social_panel")
-                }
-                gameInviteDecline() {
-                    this._sendDetailedEvent("gamePanel", "gameInvite", "decline", "social_panel")
-                }
-            };
-            t.default = s
-        }, (e, t, n) => {
-            "use strict";
             var o = n(1);
             const i = o.UIKit.getModalManager();
             e.exports = function() {
@@ -3635,17 +3566,17 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(77)) && o.__esModule ? o : {
+                s = (o = n(76)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(78),
-                r = n(81),
-                l = n(84),
-                c = n(87),
-                m = n(90),
-                u = n(93),
-                d = n(96),
-                p = n(99);
+                a = n(77),
+                r = n(80),
+                l = n(83),
+                c = n(86),
+                m = n(89),
+                u = n(92),
+                d = n(95),
+                p = n(98);
 
             function h(e, t, o) {
                 const h = (0, s.default)(i.Ember, i.tra),
@@ -3698,119 +3629,119 @@
                         DiscordPopupComponent: J,
                         DiscordLinkingPopupComponent: Z
                     } = i.SharedComponents.getApi_SharedDiscordPopupComponents(),
-                    ee = n(102),
-                    te = n(104).default,
-                    ne = n(105),
-                    oe = n(107).default,
-                    ie = n(108),
-                    se = n(109),
-                    ae = n(112),
-                    re = n(115),
-                    le = n(116),
-                    ce = n(117),
-                    me = n(118),
-                    ue = n(119),
-                    de = n(120),
-                    pe = n(126),
-                    he = n(129),
-                    ge = n(130).default,
-                    be = n(131),
-                    fe = n(133),
-                    ye = n(137),
-                    _e = n(138),
-                    ve = n(139),
-                    Ee = n(140).default,
-                    Se = n(141),
-                    xe = n(142),
-                    ke = n(143).default,
-                    Ae = n(144);
+                    ee = n(101),
+                    te = n(103).default,
+                    ne = n(104),
+                    oe = n(106).default,
+                    ie = n(107),
+                    se = n(108),
+                    ae = n(111),
+                    re = n(114),
+                    le = n(115),
+                    ce = n(116),
+                    me = n(117),
+                    ue = n(118),
+                    de = n(119),
+                    pe = n(125),
+                    he = n(128),
+                    ge = n(129).default,
+                    be = n(130),
+                    fe = n(132),
+                    ye = n(136),
+                    _e = n(137),
+                    ve = n(138),
+                    Ee = n(139).default,
+                    Se = n(140),
+                    xe = n(141),
+                    ke = n(142).default,
+                    Ae = n(143);
                 let Ce = {
                     name: "PartiesScreen",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    PartiesScreenComponent: n(145),
-                    PartiesAmbienceComponent: n(149),
-                    PartiesBackgroundComponent: n(153),
-                    PartiesHeaderComponent: n(156),
-                    PartiesDebugToolsComponent: n(164),
-                    PartiesDebugCustomLobbyComponent: n(167),
-                    PartiesDebugQueueLobbyComponent: n(171),
-                    MatchmakingErrorsComponent: n(174),
-                    PartiesFooterNotificationsComponent: n(175),
-                    PartiesNotificationsComponent: n(178),
-                    PartiesRootComponent: n(180),
-                    PartiesFooterComponent: n(182),
-                    LowerSectionComponent: n(188),
-                    PlayerPartyControlsComponent: n(191),
-                    PlayerRestrictionsComponent: n(194),
-                    InviteButtonComponent: n(197),
-                    InviteInfoPanelComponent: n(199),
-                    InviteInfoPanelPlayerComponent: n(202),
-                    InviteInfoPanelTftProgressionComponent: n(205),
-                    PlayerManagementButtonComponent: n(208),
-                    PointEligibilityComponent: n(211),
+                    PartiesScreenComponent: n(144),
+                    PartiesAmbienceComponent: n(148),
+                    PartiesBackgroundComponent: n(152),
+                    PartiesHeaderComponent: n(155),
+                    PartiesDebugToolsComponent: n(163),
+                    PartiesDebugCustomLobbyComponent: n(166),
+                    PartiesDebugQueueLobbyComponent: n(170),
+                    MatchmakingErrorsComponent: n(173),
+                    PartiesFooterNotificationsComponent: n(174),
+                    PartiesNotificationsComponent: n(177),
+                    PartiesRootComponent: n(179),
+                    PartiesFooterComponent: n(181),
+                    LowerSectionComponent: n(187),
+                    PlayerPartyControlsComponent: n(190),
+                    PlayerRestrictionsComponent: n(193),
+                    InviteButtonComponent: n(196),
+                    InviteInfoPanelComponent: n(198),
+                    InviteInfoPanelPlayerComponent: n(201),
+                    InviteInfoPanelTftProgressionComponent: n(204),
+                    PlayerManagementButtonComponent: n(207),
+                    PointEligibilityComponent: n(210),
                     ArrowFooterComponent: E,
-                    DisbandCountdownComponent: n(214),
-                    OpenPartyToggleComponent: n(217),
+                    DisbandCountdownComponent: n(213),
+                    OpenPartyToggleComponent: n(216),
                     ...o,
-                    GameSelectRootComponent: n(220).default,
-                    GameSelectFooterComponent: n(223),
-                    GameTypeSelectComponent: n(226),
-                    GameTypeCardComponent: n(229),
-                    GameTypeIconComponent: n(232).default,
-                    GameTypeCategorySelectComponent: n(235),
-                    GameTypeTftUnrealComponent: n(242),
-                    CategorySelectComponent: n(245),
-                    PlayableCategoryComponent: n(247),
-                    EventCountdownComponent: n(249),
-                    CustomGameSetupComponent: n(254),
-                    CustomGameSubcategoryCardComponent: n(257),
-                    CustomGameRootComponent: n(259),
-                    SpectatorInfoComponent: n(262),
-                    SpectatorMemberComponent: n(265),
-                    CustomTeamsComponent: n(268),
-                    CustomTeamMemberComponent: n(272),
-                    CustomGameListComponent: n(276),
-                    CustomGameTournamentCodeComponent: n(280),
-                    CustomGameRowComponent: n(283),
-                    TftLobbyComponent: n(285),
-                    TftFooterComponent: n(288),
-                    TftPlayerCardComponent: n(291),
-                    LoadoutRandomizeButtonComponent: n(294),
-                    TftDoubleUpWarningComponent: n(297),
-                    SocialLeaderboardButtonComponent: n(300),
+                    GameSelectRootComponent: n(219).default,
+                    GameSelectFooterComponent: n(222),
+                    GameTypeSelectComponent: n(225),
+                    GameTypeCardComponent: n(228),
+                    GameTypeIconComponent: n(231).default,
+                    GameTypeCategorySelectComponent: n(234),
+                    GameTypeTftUnrealComponent: n(241),
+                    CategorySelectComponent: n(244),
+                    PlayableCategoryComponent: n(246),
+                    EventCountdownComponent: n(248),
+                    CustomGameSetupComponent: n(253),
+                    CustomGameSubcategoryCardComponent: n(256),
+                    CustomGameRootComponent: n(258),
+                    SpectatorInfoComponent: n(261),
+                    SpectatorMemberComponent: n(264),
+                    CustomTeamsComponent: n(267),
+                    CustomTeamMemberComponent: n(271),
+                    CustomGameListComponent: n(275),
+                    CustomGameTournamentCodeComponent: n(279),
+                    CustomGameRowComponent: n(282),
+                    TftLobbyComponent: n(284),
+                    TftFooterComponent: n(287),
+                    TftPlayerCardComponent: n(290),
+                    LoadoutRandomizeButtonComponent: n(293),
+                    TftDoubleUpWarningComponent: n(296),
+                    SocialLeaderboardButtonComponent: n(299),
                     CallToActionPipComponent: x,
-                    AutofillNotificationComponent: n(305),
+                    AutofillNotificationComponent: n(304),
                     AutofillModalComponent: f,
                     AutofillLpDescComponent: y,
-                    V2BannerComponent: n(308),
-                    V2FooterComponent: n(312),
-                    V2FooterNotificationsComponent: n(315),
-                    V2HeaderComponent: n(318),
-                    V2PartiesRootComponent: n(322),
-                    V2PlayerManagementButtonComponent: n(325),
-                    V2PlayerPartyControlsComponent: n(328),
-                    V2PointEligibilityComponent: n(331),
-                    V2PositionSelectorComponent: n(334),
-                    V2HorizontalOptionsShowcaseComponent: n(337),
-                    V2PositionIconComponent: n(340),
-                    V2BannerPositionIconComponent: n(343),
-                    V2PositionSelectorButtonComponent: n(346),
-                    V2PositionSelectorOptionComponent: n(349),
-                    V2PositionSelectorModalComponent: n(352),
-                    V2InviteInfoPanelComponent: n(355),
-                    V2InviteInfoPanelPlayerComponent: n(358),
-                    V2InviteInfoPanelGameModeProgressionComponent: n(361),
-                    V2InviteInfoPanelTftProgressionComponent: n(364),
-                    V2BannerCrystalTooltipComponent: n(367),
-                    V2BannerPlaceholderComponent: n(370),
-                    IdentityTooltipComponent: n(373),
-                    RankIdentityTooltipComponent: n(376),
-                    SummonerIconIdentityTooltipComponent: n(379),
-                    PrestigeIdentityTooltipComponent: n(382),
-                    GenericButtonComponent: n(385),
-                    AnimatedFindMatchButtonComponent: n(389),
-                    CopySmartUrlButtonComponent: n(392),
+                    V2BannerComponent: n(307),
+                    V2FooterComponent: n(311),
+                    V2FooterNotificationsComponent: n(314),
+                    V2HeaderComponent: n(317),
+                    V2PartiesRootComponent: n(321),
+                    V2PlayerManagementButtonComponent: n(324),
+                    V2PlayerPartyControlsComponent: n(327),
+                    V2PointEligibilityComponent: n(330),
+                    V2PositionSelectorComponent: n(333),
+                    V2HorizontalOptionsShowcaseComponent: n(336),
+                    V2PositionIconComponent: n(339),
+                    V2BannerPositionIconComponent: n(342),
+                    V2PositionSelectorButtonComponent: n(345),
+                    V2PositionSelectorOptionComponent: n(348),
+                    V2PositionSelectorModalComponent: n(351),
+                    V2InviteInfoPanelComponent: n(354),
+                    V2InviteInfoPanelPlayerComponent: n(357),
+                    V2InviteInfoPanelGameModeProgressionComponent: n(360),
+                    V2InviteInfoPanelTftProgressionComponent: n(363),
+                    V2BannerCrystalTooltipComponent: n(366),
+                    V2BannerPlaceholderComponent: n(369),
+                    IdentityTooltipComponent: n(372),
+                    RankIdentityTooltipComponent: n(375),
+                    SummonerIconIdentityTooltipComponent: n(378),
+                    PrestigeIdentityTooltipComponent: n(381),
+                    GenericButtonComponent: n(384),
+                    AnimatedFindMatchButtonComponent: n(388),
+                    CopySmartUrlButtonComponent: n(391),
                     ChallengeBannerTitleComponent: j,
                     ChallengeBannerTokenComponent: Q,
                     ChallengeBannerTokenContainerComponent: H,
@@ -3820,26 +3751,26 @@
                     RemainingTimeTextComponent: T,
                     CountdownWidgetComponent: w,
                     PlayerReadyStateBlockComponent: I,
-                    QuickPlayLoadoutSelectorComponent: n(395),
-                    QuickPlaySelectionRendererComponent: n(401),
-                    QuickPlayChampionSquareComponent: n(404),
-                    QuickPlayChampionGridComponent: n(407),
-                    QuickPlayGridChampionComponent: n(411),
-                    QuickPlayChampionSelectorComponent: n(414),
-                    QuickPlayPerksSelectorComponent: n(417),
-                    QuickPlayPerksPageDropdownComponent: n(421),
-                    QuickPlayPerksPageDropdownOptionComponent: n(424),
-                    QuickPlaySkinCarouselComponent: n(427),
-                    QuickPlaySkinSelectComponent: n(430),
-                    QuickPlaySummonerSpellPopupComponent: n(433),
-                    QuickPlaySummonerSpellRendererComponent: n(436),
-                    QuickPlaySummonerSpellSelectComponent: n(439),
-                    QuickPlayLoadoutTooltipComponent: n(442),
-                    QuickPlaySelectionsContainerComponent: n(445),
-                    QuickPlaySelectionRulesTooltipComponent: n(448),
-                    MultiteamLobbyRootComponent: n(451).default,
-                    MultiteamLobbySubteamComponent: n(458).default,
-                    MultiteamLobbySubteamPlayerSlotComponent: n(461).default,
+                    QuickPlayLoadoutSelectorComponent: n(394),
+                    QuickPlaySelectionRendererComponent: n(400),
+                    QuickPlayChampionSquareComponent: n(403),
+                    QuickPlayChampionGridComponent: n(406),
+                    QuickPlayGridChampionComponent: n(410),
+                    QuickPlayChampionSelectorComponent: n(413),
+                    QuickPlayPerksSelectorComponent: n(416),
+                    QuickPlayPerksPageDropdownComponent: n(420),
+                    QuickPlayPerksPageDropdownOptionComponent: n(423),
+                    QuickPlaySkinCarouselComponent: n(426),
+                    QuickPlaySkinSelectComponent: n(429),
+                    QuickPlaySummonerSpellPopupComponent: n(432),
+                    QuickPlaySummonerSpellRendererComponent: n(435),
+                    QuickPlaySummonerSpellSelectComponent: n(438),
+                    QuickPlayLoadoutTooltipComponent: n(441),
+                    QuickPlaySelectionsContainerComponent: n(444),
+                    QuickPlaySelectionRulesTooltipComponent: n(447),
+                    MultiteamLobbyRootComponent: n(450).default,
+                    MultiteamLobbySubteamComponent: n(457).default,
+                    MultiteamLobbySubteamPlayerSlotComponent: n(460).default,
                     CherryPlayerLevelDisplayComponent: a.CherryPlayerLevelDisplayComponent,
                     CherryProgressionChampionGridComponent: r.CherryProgressionChampionGridComponent,
                     CherryProgressionChampionItemComponent: l.CherryProgressionChampionItemComponent,
@@ -3847,7 +3778,7 @@
                     CherryProgressMaxLevelComponent: m.CherryProgressMaxLevelComponent,
                     CherryProgressTrackLevelBarComponent: u.CherryProgressTrackLevelBarComponent,
                     CherryProgressionModalComponent: d.CherryProgressionModalComponent,
-                    StrawberryLobbyRootComponent: n(464).default,
+                    StrawberryLobbyRootComponent: n(463).default,
                     ButtonMaskIconComponent: S,
                     ClickableIconButtonComponent: k,
                     FramedIconButtonComponent: A,
@@ -3905,16 +3836,16 @@
                     GameDataService: V,
                     QuickPlayService: fe,
                     ClientConfigService: ke,
-                    LobbyStateService: n(467).default,
+                    LobbyStateService: n(466).default,
                     RankedAssetsService: _,
                     LolMissionsService: v,
                     EqHelper: i.Ember.Helper.helper((e => e[0] === e[1]))
                 };
                 Object.assign(Ce, {
-                    TftLoadoutMenuButtonComponent: n(468),
-                    TftLoadoutMenuButtonDoubleUpComponent: n(473),
-                    TftLoadoutMenuComponent: n(476),
-                    TftLoadoutMenuOptionComponent: n(479)
+                    TftLoadoutMenuButtonComponent: n(467),
+                    TftLoadoutMenuButtonDoubleUpComponent: n(472),
+                    TftLoadoutMenuComponent: n(475),
+                    TftLoadoutMenuOptionComponent: n(478)
                 }), i.PromethiumModules && Object.assign(Ce, {
                     ...i.PromethiumModules
                 }), i.StrawberryModules && Object.assign(Ce, {
@@ -3926,54 +3857,54 @@
                 }), i.TftFullLaunchComponents && Object.assign(Ce, {
                     ...i.TftFullLaunchComponents
                 }), Object.assign(Ce, {
-                    DemaciaPositionPreferenceModalComponent: n(482),
-                    DemaciaPositionCardComponent: n(486),
-                    DemaciaProgressionWidgetComponent: n(488).default,
-                    JadeEatComponent: n(492),
-                    JadeRankUnlockFooterComponent: n(495).default,
-                    SummonersJourneyService: n(498).default
+                    DemaciaPositionPreferenceModalComponent: n(481),
+                    DemaciaPositionCardComponent: n(485),
+                    DemaciaProgressionWidgetComponent: n(487).default,
+                    JadeEatComponent: n(491),
+                    JadeRankUnlockFooterComponent: n(494).default,
+                    SummonersJourneyService: n(497).default
                 });
                 const Pe = Object.assign({}, Ce.TEMPLATES || {}, {
-                    "components/demacia-progression-widget": n(491),
-                    "components/demacia-position-preference-modal": n(485),
-                    "components/demacia-position-card": n(487)
+                    "components/demacia-progression-widget": n(490),
+                    "components/demacia-position-preference-modal": n(484),
+                    "components/demacia-position-card": n(486)
                 });
                 Ce.TEMPLATES = Pe, Object.assign(Ce, {
-                    AwBoostService: n(499).default
+                    AwBoostService: n(498).default
                 });
-                const Te = n(500);
+                const Te = n(499);
                 Object.assign(Ce, {
-                    TftPlaybookIconComponent: n(501),
-                    TftPlaybookMenuComponent: n(504),
-                    TftPlaybookItemComponent: n(507),
-                    TftPlaybookItemDetailsComponent: n(510),
-                    TftPlaybookCardComponent: n(513),
-                    TftPlaybookTutorialComponent: n(516),
+                    TftPlaybookIconComponent: n(500),
+                    TftPlaybookMenuComponent: n(503),
+                    TftPlaybookItemComponent: n(506),
+                    TftPlaybookItemDetailsComponent: n(509),
+                    TftPlaybookCardComponent: n(512),
+                    TftPlaybookTutorialComponent: n(515),
                     TftPlaybookService: Te
                 }), Ce = g.registerToFactoryDefinition(Ce), i.EmberApplicationFactory.setFactoryDefinition(Ce), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "RoleSwapFTUXModalComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    RoleSwapFTUXModalComponent: n(519).default
+                    RoleSwapFTUXModalComponent: n(518).default
                 }), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "TftRewardCelebration",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    TftRewardCelebrationComponent: n(522).default
+                    TftRewardCelebrationComponent: n(521).default
                 }), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "PartyQueueErrorDialogComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    PartyQueueErrorDialogComponent: n(525),
-                    PartyQueueErrorDialogGenericComponent: n(527),
-                    PartyQueueErrorDialogMinLevelComponent: n(529),
-                    PartyQueueErrorDialogLeaverBustedComponent: n(531),
-                    PartyQueueErrorDialogLeaverBusterLockoutComponent: n(533),
-                    PartyQueueErrorDialogLeaverBusterTaintedWarningComponent: n(536),
-                    PartyQueueErrorDialogQueueDodgeComponent: n(538),
-                    PartyQueueErrorDialogPrerequisiteQueuesNotPlayedComponent: n(541),
-                    PartyQueueErrorDialogReadyCheckFailerComponent: n(543),
-                    PartyQueueErrorDialogDisruptiveGameplayLockoutComponent: n(546),
+                    PartyQueueErrorDialogComponent: n(524),
+                    PartyQueueErrorDialogGenericComponent: n(526),
+                    PartyQueueErrorDialogMinLevelComponent: n(528),
+                    PartyQueueErrorDialogLeaverBustedComponent: n(530),
+                    PartyQueueErrorDialogLeaverBusterLockoutComponent: n(532),
+                    PartyQueueErrorDialogLeaverBusterTaintedWarningComponent: n(535),
+                    PartyQueueErrorDialogQueueDodgeComponent: n(537),
+                    PartyQueueErrorDialogPrerequisiteQueuesNotPlayedComponent: n(540),
+                    PartyQueueErrorDialogReadyCheckFailerComponent: n(542),
+                    PartyQueueErrorDialogDisruptiveGameplayLockoutComponent: n(545),
                     LobbiesService: se,
                     SummonerService: ie,
                     QueueEligibilityService: le,
@@ -3982,8 +3913,8 @@
                     name: "PartiesInviteDialog",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    PartiesInviteDialogComponent: n(549),
-                    InviteDialogGroupComponent: n(553),
+                    PartiesInviteDialogComponent: n(548),
+                    InviteDialogGroupComponent: n(552),
                     LobbiesService: se,
                     ChatService: ne,
                     DiscordIntegrationService: oe,
@@ -4002,35 +3933,35 @@
                     name: "LowPriorityQueueToastComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    LowPriorityQueueToastComponent: n(556)
+                    LowPriorityQueueToastComponent: n(555)
                 }), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "LowPriorityQueueModalComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    LowPriorityQueueToastComponent: n(559)
+                    LowPriorityQueueToastComponent: n(558)
                 }), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "GameModeTutorialComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    GameModeTutorialComponent: n(561)
+                    GameModeTutorialComponent: n(560)
                 }), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "GameModeOnePageTutorialComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    GameModeTutorialComponent: n(564)
+                    GameModeTutorialComponent: n(563)
                 }), i.EmberApplicationFactory.setFactoryDefinition({
                     name: "SocialLeaderboardFeatureFlyoutComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    SocialLeaderboardFeatureFlyoutComponent: n(567),
-                    SocialLeaderboardHeaderComponent: n(570),
-                    SocialLeaderboardCountdownTimerComponent: n(573),
-                    SocialLeaderboardTableComponent: n(577),
-                    SocialLeaderboardRowComponent: n(580),
-                    SocialLeaderboardFriendFilterComponent: n(583),
-                    SocialLeaderboardFriendNotFoundComponent: n(586),
-                    SocialLeaderboardNotEnoughFriendsComponent: n(589),
-                    SocialLeaderboardErrorStateComponent: n(592),
+                    SocialLeaderboardFeatureFlyoutComponent: n(566),
+                    SocialLeaderboardHeaderComponent: n(569),
+                    SocialLeaderboardCountdownTimerComponent: n(572),
+                    SocialLeaderboardTableComponent: n(576),
+                    SocialLeaderboardRowComponent: n(579),
+                    SocialLeaderboardFriendFilterComponent: n(582),
+                    SocialLeaderboardFriendNotFoundComponent: n(585),
+                    SocialLeaderboardNotEnoughFriendsComponent: n(588),
+                    SocialLeaderboardErrorStateComponent: n(591),
                     HextechLoadingAnimationComponent: C,
                     LobbiesService: se,
                     SummonerService: ie,
@@ -4047,7 +3978,7 @@
                     name: "RankedFtuxModalComponent",
                     tra: h,
                     ComponentFactory: i.ComponentFactory,
-                    RankedFtuxModalComponent: n(595).default
+                    RankedFtuxModalComponent: n(594).default
                 })
             }
             e.exports.registerPartyApplication = async function() {
@@ -4128,9 +4059,9 @@
                 value: !0
             }), t.CherryPlayerLevelDisplayComponent = void 0;
             const o = n(1);
-            n(79), t.CherryPlayerLevelDisplayComponent = o.Ember.Component.extend({
+            n(78), t.CherryPlayerLevelDisplayComponent = o.Ember.Component.extend({
                 classNames: ["cherry-player-level-display"],
-                layout: n(80),
+                layout: n(79),
                 playerSlotData: null,
                 shouldRender: o.Ember.computed("playerSlotData", (function() {
                     const e = (this.get("playerSlotData.memberData") || {}).cherry_level || "0";
@@ -4175,7 +4106,7 @@
                 value: !0
             }), t.CherryProgressionChampionGridComponent = void 0;
             const o = n(1);
-            n(82);
+            n(81);
             const i = "Mastery",
                 s = "Name",
                 a = [{
@@ -4202,7 +4133,7 @@
                 }];
             t.CherryProgressionChampionGridComponent = o.Ember.Component.extend({
                 classNames: ["cherry-progression-champion-grid"],
-                layout: n(83),
+                layout: n(82),
                 currentRoleFilter: "",
                 currentSortMethod: i,
                 currentPage: 1,
@@ -4308,10 +4239,10 @@
                 value: !0
             }), t.CherryProgressionChampionItemComponent = void 0;
             const o = n(1);
-            n(85), t.CherryProgressionChampionItemComponent = o.Ember.Component.extend({
+            n(84), t.CherryProgressionChampionItemComponent = o.Ember.Component.extend({
                 classNames: ["cherry-progression-champion-item"],
                 classNameBindings: ["isChampionMissionsAllCompleted:all-completed"],
-                layout: n(86),
+                layout: n(85),
                 cherryLobbyService: o.Ember.inject.service("cherryLobby"),
                 missionLabels: o.Ember.computed.alias("cherryLobbyService.cherryLobbyData.ChampionMissionLabels"),
                 champion: null,
@@ -4363,9 +4294,9 @@
                 value: !0
             }), t.CherryProgressionLobbyComponent = void 0;
             const o = n(1);
-            n(88), t.CherryProgressionLobbyComponent = o.Ember.Component.extend({
+            n(87), t.CherryProgressionLobbyComponent = o.Ember.Component.extend({
                 classNames: ["cherry-progression-lobby"],
-                layout: n(89),
+                layout: n(88),
                 cherryLobbyService: o.Ember.inject.service("cherryLobby"),
                 showCherryProgressionModal: !1,
                 insertListener: o.Ember.on("didInsertElement", (function() {
@@ -4396,9 +4327,9 @@
                 value: !0
             }), t.CherryProgressMaxLevelComponent = void 0;
             const o = n(1);
-            n(91), t.CherryProgressMaxLevelComponent = o.Ember.Component.extend({
+            n(90), t.CherryProgressMaxLevelComponent = o.Ember.Component.extend({
                 classNames: ["cherry-progress-track-level-bar"],
-                layout: n(92),
+                layout: n(91),
                 fameText: o.Ember.computed("currentPlayerProgress", (function() {
                     const e = this.get("currentPlayerProgress").passProgress || 0,
                         t = this.get("tra.formatString"),
@@ -4440,9 +4371,9 @@
                 value: !0
             }), t.CherryProgressTrackLevelBarComponent = void 0;
             const o = n(1);
-            n(94), t.CherryProgressTrackLevelBarComponent = o.Ember.Component.extend({
+            n(93), t.CherryProgressTrackLevelBarComponent = o.Ember.Component.extend({
                 classNames: ["cherry-progress-track-level-bar"],
-                layout: n(95),
+                layout: n(94),
                 isBeginningLevel: o.Ember.computed("currentPlayerProgress", (function() {
                     const e = this.get("currentPlayerProgress");
                     return 0 === e?.level
@@ -4509,9 +4440,9 @@
             }), t.CherryProgressionModalComponent = void 0;
             const o = n(1),
                 i = n(17);
-            n(97), t.CherryProgressionModalComponent = o.Ember.Component.extend({
+            n(96), t.CherryProgressionModalComponent = o.Ember.Component.extend({
                 classNames: ["cherry-progression-modal"],
-                layout: n(98),
+                layout: n(97),
                 lobbiesService: o.Ember.inject.service("lobbies"),
                 cherryLobbyService: o.Ember.inject.service("cherryLobby"),
                 championsCompletedCounter: o.Ember.computed.alias("cherryLobbyService.championsCompletedCounter"),
@@ -4563,8 +4494,8 @@
                 value: !0
             }), t.CherryLobbyService = void 0;
             const o = n(1),
-                i = n(100),
-                s = n(101),
+                i = n(99),
+                s = n(100),
                 a = (0, o.getProvider)().getSocket();
             t.CherryLobbyService = o.Ember.Service.extend({
                 cherryLobbyData: {},
@@ -5027,7 +4958,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(103);
+                i = n(102);
             const s = (0, o.getProvider)().getSocket(),
                 a = (0, o.emberDataBinding)({
                     Ember: o.Ember,
@@ -5221,7 +5152,7 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(106)) && o.__esModule ? o : {
+                s = (o = n(105)) && o.__esModule ? o : {
                     default: o
                 };
             const a = (0, i.emberDataBinding)({
@@ -5434,15 +5365,14 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = n(10),
-                a = n(17),
-                r = n(14),
+                s = n(17),
+                a = n(14),
+                r = n(109),
                 l = n(110),
-                c = n(111),
-                m = (o = n(12)) && o.__esModule ? o : {
+                c = (o = n(12)) && o.__esModule ? o : {
                     default: o
                 };
-            const u = (0, i.emberDataBinding)({
+            const m = (0, i.emberDataBinding)({
                 Ember: i.Ember,
                 websocket: (0, i.getProvider)().getSocket(),
                 logPrefix: "service:game-select",
@@ -5540,11 +5470,11 @@
                     }
                 }
             });
-            e.exports = i.Ember.Service.extend(u, {
+            e.exports = i.Ember.Service.extend(m, {
                 matchmakingService: i.Ember.inject.service("matchmaking"),
                 eligibilityService: i.Ember.inject.service("queue-eligibility"),
                 playerNames: i.playerNames,
-                platformConfig: m.default,
+                platformConfig: c.default,
                 init: function() {
                     this._super(...arguments), this.lobbiesDataBinding = (0, i.dataBinding)("/lol-lobby", (0, i.getProvider)().getSocket()), this.lobbiesDataBinding.observe("/v2/lobby", this, this.handleLobby)
                 },
@@ -5557,7 +5487,7 @@
                         this.handleLobbyMemberNames(t).then((t => {
                             e.members[n] = t
                         }))
-                    })), this.checkForDoubleUpTelemetryTrackers(e), this.set("lobby", e)
+                    })), this.set("lobby", e)
                 },
                 chatConversationId: i.Ember.computed("lobby.multiUserChatId", "chatConversations.@each.id", (function() {
                     let e = this.get("lobby.multiUserChatId");
@@ -5596,19 +5526,16 @@
                 isOpenPartyDisabled: i.Ember.computed.equal("lobby.partyType", ""),
                 isOpenPartyEnabled: i.Ember.computed.not("isOpenPartyDisabled"),
                 isMap21: i.Ember.computed.equal("lobby.gameConfig.mapId", 21),
-                isDoubleUp: i.Ember.computed("queueId", (function() {
-                    return s.PAIRS_QUEUE_IDS.includes(this.get("queueId"))
-                })),
-                isTFT: i.Ember.computed.equal("gameMode", r.TFT_GAME_MODE),
-                isCherry: i.Ember.computed.equal("gameMode", r.CHERRY_GAME_MODE),
-                isStrawberry: i.Ember.computed.equal("gameMode", r.STRAWBERRY_GAME_MODE),
+                isTFT: i.Ember.computed.equal("gameMode", a.TFT_GAME_MODE),
+                isCherry: i.Ember.computed.equal("gameMode", a.CHERRY_GAME_MODE),
+                isStrawberry: i.Ember.computed.equal("gameMode", a.STRAWBERRY_GAME_MODE),
                 isSolo: i.Ember.computed("lobby.members.length", (function() {
                     const e = this.get("lobby");
                     return !(e && e.members && e.members.length > 1)
                 })),
                 maxLobbySize: i.Ember.computed("lobby.gameConfig.maxLobbySize", "isTFT", (function() {
                     const e = this.get("lobby.gameConfig.maxLobbySize");
-                    return e || (this.get("isTFT") ? r.TFT_MAX_PARTY_SIZE : r.NORMAL_MAX_PARTY_SIZE)
+                    return e || (this.get("isTFT") ? a.TFT_MAX_PARTY_SIZE : a.NORMAL_MAX_PARTY_SIZE)
                 })),
                 currentPartyIsFull: i.Ember.computed("currentPartySize", "maxLobbySize", (function() {
                     const e = this.get("maxLobbySize");
@@ -5654,7 +5581,7 @@
                         t = this.get("currentPlayer.summonerId");
                     if (e && t) {
                         const n = e.find((e => e.toSummonerId === t));
-                        if (n && n.state) return n.state === r.INVITED_ROLES.ACCEPTED
+                        if (n && n.state) return n.state === a.INVITED_ROLES.ACCEPTED
                     }
                     return !1
                 })),
@@ -5666,11 +5593,11 @@
                 })),
                 multiteamLobbySubteamCount: i.Ember.computed("queueId", (function() {
                     const e = this.get("queueId");
-                    return e && r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG && r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e] && r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].subteamCount ? r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].subteamCount : 0
+                    return e && a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG && a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e] && a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].subteamCount ? a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].subteamCount : 0
                 })),
                 multiteamLobbySubteamPlayerSlotCount: i.Ember.computed("queueId", (function() {
                     const e = this.get("queueId");
-                    return e && r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG && r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e] && r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].playerSlotCount ? r.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].playerSlotCount : 0
+                    return e && a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG && a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e] && a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].playerSlotCount ? a.QUEUE_ID_TO_MULTITEAM_LOBBY_CONFIG[e].playerSlotCount : 0
                 })),
                 shouldShowMultiteamLobby: i.Ember.computed("multiteamLobbySubteamCount", "multiteamLobbySubteamPlayerSlotCount", (function() {
                     return this.get("multiteamLobbySubteamCount") > 0 && this.get("multiteamLobbySubteamPlayerSlotCount") > 0
@@ -5701,7 +5628,7 @@
                 isPlayerInLobby: function(e) {
                     const t = this.get("currentPlayer");
                     if (t && t.summonerId === e) return !0;
-                    return !!this.get("invites").find((t => t.toSummonerId === e && t.state !== r.INVITED_ROLES.KICKED && t.state !== r.INVITED_ROLES.DECLINED))
+                    return !!this.get("invites").find((t => t.toSummonerId === e && t.state !== a.INVITED_ROLES.KICKED && t.state !== a.INVITED_ROLES.DECLINED))
                 },
                 invitePlayer: function(e) {
                     return this.isPlayerInLobby(e) || this.get("currentPartyIsFull") ? Promise.reject(new Error("lobbies: invitePlayer failed - player already in lobby or party is full")) : this.get("api.lobby").post("/v2/lobby/invitations", [{
@@ -5736,7 +5663,7 @@
                 },
                 leaveLobby: function() {
                     const e = this.get("gameMode"),
-                        t = (0, a.getGameKeyFromGameMode)(e);
+                        t = (0, s.getGameKeyFromGameMode)(e);
                     return i.datadogRum.startOperation(i.datadogRum.XP_CGL_PREGAME_LOBBY_LEAVE, {
                         game: {
                             key: t
@@ -5800,12 +5727,12 @@
                         n = this.get("shouldForceScarcePositionSelection"),
                         o = this.isPositionAScarcePosition(e),
                         i = this.get("hidePlayerPosition");
-                    return t || n && o || e === l.POSITIONS.FILL || i
+                    return t || n && o || e === r.POSITIONS.FILL || i
                 },
                 isPositionAScarcePosition: function(e) {
                     const t = this.get("scarcePositions") || [],
                         n = t && t.includes(e);
-                    return e === l.POSITIONS.FILL || n
+                    return e === r.POSITIONS.FILL || n
                 },
                 canStartMatchmaking: i.Ember.computed.alias("lobby.canStartActivity"),
                 isPremadeRestrictedFives: i.Ember.computed("premadeSizeAllowed", "allowablePremadeSizes.[]", (function() {
@@ -5821,7 +5748,7 @@
                 },
                 cancelMatchmakingSearch: function() {
                     const e = this.get("gameMode"),
-                        t = (0, a.getGameKeyFromGameMode)(e);
+                        t = (0, s.getGameKeyFromGameMode)(e);
                     return i.datadogRum.startOperation(i.datadogRum.XP_CGL_PREGAME_MATCHMAKING_CANCEL, {
                         game: {
                             key: t
@@ -5839,7 +5766,7 @@
                     return this.get("api.lobby").put("/v2/lobby/partyType", e)
                 },
                 isLobbyDisabled: function(e) {
-                    return !(!e || !c.GAME_AVAILABILITY_TYPES[e] || "disabled" !== c.GAME_AVAILABILITY_TYPES[e])
+                    return !(!e || !l.GAME_AVAILABILITY_TYPES[e] || "disabled" !== l.GAME_AVAILABILITY_TYPES[e])
                 },
                 queueAvailabilityWarningTooltip: i.Ember.computed("queueId", "inLobby", "availability", "tra.ready", "tra.parties_queue_disbanded_tooltip", (function() {
                     if (this.get("inLobby")) {
@@ -5848,43 +5775,7 @@
                     }
                     return ""
                 })),
-                hasQueueAvailabilityWarning: i.Ember.computed.gt("queueAvailabilityWarningTooltip.length", 0),
-                doubleUpLobbyDurationStart: null,
-                doubleUpSwapTimerStart: null,
-                doubleUpSwapCount: 0,
-                isDoubleUpMatchmaking: !1,
-                resetDoubleUpTrackers: function() {
-                    this.set("doubleUpSwapCount", 0), this.set("doubleUpSwapTimerStart", null), this.set("doubleUpLobbyDurationStart", null)
-                },
-                resetIsDoubleUpMatchmaking: function() {
-                    this.set("isDoubleUpMatchmaking", !1)
-                },
-                startDoubleUpTelemetryTrackers: function() {
-                    this.set("doubleUpSwapTimerStart", new Date), this.set("doubleUpLobbyDurationStart", new Date)
-                },
-                increaseSwapTelemetry: function() {
-                    this.set("doubleUpSwapCount", this.get("doubleUpSwapCount") + 1), this.set("doubleUpSwapTimerStart", new Date)
-                },
-                checkForDoubleUpTelemetryTrackers(e) {
-                    const t = s.PAIRS_QUEUE_IDS.includes(e?.gameConfig?.queueId),
-                        n = !!this.get("doubleUpLobbyDurationStart"),
-                        o = e?.localMember?.isLeader;
-                    e && t && o ? t && o && !n && !this.get("isDoubleUpMatchmaking") && this.startDoubleUpTelemetryTrackers() : n && this.sendDoubleUpTelemetryEvent(!1)
-                },
-                sendDoubleUpTelemetryEvent: function(e) {
-                    if (this.get("isDoubleUp")) {
-                        e && this.set("isDoubleUpMatchmaking", !0);
-                        const t = new Date;
-                        i.Telemetry.sendCustomData("TFT_double_up_swap", {
-                            party_id: this.get("partyId"),
-                            party_size: this.get("currentPartySize"),
-                            did_enter_queue: e,
-                            swap_count: this.get("doubleUpSwapCount"),
-                            seconds_since_last_swap: t - this.get("doubleUpSwapTimerStart"),
-                            seconds_since_entered_lobby: t - this.get("doubleUpLobbyDurationStart")
-                        }), this.resetDoubleUpTrackers()
-                    }
-                }
+                hasQueueAvailabilityWarning: i.Ember.computed.gt("queueAvailabilityWarningTooltip.length", 0)
             })
         }, e => {
             "use strict";
@@ -6005,8 +5896,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(113),
-                s = n(114);
+                i = n(112),
+                s = n(113);
             const a = (0, o.emberDataBinding)({
                 Ember: o.Ember,
                 websocket: (0, o.getProvider)().getSocket(),
@@ -6628,13 +6519,13 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = n(111),
+                s = n(110),
                 a = (o = n(12)) && o.__esModule ? o : {
                     default: o
                 },
                 r = n(10),
-                l = n(110);
-            const c = n(121),
+                l = n(109);
+            const c = n(120),
                 m = (0, i.emberDataBinding)({
                     Ember: i.Ember,
                     websocket: (0, i.getProvider)().getSocket(),
@@ -7159,13 +7050,13 @@
                 }
             })
         }, (e, t, n) => {
-            var o = n(122),
-                i = n(125),
+            var o = n(121),
+                i = n(124),
                 s = i;
             s.v1 = o, s.v4 = i, e.exports = s
         }, (e, t, n) => {
-            var o, i, s = n(123),
-                a = n(124),
+            var o, i, s = n(122),
+                a = n(123),
                 r = 0,
                 l = 0;
             e.exports = function(e, t, n) {
@@ -7211,8 +7102,8 @@
                 return [i[e[o++]], i[e[o++]], i[e[o++]], i[e[o++]], "-", i[e[o++]], i[e[o++]], "-", i[e[o++]], i[e[o++]], "-", i[e[o++]], i[e[o++]], "-", i[e[o++]], i[e[o++]], i[e[o++]], i[e[o++]], i[e[o++]], i[e[o++]]].join("")
             }
         }, (e, t, n) => {
-            var o = n(123),
-                i = n(124);
+            var o = n(122),
+                i = n(123);
             e.exports = function(e, t, n) {
                 var s = t && n || 0;
                 "string" == typeof e && (t = "binary" === e ? new Array(16) : null, e = null);
@@ -7224,8 +7115,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = a(n(127)),
-                s = a(n(128));
+                i = a(n(126)),
+                s = a(n(127));
 
             function a(e) {
                 return e && e.__esModule ? e : {
@@ -7419,7 +7310,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = a(n(132)),
+                i = a(n(131)),
                 s = a(n(46));
 
             function a(e) {
@@ -7581,10 +7472,10 @@
             "use strict";
             var o = n(1),
                 i = n(10),
-                s = n(110),
-                a = n(134),
-                r = n(135),
-                l = n(136);
+                s = n(109),
+                a = n(133),
+                r = n(134),
+                l = n(135);
             const c = "/lol-settings/v2/ready",
                 m = "/lol-settings/v1/account/champ-select",
                 u = {
@@ -8097,7 +7988,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.SPELL_IDS = t.DEFAULT_NON_MOVEMENT_SPELL_BY_POSITION = t.DEFAULT_NON_MOVEMENT_SPELL = t.DEFAULT_MOVEMENT_SPELLS = void 0;
-            var o = n(110);
+            var o = n(109);
             const i = {
                 SMITE: 11,
                 TELEPORT: 12,
@@ -8136,8 +8027,8 @@
                     return o
                 }(e, t, n) : e
             };
-            var o = n(110),
-                i = n(135);
+            var o = n(109),
+                i = n(134);
 
             function s(e, t = [], n = []) {
                 const o = t.concat(e.map((e => e.id)));
@@ -8688,9 +8579,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = l(n(132)),
+                i = l(n(131)),
                 s = l(n(45)),
-                a = l(n(146)),
+                a = l(n(145)),
                 r = l(n(12));
 
             function l(e) {
@@ -8698,7 +8589,7 @@
                     default: e
                 }
             }
-            n(147);
+            n(146);
             const {
                 RunMixin: c
             } = o.EmberAddons.EmberLifeline;
@@ -8726,7 +8617,7 @@
                 assets: o.Ember.inject.service(),
                 tftEventService: o.Ember.inject.service("tft-events"),
                 promethiumManagerService: o.Ember.inject.service("tft-promethium-manager"),
-                layout: n(148),
+                layout: n(147),
                 isCustom: o.Ember.computed.alias("lobbiesService.isCustom"),
                 isInQueue: o.Ember.computed.alias("matchmakingService.isInQueue"),
                 isMatchmaking: o.Ember.computed.or("gameflowService.isMatchmaking", "gameflowService.isReadyCheck"),
@@ -8942,7 +8833,7 @@
             "use strict";
             var o = n(1),
                 i = r(n(45)),
-                s = r(n(150)),
+                s = r(n(149)),
                 a = r(n(49));
 
             function r(e) {
@@ -8997,9 +8888,9 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1),
-                i = r(n(151)),
+                i = r(n(150)),
                 s = r(n(49)),
-                a = n(152);
+                a = n(151);
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -9073,8 +8964,8 @@
                     default: o
                 },
                 a = n(10);
-            n(154), e.exports = i.Ember.Component.extend(s.default, {
-                layout: n(155),
+            n(153), e.exports = i.Ember.Component.extend(s.default, {
+                layout: n(154),
                 assets: i.Ember.inject.service(),
                 customGamesService: i.Ember.inject.service("custom-games"),
                 partySettingsService: i.Ember.inject.service("party-settings"),
@@ -9135,10 +9026,10 @@
             "use strict";
             var o = n(1),
                 i = m(n(45)),
-                s = m(n(157)),
-                a = n(111),
-                r = n(158),
-                l = m(n(159)),
+                s = m(n(156)),
+                a = n(110),
+                r = n(157),
+                l = m(n(158)),
                 c = n(10);
 
             function m(e) {
@@ -9146,8 +9037,8 @@
                     default: e
                 }
             }
-            n(161), n(162), e.exports = o.Ember.Component.extend(s.default, i.default, {
-                layout: n(163),
+            n(160), n(161), e.exports = o.Ember.Component.extend(s.default, i.default, {
+                layout: n(162),
                 customGamesService: o.Ember.inject.service("custom-games"),
                 lobbiesService: o.Ember.inject.service("lobbies"),
                 assets: o.Ember.inject.service(),
@@ -9284,7 +9175,7 @@
                 s = (o = n(8)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(160);
+                a = n(159);
             var r = {
                 isGameInviteAcceptable: function(e, t, n, o, i) {
                     if (e && e.gameConfig && o) {
@@ -9358,8 +9249,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(165), e.exports = o.Ember.Component.extend({
-                layout: n(166),
+            n(164), e.exports = o.Ember.Component.extend({
+                layout: n(165),
                 classNames: ["parties-debug-tools"],
                 selectedTab: "queues",
                 selectedTabIsQueues: o.Ember.computed("selectedTab", (function() {
@@ -9399,10 +9290,10 @@
                 s = (o = n(12)) && o.__esModule ? o : {
                     default: o
                 };
-            n(168);
-            var a = n(169);
+            n(167);
+            var a = n(168);
             e.exports = i.Ember.Component.extend({
-                layout: n(170),
+                layout: n(169),
                 classNames: ["parties-debug-custom-lobby"],
                 assetsService: i.Ember.inject.service("assets"),
                 customGamesService: i.Ember.inject.service("custom-games"),
@@ -9611,8 +9502,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(172), e.exports = o.Ember.Component.extend({
-                layout: n(173),
+            n(171), e.exports = o.Ember.Component.extend({
+                layout: n(172),
                 classNames: ["parties-debug-queue-lobby"],
                 omitDisabledQueues: !0,
                 searchQuery: "",
@@ -9739,7 +9630,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            const i = [n(113).SEARCH_ERROR_TYPES.LEAVER_BUSTER_TAINTED_WARNING];
+            const i = [n(112).SEARCH_ERROR_TYPES.LEAVER_BUSTER_TAINTED_WARNING];
             e.exports = o.Ember.Component.extend({
                 lobbiesService: o.Ember.inject.service("lobbies"),
                 matchmakingService: o.Ember.inject.service("matchmaking"),
@@ -9810,12 +9701,12 @@
                     default: o
                 },
                 a = n(10);
-            n(176);
+            n(175);
             const {
                 RunMixin: r
             } = i.EmberAddons.EmberLifeline, l = i.UIKit.getTooltipManager(), c = i.UIKit.getTemplateHelper();
             e.exports = i.Ember.Component.extend(r, {
-                layout: n(177),
+                layout: n(176),
                 positionError: null,
                 positionWarning: null,
                 premadeSizeAllowed: null,
@@ -9982,7 +9873,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(179);
+                i = n(178);
             e.exports = o.Ember.Component.extend({
                 init(...e) {
                     this._super(...e), this._playerNames = o.playerNames
@@ -10099,14 +9990,14 @@
             "use strict";
             var o = n(1),
                 i = a(n(45)),
-                s = a(n(132));
+                s = a(n(131));
 
             function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(181), e.exports = o.Ember.Component.extend(i.default, s.default, {
+            n(180), e.exports = o.Ember.Component.extend(i.default, s.default, {
                 ModalManager: o.UIKit.getModalManager(),
                 classNames: ["parties-root"],
                 classNameBindings: ["isShowingParty:parties-show:parties-hide"],
@@ -10263,26 +10154,25 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = u(n(45)),
-                s = u(n(132)),
-                a = u(n(157)),
-                r = u(n(146)),
-                l = u(n(12)),
-                c = u(n(74)),
-                m = n(183);
+                i = m(n(45)),
+                s = m(n(131)),
+                a = m(n(156)),
+                r = m(n(145)),
+                l = m(n(12)),
+                c = n(182);
 
-            function u(e) {
+            function m(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(186);
+            n(185);
             const {
-                RunMixin: d
-            } = o.EmberAddons.EmberLifeline, p = "QUEUE_DODGER", h = "LEAVER_BUSTED", g = "LEAVER_BUSTER_QUEUE_LOCKOUT", b = o.Ember.Object.extend(o.Ember.PromiseProxyMixin);
-            e.exports = o.Ember.Component.extend(d, a.default, i.default, s.default, r.default, {
+                RunMixin: u
+            } = o.EmberAddons.EmberLifeline, d = "QUEUE_DODGER", p = "LEAVER_BUSTED", h = "LEAVER_BUSTER_QUEUE_LOCKOUT", g = o.Ember.Object.extend(o.Ember.PromiseProxyMixin);
+            e.exports = o.Ember.Component.extend(u, a.default, i.default, s.default, r.default, {
                 classNames: ["parties-footer-container"],
-                layout: n(187),
+                layout: n(186),
                 init(...e) {
                     this._super(...e), this._playerNames = o.playerNames
                 },
@@ -10321,7 +10211,7 @@
                 timeRemaining: o.Ember.computed.readOnly("matchmakingService.longestSearchErrorPenaltyTimeRemainingFormatted"),
                 penalizedSummonerNameProxy: o.Ember.computed("searchError.penalizedSummonerId", (function() {
                     const e = this.get("searchError.penalizedSummonerId");
-                    return e && b.create({
+                    return e && g.create({
                         promise: this._playerNames.getDisplayNameBySummonerId(e)
                     })
                 })),
@@ -10348,11 +10238,11 @@
                         t = this.get("searchError.penalizedSummonerId"),
                         n = this.get("matchmakingService.currentSummoner.summonerId");
                     switch (e) {
-                        case p:
+                        case d:
                             return t === n ? this.get("tra.parties_queue_error_queue_dodge_myself_body") : this.translate("parties_queue_error_queue_dodge_other_body", {
                                 player: this.get("penalizedSummonerDisplayName")
                             });
-                        case g:
+                        case h:
                             return t === n ? this.get("tra.parties_queue_error_leaver_buster_lockout_restriction_tooltip_myself_body") : this.translate("parties_queue_error_leaver_buster_lockout_restriction_tooltip_other_body", {
                                 player: this.get("penalizedSummonerDisplayName")
                             });
@@ -10396,7 +10286,7 @@
                         t = Object.fromEntries(Object.entries(e).filter((([e, t]) => !0 === t))),
                         n = Object.values(t).some((e => !0 === e)),
                         i = this.get("confirmButtonDisabledReasons");
-                    return (0, m.shallowEquals)(t, i) || (this.set("confirmButtonDisabledReasons", t), n && o.logger.info("reasons.startgame.confirmButtonDisabled", t)), n
+                    return (0, c.shallowEquals)(t, i) || (this.set("confirmButtonDisabledReasons", t), n && o.logger.info("reasons.startgame.confirmButtonDisabled", t)), n
                 })),
                 confirmButtonEnabled: o.Ember.computed.not("confirmButtonDisabled"),
                 confirmButtonText: o.Ember.computed("tra.ready", "hasPenaltyTime", "isInQueue", "customGamesService.isCustomUI", "customGameListService.confirmButtonText", "tra.parties_button_in_queue", "tra.parties_button_find_match", "tra.parties_button_start_game", (function() {
@@ -10414,8 +10304,8 @@
                     confirmHover: "/fe/lol-parties/sfx-lobby-button-find-match-hover.ogg",
                     confirmClick: "/fe/lol-parties/sfx-lobby-button-find-match-click.ogg"
                 },
-                searchErrorLeaverBusterQueueDelay: o.Ember.computed.equal("searchErrorType", h),
-                searchErrorLeaverBusterQueueLockout: o.Ember.computed.equal("searchErrorType", g),
+                searchErrorLeaverBusterQueueDelay: o.Ember.computed.equal("searchErrorType", p),
+                searchErrorLeaverBusterQueueLockout: o.Ember.computed.equal("searchErrorType", h),
                 confirmButtonShowTooltip: o.Ember.computed("displayNotLeaderTooltip", "hasPenaltyTime", "searchErrorLeaverBusterQueueDelay", "isPremadeRestrictedFives", "isInQueue", "patcherService.isConnected", "hasQueueAvailabilityWarning", "showingState.isShowingGameSelect", "lobbiesService.canStartMatchmaking", "lobbiesService.premadeSizeAllowed", "lobbiesService.hasLobbyRestrictions", "customGamesService.isCustomUI", "queueEligibilityService.hasTeamSizeRestriction", (function() {
                     return !(!this.get("displayNotLeaderTooltip") && !this.get("isPremadeRestrictedFives") && this.get("patcherService.isConnected")) || (!(!this.get("hasPenaltyTime") || this.get("searchErrorLeaverBusterQueueDelay") || this.get("showingState.isShowingGameSelect") || this.get("customGamesService.isCustomUI")) || (!(this.get("isInQueue") || this.get("lobbiesService.canStartMatchmaking") || !this.get("lobbiesService.premadeSizeAllowed")) || (!!this.get("hasQueueAvailabilityWarning") || !(!this.get("queueEligibilityService.hasTeamSizeRestriction") || !this.get("customGamesService.isCustomUI")))))
                 })),
@@ -10431,11 +10321,7 @@
                     this.get("confirmButtonNotThrottled") && (this.set("confirmButtonThrottled", !0), this.enterQueueTimer = o.Telemetry.startTimer("parties-enter-queue"), this.get("lobbiesService").startMatchmakingSearch().then((() => {
                         this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !0)
                     }), (e => {
-                        c.default.sendTelemetryEvent("feature_error", {
-                            id: "PARTIES_START_MATCHMAKING_ATTEMPT_FAILED",
-                            severity: "blocker",
-                            message: "failed http post request to /lol-lobby/v2/lobby/matchmaking/search"
-                        }), this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !1), this.set("_isTransitioningState", !1), o.logger.warning(`Start matchmaking search failed: ${e}`)
+                        this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !1), this.set("_isTransitioningState", !1), o.logger.warning(`Start matchmaking search failed: ${e}`)
                     })))
                 },
                 enterQueueTelemetryObserver: o.Ember.observer("isInQueue", (function() {
@@ -10620,8 +10506,8 @@
         }, (e, t, n) => {
             "use strict";
             e.exports = {
-                CountingElement: n(184),
-                shallowEquals: n(185)
+                CountingElement: n(183),
+                shallowEquals: n(184)
             }
         }, e => {
             "use strict";
@@ -10666,8 +10552,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = r(n(157)),
-                s = r(n(132)),
+                i = r(n(156)),
+                s = r(n(131)),
                 a = r(n(45));
 
             function r(e) {
@@ -10675,9 +10561,9 @@
                     default: e
                 }
             }
-            n(189);
+            n(188);
             e.exports = o.Ember.Component.extend(o.EmberAddons.DroppableMixin, i.default, s.default, a.default, {
-                layout: n(190),
+                layout: n(189),
                 classNames: ["parties-lower-section"],
                 classNameBindings: ["haveCurrentPlayer:parties-lower-section-fade-in", "friendDropping:droppable-dropping", "friendDragging:droppable-available", "animationsEnabled:animations-enabled:animations-disabled"],
                 currentPlayer: null,
@@ -10726,8 +10612,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(192);
-            var i = a(n(132)),
+            n(191);
+            var i = a(n(131)),
                 s = a(n(45));
 
             function a(e) {
@@ -10746,7 +10632,7 @@
                 }),
                 l = "/lol-parental-controls/v1/status";
             e.exports = o.Ember.Component.extend(r, i.default, s.default, {
-                layout: n(193),
+                layout: n(192),
                 classNames: ["player-party-controls"],
                 classNameBindings: ["isMe:main-player-controls:other-player-controls", "isLeader:player-leader-controls"],
                 isLeader: !1,
@@ -10928,8 +10814,8 @@
                     default: e
                 }
             }
-            n(195), e.exports = o.Ember.Component.extend({
-                layout: n(196),
+            n(194), e.exports = o.Ember.Component.extend({
+                layout: n(195),
                 classNames: ["player-restrictions"],
                 member: null,
                 currentPlayerIsLeader: !1,
@@ -11101,7 +10987,7 @@
             "use strict";
             var o = n(1);
             e.exports = o.Ember.Component.extend({
-                layout: n(198),
+                layout: n(197),
                 classNames: ["parties-invite-button"],
                 currentPlayerCanInvite: null,
                 buttonsDisabled: null,
@@ -11137,9 +11023,9 @@
                     default: o
                 },
                 a = n(14);
-            n(200);
+            n(199);
             e.exports = i.Ember.Component.extend(s.default, {
-                layout: n(201),
+                layout: n(200),
                 classNames: ["parties-invite-info-panel"],
                 currentPlayerCanInvite: !1,
                 isCustom: !1,
@@ -11204,14 +11090,14 @@
             "use strict";
             var o = n(1),
                 i = a(n(45)),
-                s = a(n(132));
+                s = a(n(131));
 
             function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(203);
+            n(202);
             const r = (0, o.emberDataBinding)({
                 Ember: o.Ember,
                 websocket: (0, o.getProvider)().getSocket(),
@@ -11244,7 +11130,7 @@
                     const e = this.get("summonerId");
                     e && e !== this.get("_previousSummonerId") && (this.set("_invitedFromSuggested", !1), this.set("_previousSummonerId", e))
                 })),
-                layout: n(204),
+                layout: n(203),
                 name: o.Ember.computed("player.summonerName", "invitedPlayer.toSummonerName", (function() {
                     return this.get("player.summonerName") || this.get("invitedPlayer.toSummonerName") || ""
                 })),
@@ -11300,12 +11186,12 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(206);
+            n(205);
             const {
                 RunMixin: i
             } = o.EmberAddons.EmberLifeline;
             e.exports = o.Ember.Component.extend(i, {
-                layout: n(207),
+                layout: n(206),
                 classNames: ["parties-invite-panel-tft-progression"],
                 tftService: o.Ember.inject.service("tft"),
                 media: o.Ember.computed.alias("tftService.media"),
@@ -11347,7 +11233,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(209);
+            n(208);
             var i, s = (i = n(45)) && i.__esModule ? i : {
                 default: i
             };
@@ -11355,7 +11241,7 @@
                 RunMixin: a
             } = o.EmberAddons.EmberLifeline;
             e.exports = o.Ember.Component.extend(a, s.default, {
-                layout: n(210),
+                layout: n(209),
                 tagName: "button",
                 classNameBindings: ["typeClass"],
                 disabled: !1,
@@ -11394,8 +11280,8 @@
                     default: e
                 }
             }
-            n(212), e.exports = o.Ember.Component.extend(s.default, {
-                layout: n(213),
+            n(211), e.exports = o.Ember.Component.extend(s.default, {
+                layout: n(212),
                 classNameBindings: ["isCustomGame:parties-point-eligibility-custom"],
                 platformConfig: i.default,
                 platformEternalsEnabled: o.Ember.computed.alias("platformConfig.eternalsEnabled"),
@@ -11470,10 +11356,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(215);
+            n(214);
             const i = 6e5;
             e.exports = o.Ember.Component.extend({
-                layout: n(216),
+                layout: n(215),
                 classNames: ["parties-disband-countdown"],
                 classNameBindings: ["shouldDisplayCountdown::hidden-countdown", "timerEnabled::timer-disabled"],
                 _haveLobbyTimer: !1,
@@ -11532,12 +11418,12 @@
                     default: o
                 },
                 a = n(14);
-            n(218);
+            n(217);
             const {
                 RunMixin: r
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(r, s.default, {
-                layout: n(219),
+                layout: n(218),
                 classNames: ["open-party-toggle"],
                 lobbiesService: i.Ember.inject.service("lobbies"),
                 gameflowService: i.Ember.inject.service("gameflow"),
@@ -11670,12 +11556,12 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1);
-            n(221);
+            n(220);
             var i = o.Ember.Component.extend({
                 classNames: ["parties-game-select-screen"],
                 classNameBindings: ["isShowing:game-select-show:game-select-hide", "compact"],
                 customGamesService: o.Ember.inject.service("custom-games"),
-                layout: n(222),
+                layout: n(221),
                 isCreatingCustomGame: o.Ember.computed.alias("selected.isCreatingCustomGame"),
                 needsAdditionalGameConfig: o.Ember.computed.alias("selected.needsAdditionalGameConfig"),
                 isJoiningCustomGame: o.Ember.computed.alias("selected.isJoiningCustomGame"),
@@ -11705,14 +11591,14 @@
             "use strict";
             var o = n(1),
                 i = p(n(45)),
-                s = p(n(132)),
-                a = p(n(157)),
-                r = p(n(146)),
-                l = n(111),
-                c = n(183),
+                s = p(n(131)),
+                a = p(n(156)),
+                r = p(n(145)),
+                l = n(110),
+                c = n(182),
                 m = n(10),
                 u = p(n(49));
-            n(224);
+            n(223);
             var d = n(17);
 
             function p(e) {
@@ -11722,7 +11608,7 @@
             }
             e.exports = o.Ember.Component.extend(a.default, i.default, s.default, r.default, {
                 classNames: ["game-select-footer-container"],
-                layout: n(225),
+                layout: n(224),
                 customGameListService: o.Ember.inject.service("custom-game-list"),
                 customGamesService: o.Ember.inject.service("custom-games"),
                 eligibilityService: o.Ember.inject.service("queue-eligibility"),
@@ -12086,11 +11972,11 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(227), e.exports = o.Ember.Component.extend({
+            n(226), e.exports = o.Ember.Component.extend({
                 classNames: ["parties-game-type-select-wrapper"],
                 customGamesService: o.Ember.inject.service("custom-games"),
                 gameSelectQueuePipService: o.Ember.inject.service("game-select-queue-pip"),
-                layout: n(228),
+                layout: n(227),
                 showingState: null,
                 currentCategory: null,
                 selected: null,
@@ -12124,12 +12010,12 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = c(n(157));
-            n(230);
+                i = c(n(156));
+            n(229);
             var s = c(n(45)),
                 a = n(10),
                 r = c(n(12)),
-                l = n(103);
+                l = n(102);
 
             function c(e) {
                 return e && e.__esModule ? e : {
@@ -12140,7 +12026,7 @@
                 classNames: ["game-type-card"],
                 classNameBindings: ["isDisabled:disabled", "isCurrentlySelected:selected", "animationLock:animation-lock", "compact"],
                 attributeBindings: ["mapId:data-map-id", "gameMode:data-game-mode"],
-                layout: n(231),
+                layout: n(230),
                 summonerService: o.Ember.inject.service("summoner"),
                 eligibilityService: o.Ember.inject.service("queue-eligibility"),
                 customGamesService: o.Ember.inject.service("custom-games"),
@@ -12574,19 +12460,19 @@
                 value: !0
             }), t.default = void 0;
             var o, i = n(1),
-                s = n(103),
+                s = n(102),
                 a = (o = n(49)) && o.__esModule ? o : {
                     default: o
                 },
                 r = n(10);
-            n(233);
+            n(232);
             const l = "hidden",
                 c = "clicked",
                 m = "active";
             var u = i.Ember.Component.extend({
                 classNames: ["parties-game-type-icon"],
                 classNameBindings: ["mapIdClassName", "compact", "isDemacia"],
-                layout: n(234),
+                layout: n(233),
                 assets: i.Ember.inject.service("assets"),
                 partySettingsService: i.Ember.inject.service("party-settings"),
                 isTFT: i.Ember.computed.equal("gameMode", r.GAME_MODES.TFT),
@@ -12728,8 +12614,8 @@
                     default: e
                 }
             }
-            n(236);
-            const c = [n(237), n(238), n(239), n(240)],
+            n(235);
+            const c = [n(236), n(237), n(238), n(239)],
                 m = [
                     [10, 15],
                     [16, 8],
@@ -12779,7 +12665,7 @@
                 eligibilityService: o.Ember.inject.service("queue-eligibility"),
                 summonerService: o.Ember.inject.service("summoner"),
                 platformConfigSingleton: s.default,
-                layout: n(241),
+                layout: n(240),
                 summonerId: o.Ember.computed.alias("summonerService.localSummonerId"),
                 hasPip: o.Ember.computed("shouldShowPipQueueIds.[]", "queueId", (function() {
                     const e = this.get("queueId");
@@ -13014,10 +12900,10 @@
                 s = (o = n(45)) && o.__esModule ? o : {
                     default: o
                 };
-            n(243), e.exports = i.Ember.Component.extend(s.default, {
+            n(242), e.exports = i.Ember.Component.extend(s.default, {
                 classNames: ["parties-game-type-card-tft-unreal-div"],
                 classNameBindings: ["isSelected:selected", "isDisabled:disabled"],
-                layout: n(244),
+                layout: n(243),
                 entry: null,
                 selectedEntry: null,
                 isDisabled: !1,
@@ -13072,7 +12958,7 @@
             e.exports = i.Ember.Component.extend({
                 classNames: ["parties-game-navs"],
                 classNameBindings: ["hasAlphaQueues"],
-                layout: n(246),
+                layout: n(245),
                 customGamesService: i.Ember.inject.service("custom-games"),
                 eligibilityService: i.Ember.inject.service("queue-eligibility"),
                 platformConfigSingleton: s.default,
@@ -13149,7 +13035,7 @@
                 classNames: ["parties-game-navs-item"],
                 customGamesService: i.Ember.inject.service("custom-games"),
                 attributeBindings: ["disabled:disabled", "active:active", "category.name:data-category"],
-                layout: n(248),
+                layout: n(247),
                 platformConfigSingleton: s.default,
                 active: i.Ember.computed("category.name", "selected.category", (function() {
                     return this.get("category.name") === this.get("selected.category")
@@ -13194,10 +13080,10 @@
             var o = n(1);
             e.exports = o.Ember.Component.extend({
                 classNames: ["parties-game-select-event-countdown-component"],
-                layout: n(250),
-                style: n(251),
-                activeEventIcon: n(252),
-                activeEventBackground: n(253),
+                layout: n(249),
+                style: n(250),
+                activeEventIcon: n(251),
+                activeEventBackground: n(252),
                 queueId: null,
                 tftEventService: o.Ember.inject.service("tft-events"),
                 tftEventEnabled: o.Ember.computed.alias("tftEventService.eventEnabled"),
@@ -13236,12 +13122,12 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = n(111),
+                s = n(110),
                 a = n(14),
-                r = (o = n(132)) && o.__esModule ? o : {
+                r = (o = n(131)) && o.__esModule ? o : {
                     default: o
                 };
-            n(255);
+            n(254);
             const l = i.UIKit.getTooltipManager(),
                 c = i.UIKit.getTemplateHelper();
             e.exports = i.Ember.Component.extend(r.default, {
@@ -13249,7 +13135,7 @@
                 classNameBindings: ["haveNameError:name-error"],
                 customGamesService: i.Ember.inject.service("custom-games"),
                 lobbiesService: i.Ember.inject.service("lobbies"),
-                layout: n(256),
+                layout: n(255),
                 showingState: null,
                 selected: null,
                 queues: null,
@@ -13539,7 +13425,7 @@
                 s = (o = n(45)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(111);
+                a = n(110);
             e.exports = i.Ember.Component.extend(s.default, {
                 classNames: ["parties-custom-game-subcategory-card"],
                 classNameBindings: ["currentlySelected:selected", "unavailable:disabled", "animationLock:animation-lock", "compact"],
@@ -13548,7 +13434,7 @@
                 subcategory: null,
                 selectedSubcategoryIndex: null,
                 animationLock: !1,
-                layout: n(258),
+                layout: n(257),
                 assets: i.Ember.inject.service(),
                 mapId: i.Ember.computed.alias("subcategory.mapId"),
                 availability: i.Ember.computed("subcategory.queueAvailability", (function() {
@@ -13606,9 +13492,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(111);
-            n(260), e.exports = o.Ember.Component.extend({
-                layout: n(261),
+                i = n(110);
+            n(259), e.exports = o.Ember.Component.extend({
+                layout: n(260),
                 classNames: ["custom-root"],
                 classNameBindings: ["isShowingParty:custom-lobby-show:custom-lobby-hide"],
                 selected: !1,
@@ -13656,9 +13542,9 @@
                 s = (o = n(45)) && o.__esModule ? o : {
                     default: o
                 };
-            n(263), e.exports = i.Ember.Component.extend(s.default, {
+            n(262), e.exports = i.Ember.Component.extend(s.default, {
                 classNames: ["custom-game-spectator-info"],
-                layout: n(264),
+                layout: n(263),
                 customGamesService: i.Ember.inject.service("custom-games"),
                 summonerService: i.Ember.inject.service("summoner"),
                 lobbiesService: i.Ember.inject.service("lobbies"),
@@ -13733,11 +13619,11 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(132)) && o.__esModule ? o : {
+                s = (o = n(131)) && o.__esModule ? o : {
                     default: o
                 };
-            n(266), e.exports = i.Ember.Component.extend(s.default, {
-                layout: n(267),
+            n(265), e.exports = i.Ember.Component.extend(s.default, {
+                layout: n(266),
                 tagName: "li",
                 classNames: ["spectator-info-spectators-list-item"],
                 lobbiesService: i.Ember.inject.service("lobbies"),
@@ -13842,14 +13728,14 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(269);
-            n(270);
+                i = n(268);
+            n(269);
             const {
                 RunMixin: s
             } = o.EmberAddons.EmberLifeline;
             e.exports = o.Ember.Component.extend(s, {
                 classNames: ["custom-game-teams"],
-                layout: n(271),
+                layout: n(270),
                 customGameService: o.Ember.inject.service("custom-games"),
                 playbook: o.Ember.inject.service("tft-playbook"),
                 lobbiesService: o.Ember.inject.service("lobbies"),
@@ -14001,12 +13887,12 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = m(n(132)),
+                i = m(n(131)),
                 s = m(n(45)),
-                a = m(n(273));
-            n(274);
-            var r = n(111),
-                l = n(269),
+                a = m(n(272));
+            n(273);
+            var r = n(110),
+                l = n(268),
                 c = n(17);
 
             function m(e) {
@@ -14046,7 +13932,7 @@
                 classNames: ["custom-game-team-member"],
                 classNameBindings: ["isCurrentPlayer:is-current-custom-player", "canHover:is-other-player", "currentPlayerIsLeader:can-moderate", "isLeader:is-custom-leader", "isFriend:is-custom-friend:is-not-custom-friend", "isBot:is-bot", "isMultiteam:is-multiteam", "isTFT:is-tft"],
                 attributeBindings: ["memberType:data-custom-member-type", "id:data-custom-member-summoner-id", "botChampionId:data-bot-champion"],
-                layout: n(275),
+                layout: n(274),
                 key: null,
                 id: null,
                 member: null,
@@ -14460,14 +14346,14 @@
             "use strict";
             var o = n(1),
                 i = a(n(45)),
-                s = a(n(277));
+                s = a(n(276));
 
             function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(278);
+            n(277);
             const r = new s.default([], {
                 keys: [{
                     name: "lobbyName",
@@ -14478,7 +14364,7 @@
                 }]
             });
             e.exports = o.Ember.Component.extend(i.default, {
-                layout: n(279),
+                layout: n(278),
                 classNames: ["custom-game-list"],
                 classNameBindings: ["searchString:custom-game-list-searched"],
                 customGameListService: o.Ember.inject.service("custom-game-list"),
@@ -14777,15 +14663,15 @@
             "use strict";
             var o = n(1),
                 i = a(n(45)),
-                s = a(n(127));
+                s = a(n(126));
 
             function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(281), e.exports = o.Ember.Component.extend(i.default, {
-                layout: n(282),
+            n(280), e.exports = o.Ember.Component.extend(i.default, {
+                layout: n(281),
                 classNames: ["custom-game-tournament-code-container"],
                 customGameListService: o.Ember.inject.service("custom-game-list"),
                 tournamentCodeInput: null,
@@ -14874,7 +14760,7 @@
             var o = n(1);
             e.exports = o.Ember.Component.extend({
                 customGame: null,
-                layout: n(284),
+                layout: n(283),
                 classNames: ["custom-game-list-table-body-row"],
                 classNameBindings: ["isSelected:custom-list-row-selected"],
                 tagName: "tr",
@@ -14939,7 +14825,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = r(n(180)),
+                i = r(n(179)),
                 s = (n(14), n(10)),
                 a = r(n(12));
 
@@ -14948,10 +14834,10 @@
                     default: e
                 }
             }
-            n(286), e.exports = i.default.extend({
+            n(285), e.exports = i.default.extend({
                 classNames: ["tft-lobby"],
                 classNameBindings: ["isPair:tft-lobby-pair"],
-                layout: n(287),
+                layout: n(286),
                 platformConfigSingleton: a.default,
                 playbookEnabled: !1,
                 init() {
@@ -15008,26 +14894,25 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = u(n(45)),
-                s = u(n(132)),
-                a = u(n(157)),
-                r = u(n(146)),
-                l = u(n(12)),
-                c = u(n(74)),
-                m = n(183);
+                i = m(n(45)),
+                s = m(n(131)),
+                a = m(n(156)),
+                r = m(n(145)),
+                l = m(n(12)),
+                c = n(182);
 
-            function u(e) {
+            function m(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(289);
+            n(288);
             const {
-                RunMixin: d
-            } = o.EmberAddons.EmberLifeline, p = "QUEUE_DODGER", h = "LEAVER_BUSTED", g = "LEAVER_BUSTER_QUEUE_LOCKOUT", b = o.Ember.Object.extend(o.Ember.PromiseProxyMixin);
-            e.exports = o.Ember.Component.extend(d, a.default, i.default, s.default, r.default, {
+                RunMixin: u
+            } = o.EmberAddons.EmberLifeline, d = "QUEUE_DODGER", p = "LEAVER_BUSTED", h = "LEAVER_BUSTER_QUEUE_LOCKOUT", g = o.Ember.Object.extend(o.Ember.PromiseProxyMixin);
+            e.exports = o.Ember.Component.extend(u, a.default, i.default, s.default, r.default, {
                 classNames: ["tft-footer-container"],
-                layout: n(290),
+                layout: n(289),
                 _notifiedSearchErrorIds: o.Ember.A(),
                 matchmakingService: o.Ember.inject.service("matchmaking"),
                 lobbiesService: o.Ember.inject.service("lobbies"),
@@ -15071,7 +14956,6 @@
                 customGameChampSelectErrorPlayers: o.Ember.A(),
                 hasQueueAvailabilityWarning: o.Ember.computed.alias("lobbiesService.hasQueueAvailabilityWarning"),
                 queueAvailabilityWarningTooltip: o.Ember.computed.alias("lobbiesService.queueAvailabilityWarningTooltip"),
-                isDoubleUp: o.Ember.computed.alias("lobbiesService.isDoubleUp"),
                 showCustomGameContentWarning: o.Ember.computed("selected.isTrainingGame", "selected.isCreatingCustomGame", "tra.ready", (function() {
                     return this.get("selected.isTrainingGame") && this.get("selected.isCreatingCustomGame") && this.get("tra").exists("custom_game_training_content_warning") && this.get("tra").exists("custom_game_training_rewards_warning") && this.get("tra").exists("custom_game_training_question")
                 })),
@@ -15084,7 +14968,7 @@
                 })),
                 penalizedSummonerNameProxy: o.Ember.computed("searchError.penalizedSummonerId", (function() {
                     const e = this.get("searchError.penalizedSummonerId");
-                    return e && b.create({
+                    return e && g.create({
                         promise: o.playerNames.getDisplayNameBySummonerId(e)
                     })
                 })),
@@ -15094,11 +14978,11 @@
                         t = this.get("searchError.penalizedSummonerId"),
                         n = this.get("matchmakingService.currentSummoner.summonerId");
                     switch (e) {
-                        case p:
+                        case d:
                             return t === n ? this.get("tra.parties_queue_error_queue_dodge_myself_body") : this.translate("parties_queue_error_queue_dodge_other_body", {
                                 player: this.get("penalizedSummonerDisplayName")
                             });
-                        case g:
+                        case h:
                             return t === n ? this.get("tra.parties_queue_error_leaver_buster_lockout_restriction_tooltip_myself_body") : this.translate("parties_queue_error_leaver_buster_lockout_restriction_tooltip_other_body", {
                                 player: this.get("penalizedSummonerDisplayName")
                             });
@@ -15136,7 +15020,7 @@
                         t = Object.fromEntries(Object.entries(e).filter((([e, t]) => !0 === t))),
                         n = Object.values(t).some((e => !0 === e)),
                         i = this.get("confirmButtonDisabledReasons");
-                    return (0, m.shallowEquals)(t, i) || (this.set("confirmButtonDisabledReasons", t), n && o.logger.info("reasons.findmatch.tft.confirmButtonDisabled", t)), n
+                    return (0, c.shallowEquals)(t, i) || (this.set("confirmButtonDisabledReasons", t), n && o.logger.info("reasons.findmatch.tft.confirmButtonDisabled", t)), n
                 })),
                 confirmButtonEnabled: o.Ember.computed.not("confirmButtonDisabled"),
                 confirmButtonText: o.Ember.computed("tra.ready", "hasPenaltyTime", "isInQueue", "customGamesService.isCustomUI", "customGameListService.confirmButtonText", "tra.parties_button_in_queue", "tra.parties_button_find_match", "tra.parties_button_start_game", (function() {
@@ -15156,8 +15040,8 @@
                     teamPlannerClick: "/fe/lol-static-assets/sounds/sfx-uikit-grid-click.ogg",
                     teamPlannerHover: "/fe/lol-static-assets/sounds/sfx-uikit-button-circlegold-hover.ogg"
                 },
-                searchErrorLeaverBusterQueueDelay: o.Ember.computed.equal("searchErrorType", h),
-                searchErrorLeaverBusterQueueLockout: o.Ember.computed.equal("searchErrorType", g),
+                searchErrorLeaverBusterQueueDelay: o.Ember.computed.equal("searchErrorType", p),
+                searchErrorLeaverBusterQueueLockout: o.Ember.computed.equal("searchErrorType", h),
                 confirmButtonShowTooltip: o.Ember.computed("displayNotLeaderTooltip", "hasPenaltyTime", "searchErrorLeaverBusterQueueDelay", "isPremadeRestrictedFives", "isInQueue", "patcherService.isConnected", "hasQueueAvailabilityWarning", "showingState.isShowingGameSelect", "lobbiesService.canStartMatchmaking", "lobbiesService.premadeSizeAllowed", "lobbiesService.hasLobbyRestrictions", "customGamesService.isCustomUI", (function() {
                     return !(!this.get("displayNotLeaderTooltip") && !this.get("isPremadeRestrictedFives") && this.get("patcherService.isConnected")) || (!(!this.get("hasPenaltyTime") || this.get("searchErrorLeaverBusterQueueDelay") || this.get("showingState.isShowingGameSelect") || this.get("customGamesService.isCustomUI")) || (!(this.get("isInQueue") || this.get("lobbiesService.canStartMatchmaking") || !this.get("lobbiesService.premadeSizeAllowed")) || !!this.get("hasQueueAvailabilityWarning")))
                 })),
@@ -15175,23 +15059,16 @@
                 })),
                 startMatchmaking: function() {
                     this.get("confirmButtonNotThrottled") && (this.set("confirmButtonThrottled", !0), this.enterQueueTimer = o.Telemetry.startTimer("parties-enter-queue"), this.get("lobbiesService").startMatchmakingSearch().then((() => {
-                        this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !0), this.get("isDoubleUp") && this.get("isLeader") && this.get("lobbiesService").sendDoubleUpTelemetryEvent(!0)
+                        this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !0)
                     }), (e => {
-                        c.default.sendTelemetryEvent("feature_error", {
-                            id: "PARTIES_START_MATCHMAKING_ATTEMPT_FAILED",
-                            severity: "blocker",
-                            message: "failed http post request to /lol-lobby/v2/lobby/matchmaking/search"
-                        }), this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !1), this.set("_isTransitioningState", !1), o.logger.warning(`Start matchmaking search failed: ${e}`)
+                        this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !1), this.set("_isTransitioningState", !1), o.logger.warning(`Start matchmaking search failed: ${e}`)
                     })))
                 },
                 enterQueueTelemetryObserver: o.Ember.observer("isInQueue", (function() {
                     this.get("isInQueue") && this.enterQueueTimer && (o.Telemetry.stopAndRecordTimer(this.enterQueueTimer), delete this.enterQueueTimer)
                 })),
                 cancelMatchmaking: function() {
-                    if (this.get("isSearching") && (this.get("lobbiesService").cancelMatchmakingSearch(), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STOPPED", !0), this.get("isDoubleUp") && this.get("isLeader"))) {
-                        const e = this.get("lobbiesService");
-                        e.resetIsDoubleUpMatchmaking(), e.resetDoubleUpTrackers()
-                    }
+                    this.get("isSearching") && (this.get("lobbiesService").cancelMatchmakingSearch(), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STOPPED", !0))
                 },
                 customTryToEnterChampSelect: function() {
                     return this.checkCustomTeamSizeRestrictions().then((() => this.checkCustomRewards())).then((() => this.customEnterChampSelect())).catch((() => {
@@ -15385,9 +15262,9 @@
             "use strict";
             var o = n(1),
                 i = n(17),
-                s = r(n(273));
-            n(292);
-            var a = r(n(158));
+                s = r(n(272));
+            n(291);
+            var a = r(n(157));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -15432,7 +15309,7 @@
                     }
                 });
             e.exports = o.Ember.Component.extend(m, s.default, {
-                layout: n(293),
+                layout: n(292),
                 classNames: ["tft-player-card"],
                 classNameBindings: ["isMe:tft-player-card-self", "isPlaceholder:tft-player-placeholder", "isInvited:tft-player-invited", "isNotReady:tft-player-not-ready", "isFullCard:tft-player-card-full", "isDoubleUp:tft-player-card-du", "shouldShowSelfCardBackground: tft-player-card-bg-self"],
                 member: null,
@@ -15626,12 +15503,12 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(295), e.exports = o.Ember.Component.extend({
+            n(294), e.exports = o.Ember.Component.extend({
                 isMe: null,
                 useFavorites: !1,
                 animation: "randomizer_dice_clicked_anim",
                 playDiceAnimation: !1,
-                layout: n(296),
+                layout: n(295),
                 classNames: "loadout-randomize-button",
                 tftCosmeticsService: o.Ember.inject.service("tft-cosmetics-v2"),
                 init() {
@@ -15670,9 +15547,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(298), e.exports = o.Ember.Component.extend({
+            n(297), e.exports = o.Ember.Component.extend({
                 classNames: ["tft-double-up-warning"],
-                layout: n(299),
+                layout: n(298),
                 eligibilitiesService: o.Ember.inject.service("queue-eligibility"),
                 _tooltip: null,
                 isVisible: !0,
@@ -15735,18 +15612,18 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(301)) && o.__esModule ? o : {
+                s = (o = n(300)) && o.__esModule ? o : {
                     default: o
                 },
                 a = n(10),
-                r = n(302);
-            n(303);
+                r = n(301);
+            n(302);
             const {
                 RunMixin: l
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(l, s.default, {
                 classNames: ["social-leaderboard-button"],
-                layout: n(304),
+                layout: n(303),
                 isPipShown: !1,
                 socialLeaderboardService: i.Ember.inject.service("socialLeaderboard"),
                 numFriends: i.Ember.computed("friendsList", (function() {
@@ -15894,10 +15771,10 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(306)) && o.__esModule ? o : {
+                s = (o = n(305)) && o.__esModule ? o : {
                     default: o
                 };
-            n(307);
+            n(306);
             var a = n(14);
             e.exports = i.Ember.Component.extend({
                 layout: s.default,
@@ -15975,10 +15852,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(110),
-                s = n(309),
+                i = n(109),
+                s = n(308),
                 a = n(10);
-            n(310);
+            n(309);
             var r, l = (r = n(12)) && r.__esModule ? r : {
                 default: r
             };
@@ -16002,7 +15879,7 @@
                     }
                 });
             e.exports = o.Ember.Component.extend(m, {
-                layout: n(311),
+                layout: n(310),
                 classNames: ["v2-banner-component"],
                 classNameBindings: ["lobbyChallengesEnabled:challenges-enabled:challenges-disabled", "isPlayerReady:player-ready", "isLocalPlayer:local-player"],
                 selected: null,
@@ -16269,38 +16146,37 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(313);
-            var i = n(110),
+            n(312);
+            var i = n(109),
                 s = n(14),
-                a = n(158),
-                r = n(183),
-                l = p(n(74)),
-                c = n(17),
-                m = n(10),
-                u = p(n(132)),
-                d = p(n(146));
+                a = n(157),
+                r = n(182),
+                l = n(17),
+                c = n(10),
+                m = d(n(131)),
+                u = d(n(145));
 
-            function p(e) {
+            function d(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            const h = (0, o.emberDataBinding)({
+            const p = (0, o.emberDataBinding)({
                     Ember: o.Ember,
                     websocket: (0, o.getProvider)().getSocket(),
                     boundProperties: {
                         uxSettings: "/lol-settings/v2/local/lol-user-experience"
                     }
                 }),
-                g = o.Ember.Object.extend(o.Ember.PromiseProxyMixin),
-                b = "READY_CHECK_FAILER",
-                f = "DISRUPTIVE_GAMEPLAY_LOCKOUT",
-                y = "QUEUE_DODGER",
-                _ = "LEAVER_BUSTED",
-                v = "LEAVER_BUSTER_QUEUE_LOCKOUT",
-                E = "INVALID_PLAYER_STATE";
-            e.exports = o.Ember.Component.extend(u.default, d.default, h, {
-                layout: n(314),
+                h = o.Ember.Object.extend(o.Ember.PromiseProxyMixin),
+                g = "READY_CHECK_FAILER",
+                b = "DISRUPTIVE_GAMEPLAY_LOCKOUT",
+                f = "QUEUE_DODGER",
+                y = "LEAVER_BUSTED",
+                _ = "LEAVER_BUSTER_QUEUE_LOCKOUT",
+                v = "INVALID_PLAYER_STATE";
+            e.exports = o.Ember.Component.extend(m.default, u.default, p, {
+                layout: n(313),
                 classNames: ["v2-footer-component"],
                 init(...e) {
                     this._super(...e), this._playerNames = o.playerNames
@@ -16308,7 +16184,7 @@
                 currentPlayerCanInvite: !1,
                 penalizedSummonerNameProxy: o.Ember.computed("searchError.penalizedSummonerId", (function() {
                     const e = this.get("searchError.penalizedSummonerId");
-                    return e && g.create({
+                    return e && h.create({
                         promise: this._playerNames.getDisplayNameBySummonerId(e)
                     })
                 })),
@@ -16409,35 +16285,35 @@
                     return !this.get("hasDemaciaDuplicateFirstPreferences") || this.get("matchmakingService.isInQueue") || this.get("_isTransitioningState") ? !this.get("showPositionSelector") || this.get("matchmakingService.isInQueue") || this.get("canStartMatchmaking") || this.get("_isTransitioningState") || !this.get("allMembersHaveSelectedPositions") ? "" : this.get("isDemacia") ? this.get("tra.jade_position_error_duplicate_first_preference") : this.get("shouldForceScarcePositionSelection") ? this.get("tra.game_select_queue_restriction_party_uniqueprimarypositionrestriction") : this.get("tra.game_select_queue_restriction_party_canStartMatchmaking") : this.get("tra.jade_position_error_duplicate_first_preference")
                 })),
                 summonersJourneyService: o.Ember.inject.service("summoners-journey"),
-                isDemacia: o.Ember.computed.equal("selected.gameMode", m.GAME_MODES.JADE),
+                isDemacia: o.Ember.computed.equal("selected.gameMode", c.GAME_MODES.JADE),
                 showExtraFooterComponent: o.Ember.computed("summonersJourneyService.eligibleForSummonersJourney", "isDemacia", (function() {
                     return this.get("isDemacia") && !this.get("summonersJourneyService.eligibleForSummonersJourney")
                 })),
                 extraFooterComponentName: "jade-rank-unlock-footer",
                 hasDemaciaDuplicateFirstPreferences: o.Ember.computed("currentPartyMembers.@each.firstPositionPreference", "selected.queue.gameMode", (function() {
-                    if (this.get("selected.queue.gameMode") !== m.GAME_MODES.JADE) return !1;
+                    if (this.get("selected.queue.gameMode") !== c.GAME_MODES.JADE) return !1;
                     const e = (this.get("currentPartyMembers") || []).map((e => e.firstPositionPreference)).filter((e => e && e !== i.POSITIONS.UNSELECTED && e !== i.POSITIONS.FILL)),
                         t = new Set(e);
                     return e.length !== t.size
                 })),
-                searchErrorLeaverBusterQueueDelay: o.Ember.computed.equal("searchErrorType", _),
-                searchErrorLeaverBusterQueueLockout: o.Ember.computed.equal("searchErrorType", v),
+                searchErrorLeaverBusterQueueDelay: o.Ember.computed.equal("searchErrorType", y),
+                searchErrorLeaverBusterQueueLockout: o.Ember.computed.equal("searchErrorType", _),
                 queueErrorMessage: o.Ember.computed("searchErrorType", "penalizedSummonerDisplayName", "tra.ready", "tra.parties_queue_error_queue_dodge_myself_body", "tra.parties_queue_error_queue_dodge_other_body", "tra.parties_queue_error_generic_body", (function() {
                     const e = this.get("searchErrorType"),
                         t = this.get("searchError.penalizedSummonerId"),
                         n = this.get("matchmakingService.currentSummoner.summonerId"),
                         o = this.get("penalizedSummonerDisplayName");
                     switch (e) {
-                        case y:
+                        case f:
                             return t === n ? this.get("tra.parties_queue_error_queue_dodge_myself_body") : this.get("tra").formatString("parties_queue_error_queue_dodge_other_body", {
                                 player: o
                             });
-                        case v:
+                        case _:
                             return t === n ? this.get("tra.parties_queue_error_leaver_buster_lockout_restriction_tooltip_myself_body") : this.get("tra").formatString("parties_queue_error_leaver_buster_lockout_restriction_tooltip_other_body", {
                                 player: o
                             });
-                        case f:
                         case b:
+                        case g:
                             return t === n ? this.get("tra.parties_queue_error_ready_check_failer_myself_body") : this.get("tra").formatString("parties_queue_error_ready_check_failer_other_body", {
                                 player: o
                             });
@@ -16520,13 +16396,13 @@
                 })),
                 isInvalidPlayerStateError: function(e) {
                     const t = e?.data;
-                    return t?.errorCode === E || t?.message === E
+                    return t?.errorCode === v || t?.message === v
                 },
                 startMatchmaking: function() {
                     if (this.get("confirmButtonNotThrottled")) {
                         this.set("confirmButtonThrottled", !0);
                         const e = this.get("selected.queue.gameMode"),
-                            t = (0, c.getGameKeyFromGameMode)(e);
+                            t = (0, l.getGameKeyFromGameMode)(e);
                         o.datadogRum.startOperation(o.datadogRum.XP_CGL_PREGAME_MATCHMAKING_SUBMIT, {
                             game: {
                                 key: t
@@ -16534,11 +16410,7 @@
                         }), this.enterQueueTimer = o.Telemetry.startTimer("parties-enter-queue"), this.get("lobbiesService").startMatchmakingSearch().then((() => {
                             this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !0), o.datadogRum.stopOperationWithOk(o.datadogRum.XP_CGL_PREGAME_MATCHMAKING_SUBMIT)
                         }), (e => {
-                            l.default.sendTelemetryEvent("feature_error", {
-                                id: "PARTIES_START_MATCHMAKING_ATTEMPT_FAILED",
-                                severity: "blocker",
-                                message: "failed http post request to /lol-lobby/v2/lobby/matchmaking/search"
-                            }), this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !1), o.datadogRum.stopOperationWithError(o.datadogRum.XP_CGL_PREGAME_MATCHMAKING_SUBMIT, e), this.set("_isTransitioningState", !1), o.logger.warning(`Start matchmaking search failed: ${e}`), this.isInvalidPlayerStateError(e) && this.showToast(this.get("tra.parties_matchmaking_error_invalid_player_state"))
+                            this.set("confirmButtonThrottled", !1), o.Telemetry.recordCriticalFlow("UI_MATCHMAKING_STARTED", !1), o.datadogRum.stopOperationWithError(o.datadogRum.XP_CGL_PREGAME_MATCHMAKING_SUBMIT, e), this.set("_isTransitioningState", !1), o.logger.warning(`Start matchmaking search failed: ${e}`), this.isInvalidPlayerStateError(e) && this.showToast(this.get("tra.parties_matchmaking_error_invalid_player_state"))
                         }))
                     }
                 },
@@ -16599,9 +16471,9 @@
                 }
             });
             const {
-                pawApi: S,
-                tra: x
-            } = n(1), k = o.UIKit.getTooltipManager();
+                pawApi: E,
+                tra: S
+            } = n(1), x = o.UIKit.getTooltipManager();
             e.exports.reopen({
                 awBoostService: o.Ember.inject.service("aw-boost"),
                 showAwBoostButton: o.Ember.computed("awBoostService.isFeatureActive", "awBoostService.queueIds.[]", "lobbiesService.queueId", (function() {
@@ -16641,7 +16513,7 @@
                     }
                 },
                 awBoostTitle: o.Ember.computed((function() {
-                    return x.get("parties_aw_boost_title")
+                    return S.get("parties_aw_boost_title")
                 })),
                 awBoostStatusText: o.Ember.computed.readOnly("awBoostService.statusText"),
                 awBoostActionText: o.Ember.computed.readOnly("awBoostService.actionText"),
@@ -16691,12 +16563,12 @@
                         c.classList.add("aw-boost-tooltip-status"), c.textContent = t, r.appendChild(l), r.appendChild(c), s.appendChild(a), s.appendChild(r);
                         const m = document.createElement("div");
                         return m.classList.add("aw-boost-tooltip-expiring-soon"), m.textContent = n, i.appendChild(s), i.appendChild(m), o.appendChild(i), o
-                    }(x.get("parties_aw_boost_title"), this.get("awBoostStatusText"), x.get("parties_aw_boost_expiring_soon"))), k.assign(e, this._awExpirationTooltipDOM, {}, this.get("awBoostExpirationTooltipConfig")), k.show(e), this._awExpirationTooltipAssigned = !0)
+                    }(S.get("parties_aw_boost_title"), this.get("awBoostStatusText"), S.get("parties_aw_boost_expiring_soon"))), x.assign(e, this._awExpirationTooltipDOM, {}, this.get("awBoostExpirationTooltipConfig")), x.show(e), this._awExpirationTooltipAssigned = !0)
                 },
                 _unassignAwExpirationTooltip() {
                     if (!this._awExpirationTooltipAssigned) return;
                     const e = this.element && this.element.querySelector(".aw-boost-expiration-tooltip-anchor");
-                    e && (k.hide(e), k.unassign(e)), this._awExpirationTooltipAssigned = !1
+                    e && (x.hide(e), x.unassign(e)), this._awExpirationTooltipAssigned = !1
                 },
                 _attachAwExpirationTooltipListeners() {
                     if (this.isDestroying || this.isDestroyed) return;
@@ -16720,7 +16592,7 @@
                             const t = () => {
                                 this.get("awBoostService").refreshBoostInventory()
                             };
-                            S.createPAWModal({
+                            E.createPAWModal({
                                 itemId: e,
                                 inventoryType: "BOOST"
                             }, "parties", null, null, t)
@@ -16742,7 +16614,7 @@
             "use strict";
             var o = n(1),
                 i = l(n(6));
-            n(316);
+            n(315);
             var s = l(n(8)),
                 a = n(14),
                 r = n(10);
@@ -16756,7 +16628,7 @@
                 RunMixin: c
             } = o.EmberAddons.EmberLifeline, m = o.UIKit.getTooltipManager(), u = o.UIKit.getTemplateHelper(), d = "QPPlayerScarcePositionCoverageRestriction", p = "QPNonUniquePrimarySlotRestriction", h = "QPNonUniquePrimarySlotChampionRestriction", g = "QPNonUniquePrimarySlotPositionRestriction", b = "QPPartyChampionCoverageRestriction";
             e.exports = o.Ember.Component.extend(c, {
-                layout: n(317),
+                layout: n(316),
                 classNames: ["v2-footer-notifications"],
                 disabledReasons: o.Ember.A(),
                 isQuickPlayModal: !1,
@@ -17025,9 +16897,9 @@
             "use strict";
             var o = n(1),
                 i = c(n(45)),
-                s = c(n(159)),
+                s = c(n(158)),
                 a = c(n(12)),
-                r = n(158),
+                r = n(157),
                 l = n(10);
 
             function c(e) {
@@ -17035,8 +16907,8 @@
                     default: e
                 }
             }
-            n(319), n(320), e.exports = o.Ember.Component.extend(i.default, {
-                layout: n(321),
+            n(318), n(319), e.exports = o.Ember.Component.extend(i.default, {
+                layout: n(320),
                 classNames: ["v2-header-component"],
                 classNameBindings: ["willAnimate:hidden", "isDemacia"],
                 platformConfigSingleton: a.default,
@@ -17195,10 +17067,10 @@
             "use strict";
             var o = n(1),
                 i = m(n(45)),
-                s = m(n(132));
-            n(323);
-            var a = n(110),
-                r = n(158),
+                s = m(n(131));
+            n(322);
+            var a = n(109),
+                r = n(157),
                 l = n(14),
                 c = m(n(15));
 
@@ -17211,7 +17083,7 @@
                 RunMixin: u
             } = o.EmberAddons.EmberLifeline;
             e.exports = o.Ember.Component.extend(u, i.default, s.default, {
-                layout: n(324),
+                layout: n(323),
                 classNames: ["v2-lobby-root-component"],
                 classNameBindings: ["willAnimate:hidden"],
                 init(...e) {
@@ -17579,12 +17451,12 @@
                 s = (o = n(45)) && o.__esModule ? o : {
                     default: o
                 };
-            n(326);
+            n(325);
             const {
                 RunMixin: a
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(a, s.default, {
-                layout: n(327),
+                layout: n(326),
                 classNames: ["v2-player-management-button-component"],
                 tagName: "button",
                 classNameBindings: ["typeClass"],
@@ -17616,7 +17488,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = a(n(132)),
+                i = a(n(131)),
                 s = a(n(45));
 
             function a(e) {
@@ -17624,7 +17496,7 @@
                     default: e
                 }
             }
-            n(329);
+            n(328);
             const r = (0, o.emberDataBinding)({
                     Ember: o.Ember,
                     websocket: (0, o.getProvider)().getSocket(),
@@ -17636,7 +17508,7 @@
                 }),
                 l = "/lol-parental-controls/v1/status";
             e.exports = o.Ember.Component.extend(r, i.default, s.default, {
-                layout: n(330),
+                layout: n(329),
                 classNames: ["v2-player-party-controls"],
                 classNameBindings: ["isMe:main-player-controls:other-player-controls"],
                 isLeader: !1,
@@ -17860,7 +17732,7 @@
             var o = n(1),
                 i = r(n(12)),
                 s = r(n(45));
-            n(332);
+            n(331);
             var a = n(10);
 
             function r(e) {
@@ -17869,7 +17741,7 @@
                 }
             }
             e.exports = o.Ember.Component.extend(s.default, {
-                layout: n(333),
+                layout: n(332),
                 classNames: ["v2-point-eligibility-component"],
                 classNameBindings: ["isCustomGame:parties-point-eligibility-custom"],
                 platformConfig: i.default,
@@ -17957,10 +17829,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(110);
-            n(335);
+                i = n(109);
+            n(334);
             e.exports = o.Ember.Component.extend({
-                layout: n(336),
+                layout: n(335),
                 classNames: ["v2-position-selector-component"],
                 isInQueue: !1,
                 lobbiesService: o.Ember.inject.service("lobbies"),
@@ -18006,13 +17878,13 @@
                 s = (o = n(45)) && o.__esModule ? o : {
                     default: o
                 };
-            n(338);
-            var a = n(110),
-                r = n(158);
+            n(337);
+            var a = n(109),
+                r = n(157);
             const l = [a.POSITIONS.TOP, a.POSITIONS.JUNGLE, a.POSITIONS.MIDDLE, a.POSITIONS.BOTTOM, a.POSITIONS.UTILITY],
                 c = [a.POSITIONS.JUNGLE, a.POSITIONS.BOTTOM];
             e.exports = i.Ember.Component.extend(s.default, {
-                layout: n(339),
+                layout: n(338),
                 classNames: ["horizontal-options-showcase"],
                 classNameBindings: ["isQuickPlayModal:quick-play"],
                 isQuickPlayModal: !1,
@@ -18135,8 +18007,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(341), e.exports = o.Ember.Component.extend({
-                layout: n(342),
+            n(340), e.exports = o.Ember.Component.extend({
+                layout: n(341),
                 classNames: ["v2-position-icon-component"],
                 classNameBindings: ["position", "selected", "hovered", "inDemand", "isQuickPlayModal:quick-play"]
             })
@@ -18153,8 +18025,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(344), e.exports = o.Ember.Component.extend({
-                layout: n(345),
+            n(343), e.exports = o.Ember.Component.extend({
+                layout: n(344),
                 classNames: ["v2-banner-position-icon-component"],
                 isPrimary: !1,
                 isQuickplayModal: !1,
@@ -18188,14 +18060,14 @@
                 s = (o = n(45)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(158);
-            n(347);
-            var r = n(110);
+                a = n(157);
+            n(346);
+            var r = n(109);
             const {
                 RunMixin: l
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(l, s.default, {
-                layout: n(348),
+                layout: n(347),
                 classNames: ["position-selector-button"],
                 classNameBindings: ["ordinal", "position", "disabled:disabled", "hidden:hidden"],
                 disabled: !1,
@@ -18234,14 +18106,14 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(350);
+            n(349);
             var i, s = (i = n(45)) && i.__esModule ? i : {
                     default: i
                 },
-                a = n(158),
-                r = n(110);
+                a = n(157),
+                r = n(109);
             e.exports = o.Ember.Component.extend(s.default, {
-                layout: n(351),
+                layout: n(350),
                 classNames: ["v2-position-selector-option"],
                 classNameBindings: ["position", "isPositionAlreadySelected:already-selected", "inDemand", "hovered", "showPositionText:show-text", "isFill:fill", "isQuickPlayModal:quick-play"],
                 useGenerousHitbox: !1,
@@ -18296,9 +18168,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(353);
+            n(352);
             e.exports = o.Ember.Component.extend({
-                layout: n(354),
+                layout: n(353),
                 classNames: ["selection-modal"],
                 classNameBindings: ["isAnimatingOutro:is-closing", "isQuickPlayModal:quick-play"],
                 selectingOrdinal: null,
@@ -18361,9 +18233,9 @@
                     default: e
                 }
             }
-            n(356);
+            n(355);
             e.exports = o.Ember.Component.extend(s.default, {
-                layout: n(357),
+                layout: n(356),
                 classNames: ["v2-parties-invite-info-panel"],
                 currentPlayerCanInvite: !1,
                 isCustom: !1,
@@ -18479,7 +18351,7 @@
             "use strict";
             var o = n(1),
                 i = r(n(45)),
-                s = r(n(132)),
+                s = r(n(131)),
                 a = n(14);
 
             function r(e) {
@@ -18487,7 +18359,7 @@
                     default: e
                 }
             }
-            n(359);
+            n(358);
             const l = (0, o.emberDataBinding)({
                 Ember: o.Ember,
                 websocket: (0, o.getProvider)().getSocket(),
@@ -18522,7 +18394,7 @@
                     const e = this.get("summonerId");
                     e && e !== this.get("_previousSummonerId") && (this.set("_invitedFromSuggested", !1), this.set("_previousSummonerId", e))
                 })),
-                layout: n(360),
+                layout: n(359),
                 name: o.Ember.computed("player.summonerName", "invitedPlayer.toSummonerName", (function() {
                     return this.get("player.summonerName") || this.get("invitedPlayer.toSummonerName") || ""
                 })),
@@ -18584,12 +18456,12 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(362);
+            n(361);
             const {
                 RunMixin: i
             } = o.EmberAddons.EmberLifeline;
             e.exports = o.Ember.Component.extend(i, {
-                layout: n(363),
+                layout: n(362),
                 classNames: ["v2-parties-invite-panel-game-mode-progression"],
                 eventHubService: o.Ember.inject.service("event-hub"),
                 gameMode: "",
@@ -18630,12 +18502,12 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(365);
+            n(364);
             const {
                 RunMixin: i
             } = o.EmberAddons.EmberLifeline;
             e.exports = o.Ember.Component.extend(i, {
-                layout: n(366),
+                layout: n(365),
                 classNames: ["v2-parties-invite-panel-tft-progression"],
                 tftService: o.Ember.inject.service("tft"),
                 media: o.Ember.computed.alias("tftService.media"),
@@ -18677,10 +18549,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(368);
+            n(367);
             const i = "NONE";
             e.exports = o.Ember.Component.extend({
-                layout: n(369),
+                layout: n(368),
                 classNames: ["banner-crystal-tooltip-component"],
                 challengesSummary: null,
                 crystalImagePath: "",
@@ -18737,8 +18609,8 @@
                 s = (o = n(49)) && o.__esModule ? o : {
                     default: o
                 };
-            n(371), e.exports = i.Ember.Component.extend({
-                layout: n(372),
+            n(370), e.exports = i.Ember.Component.extend({
+                layout: n(371),
                 classNames: ["v2-banner-placeholder"],
                 lobbiesService: i.Ember.inject.service("lobbies"),
                 partySettingsService: i.Ember.inject.service("party-settings"),
@@ -18783,8 +18655,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(374), e.exports = o.Ember.Component.extend({
-                layout: n(375),
+            n(373), e.exports = o.Ember.Component.extend({
+                layout: n(374),
                 classNames: ["identity-tooltip-component"],
                 challengesSummary: null,
                 lobbyChallengesEnabled: !0,
@@ -18813,8 +18685,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(377), e.exports = o.Ember.Component.extend({
-                layout: n(378),
+            n(376), e.exports = o.Ember.Component.extend({
+                layout: n(377),
                 classNames: ["rank-identity-tooltip-component"],
                 rankedData: null,
                 selectedQueue: null,
@@ -18890,7 +18762,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(380);
+            n(379);
             const i = {
                 1: {
                     traKey: "tra.parties_tooltip_icon_rare",
@@ -18914,7 +18786,7 @@
                 }
             };
             e.exports = o.Ember.Component.extend({
-                layout: n(381),
+                layout: n(380),
                 classNames: ["icon-identity-tooltip-component"],
                 assets: o.Ember.inject.service(),
                 player: null,
@@ -18954,8 +18826,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(383), e.exports = o.Ember.Component.extend({
-                layout: n(384),
+            n(382), e.exports = o.Ember.Component.extend({
+                layout: n(383),
                 classNames: ["prestige-identity-tooltip-component"],
                 player: null,
                 summonerRegalia: null,
@@ -18989,13 +18861,13 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(386);
-            n(387);
+                i = n(385);
+            n(386);
             const s = "sfx-ui",
                 a = o.Ember.Component.extend({
                     classNames: ["generic-button"],
                     classNameBindings: ["matchHeight:match-h", "matchWidth:match-w", "isImgFlippedX:flip-x", "isImgFlippedY:flip-y"],
-                    layout: n(388),
+                    layout: n(387),
                     canBeSelected: !1,
                     triggerSelected: !1,
                     selectionGroup: null,
@@ -19156,11 +19028,11 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(390)) && o.__esModule ? o : {
+                s = (o = n(389)) && o.__esModule ? o : {
                     default: o
                 };
-            n(391);
-            var a = n(386);
+            n(390);
+            var a = n(385);
             const r = "/fe/lol-static-assets/videos",
                 l = "sfx-ui",
                 c = "intro",
@@ -19251,10 +19123,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(393);
+            n(392);
             const i = o.Audio.getChannel("sfx-ui").createSound("/fe/lol-static-assets/sounds/sfx-uikit-button-generic-click.ogg");
             e.exports = o.Ember.Component.extend({
-                layout: n(394),
+                layout: n(393),
                 classNames: ["copy-smart-url-button"],
                 copySmartUrlTooltipBodyText: o.tra.get("tra.parties_copy_smart_url_body_copy"),
                 smartUrl: null,
@@ -19299,13 +19171,13 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(110);
-            n(396);
-            var s = n(136),
-                a = n(397),
-                r = n(398),
+                i = n(109);
+            n(395);
+            var s = n(135),
+                a = n(396),
+                r = n(397),
                 l = n(10),
-                c = n(399);
+                c = n(398);
             const {
                 RunMixin: m
             } = o.EmberAddons.EmberLifeline, u = {
@@ -19313,7 +19185,7 @@
                 COSMETICS: "COSMETICS"
             };
             e.exports = o.Ember.Component.extend(m, {
-                layout: n(400),
+                layout: n(399),
                 classNames: ["quick-play-loadout-selector-component"],
                 quickPlayService: o.Ember.inject.service("quick-play"),
                 matchmakingService: o.Ember.inject.service("matchmaking"),
@@ -19580,7 +19452,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.SORT_OPTIONS = t.SETTINGS_SMITE_TOGGLE_EAT_TOOLTIP = t.QUICKPLAY_SLOT_SET_PATH = t.NONE_CHAMP_ID = t.EAT_TOOLTIP_TITLE_HIDE_DELAY_MS = t.EAT_TOOLTIP_HIDE_DELAY_MS = t.DEFAULT_PLAYABLE_POSITIONS = void 0;
-            var o = n(110);
+            var o = n(109);
             t.QUICKPLAY_SLOT_SET_PATH = "/v1/lobby/members/localMember/player-slots";
             const i = [o.POSITIONS.TOP, o.POSITIONS.JUNGLE, o.POSITIONS.MIDDLE, o.POSITIONS.BOTTOM, o.POSITIONS.UTILITY];
             t.DEFAULT_PLAYABLE_POSITIONS = i;
@@ -19650,14 +19522,14 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(110);
-            n(402);
-            var s = n(136),
-                a = n(397),
-                r = n(398),
-                l = n(399);
+                i = n(109);
+            n(401);
+            var s = n(135),
+                a = n(396),
+                r = n(397),
+                l = n(398);
             e.exports = o.Ember.Component.extend({
-                layout: n(403),
+                layout: n(402),
                 classNames: ["quick-play-selection-renderer-component"],
                 classNameBindings: ["isLocalPlayer", "isClickable", "disabled"],
                 lobbiesService: o.Ember.inject.service("lobbies"),
@@ -19771,10 +19643,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(405);
-            var i = n(104);
+            n(404);
+            var i = n(103);
             e.exports = o.Ember.Component.extend({
-                layout: n(406),
+                layout: n(405),
                 classNames: ["champion-square-component"],
                 isQuickplayModal: !1,
                 selectedSkinId: null,
@@ -19823,12 +19695,12 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(408)) && o.__esModule ? o : {
+                s = (o = n(407)) && o.__esModule ? o : {
                     default: o
                 };
-            n(409);
+            n(408);
             e.exports = i.Ember.Component.extend({
-                layout: n(410),
+                layout: n(409),
                 classNames: ["quick-play-champion-grid-component"],
                 playerSlots: [],
                 items: [],
@@ -19876,10 +19748,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(412);
-            var i = n(158);
+            n(411);
+            var i = n(157);
             e.exports = o.Ember.Component.extend({
-                layout: n(413),
+                layout: n(412),
                 classNames: ["quick-play-grid-champion-component"],
                 classNameBindings: ["isChampionSelected:selected", "isChampionPrimary:primary", "isSecondarySlotShown:secondary", "champion.favorite:favorite", "champion.disabled:disabled"],
                 quickPlayService: o.Ember.inject.service("quick-play"),
@@ -19935,14 +19807,14 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(415);
-            var i = n(110),
-                s = n(398);
+            n(414);
+            var i = n(109),
+                s = n(397);
             const {
                 RunMixin: a
             } = o.EmberAddons.EmberLifeline, r = o.ChampionStatistics.getPlayRates(), l = document.documentElement.lang;
             e.exports = o.Ember.Component.extend(a, {
-                layout: n(416),
+                layout: n(415),
                 classNames: ["quick-play-champion-selector-component"],
                 playerSlots: [],
                 activeSort: null,
@@ -20019,11 +19891,11 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(418);
-            var i = n(419),
-                s = n(397);
+            n(417);
+            var i = n(418),
+                s = n(396);
             e.exports = o.Ember.Component.extend({
-                layout: n(420),
+                layout: n(419),
                 classNames: ["quick-play-perks-selector-component"],
                 matchmakingService: o.Ember.inject.service("matchmaking"),
                 isPerkSelectionDisabled: o.Ember.computed("matchmakingService.isNotSearching", (function() {
@@ -20128,9 +20000,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(422);
+            n(421);
             e.exports = o.Ember.Component.extend({
-                layout: n(423),
+                layout: n(422),
                 classNames: ["quick-play-perks-page-dropdown-component"],
                 tooltipConfig: {
                     targetAnchor: {
@@ -20166,8 +20038,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(425), e.exports = o.Ember.Component.extend({
-                layout: n(426),
+            n(424), e.exports = o.Ember.Component.extend({
+                layout: n(425),
                 classNames: ["quick-play-perks-page-dropdown-option-component"],
                 iconClassName: o.Ember.computed("page.isValid", "page.isTemporary", "page.autoModifiedSelections.length", (function() {
                     return this.get("page.isValid") ? this.get("page.isTemporary") ? "recommended-page" : this.get("page.autoModifiedSelections.length") ? "modified" : "removed" : "invalid"
@@ -20187,12 +20059,12 @@
             "use strict";
             var o = n(1),
                 i = n(17);
-            n(428);
+            n(427);
             const {
                 RunMixin: s
             } = o.EmberAddons.EmberLifeline, a = "skinsViewer", r = "quest-skin";
             e.exports = o.Ember.Component.extend(s, {
-                layout: n(429),
+                layout: n(428),
                 classNames: ["quick-play-skin-carousel-component"],
                 selectingSkinIndex: 0,
                 selectedSkin: null,
@@ -20316,8 +20188,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(431), e.exports = o.Ember.Component.extend({
-                layout: n(432),
+            n(430), e.exports = o.Ember.Component.extend({
+                layout: n(431),
                 classNames: ["quick-play-skin-select-component"],
                 selectingSlot: {},
                 skins: [],
@@ -20423,8 +20295,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(434), e.exports = o.Ember.Component.extend({
-                layout: n(435),
+            n(433), e.exports = o.Ember.Component.extend({
+                layout: n(434),
                 classNames: ["quick-play-summoner-spell-popup-component"],
                 contextSpellLockedDescription: o.Ember.computed("contextSpell.isEligibleToUseSpell", "contextSpell.isSpellDisabledForMode", "tra.quick_play_spell_modal_spell_requires_level", "tra.quick_play_spell_modal_spell_disabled", (function() {
                     const e = this.get("contextSpell.isEligibleToUseSpell"),
@@ -20466,10 +20338,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(437);
-            var i = n(135);
+            n(436);
+            var i = n(134);
             e.exports = o.Ember.Component.extend({
-                layout: n(438),
+                layout: n(437),
                 classNames: ["quick-play-summoner-spell-renderer-component"],
                 classNameBindings: ["isDisabled:is-disabled", "isSpellLocked:locked"],
                 isSmiteLocked: !1,
@@ -20498,13 +20370,13 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(158)) && o.__esModule ? o : {
+                s = (o = n(157)) && o.__esModule ? o : {
                     default: o
                 };
-            n(440);
-            var a = n(135);
+            n(439);
+            var a = n(134);
             e.exports = i.Ember.Component.extend({
-                layout: n(441),
+                layout: n(440),
                 classNames: ["quick-play-summoner-spell-select-component"],
                 classNameBindings: [],
                 flyoutOptions: {
@@ -20581,10 +20453,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(443);
-            var i = n(399);
+            n(442);
+            var i = n(398);
             e.exports = o.Ember.Component.extend({
-                layout: n(444),
+                layout: n(443),
                 classNames: ["quick-play-loadout-tootip-component"],
                 inventoryService: o.Ember.inject.service("inventory"),
                 quickPlayService: o.Ember.inject.service("quick-play"),
@@ -20656,9 +20528,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(446);
+            n(445);
             e.exports = o.Ember.Component.extend({
-                layout: n(447),
+                layout: n(446),
                 classNames: ["quick-play-selections-container-component"],
                 quickPlayViewSlots: [],
                 isLocalPlayer: !1,
@@ -20749,10 +20621,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(449);
+            n(448);
             var i = n(10);
             e.exports = o.Ember.Component.extend({
-                layout: n(450),
+                layout: n(449),
                 classNames: ["quick-play-selection-rules-tooltip-component"],
                 lobbiesService: o.Ember.inject.service("lobbies"),
                 queueId: o.Ember.computed.alias("lobbiesService.lobby.gameConfig.queueId"),
@@ -20811,36 +20683,36 @@
                 value: !0
             }), t.default = void 0;
             var o, i = n(1),
-                s = (o = n(322)) && o.__esModule ? o : {
+                s = (o = n(321)) && o.__esModule ? o : {
                     default: o
                 };
-            n(452);
+            n(451);
             const a = 3e3,
                 r = i.Audio.getChannel("sfx-ui"),
                 l = {
                     SELF_TO_EMPTY: {
-                        filePath: n(453),
+                        filePath: n(452),
                         priority: 2,
                         duration: 250
                     },
                     SELF_TO_PLAYER: {
-                        filePath: n(454),
+                        filePath: n(453),
                         priority: 2,
                         duration: 1500
                     },
                     PLAYER_TO_SELF: {
-                        filePath: n(455),
+                        filePath: n(454),
                         priority: 1,
                         duration: 1e3
                     },
                     PLAYER_TO_PLAYER: {
-                        filePath: n(456),
+                        filePath: n(455),
                         priority: 0,
                         duration: 250
                     }
                 };
             var c = s.default.extend({
-                layout: n(457),
+                layout: n(456),
                 classNames: ["multiteam-lobby-root-component"],
                 classNameBindings: ["useCompactGridLayout:compact-layout:", "isTFT:multiteam-lobby-root-component-tft"],
                 selected: null,
@@ -20926,7 +20798,7 @@
                         this.get("isSwapButtonOnCooldown") || (this.get("isTFT") ? (this.get("lobbiesService").isEmptySlot(e, t) ? this.playTFTSwapSound(l.SELF_TO_EMPTY) : this.playTFTSwapSound(l.SELF_TO_PLAYER), this.setTFTSubteamOnCooldown()) : r.playSound("/fe/lol-static-assets/sounds/sfx-uikit-button-generic-click.ogg"), this.get("lobbiesService").setSubteamData(e, t), this.setSwapButtonOnCooldown())
                     },
                     onAnySwapOccurred: function(e) {
-                        this.get("isTFT") ? (e ? this.playTFTSwapSound(l.PLAYER_TO_SELF) : this.playTFTSwapSound(l.PLAYER_TO_PLAYER), this.get("lobbiesService").increaseSwapTelemetry()) : (e && !this.get("isLocalPlayerSwapSoundPlaying") && (this.set("isLocalPlayerSwapSoundPlaying", !0), r.on("end", (() => {
+                        this.get("isTFT") ? e ? this.playTFTSwapSound(l.PLAYER_TO_SELF) : this.playTFTSwapSound(l.PLAYER_TO_PLAYER) : (e && !this.get("isLocalPlayerSwapSoundPlaying") && (this.set("isLocalPlayerSwapSoundPlaying", !0), r.on("end", (() => {
                             this.set("isLocalPlayerSwapSoundPlaying", !1)
                         })), r.playSound("/fe/lol-static-assets/sounds/sfx-lobby-arena-player-swap.ogg")), this.get("isSwapSoundPlaying") || (this.set("isSwapSoundPlaying", !0), r.on("end", (() => {
                             this.set("isSwapSoundPlaying", !1)
@@ -20963,9 +20835,9 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1);
-            n(459);
+            n(458);
             var i = o.Ember.Component.extend({
-                layout: n(460),
+                layout: n(459),
                 classNames: ["multiteam-lobby-subteam-component"],
                 classNameBindings: ["hasAnyPlayer::no-players", "isSearching:is-in-queue", "isTFT:multiteam-lobby-subteam-component-tft"],
                 selected: null,
@@ -21028,7 +20900,7 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1);
-            n(462);
+            n(461);
             const i = ".player-slot__container",
                 s = "lol-uikit-tooltip",
                 a = ":hover",
@@ -21054,7 +20926,7 @@
                     }
                 });
             var u = o.Ember.Component.extend(c, m, {
-                layout: n(463),
+                layout: n(462),
                 classNames: ["multiteam-lobby-subteam-player-slot-component"],
                 classNameBindings: ["isReadyOrSearching::multiteam-lobby-subteam-player-slot-component__not-ready", "shouldShowInviteButton:showing-invite-button", "isSearching::showing-swap-button", "isTFT:multiteam-lobby-subteam-player-slot-component-tft", "isActiveTFTTeam:multiteam-lobby-subteam-player-slot-component-tft__active"],
                 selected: null,
@@ -21262,12 +21134,12 @@
                 value: !0
             }), t.default = void 0;
             var o, i = n(1),
-                s = (o = n(322)) && o.__esModule ? o : {
+                s = (o = n(321)) && o.__esModule ? o : {
                     default: o
                 };
-            n(465);
+            n(464);
             var a = s.default.extend({
-                layout: n(466),
+                layout: n(465),
                 classNames: ["strawberry-lobby-root-component"],
                 selected: null,
                 showingState: null,
@@ -21305,22 +21177,22 @@
             "use strict";
             var o = n(1),
                 i = a(n(45)),
-                s = a(n(158));
+                s = a(n(157));
 
             function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(469);
-            const r = n(470),
-                l = (n(471), "show-wip-cosmetic-tooltip");
+            n(468);
+            const r = n(469),
+                l = (n(470), "show-wip-cosmetic-tooltip");
             e.exports = o.Ember.Component.extend(i.default, {
                 isMe: null,
                 companionIconId: null,
                 mapSkinIconId: null,
                 isDoubleUp: null,
-                layout: n(472),
+                layout: n(471),
                 classNames: "tft-loadout-menu-button",
                 classNameBindings: ["isMe:is-me", "isNotMe:is-not-me"],
                 isNotMe: o.Ember.computed.not("isMe"),
@@ -21540,8 +21412,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(474);
-            var i, s = (i = n(468)) && i.__esModule ? i : {
+            n(473);
+            var i, s = (i = n(467)) && i.__esModule ? i : {
                 default: i
             };
             e.exports = s.default.extend({
@@ -21549,7 +21421,7 @@
                 mapSkinIconId: null,
                 isMe: null,
                 isNotMe: o.Ember.computed.not("isMe"),
-                layout: n(475),
+                layout: n(474),
                 classNames: "is-double-up"
             })
         }, (e, t, n) => {
@@ -21565,7 +21437,7 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(477), e.exports = o.Ember.Component.extend({
+            n(476), e.exports = o.Ember.Component.extend({
                 tftService: o.Ember.inject.service("tft"),
                 isAugmentPillarEnabled: o.Ember.computed("tftService", (function() {
                     return this.get("tftService.isAugmentPillarEnabled")
@@ -21573,7 +21445,7 @@
                 isMe: null,
                 closeLoadoutMenu: null,
                 openLoadoutMenu: null,
-                layout: n(478),
+                layout: n(477),
                 classNames: "tft-loadout-menu",
                 shouldShowRandomize: o.Ember.computed.alias("isMe"),
                 showLoadoutsModalRoot: !1,
@@ -21620,21 +21492,21 @@
             "use strict";
             var o = n(1),
                 i = a(n(45)),
-                s = a(n(158));
+                s = a(n(157));
 
             function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(480);
+            n(479);
             e.exports = o.Ember.Component.extend(i.default, {
                 type: "",
                 openLoadoutsModalRoot: null,
-                layout: n(481),
+                layout: n(480),
                 classNames: ["tft-loadout-menu-option"],
                 tftCosmeticsService: o.Ember.inject.service("tft-cosmetics-v2"),
-                wipBadgeIcon: n(470),
+                wipBadgeIcon: n(469),
                 selectedItem: o.Ember.computed("type", "tftCosmeticsService.equippedCompanion.itemId", "tftCosmeticsService.equippedMapSkin.itemId", "tftCosmeticsService.equippedDamageSkin.itemId", "tftCosmeticsService.equippedZoomSkin.itemId", (function() {
                     switch (this.get("type")) {
                         case "companions":
@@ -21681,10 +21553,10 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(483)) && o.__esModule ? o : {
+                s = (o = n(482)) && o.__esModule ? o : {
                     default: o
                 };
-            n(484);
+            n(483);
             const a = "/lol-settings/v2/account/LCUPreferences/lol-parties-jade-position",
                 r = "orderedPositions",
                 l = Object.freeze({
@@ -21713,7 +21585,7 @@
                     nameKey: "jade_position_support"
                 }];
             e.exports = i.Ember.Component.extend({
-                layout: n(485),
+                layout: n(484),
                 classNames: ["jade-position-preference-modal"],
                 showModal: !1,
                 primaryPosition: null,
@@ -21914,7 +21786,7 @@
             "use strict";
             var o = n(1);
             e.exports = o.Ember.Component.extend({
-                layout: n(487),
+                layout: n(486),
                 classNames: ["jade-position-pref-card"],
                 classNameBindings: ["pos.isFirst:jade-position-pref-card--first", "pos.isDisabled:jade-position-pref-card--disabled", "isDragSource:jade-position-pref-card--grabbing"],
                 pos: null,
@@ -21983,11 +21855,11 @@
                 value: !0
             }), t.default = void 0;
             var o, i = n(1),
-                s = (o = n(483)) && o.__esModule ? o : {
+                s = (o = n(482)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(489);
-            n(490);
+                a = n(488);
+            n(489);
             const r = "c3e84157-4b03-4887-b342-0fb8c9f78ac3",
                 l = "/events/0724e93d-6b74-449f-abef-8785262c3890/reward-track/items",
                 c = "[jade-progression-widget]",
@@ -22013,7 +21885,7 @@
                     WARD_SKIN: "jade_inventory_type_ward_skin"
                 };
             var g = i.Ember.Component.extend({
-                layout: n(491),
+                layout: n(490),
                 classNames: ["jade-progression-widget"],
                 classNameBindings: ["isLevelZero:is-level-zero", "isMaxLevel:is-max-level", "compact:is-compact"],
                 summonersJourneyService: i.Ember.inject.service("summoners-journey"),
@@ -22324,8 +22196,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(493), e.exports = o.Ember.Component.extend({
-                layout: n(494),
+            n(492), e.exports = o.Ember.Component.extend({
+                layout: n(493),
                 classNames: ["jade-eat"],
                 titleKey: null,
                 descriptionKey: null,
@@ -22369,9 +22241,9 @@
             }), t.default = void 0;
             var o = n(1),
                 i = n(17);
-            n(496);
+            n(495);
             var s = o.Ember.Component.extend({
-                layout: n(497),
+                layout: n(496),
                 classNames: ["jade-rank-unlock-footer-component"],
                 challengerCrestPath: o.LeagueTierNames.getRankedMiniRegaliaSvg("CHALLENGER"),
                 legendCrestPath: o.LeagueTierNames.getRankedMiniRegaliaSvg("LEGEND", i.QUEUES.JADE_RANKED_SOLO_5x5)
@@ -22393,7 +22265,7 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1),
-                i = n(489);
+                i = n(488);
             const s = "c3e84157-4b03-4887-b342-0fb8c9f78ac3",
                 a = `/lol-progression/v1/groups/${s}/configuration`,
                 r = `/lol-progression/v1/groups/${s}/instanceData`,
@@ -22695,11 +22567,11 @@
             "use strict";
             var o = n(1),
                 i = n(10);
-            n(502);
+            n(501);
             const s = o.Audio.getChannel("sfx-ui").createSound("/fe/lol-static-assets/sounds/sfx-uikit-button-generic-hover.ogg"),
                 a = o.Audio.getChannel("sfx-ui").createSound("/fe/lol-static-assets/sounds/sfx-uikit-button-generic-click.ogg");
             e.exports = o.Ember.Component.extend({
-                layout: n(503),
+                layout: n(502),
                 classNames: ["tft-playbook-icon"],
                 playbook: o.Ember.inject.service("tft-playbook"),
                 queueId: 0,
@@ -22749,10 +22621,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(505);
+            n(504);
             var i = n(10);
             e.exports = o.Ember.Component.extend({
-                layout: n(506),
+                layout: n(505),
                 classNames: ["tft-playbook-menu"],
                 playbook: o.Ember.inject.service("tft-playbook"),
                 isEnabled: o.Ember.computed.alias("playbook.playbookEnabled"),
@@ -22817,13 +22689,13 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(508);
+            n(507);
             var i = n(10);
             const s = "playbook-equipped-icon",
                 a = o.Audio.getChannel("sfx-ui").createSound("/fe/lol-static-assets/sounds/sfx-uikit-button-generic-hover.ogg"),
                 r = o.Audio.getChannel("sfx-ui").createSound("/fe/lol-static-assets/sounds/sfx-uikit-button-generic-click.ogg");
             e.exports = o.Ember.Component.extend({
-                layout: n(509),
+                layout: n(508),
                 classNames: ["tft-playbook-item"],
                 playbook: o.Ember.inject.service("tft-playbook"),
                 item: {},
@@ -22874,8 +22746,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(511), e.exports = o.Ember.Component.extend({
-                layout: n(512),
+            n(510), e.exports = o.Ember.Component.extend({
+                layout: n(511),
                 classNames: ["tft-playbook-item-details"],
                 classNameBindings: ["isShown"],
                 playbook: o.Ember.inject.service("tft-playbook"),
@@ -22899,10 +22771,10 @@
         }, (module, __unused_webpack_exports, __webpack_require__) => {
             "use strict";
             var _riotclientAsyncProviderProxy = __webpack_require__(1);
-            __webpack_require__(514);
+            __webpack_require__(513);
             const GDS_PLAYBOOK_ASSET_AUGMENT_CARD_HOLDER_KEY = "playbook-augment-card-holder";
             module.exports = _riotclientAsyncProviderProxy.Ember.Component.extend({
-                layout: __webpack_require__(515),
+                layout: __webpack_require__(514),
                 classNames: ["tft-playbook-card"],
                 playbook: _riotclientAsyncProviderProxy.Ember.inject.service("tft-playbook"),
                 name: "",
@@ -22946,8 +22818,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(517), e.exports = o.Ember.Component.extend({
-                layout: n(518),
+            n(516), e.exports = o.Ember.Component.extend({
+                layout: n(517),
                 classNames: ["tft-playbook-tutorial"],
                 playbook: o.Ember.inject.service("tft-playbook"),
                 actions: {
@@ -22972,9 +22844,9 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1);
-            n(520);
+            n(519);
             var i = o.Ember.Component.extend({
-                layout: n(521),
+                layout: n(520),
                 classNames: ["role-swap-ftux-modal-component"]
             });
             t.default = i
@@ -22994,11 +22866,11 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1);
-            n(523);
+            n(522);
             const i = o.UIKit.getVignetteCelebrationManager();
             var s = o.Ember.Component.extend({
                 classNames: ["rcp-fe-lol-parties-reward-celebration"],
-                layout: n(524),
+                layout: n(523),
                 selectedReward: null,
                 softSelectionMade: !1,
                 didDestroyElement() {
@@ -23029,9 +22901,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(113);
+                i = n(112);
             const s = o.Ember.Component.extend({
-                layout: n(526),
+                layout: n(525),
                 classNames: ["parties-queue-error-dialog"],
                 lobbiesService: o.Ember.inject.service("lobbies"),
                 currentPlayer: o.Ember.computed.alias("lobbiesService.currentPlayer"),
@@ -23071,7 +22943,7 @@
             "use strict";
             var o = n(1);
             e.exports = o.Ember.Component.extend({
-                layout: n(528)
+                layout: n(527)
             })
         }, (e, t, n) => {
             const o = n(1).Ember;
@@ -23084,7 +22956,7 @@
             "use strict";
             var o = n(1);
             e.exports = o.Ember.Component.extend({
-                layout: n(530)
+                layout: n(529)
             })
         }, (e, t, n) => {
             const o = n(1).Ember;
@@ -23097,7 +22969,7 @@
             "use strict";
             var o = n(1);
             e.exports = o.Ember.Component.extend({
-                layout: n(532)
+                layout: n(531)
             })
         }, (e, t, n) => {
             const o = n(1).Ember;
@@ -23109,8 +22981,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(114);
-            n(534);
+                i = n(113);
+            n(533);
             const s = o.Ember.Object.extend(o.Ember.PromiseProxyMixin),
                 a = o.Ember.Object.extend({
                     penalizedSummonerId: 0,
@@ -23124,7 +22996,7 @@
                     playerNameFull: ""
                 });
             e.exports = o.Ember.Component.extend({
-                layout: n(535),
+                layout: n(534),
                 classNames: ["leaver-buster-lockout-error-dialog"],
                 init(...e) {
                     this._super(...e), this._playerNames = o.playerNames, this.set("penalizedSummoners", o.Ember.A()), this.binding = o.dataBinding.bindTo((0, o.getProvider)().getSocket()), this.binding.observe("/lol-matchmaking/v1/search", this, this.handleMatchMakingSearch)
@@ -23195,7 +23067,7 @@
             var o = n(1);
             const i = o.Ember.Object.extend(o.Ember.PromiseProxyMixin);
             e.exports = o.Ember.Component.extend({
-                layout: n(537),
+                layout: n(536),
                 penalizedSummonerNameProxy: o.Ember.computed("errorData.penalizedSummonerId", (function() {
                     const e = this.get("searchError.penalizedSummonerId");
                     return e && i.create({
@@ -23222,10 +23094,10 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(114)) && o.__esModule ? o : {
+                s = (o = n(113)) && o.__esModule ? o : {
                     default: o
                 };
-            n(539);
+            n(538);
             const a = i.Ember.Object.extend(i.Ember.PromiseProxyMixin),
                 r = (0, i.emberDataBinding)({
                     Ember: i.Ember,
@@ -23247,7 +23119,7 @@
                     }
                 });
             e.exports = i.Ember.Component.extend(r, {
-                layout: n(540),
+                layout: n(539),
                 classNames: ["queue-dodge-error-dialog"],
                 init(...e) {
                     this._super(...e), this._playerNames = i.playerNames
@@ -23295,7 +23167,7 @@
             "use strict";
             var o = n(1);
             e.exports = o.Ember.Component.extend({
-                layout: n(542)
+                layout: n(541)
             })
         }, (e, t, n) => {
             const o = n(1).Ember;
@@ -23307,13 +23179,13 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(114)) && o.__esModule ? o : {
+                s = (o = n(113)) && o.__esModule ? o : {
                     default: o
                 };
-            n(544);
+            n(543);
             const a = i.Ember.Object.extend(i.Ember.PromiseProxyMixin);
             e.exports = i.Ember.Component.extend({
-                layout: n(545),
+                layout: n(544),
                 classNames: ["ready-check-failer-error-dialog"],
                 init(...e) {
                     this._super(...e), this._playerNames = i.playerNames
@@ -23351,13 +23223,13 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(114)) && o.__esModule ? o : {
+                s = (o = n(113)) && o.__esModule ? o : {
                     default: o
                 };
-            n(547);
+            n(546);
             const a = i.Ember.Object.extend(i.Ember.PromiseProxyMixin);
             e.exports = i.Ember.Component.extend({
-                layout: n(548),
+                layout: n(547),
                 classNames: ["disruptive-gameplay-lockout-error-dialog"],
                 init(...e) {
                     this._super(...e), this._playerNames = i.playerNames
@@ -23395,14 +23267,14 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(550);
+            n(549);
             var i = u(n(3)),
-                s = u(n(106)),
-                a = u(n(157)),
-                r = u(n(132)),
+                s = u(n(105)),
+                a = u(n(156)),
+                r = u(n(131)),
                 l = u(n(45)),
-                c = n(551),
-                m = n(160);
+                c = n(550),
+                m = n(159);
 
             function u(e) {
                 return e && e.__esModule ? e : {
@@ -23417,7 +23289,7 @@
                 return e.isHonorRecognized && t.isHonorRecognized ? t.gameId - e.gameId : e.isHonorRecognized && t.isRecentlyPlayed ? -1 : e.isRecentlyPlayed && t.isHonorRecognized ? 1 : e.isRecentlyPlayed && t.isRecentlyPlayed ? t.gameId - e.gameId : void 0
             }
             e.exports = o.Ember.Component.extend(d, r.default, l.default, a.default, {
-                layout: n(552),
+                layout: n(551),
                 classNames: ["parties-invite-dialog"],
                 chatService: o.Ember.inject.service("chat"),
                 customGamesService: o.Ember.inject.service("custom-games"),
@@ -23747,9 +23619,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(160);
-            n(554), e.exports = o.Ember.Component.extend({
-                layout: n(555),
+                i = n(159);
+            n(553), e.exports = o.Ember.Component.extend({
+                layout: n(554),
                 classNames: ["invite-dialog-group"],
                 classNameBindings: ["isExpanded:expanded"],
                 isExpanded: !0,
@@ -23779,8 +23651,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(557), e.exports = o.Ember.Component.extend({
-                layout: n(558)
+            n(556), e.exports = o.Ember.Component.extend({
+                layout: n(557)
             })
         }, (e, t, n) => {
             "use strict";
@@ -23795,7 +23667,7 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(114)) && o.__esModule ? o : {
+                s = (o = n(113)) && o.__esModule ? o : {
                     default: o
                 };
             const a = (0, i.emberDataBinding)({
@@ -23813,7 +23685,7 @@
                 }
             });
             e.exports = i.Ember.Component.extend(a, {
-                layout: n(560),
+                layout: n(559),
                 classNames: ["low-priority-dialog"],
                 lowPrioritytimeRemaining: i.Ember.computed.readOnly("search.lowPriorityData.penaltyTimeRemaining"),
                 timeRemainingFormatted: i.Ember.computed("lowPrioritytimeRemaining", (function() {
@@ -23831,16 +23703,16 @@
             "use strict";
             var o = n(1),
                 i = r(n(45)),
-                s = r(n(157)),
-                a = n(158);
+                s = r(n(156)),
+                a = n(157);
 
             function r(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(562), e.exports = o.Ember.Component.extend(s.default, i.default, {
-                layout: n(563),
+            n(561), e.exports = o.Ember.Component.extend(s.default, i.default, {
+                layout: n(562),
                 classNames: ["game-mode-tutorial"],
                 currentIndex: null,
                 tutorialCards: [],
@@ -23902,8 +23774,8 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(565), e.exports = o.Ember.Component.extend({
-                layout: n(566),
+            n(564), e.exports = o.Ember.Component.extend({
+                layout: n(565),
                 classNames: ["game-mode-one-page-tutorial"],
                 classNameBindings: ["isLongCardLayout:long-card-layout", "isLandscapeImageLayout:landscape-image-layout"],
                 title: null,
@@ -23929,10 +23801,10 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(302);
-            n(568), e.exports = o.Ember.Component.extend({
+                i = n(301);
+            n(567), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-feature-flyout"],
-                layout: n(569),
+                layout: n(568),
                 lobbiesService: o.Ember.inject.service("lobbies"),
                 socialLeaderboardService: o.Ember.inject.service("socialLeaderboard"),
                 leaderboardData: [],
@@ -23997,13 +23869,13 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(301)) && o.__esModule ? o : {
+                s = (o = n(300)) && o.__esModule ? o : {
                     default: o
                 },
                 a = n(10);
-            n(571), e.exports = i.Ember.Component.extend(s.default, {
+            n(570), e.exports = i.Ember.Component.extend(s.default, {
                 classNames: ["social-leaderboard-header"],
-                layout: n(572),
+                layout: n(571),
                 countdownLabel: i.Ember.computed.alias("tra.social_leaderboard_next_ladder_update_countdown_label"),
                 socialLeaderboardQueueText: i.Ember.computed("tra", "selected.queue.name", (function() {
                     const e = this.get("selected.queue.type"),
@@ -24025,14 +23897,14 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(574);
+                i = n(573);
 
             function s(e) {
                 return e < 10 ? "0" + e : e
             }
-            n(575), e.exports = o.Ember.Component.extend({
+            n(574), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-countdown-timer"],
-                layout: n(576),
+                layout: n(575),
                 totalTime: 0,
                 elapsedTime: 0,
                 countdownToTime: 0,
@@ -24104,9 +23976,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(578), e.exports = o.Ember.Component.extend({
+            n(577), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-table"],
-                layout: n(579),
+                layout: n(578),
                 currentSummonerId: null,
                 currentSummonerPuuid: null
             })
@@ -24123,11 +23995,11 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1),
-                i = n(574);
-            n(581), e.exports = o.Ember.Component.extend({
+                i = n(573);
+            n(580), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-row"],
                 classNameBindings: ["isPlayerRow"],
-                layout: n(582),
+                layout: n(581),
                 invitesService: o.Ember.inject.service("invites"),
                 contextMenuManager: o.UIKit.getContextMenuManager(),
                 didInsertElement() {
@@ -24232,9 +24104,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(584), e.exports = o.Ember.Component.extend({
+            n(583), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-friend-filter"],
-                layout: n(585),
+                layout: n(584),
                 nameFilter: "",
                 leaderboardModifiedData: o.Ember.computed("leaderboardData", (function() {
                     const e = this.get("leaderboardData"),
@@ -24284,9 +24156,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(587), e.exports = o.Ember.Component.extend({
+            n(586), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-friend-not-found"],
-                layout: n(588),
+                layout: n(587),
                 actions: {}
             })
         }, (e, t, n) => {
@@ -24302,12 +24174,12 @@
         }, (e, t, n) => {
             "use strict";
             var o, i = n(1),
-                s = (o = n(301)) && o.__esModule ? o : {
+                s = (o = n(300)) && o.__esModule ? o : {
                     default: o
                 };
-            n(590), e.exports = i.Ember.Component.extend(s.default, {
+            n(589), e.exports = i.Ember.Component.extend(s.default, {
                 classNames: ["not-enough-friends"],
-                layout: n(591),
+                layout: n(590),
                 notEnoughFriendsDescription: i.Ember.computed("tra.social_leaderboard_add_friends_description", "minFriendCount", (function() {
                     return this.get("tra").formatString("social_leaderboard_add_friends_description", {
                         minFriendCount: this.get("minFriendCount")
@@ -24332,9 +24204,9 @@
         }, (e, t, n) => {
             "use strict";
             var o = n(1);
-            n(593), e.exports = o.Ember.Component.extend({
+            n(592), e.exports = o.Ember.Component.extend({
                 classNames: ["social-leaderboard-error-state"],
-                layout: n(594)
+                layout: n(593)
             })
         }, (e, t, n) => {
             "use strict";
@@ -24352,9 +24224,9 @@
                 value: !0
             }), t.default = void 0;
             var o = n(1);
-            n(596);
+            n(595);
             var i = o.Ember.Component.extend({
-                layout: n(597),
+                layout: n(596),
                 classNames: ["ranked-ftux-modal"],
                 queueTypeQueueId: 710,
                 region: window.RIOT.CONSTANTS.regionLocale.region,
@@ -24381,17 +24253,17 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var o = g(n(599)),
-                i = g(n(605)),
-                s = g(n(608)),
-                a = g(n(611)),
-                r = g(n(617)),
-                l = g(n(620)),
-                c = g(n(624)),
-                m = g(n(627)),
-                u = g(n(631)),
-                d = g(n(634)),
-                p = g(n(637)),
+            var o = g(n(598)),
+                i = g(n(604)),
+                s = g(n(607)),
+                a = g(n(610)),
+                r = g(n(616)),
+                l = g(n(619)),
+                c = g(n(623)),
+                m = g(n(626)),
+                u = g(n(630)),
+                d = g(n(633)),
+                p = g(n(636)),
                 h = n(1);
 
             function g(e) {
@@ -24425,7 +24297,7 @@
                         } o.default = e, n && n.set(e, o);
                     return o
                 }(n(1)),
-                s = (o = n(158)) && o.__esModule ? o : {
+                s = (o = n(157)) && o.__esModule ? o : {
                     default: o
                 };
 
@@ -24464,10 +24336,10 @@
             i.UIKit.getModalManager();
             class b extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(600)
+                    return n(599)
                 }
                 stylesheetMarkup() {
-                    return n(601)
+                    return n(600)
                 }
                 constructor() {
                     super(), this._dataBinding = (0, i.dataBinding)("/lol-cosmetics", r), this._type = null, this._setName = "default", this._subscriber = null, this._showNoneOption = null, this._mouseOverHandler = this._handleMouseOver.bind(this), this._iconClickHandler = this._handleIconClick.bind(this), this._orientation = "left", this._selectedItemId = null, this._modal = null
@@ -24521,7 +24393,7 @@
                     this._selectedItemId = e.itemId;
                     const t = this._getIcon();
                     if (0 === e.itemId) {
-                        const e = n(604);
+                        const e = n(603);
                         t.style.backgroundImage = "url(" + e + ")", t.classList.add("none-icon")
                     } else t.style.backgroundImage = "url(" + e.loadoutsIcon + ")", t.classList.remove("none-icon")
                 }
@@ -24548,8 +24420,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-cosmetics-picker">\r\n  <div class="loadouts-icon"></div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ":host {\n  --rcp-fe-lol-parties-cosmetics-picker-border-width: 2px;\n}\n:host {\n  display: block;\n}\n:host .loadouts-icon {\n  box-sizing: border-box;\n  border-width: var(--rcp-fe-lol-parties-cosmetics-picker-border-width);\n  border-style: solid;\n  border-color: #f0e6d2;\n  width: 100%;\n  height: 100%;\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n  cursor: pointer;\n  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.5);\n  border-image: linear-gradient(to bottom, #c89b3c, #785a28) 2;\n}\n:host .loadouts-icon.none-icon {\n  background-size: 50%;\n}\n:host .loadouts-icon:hover {\n  -webkit-filter: brightness(110%);\n  border-image: linear-gradient(to bottom, #f0e6d2, #c89b3c) 1;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-cosmetics-picker/component-style.styl"],
@@ -24622,7 +24494,7 @@
                         } o.default = e, n && n.set(e, o);
                     return o
                 }(n(1)),
-                s = (o = n(159)) && o.__esModule ? o : {
+                s = (o = n(158)) && o.__esModule ? o : {
                     default: o
                 };
 
@@ -24638,10 +24510,10 @@
                 l = "sfx-ui";
             class c extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(606)
+                    return n(605)
                 }
                 stylesheetMarkup() {
-                    return n(607)
+                    return n(606)
                 }
                 constructor() {
                     super(), this._cachedInviteIds = [], this._patcherState = null, this._settings = null, this._listeners = {}, this._listeners.onClickClearAll = this._onClickClearAll.bind(this), this._listeners.onUXSettingsChange = this._updateUXSettings.bind(this), this._patcherConnected = !0, i.Navigation.subscribe("isConnectedToServer", this._updatePatcherConnected.bind(this)), this._lobbyBinding = (0, i.dataBinding)("/lol-lobby", r), this._patcherBinding = (0, i.dataBinding)("/patcher", r), this._chatBinding = (0, i.dataBinding)("/lol-chat", r), this._settingsBinding = (0, i.dataBinding)("/lol-settings", r), this._observePatcher(), this._observeSettings(), this._observeCurrentPlayerChat(), this._observeUXSettings()
@@ -24860,8 +24732,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-game-invites">\r\n  <div class="parties-game-info-panel-invites">\r\n    <div class="parties-game-invite-heading">\r\n      <div class="parties-game-invite-heading-container">\r\n        <div class="parties-game-invite-heading-text"></div>\r\n        <div class="parties-game-invite-count parties-hide-game-invite-count"></div>\r\n      </div>\r\n      <button class="parties-clear-all-button parties-hide-clear-all"></button>\r\n    </div>\r\n    <div class="parties-game-invites parties-game-invite-scroll parties-blue-scroll"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .parties-game-invite-heading {\n  font-family: var(--font-display);\n}\n:host .parties-game-invite-heading {\n  -webkit-user-select: none;\n}\n:host .parties-game-invite-heading {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n:host .parties-game-invite-heading {\n  text-transform: uppercase;\n}\n:host .parties-game-invite-heading:lang(ko-kr),\n:host .parties-game-invite-heading:lang(ja-jp),\n:host .parties-game-invite-heading:lang(tr-tr),\n:host .parties-game-invite-heading:lang(el-gr),\n:host .parties-game-invite-heading:lang(th-th),\n:host .parties-game-invite-heading:lang(zh-tw) {\n  text-transform: none;\n}\n:host .parties-game-invite-heading {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n:host .parties-game-invite-heading:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .parties-game-invite-heading:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .parties-game-info-panel-invites {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  max-height: 202px;\n  direction: ltr;\n}\n:host .parties-game-invite-heading {\n  display: flex;\n  align-items: center;\n  height: 32px;\n  color: #a09b8c;\n  padding: 0 5px 0 9px;\n  flex-shrink: 0;\n  pointer-events: none;\n  margin-top: 1px;\n}\n:host .hover-highlight {\n  pointer-events: auto;\n}\n:host .hover-highlight:hover {\n  background: linear-gradient(to right, rgba(10,203,230,0.2), rgba(10,203,230,0));\n  cursor: pointer;\n  color: #f0e6d2;\n}\n:host .hover-highlight:active {\n  color: #cdbe91;\n}\n:host .parties-game-invite-heading-container {\n  flex: 1;\n  display: flex;\n  margin-right: 7px;\n  overflow: hidden;\n}\n:host .parties-game-invite-heading-text {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n:host .parties-game-invite-count {\n  padding-left: 5px;\n}\n:host .parties-game-invite-count.parties-hide-game-invite-count {\n  display: none;\n}\n:host .parties-clear-all-button {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n  -webkit-mask: url("/fe/lol-parties/clear_mask.png") no-repeat center;\n  -webkit-mask-size: 18px;\n  background-color: #c8aa6e;\n  width: 18px;\n  height: 18px;\n  pointer-events: auto;\n}\n:host .parties-clear-all-button:hover {\n  background-color: #f0e6d2;\n}\n:host .parties-clear-all-button:active {\n  background-color: #463714;\n}\n:host .parties-clear-all-button.parties-hide-clear-all {\n  display: none;\n  pointer-events: none;\n}\n:host lol-parties-game-invite {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  flex-shrink: 0;\n}\n:host .parties-game-invite-scroll {\n  flex-grow: 1;\n}\n:host .parties-blue-scroll {\n  overflow-x: hidden;\n  overflow-y: auto;\n}\n:host .parties-blue-scroll::-webkit-scrollbar {\n  width: 9px;\n  background: transparent;\n}\n:host .parties-blue-scroll::-webkit-scrollbar-thumb {\n  background: transparent;\n  border-radius: 6px;\n  border: 2px solid transparent;\n  background-clip: padding-box;\n}\n:host .parties-blue-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #0596aa;\n}\n:host lol-parties-game-invite.use-animation {\n  animation: game-invite-slide-in 0.3s 1;\n}\n:host lol-parties-game-invite.use-animation {\n  animation: game-invite-slide-in 0.3s 1;\n}\n@-moz-keyframes game-invite-slide-in {\n  0% {\n    animation-timing-function: cubic-bezier(0, 0, 0, 1);\n    height: 0px;\n  }\n  100% {\n    height: 72px;\n  }\n}\n@-webkit-keyframes game-invite-slide-in {\n  0% {\n    animation-timing-function: cubic-bezier(0, 0, 0, 1);\n    height: 0px;\n  }\n  100% {\n    height: 72px;\n  }\n}\n@-o-keyframes game-invite-slide-in {\n  0% {\n    animation-timing-function: cubic-bezier(0, 0, 0, 1);\n    height: 0px;\n  }\n  100% {\n    height: 72px;\n  }\n}\n@keyframes game-invite-slide-in {\n  0% {\n    animation-timing-function: cubic-bezier(0, 0, 0, 1);\n    height: 0px;\n  }\n  100% {\n    height: 72px;\n  }\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./libs/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-game-invites/component-style.styl", "webpack://./libs/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24880,7 +24752,7 @@
                     if (null === e || "object" != typeof e && "function" != typeof e) return {
                         default: e
                     };
-                    var n = l(t);
+                    var n = r(t);
                     if (n && n.has(e)) return n.get(e);
                     var o = {},
                         i = Object.defineProperty && Object.getOwnPropertyDescriptor;
@@ -24891,35 +24763,34 @@
                         } o.default = e, n && n.set(e, o);
                     return o
                 }(n(1)),
-                i = r(n(159)),
-                s = r(n(8)),
-                a = r(n(74));
+                i = a(n(158)),
+                s = a(n(8));
 
-            function r(e) {
+            function a(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
 
-            function l(e) {
+            function r(e) {
                 if ("function" != typeof WeakMap) return null;
                 var t = new WeakMap,
                     n = new WeakMap;
-                return (l = function(e) {
+                return (r = function(e) {
                     return e ? n : t
                 })(e)
             }
-            const c = o.default.getProvider().getSocket(),
-                m = "sfx-ui";
-            class u extends o.webComponents.ShadowElement {
+            const l = o.default.getProvider().getSocket(),
+                c = "sfx-ui";
+            class m extends o.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(609)
+                    return n(608)
                 }
                 stylesheetMarkup() {
-                    return n(610)
+                    return n(609)
                 }
                 constructor() {
-                    super(), this._errorOpen = !1, this._gameInvite = null, this._patcherConnected = null, this._patcherState = null, this._chatSettings = null, this._listeners = {}, this._listeners.onMouseOver = this._onMouseOver.bind(this), this._listeners.onMouseOut = this._onMouseOut.bind(this), this._listeners.onAcceptClicked = this._acceptGameInvite.bind(this), this._listeners.onDeclineClicked = this._declineGameInvite.bind(this), this._listeners.onCloseErrorClicked = this._closeError.bind(this), this._playerNames = o.playerNames, this._summonerBinding = (0, o.dataBinding)("/lol-summoner", c), this._lobbyBinding = (0, o.dataBinding)("/lol-lobby", c), this._toastManager = o.UIKit.getToastManager(), this._templateHelper = o.UIKit.getTemplateHelper()
+                    super(), this._errorOpen = !1, this._gameInvite = null, this._patcherConnected = null, this._patcherState = null, this._chatSettings = null, this._listeners = {}, this._listeners.onMouseOver = this._onMouseOver.bind(this), this._listeners.onMouseOut = this._onMouseOut.bind(this), this._listeners.onAcceptClicked = this._acceptGameInvite.bind(this), this._listeners.onDeclineClicked = this._declineGameInvite.bind(this), this._listeners.onCloseErrorClicked = this._closeError.bind(this), this._playerNames = o.playerNames, this._summonerBinding = (0, o.dataBinding)("/lol-summoner", l), this._lobbyBinding = (0, o.dataBinding)("/lol-lobby", l), this._toastManager = o.UIKit.getToastManager(), this._templateHelper = o.UIKit.getTemplateHelper()
                 }
                 connectedCallback() {
                     super.connectedCallback(), this.addEventListener("mouseover", this._listeners.onMouseOver), this.addEventListener("mouseout", this._listeners.onMouseOut), this._attachListener(".parties-accept-btn", "click", this._listeners.onAcceptClicked), this._attachListener(".parties-decline-btn", "click", this._listeners.onDeclineClicked), this._attachListener(".parties-error-message-close-btn", "click", this._listeners.onCloseErrorClicked), this._onHoldText()
@@ -24996,7 +24867,7 @@
                     }
                 }
                 _gridHoverSound() {
-                    o.Audio.getChannel(m).playSound("/fe/lol-parties/sfx-uikit-grid-big-hover.ogg")
+                    o.Audio.getChannel(c).playSound("/fe/lol-parties/sfx-uikit-grid-big-hover.ogg")
                 }
                 _onHoldText() {
                     const e = this.shadowRoot.querySelector(".parties-game-info-subtitle-hold");
@@ -25136,10 +25007,8 @@
                     if (this._gameInvite) {
                         this._playClickSound();
                         const e = this._gameInvite.invitationId;
-                        this._lobbyBinding.post(`/v2/received-invitations/${e}/decline`).then((() => {
-                            a.default.gameInviteDecline()
-                        })).catch((t => {
-                            o.logger.error(`Error declining game invite, id: ${e} error: ${t}`), a.default.logError("declineGameInvite", t.translationKey, t.translationKey)
+                        this._lobbyBinding.post(`/v2/received-invitations/${e}/decline`).catch((t => {
+                            o.logger.error(`Error declining game invite, id: ${e} error: ${t}`)
                         }))
                     }
                 }
@@ -25151,13 +25020,13 @@
                     this._errorOpen = !1, this._hideError()
                 }
                 _playAcceptSound() {
-                    o.Audio.getChannel(m).playSound("/fe/lol-parties/sfx-soc-ui-gameinvite-accept-click.ogg")
+                    o.Audio.getChannel(c).playSound("/fe/lol-parties/sfx-soc-ui-gameinvite-accept-click.ogg")
                 }
                 _playErrorSound() {
-                    o.Audio.getChannel(m).playSound("/fe/lol-parties/sfx-login-notif-login-fail.ogg")
+                    o.Audio.getChannel(c).playSound("/fe/lol-parties/sfx-login-notif-login-fail.ogg")
                 }
                 _playClickSound() {
-                    o.Audio.getChannel(m).playSound("/fe/lol-parties/sfx-soc-ui-click-generic.ogg")
+                    o.Audio.getChannel(c).playSound("/fe/lol-parties/sfx-soc-ui-click-generic.ogg")
                 }
                 _addClass(e, t) {
                     const n = this.shadowRoot.querySelector(t);
@@ -25199,15 +25068,15 @@
                     })
                 }
             }
-            u.tagName = "lol-parties-game-invite";
-            var d = u;
-            t.default = d
+            m.tagName = "lol-parties-game-invite";
+            var u = m;
+            t.default = u
         }, e => {
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-game-invite">\r\n  <div class="parties-game-invite">\r\n    <div class="parties-map-icon"></div>\r\n\r\n    <div class="parties-game-info-container parties-game-info-container-dnd parties-game-invite-hide">\r\n      <div class="parties-game-invite-name"></div>\r\n      <div class="parties-game-info-subtitle-hold parties-game-info-subtitle-disabled"></div>\r\n    </div>\r\n\r\n    <div class="parties-game-info-container parties-game-info-container-available">\r\n      <div class="parties-game-invite-name"></div>\r\n      <div class="parties-game-info-subtitle parties-game-name"></div>\r\n      <div class="parties-game-info-subtitle parties-game-type"></div>\r\n      <div class="parties-game-info-subtitle parties-game-info-subtitle-disabled"></div>\r\n    </div>\r\n\r\n    <div class="parties-game-invite-buttons use-animation">\r\n      <div class="parties-accept-btn"></div>\r\n      <div class="parties-decline-btn"></div>\r\n    </div>\r\n  </div>\r\n\r\n  <div class="parties-error-message parties-game-invite-hide">\r\n    <div class="parties-error-message-text"></div>\r\n    <div class="parties-error-message-close-btn"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .parties-game-invite-name,\n:host .parties-game-info-subtitle {\n  font-family: var(--font-body);\n}\n:host .parties-game-invite-name,\n:host .parties-game-info-subtitle {\n  -webkit-user-select: none;\n}\n:host .parties-game-invite-name,\n:host .parties-game-info-subtitle {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n:host .parties-game-invite-name {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 20px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n:host .parties-game-invite-name:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .parties-game-info-subtitle {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n:host .parties-game-info-subtitle:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .parties-game-info-subtitle:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .parties-map-icon {\n  width: 34px;\n  height: 32px;\n  background-size: auto 64px;\n  background-repeat: no-repeat;\n}\n:host .parties-map-icon.game_map_howling_abyss {\n  background-image: url("/fe/lol-parties/map_ha.png");\n}\n:host .parties-map-icon.game_map_summoners_rift {\n  background-image: url("/fe/lol-parties/map_sr.png");\n}\n:host .parties-map-icon.game_map_twisted_treeline {\n  background-image: url("/fe/lol-parties/map_tt.png");\n}\n:host .parties-map-icon.game_map_rotating_game_mode {\n  background-image: url("/fe/lol-parties/map_rgm.png");\n}\n:host .parties-map-icon.game_map_21 {\n  background-image: url("/fe/lol-parties/map_21.png");\n}\n:host .parties-map-icon.game_map_22 {\n  background-image: url("/fe/lol-parties/map_tft.png");\n}\n:host .parties-map-icon.game_map_30 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Cherry/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-map-icon.game_map_33 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Strawberry/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-map-icon.game_map_35 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/GameModeCommon/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host.parties-hide-divider .parties-game-invite::after {\n  background: none;\n}\n:host .parties-game-invite {\n  direction: ltr;\n  display: flex;\n  align-items: center;\n  height: 72px;\n  flex-shrink: 0;\n}\n:host .parties-game-invite:lang(ar-ae) {\n  direction: rtl;\n}\n:host .parties-mini {\n  height: 44px;\n}\n:host .parties-game-invite::after {\n  content: \'\';\n  position: absolute;\n  bottom: 0;\n  left: 10px;\n  width: calc(100% - 20px);\n  height: 1px;\n  background-color: #005a82;\n}\n:host .parties-game-invite:hover::after {\n  background: none;\n}\n:host .parties-map-icon {\n  margin: 0 10px;\n  background-position: center top;\n}\n:host .parties-map-icon.disabled {\n  background-position-y: -32px;\n}\n:host .parties-game-info-container {\n  line-height: 16px;\n  flex: 1;\n  overflow: hidden;\n}\n:host .parties-game-info-container > * {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n:host .parties-game-invite-name {\n  color: #f0e6d2;\n}\n:host .parties-game-info-subtitle {\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  overflow: hidden;\n}\n:host .parties-game-info-subtitle.parties-game-info-subtitle-hide {\n  display: none;\n}\n:host .parties-game-info-subtitle-disabled {\n  white-space: normal;\n}\n:host .parties-game-invite:hover {\n  background-image: linear-gradient(to right, rgba(10,203,230,0.2), rgba(10,203,230,0));\n}\n:host .parties-game-invite-buttons {\n  display: flex;\n  max-width: 35px;\n}\n:host .parties-game-invite-buttons.acceptable {\n  max-width: 67px;\n}\n:host .parties-accept-btn,\n:host .parties-decline-btn {\n  width: 30px;\n  height: 30px;\n  cursor: pointer;\n  flex-shrink: 0;\n}\n:host .parties-accept-btn {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n  background-image: url("/fe/lol-parties/bluebutton_checkmark.png");\n  background-size: cover;\n  background-position-y: 0px;\n}\n:host .parties-accept-btn:hover {\n  background-position-y: -30px;\n}\n:host .parties-accept-btn:active {\n  background-position-y: -60px;\n}\n:host .parties-accept-btn:disabled,\n:host .parties-accept-btn[disabled],\n:host .parties-accept-btn.disabled {\n  cursor: default;\n  background-position-y: -90px;\n}\n:host .parties-decline-btn {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n  -webkit-mask: url("/fe/lol-parties/x_mask.png") no-repeat center;\n  background-color: #0ac8b9;\n  -webkit-mask-size: 18px;\n  margin: 0 3px 0 0;\n}\n:host .parties-decline-btn:hover {\n  background-color: #cdfafa;\n}\n:host .parties-decline-btn:active {\n  background-color: #005a82;\n}\n:host .parties-decline-btn:lang(ar-ae) {\n  margin: 0 0 0 3px;\n}\n:host .parties-error-message {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  background-color: #bc213b;\n  color: #fff;\n  padding: 8px 10px;\n  direction: ltr;\n}\n:host .parties-error-message-close-btn {\n  -webkit-mask: url("/fe/lol-parties/x_mask.png") center no-repeat;\n  -webkit-mask-size: 18px;\n  background-color: #fff;\n  height: 18px;\n  width: 18px;\n  margin: 0 0 0 5px;\n  cursor: pointer;\n}\n:host .parties-error-message-close-btn:lang(ar-ae) {\n  margin: 0 5px 0 0;\n}\n:host .parties-game-invite-hide {\n  display: none;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./libs/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-game-invite/component-style.styl", "webpack://./libs/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/helpers/shared.styl"],
@@ -25238,10 +25107,10 @@
                     return o
                 }(n(1)),
                 s = n(17),
-                a = (o = n(612)) && o.__esModule ? o : {
+                a = (o = n(611)) && o.__esModule ? o : {
                     default: o
                 },
-                r = n(113);
+                r = n(112);
 
             function l(e) {
                 if ("function" != typeof WeakMap) return null;
@@ -25254,10 +25123,10 @@
             const c = i.default.getProvider().getSocket();
             class m extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(615)
+                    return n(614)
                 }
                 stylesheetMarkup() {
-                    return n(616)
+                    return n(615)
                 }
                 constructor() {
                     super(), this._animationsEnabled = !0, this._gameflowAvailable = !1, this._gameflowPhase = s.GAMEFLOW_PHASES.NONE, this._gameflowSession = null, this._haveGameInvites = !1, this._haveGameSearch = !1, this._isInQueueDelay = !1, this._previousGameflowPhase = s.GAMEFLOW_PHASES.NONE, this._searchCount = 0, this._searchState = void 0, this._listeners = {}, this._listeners.onUXSettingsChange = this._updateUXSettings.bind(this), this._matchmakingBinding = (0, i.dataBinding)("/lol-matchmaking", c), this._lobbyBinding = (0, i.dataBinding)("/lol-lobby", c), this._gameflowBinding = (0, i.dataBinding)("/lol-gameflow", c), this._templateHelper = i.UIKit.getTemplateHelper(), this._toastManager = i.UIKit.getToastManager()
@@ -25469,8 +25338,8 @@
         }, (e, t, n) => {
             "use strict";
             const o = {
-                backgroundVideo: n(613),
-                queueDelayVideo: n(614)
+                backgroundVideo: n(612),
+                queueDelayVideo: n(613)
             };
             e.exports = o
         }, (e, t, n) => {
@@ -25483,8 +25352,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-game-info-panel">\r\n  <div class="parties-game-section">\r\n    <div class="parties-game-info-panel-bg-container"></div>\r\n    <div class="parties-game-info-panel-content">\r\n      <lol-parties-game-search class="parties-game-search-hide"></lol-parties-game-search>\r\n      <lol-parties-game-invites class="parties-game-invites-hide"></lol-parties-game-invites>\r\n      <lol-parties-status-card class="parties-status-card-hide"></lol-parties-status-card>\r\n    </div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .parties-game-section {\n  flex: 0 0 auto;\n  position: relative;\n  overflow: hidden;\n}\n:host .parties-game-section:not(.use-animation) lol-parties-game-search.parties-game-search-hide {\n  display: none;\n}\n:host .parties-game-section:not(.use-animation) lol-parties-game-invites.parties-game-invites-hide {\n  display: none;\n}\n:host .parties-game-section.use-animation lol-parties-game-search {\n  transition: height 300ms cubic-bezier(0, 0, 0, 1);\n  overflow: hidden;\n  height: 90px;\n}\n:host .parties-game-section.use-animation lol-parties-game-search.parties-game-search-hide {\n  height: 0px;\n}\n:host .parties-game-section.use-animation lol-parties-game-invites {\n  transition: max-height 300ms cubic-bezier(0, 0, 0, 1);\n  max-height: 202px;\n}\n:host .parties-game-section.use-animation lol-parties-game-invites.parties-game-invites-hide {\n  max-height: 0px;\n}\n:host .parties-game-info-panel-bg-container {\n  position: absolute;\n  top: 50%;\n  left: 0;\n  margin-top: -101px;\n  width: 100%;\n  height: 202px;\n  background-image: url("../../images/elements/static_game_panel_bg.png");\n}\n:host .parties-game-info-panel-bg-container.queue-delay {\n  background-image: url("../../images/elements/static_queue_delay_bg.jpg");\n}\n:host .parties-game-info-panel-content {\n  display: flex;\n  flex-direction: column;\n  position: relative;\n  max-height: 202px;\n}\n:host video {\n  height: 100%;\n}\n:host .parties-status-card-hide.hide {\n  display: none;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-game-info-panel/component-style.styl"],
@@ -25514,8 +25383,8 @@
                         } o.default = e, n && n.set(e, o);
                     return o
                 }(n(1)),
-                s = n(160),
-                a = n(113),
+                s = n(159),
+                a = n(112),
                 r = (o = n(8)) && o.__esModule ? o : {
                     default: o
                 },
@@ -25532,10 +25401,10 @@
             const m = i.default.getProvider().getSocket();
             class u extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(618)
+                    return n(617)
                 }
                 stylesheetMarkup() {
-                    return n(619)
+                    return n(618)
                 }
                 constructor() {
                     super(), this._listeners = {
@@ -25733,8 +25602,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-game-search">\r\n  <div class="parties-game-search-status">\r\n    <div class="parties-game-search-header">\r\n      <div class="parties-game-search-header-text"></div>\r\n      <div class="parties-game-search-cancel"></div>\r\n    </div>\r\n\r\n    <div class="parties-game-search-body">\r\n      <div class="parties-game-search-map"></div>\r\n      <div class="parties-game-search-body-data">\r\n        <div class="parties-game-search-elapsed"></div>\r\n        <div class="parties-game-search-info"></div>\r\n      </div>\r\n    </div>\r\n\r\n    <div class="parties-game-search-divider parties-game-search-hide"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .parties-game-search-elapsed,\n:host .parties-game-search-header-text {\n  font-family: var(--font-display);\n}\n:host .parties-game-search-info {\n  font-family: var(--font-body);\n}\n:host .parties-game-search-info,\n:host .parties-game-search-elapsed {\n  -webkit-user-select: none;\n}\n:host .parties-game-search-info,\n:host .parties-game-search-elapsed {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n:host .parties-game-search-elapsed {\n  text-transform: uppercase;\n}\n:host .parties-game-search-elapsed:lang(ko-kr),\n:host .parties-game-search-elapsed:lang(ja-jp),\n:host .parties-game-search-elapsed:lang(tr-tr),\n:host .parties-game-search-elapsed:lang(el-gr),\n:host .parties-game-search-elapsed:lang(th-th),\n:host .parties-game-search-elapsed:lang(zh-tw) {\n  text-transform: none;\n}\n:host .parties-game-search-elapsed {\n  color: #f0e6d2;\n  font-size: 30px;\n  font-weight: 700;\n  line-height: 32px;\n  letter-spacing: 0.05em;\n}\n:host .parties-game-search-elapsed:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .parties-game-search-info {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n:host .parties-game-search-info:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .parties-game-search-info:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .parties-game-search-elapsed,\n:host .parties-game-search-header-text {\n  font-family: var(--font-display);\n}\n:host .parties-game-search-info {\n  font-family: var(--font-body);\n}\n:host .parties-game-search-map {\n  width: 34px;\n  height: 32px;\n  background-size: auto 64px;\n  background-repeat: no-repeat;\n}\n:host .parties-game-search-map.game_map_howling_abyss {\n  background-image: url("/fe/lol-parties/map_ha.png");\n}\n:host .parties-game-search-map.game_map_summoners_rift {\n  background-image: url("/fe/lol-parties/map_sr.png");\n}\n:host .parties-game-search-map.game_map_twisted_treeline {\n  background-image: url("/fe/lol-parties/map_tt.png");\n}\n:host .parties-game-search-map.game_map_rotating_game_mode {\n  background-image: url("/fe/lol-parties/map_rgm.png");\n}\n:host .parties-game-search-map.game_map_21 {\n  background-image: url("/fe/lol-parties/map_21.png");\n}\n:host .parties-game-search-map.game_map_22 {\n  background-image: url("/fe/lol-parties/map_tft.png");\n}\n:host .parties-game-search-map.game_map_30 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Cherry/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-game-search-map.game_map_33 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Strawberry/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-game-search-map.game_map_35 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/GameModeCommon/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host {\n  display: block;\n  position: relative;\n  flex: 0 0 auto;\n/* Divider line below each game queue */\n/* Hide the divider if the game queue is hovered */\n}\n:host .parties-game-search-status {\n  direction: ltr;\n}\n:host .parties-game-search-status.queue-delay .parties-game-search-info {\n  position: relative;\n  color: #a09b8c;\n  display: flex;\n}\n:host .parties-game-search-status.queue-delay .parties-game-search-info::before {\n  position: relative;\n  top: 1px;\n  width: 18px;\n  height: 18px;\n  margin-right: 5px;\n  content: \'\';\n  -webkit-mask: url("/fe/lol-parties/icon_warning_mask.png") no-repeat center;\n  -webkit-mask-size: contain;\n  background-color: #f0e6d2;\n}\n:host .parties-game-search-status.queue-delay .parties-game-search-info::before {\n  position: absolute;\n  left: 142px /*rtl:0px*/;\n  top: -2px;\n}\n:host .parties-game-search-status.queue-delay .parties-game-search-divider {\n  background-color: #413b07;\n}\n:host .parties-game-search-header {\n  display: flex;\n  justify-content: space-between;\n  height: 32px;\n  align-items: center;\n  padding: 0 9px;\n}\n:host .parties-game-search-body-data {\n  flex: 1;\n}\n:host .parties-game-search-info {\n  color: #0acbe6;\n}\n:host .parties-game-search-elapsed {\n  display: flex;\n  align-items: center;\n}\n:host .parties-game-search-elapsed.priority-warning::before {\n  position: relative;\n  top: 1px;\n  width: 18px;\n  height: 18px;\n  margin-right: 5px;\n  content: \'\';\n  -webkit-mask: url("/fe/lol-parties/icon_warning_mask.png") no-repeat center;\n  -webkit-mask-size: contain;\n  background-color: #c89b3c;\n}\n:host .parties-game-search-elapsed.priority-alert::before {\n  position: relative;\n  top: 1px;\n  width: 18px;\n  height: 18px;\n  margin-right: 5px;\n  content: \'\';\n  -webkit-mask: url("/fe/lol-parties/icon_warning_mask.png") no-repeat center;\n  -webkit-mask-size: contain;\n  background-color: #ff2345;\n}\n:host .parties-game-search-elapsed.priority-max-alert {\n  color: #ff2345;\n}\n:host .parties-game-search-elapsed.priority-max-alert::before {\n  position: relative;\n  top: 1px;\n  width: 18px;\n  height: 18px;\n  margin-right: 5px;\n  content: \'\';\n  -webkit-mask: url("/fe/lol-parties/icon_warning_mask.png") no-repeat center;\n  -webkit-mask-size: contain;\n  background-color: #ff2345;\n}\n:host .parties-game-search-body {\n  display: flex;\n  align-items: flex-start;\n  position: relative;\n  padding: 0 5px 10px 10px /*rtl:0 10px 10px 5px*/;\n}\n:host .parties-game-search-map {\n  margin: 5px 10px 0 0 /*rtl:5px 0 0 10px*/;\n}\n:host .parties-game-search-header-text {\n  color: #a09b8c;\n  font-size: 12px;\n  text-transform: uppercase;\n  font-weight: normal;\n  line-height: 16px;\n  margin: 2px 0;\n  letter-spacing: 1px;\n  display: flex;\n  position: relative;\n}\n:host .parties-game-search-cancel {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n  -webkit-mask: url("/fe/lol-parties/x_mask.png") no-repeat center;\n  -webkit-mask-size: 18px;\n  background-color: #c8aa6e;\n  width: 18px;\n  height: 18px;\n}\n:host .parties-game-search-cancel:hover {\n  background-color: #f0e6d2;\n}\n:host .parties-game-search-cancel:active {\n  background-color: #463714;\n}\n:host .parties-game-search-divider {\n  content: \'\';\n  position: absolute;\n  bottom: 0;\n  left: 10px;\n  width: calc(100% - 20px);\n  height: 1px;\n  background-color: #005a82;\n}\n:host .parties-game-search-status:hover .parties-game-search-divider {\n  background: none;\n}\n:host .parties-game-search-hide {\n  display: none;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./libs/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-game-search/component-style.styl", "webpack://./libs/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/helpers/shared.styl"],
@@ -25764,10 +25633,10 @@
                         } o.default = e, n && n.set(e, o);
                     return o
                 }(n(1)),
-                s = (o = n(159)) && o.__esModule ? o : {
+                s = (o = n(158)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(111),
+                a = n(110),
                 r = n(10);
 
             function l(e) {
@@ -25779,8 +25648,8 @@
                 })(e)
             }
             const c = {
-                    open: n(621),
-                    closed: n(613)
+                    open: n(620),
+                    closed: n(612)
                 },
                 m = {
                     open: "parties_open_party_status_header",
@@ -25789,10 +25658,10 @@
                 u = i.default.getProvider().getSocket();
             class d extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(622)
+                    return n(621)
                 }
                 stylesheetMarkup() {
-                    return n(623)
+                    return n(622)
                 }
                 constructor() {
                     super(), this._lobbyBinding = (0, i.dataBinding)("/lol-lobby", u), this._playerSettingsBinding = (0, i.dataBinding)("/lol-settings", u), this._observeLobby(), this._templateHelper = i.UIKit.getTemplateHelper(), this._tooltipManager = i.UIKit.getTooltipManager()
@@ -25951,8 +25820,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-status-card">\r\n  <div class="parties-status-card parties-status-card-hide">\r\n    <div class="parties-status-card-bg-container"></div>\r\n\r\n    <div class="parties-status-card-header">\r\n      <div class="parties-status-card-header-icon"></div>\r\n      <div class="parties-status-card-header-text"></div>\r\n      <lol-uikit-info-icon class="parties-status-card-header-info"></lol-uikit-info-icon>\r\n    </div>\r\n\r\n    <div class="parties-status-card-body">\r\n      <div class="parties-status-card-map"></div>\r\n      <div class="parties-status-card-data">\r\n        <div class="parties-status-member-icons"></div>\r\n        <div class="parties-status-mode-text"></div>\r\n      </div>\r\n    </div>\r\n\r\n    <div class="parties-status-card-divider"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .parties-status-card-header .parties-status-card-header-text {\n  font-family: var(--font-display);\n}\n:host .parties-status-card-header .parties-status-card-header-text {\n  -webkit-user-select: none;\n}\n:host .parties-status-card-header .parties-status-card-header-text {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n:host .parties-status-card-header .parties-status-card-header-text {\n  text-transform: uppercase;\n}\n:host .parties-status-card-header .parties-status-card-header-text:lang(ko-kr),\n:host .parties-status-card-header .parties-status-card-header-text:lang(ja-jp),\n:host .parties-status-card-header .parties-status-card-header-text:lang(tr-tr),\n:host .parties-status-card-header .parties-status-card-header-text:lang(el-gr),\n:host .parties-status-card-header .parties-status-card-header-text:lang(th-th),\n:host .parties-status-card-header .parties-status-card-header-text:lang(zh-tw) {\n  text-transform: none;\n}\n:host .parties-status-card-header .parties-status-card-header-text {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n:host .parties-status-card-header .parties-status-card-header-text:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .parties-status-card-header .parties-status-card-header-text:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .parties-status-card-header .parties-status-card-header-text {\n  font-family: var(--font-display);\n}\n:host .parties-status-card-body .parties-status-card-map {\n  width: 34px;\n  height: 32px;\n  background-size: auto 64px;\n  background-repeat: no-repeat;\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_howling_abyss {\n  background-image: url("/fe/lol-parties/map_ha.png");\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_summoners_rift {\n  background-image: url("/fe/lol-parties/map_sr.png");\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_twisted_treeline {\n  background-image: url("/fe/lol-parties/map_tt.png");\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_rotating_game_mode {\n  background-image: url("/fe/lol-parties/map_rgm.png");\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_21 {\n  background-image: url("/fe/lol-parties/map_21.png");\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_22 {\n  background-image: url("/fe/lol-parties/map_tft.png");\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_30 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Cherry/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_33 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Strawberry/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_35 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/GameModeCommon/img/icon-v2.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n.parties-header-container .lobby-header-wrapper.custom-header-wrapper .lobby-header-map-icon.game_map_453 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Jade/img/game-select-mode-icon-selected.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\nlol-uikit-content-block.parties-status-card-info {\n  width: 250px;\n  white-space: normal;\n}\nlol-uikit-content-block.parties-status-card-info h6 {\n  margin-bottom: 8px;\n  display: flex;\n  justify-content: center;\n}\nlol-uikit-content-block.parties-status-card-info h6 .parties-status-card-header-text {\n  margin-left: 2px;\n  margin-top: 2px;\n}\nlol-uikit-content-block.parties-status-card-info h6 .parties-status-card-header-text:lang(ar-ae) {\n  margin-right: 0;\n  margin-right: 2px;\n}\n.parties-status-card-header-icon {\n  background-image: url("/fe/lol-parties/party_panel_header_icon.png");\n  width: 20px;\n  height: 20px;\n  background-repeat: no-repeat;\n  background-size: contain;\n  display: inline-block;\n}\n:host .parties-status-card {\n  position: relative;\n  cursor: pointer;\n}\n:host .parties-status-card.open {\n  background: #143c14;\n}\n:host .parties-status-card.closed {\n  background: #0d2641;\n}\n:host .parties-status-card .parties-status-card-bg-container {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 202px;\n  color: #36d987;\n}\n:host .parties-status-card-hide {\n  display: none;\n}\n:host .parties-status-card-header {\n  direction: ltr;\n  display: flex;\n  justify-content: space-between;\n  height: 22px;\n  position: relative;\n  align-items: center;\n  padding: 5px;\n  margin: 0 0 0 8px;\n}\n:host .parties-status-card-header:lang(ar-ae) {\n  direction: rtl;\n  margin: 0 8px 0 0;\n}\n:host .parties-status-card-header .parties-status-card-header-icon {\n  background-image: url("/fe/lol-parties/party_panel_header_icon.png");\n  width: 20px;\n  height: 20px;\n  flex-grow: 0;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n:host .parties-status-card-header .parties-status-card-header-text {\n  display: flex;\n  align-items: center;\n  height: 32px;\n  color: #a09b8c;\n  padding: 0 5px 0 9px;\n  flex-grow: 1;\n  pointer-events: none;\n  margin-top: 1px;\n  text-transform: uppercase;\n}\n:host .parties-status-card-header .parties-status-card-header-info {\n  flex-grow: 0;\n  width: 16px;\n  height: 16px;\n  margin-right: 10px;\n  visibility: hidden;\n}\n:host .parties-status-card-body {\n  direction: ltr;\n  display: flex;\n  align-items: center;\n  position: relative;\n  margin-top: -4px;\n  padding: 0 5px 10px 10px;\n}\n:host .parties-status-card-body:lang(ar-ae) {\n  direction: rtl;\n  padding: 0 10px 10px 5px;\n}\n:host .parties-status-card-body .parties-status-card-map {\n  margin: 7px 10px 0 0;\n}\n:host .parties-status-card-body .parties-status-card-map:lang(ar-ae) {\n  margin: 7px 0 0 10px;\n}\n:host .parties-status-card-body .parties-status-card-map.game_map_453 {\n  background-image: url("/lol-game-data/assets/content/src/LeagueClient/GameModeAssets/Jade/img/game-select-mode-icon-selected.png");\n  background-size: 30px 30px;\n  background-position: center;\n}\n:host .parties-status-card-body .parties-status-member-icons {\n  display: flex;\n  align-items: flex-start;\n  padding: 0 0 0 6px;\n}\n:host .parties-status-card-body .parties-status-member-icons:lang(ar-ae) {\n  padding: 0 6px 0 0;\n}\n:host .parties-status-card-body .parties-status-member-icons .parties-status-member-empty {\n  width: 34px;\n  height: 34px;\n  margin: 0 0 0 -16px;\n  background-image: url("/fe/lol-parties/player_empty.png");\n  background-repeat: no-repeat;\n  background-position: center top;\n  background-size: contain;\n}\n:host .parties-status-card-body .parties-status-member-icons .parties-status-member-empty:lang(ar-ae) {\n  margin: 0 -16px 0 0;\n}\n:host .parties-status-card-body .parties-status-member-icons .parties-status-member-joined {\n  width: 34px;\n  height: 34px;\n  margin: 0 0 0 -16px;\n  background-image: url("/fe/lol-parties/player_joined.png");\n  background-repeat: no-repeat;\n  background-position: center top;\n  background-size: contain;\n}\n:host .parties-status-card-body .parties-status-member-icons .parties-status-member-joined:lang(ar-ae) {\n  margin: 0 -16px 0 0;\n}\n:host .parties-status-card-body .parties-status-number-counter-display {\n  color: #ccc4b3;\n  line-height: 34px;\n  font-size: 18px;\n  font-weight: 550;\n  letter-spacing: 0.05em;\n  margin-left: -3px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./libs/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-status-card/component-style.styl", "webpack://./libs/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/helpers/shared.styl"],
@@ -25969,10 +25838,10 @@
             var o = n(1);
             class i extends o.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(625)
+                    return n(624)
                 }
                 stylesheetMarkup() {
-                    return n(626)
+                    return n(625)
                 }
                 constructor() {
                     super(), this.shadowRoot.querySelector(".loadouts-purchase-dialog-body-title").innerText = o.tra.get("tft_upgrade_purchase_dialog_body_title"), this._fallback = !1
@@ -26010,8 +25879,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-loadouts-purchase-dialog-content">\r\n  <div class="loadouts-purchase-dialog-content-wrapper">\r\n    <div class="loadouts-purchase-dialog-body-title"></div>\r\n    <div class="little-legend-container">\r\n      <img class="little-legend-img" />\r\n      <div class="little-legend-overlay"></div>\r\n      <lol-uikit-lottie\r\n        class="lottie-animation"\r\n        image-path="/fe/lol-parties/lottie/LLUpgradeConfirm_StarIcons/images/"\r\n        loop="true"\r\n        autoplay="true"\r\n      >\r\n      </lol-uikit-lottie>\r\n    </div>\r\n    <div class="loadouts-purchase-dialog-body-content"></div>\r\n    <div class="lol-parties-purchase-dialog-error-message"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .loadouts-purchase-dialog-body-title,\n:host .lol-parties-purchase-dialog-error-message {\n  font-family: var(--font-display);\n}\n:host .loadouts-purchase-dialog-body-title,\n:host .lol-parties-purchase-dialog-error-message {\n  -webkit-user-select: none;\n}\n:host .loadouts-purchase-dialog-body-title,\n:host .lol-parties-purchase-dialog-error-message {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n:host .loadouts-purchase-dialog-body-title,\n:host .lol-parties-purchase-dialog-error-message {\n  text-transform: uppercase;\n}\n:host .loadouts-purchase-dialog-body-title:lang(ko-kr),\n:host .lol-parties-purchase-dialog-error-message:lang(ko-kr),\n:host .loadouts-purchase-dialog-body-title:lang(ja-jp),\n:host .lol-parties-purchase-dialog-error-message:lang(ja-jp),\n:host .loadouts-purchase-dialog-body-title:lang(tr-tr),\n:host .lol-parties-purchase-dialog-error-message:lang(tr-tr),\n:host .loadouts-purchase-dialog-body-title:lang(el-gr),\n:host .lol-parties-purchase-dialog-error-message:lang(el-gr),\n:host .loadouts-purchase-dialog-body-title:lang(th-th),\n:host .lol-parties-purchase-dialog-error-message:lang(th-th),\n:host .loadouts-purchase-dialog-body-title:lang(zh-tw),\n:host .lol-parties-purchase-dialog-error-message:lang(zh-tw) {\n  text-transform: none;\n}\n:host .loadouts-purchase-dialog-body-title {\n  color: #f0e6d2;\n  font-size: 14px;\n  font-weight: 700;\n  line-height: 18px;\n  letter-spacing: 0.075em;\n}\n:host .loadouts-purchase-dialog-body-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .lol-parties-purchase-dialog-error-message {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n:host .lol-parties-purchase-dialog-error-message:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .lol-parties-purchase-dialog-error-message:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .loadouts-purchase-dialog-content-wrapper {\n  padding-top: 10px;\n  padding-bottom: 51px;\n  background: linear-gradient(180deg, #1e2328 0%, #010a13 100%);\n  font-size: 14px;\n  letter-spacing: 0.03em;\n  text-align: center;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  width: 518px;\n  height: 341px;\n}\n:host .loadouts-purchase-dialog-body-title {\n  color: #c8aa6e;\n  padding-bottom: 20px;\n  font-size: 24px;\n  line-height: 36px;\n}\n:host .loadouts-purchase-dialog-body-content {\n  color: #a09b8c;\n  padding-top: 26px;\n  padding-left: 20px;\n  padding-right: 20px;\n  font-size: 14px;\n  line-height: 32px;\n}\n:host .lol-parties-purchase-dialog-error-message {\n  position: absolute;\n  bottom: 36px;\n  left: 0;\n  width: 100%;\n  line-height: 24px;\n  font-size: 12px;\n  color: #ff2345;\n}\n:host .lottie-animation {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 209px;\n  height: 209px;\n}\n:host .little-legend-container {\n  position: relative;\n  width: 209px;\n  height: 209px;\n  border: 4px solid;\n  border-image: linear-gradient(180deg, #c8aa6e 0%, #c89b3c 48.96%, #785a28 100%) 50 stretch stretch;\n}\n:host .little-legend-container::before {\n  position: absolute;\n  content: " ";\n  left: -5px;\n  right: -5px;\n  bottom: -5px;\n  top: -5px;\n  border: 1px solid rgba(0,0,0,0.25);\n}\n:host .little-legend-container::after {\n  position: absolute;\n  display: block;\n  content: "";\n}\n:host .little-legend-container.rarity::after {\n  bottom: -43px;\n  left: 48px;\n  width: 112px;\n  height: 64px;\n  background-size: 100% 100%;\n}\n:host .little-legend-container.rarity-0::after {\n  background-image: url("/fe/lol-parties/common_plating_hover.png");\n}\n:host .little-legend-container.rarity-1::after {\n  background-image: url("/fe/lol-parties/epic_plating_hover.png");\n}\n:host .little-legend-container.rarity-2::after {\n  background-image: url("/fe/lol-parties/legendary_plating_hover.png");\n}\n:host .little-legend-container.rarity-3::after {\n  background-image: url("/fe/lol-parties/mythic_plating_hover.png");\n}\n:host .little-legend-container.rarity-tag::after {\n  top: -32px;\n  left: 50%;\n  margin-left: -56px;\n  width: 112px;\n  height: 64px;\n  background-size: cover;\n  background-position: center;\n  background-image: var(--purchase-dialog-rarity-tag);\n}\n:host .little-legend-img {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  top: 0;\n  left: 0;\n  object-fit: cover;\n  box-sizing: border-box;\n  border: 1px solid rgba(0,0,0,0.25);\n}\n:host .little-legend-overlay {\n  position: absolute;\n  height: 83px;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.77) 66.15%);\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./libs/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-loadouts-purchase-dialog-content/component-style.styl", "webpack://./libs/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -26041,11 +25910,11 @@
                         } o.default = e, n && n.set(e, o);
                     return o
                 }(n(1)),
-                s = (o = n(158)) && o.__esModule ? o : {
+                s = (o = n(157)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(628),
-                r = n(134);
+                a = n(627),
+                r = n(133);
 
             function l(e) {
                 if ("function" != typeof WeakMap) return null;
@@ -26061,10 +25930,10 @@
                 d = "equip";
             class p extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(629)
+                    return n(628)
                 }
                 stylesheetMarkup() {
-                    return n(630)
+                    return n(629)
                 }
                 constructor() {
                     super(), this._showNoneOption = null, this._sortByLastAcquiredBinding = (0, i.dataBinding)("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_loadouts_sortByLastAcquired", c), this._disabledContentIdsBinding = (0, i.dataBinding)("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_loadouts_disabled_content_by_queue", c), this._favorites = [], this._configAllowsSortByLastAcquired = !1, this._favoritesEnabled = !1, this._moonEnabled = !1, this._rarityTagEnabled = !1, this._rarityTags = null, this._hideUnowned = !0, this._hideDisabled = !0, this._isShardShardsEnabled = !1, this._isRewardsProgramEnabled = r.REWARDS_PROGRAM_STATUS.UNSET, this._searchString = "", this._sortType = r.SORTING_TYPES.DEFAULT, this._type = "", this._removedRecentHighlighting = [], this._starShardsAmount = 0, this._templateHelper = i.UIKit.getTemplateHelper(), this._tooltipManager = i.UIKit.getTooltipManager(), this._maxFavorites = 8, this._fallback = !1, this._alwaysShowWIPBadge = !1, this._disabledContentIds = [], this._queueId = null, i.db.get("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_loadouts_favorites_max").then((e => {
@@ -26443,7 +26312,7 @@
                     let s;
                     t.appendChild(this._createCosmeticOption({
                         itemId: 0,
-                        loadoutsIcon: n(604),
+                        loadoutsIcon: n(603),
                         level: 0,
                         contentId: "NONE_OPTION",
                         name: o,
@@ -26697,8 +26566,8 @@
             "use strict";
             e.exports = '\ufeff\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-cosmetics-panel">\r\n  <slot></slot>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ":host {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  position: relative;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-cosmetics-panel/component-style.styl"],
@@ -26713,16 +26582,16 @@
                 value: !0
             }), t.default = void 0;
             var o, i = n(1),
-                s = (o = n(158)) && o.__esModule ? o : {
+                s = (o = n(157)) && o.__esModule ? o : {
                     default: o
                 },
-                a = n(134);
+                a = n(133);
             class r extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(632)
+                    return n(631)
                 }
                 stylesheetMarkup() {
-                    return n(633)
+                    return n(632)
                 }
                 constructor() {
                     super(), this._onClickBinding = this._onClicked.bind(this), this._onMouseInBinding = this._onMouseIn.bind(this), this._eventPreventDefaultCallback = e => e.preventDefault(), this._fallback = !0, this.isRewardsProgramEnabled = a.REWARDS_PROGRAM_STATUS.UNSET
@@ -26834,8 +26703,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-cosmetics-renderer">\r\n  <div class="cosmetics-renderer">\r\n    <img class="cosmetics-renderer-icon" />\r\n    <div class="cosmetics-renderer-filter"></div>\r\n    <div class="cosmetics-renderer-favorited-icon hidden"></div>\r\n    <div class="cosmetics-renderer-rank-container hidden">\r\n      <div class="cosmetics-renderer-rank-bounding-container">\r\n        <span class="cosmetics-renderer-star rank-1 unowned"></span>\r\n        <span class="cosmetics-renderer-star rank-2 unowned"></span>\r\n        <span class="cosmetics-renderer-star rank-3 unowned"></span>\r\n      </div>\r\n    </div>\r\n    <div class="cosmetics-renderer-rarity"></div>\r\n    <div class="cosmetics-renderer-loyalty hidden"></div>\r\n    <div class="cosmetics-renderer-rewards-program hidden"></div>\r\n    <div class="cosmetics-renderer-compensation hidden"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host {\n  --rcp-fe-lol-parties-cosmetics-renderer-border-width: 2px;\n}\n:host {\n  position: relative;\n  width: 64px;\n  height: 72px;\n  margin: 7px;\n  box-sizing: border-box;\n  cursor: pointer;\n}\n:host .cosmetics-renderer {\n  position: relative;\n  width: 100%;\n  height: 64px;\n  box-sizing: border-box;\n  border: thin solid #1e2328;\n}\n:host .cosmetics-renderer.selected {\n  filter: none;\n  border-width: 2px;\n  border: 2px solid #c79a3b;\n}\n:host .cosmetics-renderer.selected .cosmetics-renderer-rarity {\n  bottom: -20px;\n  left: 3px;\n}\n:host .cosmetics-renderer.selected .cosmetics-renderer-rarity.rarity-0 {\n  background-image: url("/fe/lol-parties/common_plating_hover.png");\n}\n:host .cosmetics-renderer.selected .cosmetics-renderer-rarity.rarity-1 {\n  background-image: url("/fe/lol-parties/epic_plating_hover.png");\n}\n:host .cosmetics-renderer.selected .cosmetics-renderer-rarity.rarity-2 {\n  background-image: url("/fe/lol-parties/legendary_plating_hover.png");\n}\n:host .cosmetics-renderer.selected .cosmetics-renderer-rarity.rarity-3 {\n  background-image: url("/fe/lol-parties/mythic_plating_hover.png");\n}\n:host .cosmetics-renderer.selected .cosmetics-renderer-rarity.rarity-tag {\n  background-position: center;\n  background-size: cover;\n  background-repeat: no-repeat;\n  width: 64px;\n  height: 64px;\n  left: 50%;\n  margin-left: -32px;\n  bottom: -30px;\n  background-image: var(--cosmetic-rarity-tag);\n  pointer-events: none;\n}\n:host .cosmetics-renderer:hover,\n:host .cosmetics-renderer.highlighted {\n  filter: brightness(110%);\n  border-width: 2px;\n  border-image: linear-gradient(to bottom, #f0e6d2, #c89b3c) 1;\n}\n:host .cosmetics-renderer:hover .cosmetics-renderer-rarity,\n:host .cosmetics-renderer.highlighted .cosmetics-renderer-rarity {\n  bottom: -20px;\n  left: 3px;\n}\n:host .cosmetics-renderer:hover .cosmetics-renderer-rarity.rarity-0,\n:host .cosmetics-renderer.highlighted .cosmetics-renderer-rarity.rarity-0 {\n  background-image: url("/fe/lol-parties/common_plating_hover.png");\n}\n:host .cosmetics-renderer:hover .cosmetics-renderer-rarity.rarity-1,\n:host .cosmetics-renderer.highlighted .cosmetics-renderer-rarity.rarity-1 {\n  background-image: url("/fe/lol-parties/epic_plating_hover.png");\n}\n:host .cosmetics-renderer:hover .cosmetics-renderer-rarity.rarity-2,\n:host .cosmetics-renderer.highlighted .cosmetics-renderer-rarity.rarity-2 {\n  background-image: url("/fe/lol-parties/legendary_plating_hover.png");\n}\n:host .cosmetics-renderer:hover .cosmetics-renderer-rarity.rarity-3,\n:host .cosmetics-renderer.highlighted .cosmetics-renderer-rarity.rarity-3 {\n  background-image: url("/fe/lol-parties/mythic_plating_hover.png");\n}\n:host .cosmetics-renderer:hover .cosmetics-renderer-rarity.rarity-tag,\n:host .cosmetics-renderer.highlighted .cosmetics-renderer-rarity.rarity-tag {\n  background-position: center;\n  background-size: cover;\n  background-repeat: no-repeat;\n  width: 64px;\n  height: 64px;\n  left: 50%;\n  margin-left: -32px;\n  bottom: -30px;\n  background-image: var(--cosmetic-rarity-tag-hover);\n  pointer-events: none;\n}\n:host .cosmetics-renderer:hover:not(.selected) .cosmetics-renderer-loyalty::after,\n:host .cosmetics-renderer.highlighted:not(.selected) .cosmetics-renderer-loyalty::after {\n  transform: translate(229%, -336%);\n}\n:host .cosmetics-renderer:not(.owned)::before {\n  content: \'\';\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  left: 0;\n  background-color: #000;\n  background-size: 100% 100%;\n  opacity: 50%;\n}\n:host .cosmetics-renderer:not(.owned)::before::hover {\n  opacity: 0;\n}\n:host .cosmetics-renderer:not(.owned)::after {\n  content: \' \';\n  position: absolute;\n  width: 100%;\n  height: 40px;\n  left: 0;\n  background-image: url("/fe/lol-parties/lock.png");\n  background-position: center bottom;\n  background-repeat: no-repeat;\n  background-size: 40px 40px;\n  transform: translate(0, -52%) /*rtl:translate(0, -52%)*/;\n}\n:host .cosmetics-renderer:not(.owned):hover::before {\n  background-color: rgba(0,0,0,0.3);\n}\n:host .cosmetics-renderer:not(.owned):hover::after {\n  background-image: url("/fe/lol-parties/lock_hover.png");\n  height: 54px;\n  background-size: 54px 54px;\n  transform: translate(0, -47%) /*rtl:translate(0, -52%)*/;\n}\n:host .cosmetics-renderer .cosmetics-renderer-filter {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background-color: rgba(0,0,0,0.6);\n  border: thin solid #000;\n}\n:host .cosmetics-renderer .cosmetics-renderer-filter.owned,\n:host .cosmetics-renderer .cosmetics-renderer-filter:not(.disabled) {\n  background-color: rgba(0,0,0,0);\n}\n:host .cosmetics-renderer .cosmetics-renderer-filter:not(.owned) {\n  background-color: rgba(0,0,0,0.6);\n}\n:host .cosmetics-renderer .cosmetics-renderer-filter.disabled {\n  background-color: rgba(0,0,0,0.6);\n  background-image: url("/fe/lol-parties/WrenchFist_Disabled.png");\n  background-size: 50%;\n  background-position: center;\n  background-repeat: no-repeat;\n}\n:host .cosmetics-renderer .cosmetics-renderer-favorited-icon {\n  position: absolute;\n  bottom: 2px;\n  right: 2px;\n  width: 20px;\n  height: 20px;\n  background: transparent url("/fe/lol-parties/favorites-heart.png") no-repeat top;\n  background-size: contain;\n}\n:host .cosmetics-renderer .cosmetics-renderer-favorited-icon.hidden {\n  display: none;\n}\n:host .cosmetics-renderer .cosmetics-renderer-icon {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  position: relative;\n}\n:host .cosmetics-renderer .cosmetics-renderer-icon::before {\n  content: "";\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  box-shadow: inset 0 0 1 10px #000;\n}\n:host .cosmetics-renderer .cosmetics-renderer-rarity {\n  position: absolute;\n  bottom: -19px;\n  left: 4px;\n  width: 56px;\n  height: 32px;\n  background-position: center bottom;\n  background-repeat: no-repeat;\n  background-size: contain;\n}\n:host .cosmetics-renderer .cosmetics-renderer-rarity.rarity-0 {\n  background-image: url("/fe/lol-parties/common_plating.png");\n}\n:host .cosmetics-renderer .cosmetics-renderer-rarity.rarity-1 {\n  background-image: url("/fe/lol-parties/epic_plating.png");\n}\n:host .cosmetics-renderer .cosmetics-renderer-rarity.rarity-2 {\n  background-image: url("/fe/lol-parties/legendary_plating.png");\n}\n:host .cosmetics-renderer .cosmetics-renderer-rarity.rarity-3 {\n  background-image: url("/fe/lol-parties/mythic_plating.png");\n}\n:host .cosmetics-renderer .cosmetics-renderer-rarity.rarity-tag {\n  background-position: center;\n  background-size: cover;\n  background-repeat: no-repeat;\n  width: 64px;\n  height: 64px;\n  left: 50%;\n  margin-left: -32px;\n  bottom: -29px;\n  background-image: var(--cosmetic-rarity-tag);\n  pointer-events: none;\n}\n:host .cosmetics-renderer .cosmetics-renderer-loyalty {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n}\n:host .cosmetics-renderer .cosmetics-renderer-loyalty::after {\n  content: \' \';\n  position: absolute;\n  width: 22px;\n  height: 22px;\n  background-image: url("/fe/lol-parties/Loyalty.png");\n  background-position: center bottom;\n  background-size: 22px 22px;\n  transform: translate(233%, -340%);\n}\n:host .cosmetics-renderer .cosmetics-renderer-compensation {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n}\n:host .cosmetics-renderer .cosmetics-renderer-compensation::after {\n  content: \' \';\n  position: absolute;\n  width: 22px;\n  height: 22px;\n  background-image: url("/fe/lol-parties/Compensation.png");\n  background-position: center bottom;\n  background-size: 22px 22px;\n  transform: translate(233%, -340%);\n}\n:host .cosmetics-renderer .cosmetics-renderer-rewards-program {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n}\n:host .cosmetics-renderer .cosmetics-renderer-rewards-program::after {\n  content: \' \';\n  position: absolute;\n  width: 22px;\n  height: 22px;\n  background-image: url("/fe/lol-static-assets/images/loyalty-nav-bar.svg");\n  background-position: center bottom;\n  background-size: 22px 22px;\n  transform: translate(233%, -340%);\n}\n:host .cosmetics-renderer .hidden {\n  visibility: hidden;\n  opacity: 0;\n}\n:host-context([is-recent-item="true"]) .cosmetics-renderer {\n  border-width: 2px;\n  border-image: linear-gradient(to bottom, #fdfaf1, #78531c) 1;\n}\n:host-context([is-recent-item="true"]) .cosmetics-renderer .cosmetics-renderer-rarity {\n  bottom: -20px;\n  left: 3px;\n}\n:host-context([is-recent-item="true"]) .cosmetics-renderer .cosmetics-renderer-rarity.rarity-tag {\n  left: 50%;\n  bottom: -29px;\n}\n:host-context([is-recent-item="true"]) .cosmetics-renderer .cosmetics-renderer-icon {\n  filter: drop-shadow(0px 0px 5px rgba(255,193,34,0.25)) drop-shadow(0px 0px 4px rgba(255,184,0,0.25)) drop-shadow(0px 0px 8px #ffcf53);\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-cosmetics-renderer/component-style.styl"],
@@ -26850,15 +26719,15 @@
                 value: !0
             }), t.default = void 0;
             var o, i = n(1),
-                s = (o = n(158)) && o.__esModule ? o : {
+                s = (o = n(157)) && o.__esModule ? o : {
                     default: o
                 };
             class a extends i.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(635)
+                    return n(634)
                 }
                 stylesheetMarkup() {
-                    return n(636)
+                    return n(635)
                 }
                 constructor() {
                     super(), this._listenersAdded = !1, this._fallback = !1
@@ -26919,8 +26788,8 @@
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-cosmetics-upgrade-celebration">\r\n  <lol-uikit-lottie\r\n    id="bg-particles-intro"\r\n    class="lottie-animation"\r\n    src="/fe/lol-parties/lottie/LLUpgradeCeremony_01Scene/LLUpgradeCeremony_Scene_IN.json"\r\n    image-path="/fe/lol-parties/lottie/LLUpgradeCeremony_01Scene/images/"\r\n    autoplay="false"\r\n  >\r\n  </lol-uikit-lottie>\r\n  <lol-uikit-lottie\r\n    id="bg-particles-loop"\r\n    class="lottie-animation hidden"\r\n    src="/fe/lol-parties/lottie/LLUpgradeCeremony_01Scene/LLUpgradeCeremony_Scene_LOOP.json"\r\n    image-path="/fe/lol-parties/lottie/LLUpgradeCeremony_01Scene/images/"\r\n    autoplay="false"\r\n    loop="true"\r\n  >\r\n  </lol-uikit-lottie>\r\n\r\n  <lol-uikit-video\r\n    class="bg-video bg-video-intro"\r\n    type="intro"\r\n    preload\r\n    src="/fe/lol-parties/lottie/LLUpgradeCeremony_02BGParticles/videos/LLUpgradeCeremony_ParticlesBG_IN.webm"\r\n  >\r\n  </lol-uikit-video>\r\n  <lol-uikit-video\r\n    class="bg-video bg-video-loop"\r\n    type="idle"\r\n    preload\r\n    src="/fe/lol-parties/lottie/LLUpgradeCeremony_02BGParticles/videos/LLUpgradeCeremony_ParticlesBG_LOOP.webm"\r\n  >\r\n  </lol-uikit-video>\r\n\r\n  <div class="little-legend-container hidden">\r\n    <img class="little-legend-img new-tier-img" />\r\n    <img class="little-legend-img previous-tier-img" />\r\n    <div class="little-legend-overlay"></div>\r\n  </div>\r\n\r\n  <lol-uikit-video\r\n    class="bg-video lighting-bolts"\r\n    type="intro"\r\n    src="/fe/lol-parties/lottie/LLUpgradeCeremony_04FGLightning/videos/LLUpgradeCeremony_BoltsFG.webm"\r\n  >\r\n  </lol-uikit-video>\r\n\r\n  <lol-uikit-video\r\n    class="rarity-bolts"\r\n    type="intro"\r\n    src="/fe/lol-parties/lottie/LLUpgradeCeremony_05RarityBolts/videos/LLUpgradeCeremony_RarityBolts.webm"\r\n  >\r\n  </lol-uikit-video>\r\n  <lol-uikit-lottie\r\n    id="bg-particles-stars"\r\n    class="lottie-animation"\r\n    image-path="/fe/lol-parties/lottie/LLUpgradeCeremony_06LevelStarIcons/images/"\r\n    autoplay="false"\r\n  >\r\n  </lol-uikit-lottie>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host {\n  width: 1280px;\n  height: 720px;\n  position: relative;\n}\n:host .hidden {\n  visibility: hidden;\n}\n:host .lottie-animation {\n  position: absolute;\n  width: 1280px;\n  height: 720px;\n}\n:host .bg-video {\n  position: absolute;\n  width: 720px;\n  height: 720px;\n  left: 280px;\n  top: 0;\n  mix-blend-mode: screen;\n}\n:host .rarity-bolts {\n  position: absolute;\n  width: 96px;\n  height: 96px;\n  left: 592px;\n  top: 408px;\n}\n:host .rarity-bolts.rarity-tag {\n  top: 191px;\n}\n:host .little-legend-container {\n  position: absolute;\n  width: 208px;\n  height: 208px;\n  left: 532px;\n  top: 236px;\n  border: 4px solid;\n  border-image: linear-gradient(180deg, #c8aa6e 0%, #c89b3c 48.96%, #785a28 100%) 50 stretch stretch;\n}\n:host .little-legend-container::before {\n  position: absolute;\n  content: " ";\n  left: -5px;\n  right: -5px;\n  bottom: -5px;\n  top: -5px;\n  border: 1px solid rgba(0,0,0,0.25);\n}\n:host .little-legend-container::after {\n  position: absolute;\n  content: "";\n}\n:host .little-legend-container.rarity::after {\n  bottom: -43px;\n  left: 48px;\n  width: 112px;\n  height: 64px;\n  background-size: 100% 100%;\n}\n:host .little-legend-container.rarity-0::after {\n  background-image: url("/fe/lol-parties/common_plating_hover.png");\n}\n:host .little-legend-container.rarity-1::after {\n  background-image: url("/fe/lol-parties/epic_plating_hover.png");\n}\n:host .little-legend-container.rarity-2::after {\n  background-image: url("/fe/lol-parties/legendary_plating_hover.png");\n}\n:host .little-legend-container.rarity-3::after {\n  background-image: url("/fe/lol-parties/mythic_plating_hover.png");\n}\n:host .little-legend-container.rarity-tag::after {\n  top: -32px;\n  left: 50%;\n  margin-left: -56px;\n  width: 112px;\n  height: 64px;\n  background-size: cover;\n  background-position: center;\n  background-image: var(--upgrade-celebration-rarity-tag);\n}\n:host .little-legend-img {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  box-sizing: border-box;\n  border: 1px solid rgba(0,0,0,0.25);\n}\n:host .little-legend-overlay {\n  position: absolute;\n  height: 83px;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.77) 66.15%);\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-cosmetics-upgrade-celebration/component-style.styl"],
@@ -26938,10 +26807,10 @@
             const i = (0, o.getProvider)().getSocket();
             class s extends o.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(638)
+                    return n(637)
                 }
                 stylesheetMarkup() {
-                    return n(639)
+                    return n(638)
                 }
                 constructor() {
                     super(), this._selectedSeries = "", this._selectedOuterRadius = "44px", this._selectedInnerRadius = "38px", this._dataBinding = (0, o.dataBinding)("/lol-missions", i), this._created = !0
@@ -27010,8 +26879,8 @@
             "use strict";
             e.exports = '\ufeff\x3c!-- @format --\x3e\r\n\r\n<template id="lol-parties-template-series-button">\r\n  <div class="series-button-container">\r\n    <div class="series-tracker-label"></div>\r\n    <div class="series-tracker-button"></div>\r\n    <div class="series-tracker-reminder-label hidden"></div>\r\n  </div>\r\n</template>\r\n'
         }, (e, t, n) => {
-            var o = n(602),
-                i = n(603)(o);
+            var o = n(601),
+                i = n(602)(o);
             i.push([e.id, ':host .series-button-container .series-tracker-reminder-label {\n  font-family: var(--font-display);\n}\n:host .series-button-container .series-tracker-label {\n  font-family: var(--font-body);\n}\n:host .series-button-container .series-tracker-label,\n:host .series-button-container .series-tracker-reminder-label {\n  -webkit-user-select: none;\n}\n:host .series-button-container .series-tracker-label,\n:host .series-button-container .series-tracker-reminder-label {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n:host .series-button-container .series-tracker-reminder-label {\n  text-transform: uppercase;\n}\n:host .series-button-container .series-tracker-reminder-label:lang(ko-kr),\n:host .series-button-container .series-tracker-reminder-label:lang(ja-jp),\n:host .series-button-container .series-tracker-reminder-label:lang(tr-tr),\n:host .series-button-container .series-tracker-reminder-label:lang(el-gr),\n:host .series-button-container .series-tracker-reminder-label:lang(th-th),\n:host .series-button-container .series-tracker-reminder-label:lang(zh-tw) {\n  text-transform: none;\n}\n:host .series-button-container .series-tracker-reminder-label {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n:host .series-button-container .series-tracker-reminder-label:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .series-button-container .series-tracker-reminder-label:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host .series-button-container .series-tracker-label {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.1em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n:host .series-button-container .series-tracker-label:lang(ja-jp) {\n  font-size: 13px;\n}\n:host .series-button-container .series-tracker-label:lang(ar-ae) {\n  letter-spacing: 0;\n}\n:host([type="simple"]) .series-button-container .series-tracker-label {\n  display: none;\n}\n:host([type="simple"]) .series-button-container .series-tracker-button {\n  transform: none;\n}\n:host([type="simple"]) .series-button-container .series-tracker-reminder-label {\n  transform: none;\n}\n:host {\n  height: 48px;\n}\n:host .series-button-container {\n  height: var(--outer-radius);\n  position: relative;\n  margin-right: 8px;\n  margin-top: 4px;\n  display: flex;\n  align-items: center;\n}\n:host .series-button-container .series-tracker-label {\n  height: 29px;\n  border-radius: 10px;\n  background: rgba(0,0,0,0.54);\n  text-align: right;\n  padding-right: 25px;\n  padding-left: 15px;\n  line-height: 29px;\n  flex: 0 0 auto;\n  cursor: pointer;\n}\n:host .series-button-container .series-tracker-button {\n  position: relative;\n  width: var(--outer-radius);\n  height: var(--outer-radius);\n  border: 1px solid rgba(0,0,0,0.35);\n  border-radius: 50%;\n  box-sizing: border-box;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: linear-gradient(#c1a05e, #6c5228);\n  flex: 0 0 auto;\n  transform: translateX(-35%);\n  cursor: pointer;\n}\n:host .series-button-container .series-tracker-button::before {\n  content: "";\n  position: absolute;\n  width: var(--inner-radius);\n  height: var(--inner-radius);\n  box-sizing: border-box;\n  border: 1px solid rgba(0,0,0,0.35);\n  background-image: url("/lol-game-data/assets/ASSETS/UX/TFT/OutOfGame/Missions/SeriesIcons/series_icon.svg");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: 45%;\n  background-color: #1e2328;\n  border-radius: 50%;\n}\n:host .series-button-container .series-tracker-reminder-label {\n  width: 21px;\n  height: 18px;\n  position: absolute;\n  background: #c89b3c;\n  border-radius: 4px;\n  right: -4px;\n  top: -4px;\n  font-size: 12px;\n  line-height: 18px;\n  letter-spacing: 0.03em;\n  text-align: center;\n  color: #000;\n  box-shadow: 0 0 0 #c89b3c;\n  animation: flash 1s infinite alternate;\n  transform: translateX(-35%);\n}\n:host .series-button-container .series-tracker-reminder-label.hidden {\n  opacity: 0;\n}\n@-moz-keyframes flash {\n  0% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  25% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  100% {\n    filter: brightness(125%);\n    box-shadow: 0 0 8px #c89b3c;\n  }\n}\n@-webkit-keyframes flash {\n  0% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  25% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  100% {\n    filter: brightness(125%);\n    box-shadow: 0 0 8px #c89b3c;\n  }\n}\n@-o-keyframes flash {\n  0% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  25% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  100% {\n    filter: brightness(125%);\n    box-shadow: 0 0 8px #c89b3c;\n  }\n}\n@keyframes flash {\n  0% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  25% {\n    filter: brightness(100%);\n    box-shadow: 0 0 0 #c89b3c;\n  }\n  100% {\n    filter: brightness(125%);\n    box-shadow: 0 0 8px #c89b3c;\n  }\n}\n:host .series-button-container:hover {\n  filter: brightness(125%);\n}\n:host .series-button-container:hover .series-tracker-reminder-label {\n  animation: none;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./libs/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-parties/src/elements/lol-parties-series-button/component-style.styl", "webpack://./libs/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -27148,7 +27017,7 @@
                 t.default.add({
                     PartyAPI: e
                 });
-                __webpack_require__(598)();
+                __webpack_require__(597)();
                 return t.default.HomeRegistry.resolvePartiesHandler((() => e.show())), e
             }))))
         }), {

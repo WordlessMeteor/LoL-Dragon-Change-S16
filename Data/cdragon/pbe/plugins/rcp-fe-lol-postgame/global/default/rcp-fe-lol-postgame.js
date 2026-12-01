@@ -849,13 +849,13 @@
                 a = n(3),
                 o = n(30),
                 l = n(31),
-                i = n(39);
+                i = n(134);
             class r {
                 constructor() {
                     s.extEmberModel.set("isPostgameShowing", !1), this._registerApplication();
                     const e = s.Viewport.main().getScreenRoot("rcp-fe-lol-postgame"),
                         t = (0, s.getProvider)().getSocket();
-                    this._show = this._show.bind(this), this._handleGameflowData = this._handleGameflowData.bind(this), this._catchAndHide = this._catchAndHide.bind(this), this._application = null, this._screenRoot = e, this._telemetryBinding = (0, s.dataBinding)("/telemetry"), this._gameflowBinding = (0, s.dataBinding)("/lol-gameflow", t), this._createGameFlowObserver()
+                    this._show = this._show.bind(this), this._handleGameflowData = this._handleGameflowData.bind(this), this._catchAndHide = this._catchAndHide.bind(this), this._application = null, this._screenRoot = e, this._gameflowBinding = (0, s.dataBinding)("/lol-gameflow", t), this._createGameFlowObserver()
                 }
                 _registerApplication() {
                     this._isAppRegistered || ((0, l.registerEmberApplication)(), this._isAppRegistered = !0)
@@ -865,7 +865,7 @@
                 }
                 _show() {
                     return this._screenRoot.bump().then((() => this._getOrCreateApplication().emberAppInstancePromise)).then((() => {
-                        s.extEmberModel.get("isPostgameShowing") || (this._screenRoot.getElement().appendChild(this._application.domNode), s.extEmberModel.set("isPostgameShowing", !0), s.Telemetry.recordCriticalFlow("UI_POST_GAME_SHOWN", !0), this._startSessionTime = new Date)
+                        s.extEmberModel.get("isPostgameShowing") || (this._screenRoot.getElement().appendChild(this._application.domNode), s.extEmberModel.set("isPostgameShowing", !0), s.Telemetry.recordCriticalFlow("UI_POST_GAME_SHOWN", !0))
                     })).catch(this._catchAndHide)
                 }
                 _hide() {
@@ -873,7 +873,7 @@
                     s.extEmberModel.set("isPostgameShowing", !1);
                     const e = this._screenRoot.getElement();
                     for (; e.hasChildNodes();) e.removeChild(e.lastChild);
-                    this._startSessionTime = null, this._screenRoot.release()
+                    this._screenRoot.release()
                 }
                 _catchAndHide(e = {}) {
                     s.logger.error("There was a problem creating the ember application", e), s.Telemetry.recordCriticalFlow("UI_POST_GAME_SHOWN", !1), this._hide()
@@ -883,13 +883,6 @@
                 }
                 _handleGameflowData(e) {
                     [o.GAMEFLOW_PHASES.PreEndOfGame, o.GAMEFLOW_PHASES.WaitingForStats, o.GAMEFLOW_PHASES.EndOfGame].includes(e?.phase) ? (s.Telemetry.startTracingEvent(i.TELEMETRY_EVENT_NAMES.RENDER_POST_GAME), this._show()) : (e?.phase === o.GAMEFLOW_PHASES.GameStart && this._getOrCreateApplication(), this._hide())
-                }
-                sendTelemetryEvent(e, t) {
-                    const n = new Date - this._startSessionTime;
-                    t = Object.assign(t, {
-                        plugin: "rcp-fe-lol-postgame",
-                        sessionTime: n.toString()
-                    }), this._telemetryBinding.post(`/v1/events/${e}`, t)
                 }
                 setPlayerHonorComponent(e) {
                     s.ApplicationInjector.setComponent(a.POSTGAME_EMBER_APP_NAME, a.POSTGAME_PLAYER_HONOR_NAME, e)
@@ -1026,8 +1019,8 @@
                     StrawberryScoreboardRootComponent: Ve.default,
                     StrawberryScoreboardHeaderComponent: We.default,
                     StrawberryScoreboardRowComponent: qe.default,
-                    RenderTimerComponent: Ye.default,
-                    EternalsTokenComponent: Xe.default,
+                    RenderTimerComponent: Xe.default,
+                    EternalsTokenComponent: Ye.default,
                     PostgameRootComponent: Ke.default,
                     PostgameSubNavigationComponent: $e.default,
                     PostgameProgressionComponent: Je.default,
@@ -1080,8 +1073,8 @@
                     PostgameRankedService: V.default,
                     PartiesService: W.default,
                     GameclientPostgameService: q.default,
-                    GameflowService: Y.default,
-                    ChatMessagesService: X.default,
+                    GameflowService: X.default,
+                    ChatMessagesService: Y.default,
                     EternalsService: K.default,
                     EndOfGameService: ne.default,
                     HonorService: $.default,
@@ -1142,8 +1135,8 @@
                         "components/challenge-updates-tooltip": Ft.default,
                         "components/eternals-updates-tooltip": Vt.default,
                         "components/progression-modal": qt.default,
-                        "components/cherry-scoreboard-header": Yt.default,
-                        "components/scoreboard-header": Xt.default,
+                        "components/cherry-scoreboard-header": Xt.default,
+                        "components/scoreboard-header": Yt.default,
                         "components/scoreboard-honor-flair": Kt.default,
                         "components/scoreboard-root": $t.default,
                         "components/cherry-scoreboard-row": Qt.default,
@@ -1261,98 +1254,98 @@
                 i = ln(n(35)),
                 r = ln(n(36)),
                 m = ln(n(37)),
-                c = ln(n(40)),
-                d = ln(n(41)),
-                p = ln(n(42)),
-                u = ln(n(43)),
-                g = ln(n(44)),
-                h = ln(n(49)),
-                f = ln(n(50)),
-                b = ln(n(51)),
-                y = ln(n(52)),
-                v = ln(n(53)),
-                _ = ln(n(54)),
-                E = ln(n(55)),
-                S = ln(n(56)),
-                x = ln(n(57)),
-                P = ln(n(58)),
-                k = ln(n(59)),
-                T = ln(n(60)),
-                A = ln(n(61)),
-                C = ln(n(62)),
-                w = ln(n(63)),
-                M = ln(n(64)),
-                R = ln(n(65)),
-                I = ln(n(66)),
-                L = ln(n(67)),
-                O = ln(n(68)),
-                D = ln(n(69)),
-                N = ln(n(70)),
-                B = ln(n(71)),
-                G = ln(n(72)),
-                U = ln(n(73)),
-                H = ln(n(74)),
-                j = ln(n(75)),
-                F = ln(n(76)),
-                V = ln(n(77)),
-                W = ln(n(78)),
-                q = ln(n(79)),
+                c = ln(n(39)),
+                d = ln(n(40)),
+                p = ln(n(41)),
+                u = ln(n(42)),
+                g = ln(n(43)),
+                h = ln(n(48)),
+                f = ln(n(49)),
+                b = ln(n(50)),
+                y = ln(n(51)),
+                v = ln(n(52)),
+                _ = ln(n(53)),
+                E = ln(n(54)),
+                S = ln(n(55)),
+                x = ln(n(56)),
+                P = ln(n(57)),
+                k = ln(n(58)),
+                T = ln(n(59)),
+                A = ln(n(60)),
+                C = ln(n(61)),
+                w = ln(n(62)),
+                M = ln(n(63)),
+                R = ln(n(64)),
+                I = ln(n(65)),
+                L = ln(n(66)),
+                O = ln(n(67)),
+                D = ln(n(68)),
+                N = ln(n(69)),
+                B = ln(n(70)),
+                G = ln(n(71)),
+                U = ln(n(72)),
+                H = ln(n(73)),
+                j = ln(n(74)),
+                F = ln(n(75)),
+                V = ln(n(76)),
+                W = ln(n(77)),
+                q = ln(n(78)),
+                X = ln(n(79)),
                 Y = ln(n(80)),
-                X = ln(n(81)),
-                K = ln(n(82)),
-                $ = ln(n(83)),
-                Q = ln(n(84)),
-                z = ln(n(85)),
-                J = ln(n(86)),
-                Z = ln(n(87)),
-                ee = ln(n(88)),
-                te = ln(n(89)),
-                ne = ln(n(91)),
-                se = ln(n(92)),
-                ae = ln(n(93)),
-                oe = ln(n(94)),
-                le = ln(n(95)),
-                ie = ln(n(96)),
-                re = ln(n(97)),
-                me = ln(n(98)),
-                ce = ln(n(99)),
-                de = ln(n(100)),
-                pe = ln(n(101)),
-                ue = ln(n(102)),
-                ge = ln(n(103)),
-                he = ln(n(104)),
-                fe = ln(n(105)),
-                be = ln(n(106)),
-                ye = ln(n(107)),
-                ve = ln(n(108)),
-                _e = ln(n(109)),
-                Ee = ln(n(110)),
-                Se = ln(n(111)),
-                xe = ln(n(112)),
-                Pe = ln(n(113)),
-                ke = ln(n(114)),
-                Te = ln(n(115)),
-                Ae = ln(n(116)),
-                Ce = ln(n(117)),
-                we = ln(n(118)),
-                Me = ln(n(119)),
-                Re = ln(n(120)),
-                Ie = ln(n(121)),
-                Le = ln(n(122)),
-                Oe = ln(n(123)),
-                De = ln(n(124)),
-                Ne = ln(n(125)),
-                Be = ln(n(126)),
-                Ge = ln(n(127)),
-                Ue = ln(n(128)),
-                He = ln(n(129)),
-                je = n(132),
-                Fe = ln(n(133)),
-                Ve = ln(n(134)),
+                K = ln(n(81)),
+                $ = ln(n(82)),
+                Q = ln(n(83)),
+                z = ln(n(84)),
+                J = ln(n(85)),
+                Z = ln(n(86)),
+                ee = ln(n(87)),
+                te = ln(n(88)),
+                ne = ln(n(90)),
+                se = ln(n(91)),
+                ae = ln(n(92)),
+                oe = ln(n(93)),
+                le = ln(n(94)),
+                ie = ln(n(95)),
+                re = ln(n(96)),
+                me = ln(n(97)),
+                ce = ln(n(98)),
+                de = ln(n(99)),
+                pe = ln(n(100)),
+                ue = ln(n(101)),
+                ge = ln(n(102)),
+                he = ln(n(103)),
+                fe = ln(n(104)),
+                be = ln(n(105)),
+                ye = ln(n(106)),
+                ve = ln(n(107)),
+                _e = ln(n(108)),
+                Ee = ln(n(109)),
+                Se = ln(n(110)),
+                xe = ln(n(111)),
+                Pe = ln(n(112)),
+                ke = ln(n(113)),
+                Te = ln(n(114)),
+                Ae = ln(n(115)),
+                Ce = ln(n(116)),
+                we = ln(n(117)),
+                Me = ln(n(118)),
+                Re = ln(n(119)),
+                Ie = ln(n(120)),
+                Le = ln(n(121)),
+                Oe = ln(n(122)),
+                De = ln(n(123)),
+                Ne = ln(n(124)),
+                Be = ln(n(125)),
+                Ge = ln(n(126)),
+                Ue = ln(n(127)),
+                He = ln(n(128)),
+                je = n(131),
+                Fe = ln(n(132)),
+                Ve = ln(n(133)),
                 We = ln(n(135)),
                 qe = ln(n(136)),
-                Ye = ln(n(139)),
-                Xe = ln(n(140)),
+                Xe = ln(n(139)),
+                Ye = ln(n(140)),
                 Ke = ln(n(141)),
                 $e = ln(n(142)),
                 Qe = ln(n(143)),
@@ -1405,8 +1398,8 @@
                 Vt = ln(n(208)),
                 Wt = ln(n(209)),
                 qt = ln(n(210)),
-                Yt = ln(n(211)),
-                Xt = ln(n(212)),
+                Xt = ln(n(211)),
+                Yt = ln(n(212)),
                 Kt = ln(n(213)),
                 $t = ln(n(214)),
                 Qt = ln(n(215)),
@@ -1696,56 +1689,47 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var s = n(1),
-                a = i(n(29)),
-                o = i(n(38)),
+            var s, a = n(1),
+                o = (s = n(38)) && s.__esModule ? s : {
+                    default: s
+                },
                 l = n(30);
-            n(39);
-
-            function i(e) {
-                return e && e.__esModule ? e : {
-                    default: e
-                }
-            }
-            const {
-                RunMixin: r
-            } = s.EmberAddons.EmberLifeline;
-            var m = s.Ember.Component.extend(r, o.default, {
+            var i = a.Ember.Component.extend(o.default, {
                 classNames: ["postgame-component"],
-                parties: s.Ember.inject.service(),
-                postgame: s.Ember.inject.service(),
-                gameflow: s.Ember.inject.service(),
-                gameclientPostgame: s.Ember.inject.service(),
-                promethium: s.Ember.inject.service(),
+                parties: a.Ember.inject.service(),
+                postgame: a.Ember.inject.service(),
+                gameflow: a.Ember.inject.service(),
+                gameclientPostgame: a.Ember.inject.service(),
+                promethium: a.Ember.inject.service(),
                 _battleBoostCelebratedGameIds: [],
-                isLocalPlayerInTraditionalGame: s.Ember.computed.alias("postgame.isLocalPlayerInGame"),
-                isLocalPlayerInTFTGame: s.Ember.computed.and("gameflow.isTFT", "gameClientPostgame.isLocalPlayerInGame"),
-                isLocalPlayerInGame: s.Ember.computed.or("isLocalPlayerInTraditionalGame", "isLocalPlayerInTFTGame"),
-                backgroundMusic: s.Ember.computed.alias("gameflow.map.assets.postgame-ambience-loop-sound"),
+                isLocalPlayerInTraditionalGame: a.Ember.computed.alias("postgame.isLocalPlayerInGame"),
+                isLocalPlayerInTFTGame: a.Ember.computed.and("gameflow.isTFT", "gameClientPostgame.isLocalPlayerInGame"),
+                isLocalPlayerInGame: a.Ember.computed.or("isLocalPlayerInTraditionalGame", "isLocalPlayerInTFTGame"),
+                backgroundMusic: a.Ember.computed.alias("gameflow.map.assets.postgame-ambience-loop-sound"),
                 init() {
-                    this._super(...arguments), this.set("extEmberModel", s.extEmberModel)
+                    this._super(...arguments), this.set("extEmberModel", a.extEmberModel)
                 },
                 didInsertElement() {
                     this._super(...arguments)
                 },
-                onDidInsertElementPlayMusic: s.Ember.on("didInsertElement", s.Ember.observer("backgroundMusic", (function() {
+                onDidInsertElementPlayMusic: a.Ember.on("didInsertElement", a.Ember.observer("backgroundMusic", (function() {
                     this.get("backgroundMusic") && !this.get("_music") && this.set("_music", this.playBackgroundMusic(this.get("backgroundMusic")))
                 }))),
-                battleBoostCelebrationObserver: s.Ember.observer("postgame.eogStatsBlock.battleBoostIpEarned", "gameflow.phase", (function() {
+                battleBoostCelebrationObserver: a.Ember.observer("postgame.eogStatsBlock.battleBoostIpEarned", "gameflow.phase", (function() {
                     const e = this.get("postgame.eogStatsBlock.battleBoostIpEarned"),
                         t = this.get("gameflow.phase") === l.GAMEFLOW_PHASES.EndOfGame,
                         n = this.get("postgame.eogStatsBlock.teamBoost.summonerName"),
                         s = this.get("postgame.eogStatsBlock.gameId");
                     e <= 0 || !t || !n || !s || this._battleBoostCelebratedGameIds.includes(s) || (this._showBattleBoostCelebrationToast(n, e, s), this._battleBoostCelebratedGameIds.push(s))
                 })),
-                roomChangedMessages: s.Ember.computed("postgame.eogStatsBlock.teams", "isLocalPlayerInGame", (function() {
+                roomChangedMessages: a.Ember.computed("postgame.eogStatsBlock.teams", "isLocalPlayerInGame", (function() {
                     const e = this.get("postgame.eogStatsBlock.teams"),
                         t = [];
                     if (!e) return "";
                     for (const n of e)
                         for (const e of n.players ?? [])
                             if (e?.botPlayer) {
-                                const n = s.playerNames.formatPlayerName({
+                                const n = a.playerNames.formatPlayerName({
                                     gameName: e.riotIdGameName ?? "",
                                     tagLine: e.riotIdTagLine ?? "",
                                     summonerName: e.riotIdGameName ?? ""
@@ -1776,35 +1760,28 @@
                         timing: "slow"
                     })
                 },
-                onWillDestroyElement: s.Ember.on("willDestroyElement", (function() {
+                onWillDestroyElement: a.Ember.on("willDestroyElement", (function() {
                     const e = this.get("_music");
                     e && e.fadeOut(void 0, {
                         stop: !0
                     })
                 })),
-                _sendScoreboardIdleError: function() {
-                    (0, a.default)().sendTelemetryEvent("feature_error", {
-                        id: "POSTGAME_IDLE_STATE_AFTER_SCOREBOARD",
-                        message: "trapped in an idle state, gameflow not called hide() after we deleted stats",
-                        severity: "blocker"
-                    })
-                },
                 actions: {
                     leavePostgame: function(e = !1, t = {}) {
                         const n = e ? this.get("parties").declinePlayAgain() : Promise.resolve(),
-                            a = this.get("postgame").dismissStats(),
+                            s = this.get("postgame").dismissStats(),
                             o = t?.error;
-                        delete t?.error, Promise.allSettled([n, a]).then((() => {
-                            const n = o ? s.datadogRum.stopOperationWithUnset.bind(s.datadogRum) : s.datadogRum.stopOperationWithOk.bind(s.datadogRum);
-                            n(e ? s.datadogRum.XP_CGL_POSTGAME_EXIT : s.datadogRum.XP_CGL_POSTGAME_PLAY_AGAIN, t), n(s.datadogRum.XP_CGL_POSTGAME, t)
+                        delete t?.error, Promise.allSettled([n, s]).then((() => {
+                            const n = o ? a.datadogRum.stopOperationWithUnset.bind(a.datadogRum) : a.datadogRum.stopOperationWithOk.bind(a.datadogRum);
+                            n(e ? a.datadogRum.XP_CGL_POSTGAME_EXIT : a.datadogRum.XP_CGL_POSTGAME_PLAY_AGAIN, t), n(a.datadogRum.XP_CGL_POSTGAME, t)
                         })).catch((n => {
-                            const a = n.reduce(((e, t) => e || t), o);
-                            s.datadogRum.stopOperationWithError(e ? s.datadogRum.XP_CGL_POSTGAME_EXIT : s.datadogRum.XP_CGL_POSTGAME_PLAY_AGAIN, a, t), s.datadogRum.stopOperationWithError(s.datadogRum.XP_CGL_POSTGAME, a, t)
-                        })), this.runTask(this._sendScoreboardIdleError, 1e4), this.get("promethium.isPromethiumQueue") && this.get("promethium").stopBackgroundAudio()
+                            const s = n.reduce(((e, t) => e || t), o);
+                            a.datadogRum.stopOperationWithError(e ? a.datadogRum.XP_CGL_POSTGAME_EXIT : a.datadogRum.XP_CGL_POSTGAME_PLAY_AGAIN, s, t), a.datadogRum.stopOperationWithError(a.datadogRum.XP_CGL_POSTGAME, s, t)
+                        })), this.get("promethium.isPromethiumQueue") && this.get("promethium").stopBackgroundAudio()
                     }
                 }
             });
-            t.default = m
+            t.default = i
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -1863,28 +1840,6 @@
                 }
             });
             t.default = i
-        }, (e, t) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.TELEMETRY_EVENT_TYPE = t.TELEMETRY_EVENT_ORIGIN_LOCATIONS = t.TELEMETRY_EVENT_NAMES = t.TELEMETRY_EVENT_NAME = void 0;
-            t.TELEMETRY_EVENT_NAMES = {
-                RENDER_POST_GAME: "eog-post-game",
-                RENDER_PROGRESSION_SCREEN: "postgame-progression-render",
-                TIME_ON_PROGRESSION_SCREEN: "eog-time-on-progression-screen",
-                TIME_ON_SCOREBOARD_SCREEN: "eog-time-on-scoreboard-screen",
-                TIME_ON_EOG: "eog-time-on-post-game"
-            };
-            t.TELEMETRY_EVENT_TYPE = {
-                CLICK: "click"
-            };
-            t.TELEMETRY_EVENT_NAME = {
-                SEASON_PASS_WIDGET_CLICKED: "season_pass_widget_clicked",
-                OBJECTIVES_TRACKER_CLICKED: "objectives_tracker_clicked"
-            };
-            t.TELEMETRY_EVENT_ORIGIN_LOCATIONS = {
-                POSTGAME: "postgame"
-            }
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -2081,76 +2036,71 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var s = n(1),
-                a = n(4),
-                o = m(n(38)),
-                l = m(n(29)),
-                i = n(45),
+            var s, a = n(1),
+                o = n(4),
+                l = (s = n(38)) && s.__esModule ? s : {
+                    default: s
+                },
+                i = n(44),
                 r = n(3);
-
-            function m(e) {
-                return e && e.__esModule ? e : {
-                    default: e
-                }
-            }
             const {
-                RunMixin: c
-            } = s.EmberAddons.EmberLifeline;
-            var d = s.Ember.Component.extend(c, o.default, {
+                RunMixin: m
+            } = a.EmberAddons.EmberLifeline;
+            var c = a.Ember.Component.extend(m, l.default, {
                 classNames: ["postgame-scoreboard-component"],
                 classNameBindings: ["isTFT:postgame-tft-scoreboard"],
-                postgame: s.Ember.inject.service(),
-                parties: s.Ember.inject.service(),
-                gameflow: s.Ember.inject.service(),
-                gameclientPostgame: s.Ember.inject.service(),
-                endOfGame: s.Ember.inject.service(),
-                teamPlannerButtonAssets: s.Ember.computed.alias("endOfGame.genericAsset.lcu-assets-tft-team-planner-button"),
-                skillTree: s.Ember.inject.service(),
-                promethium: s.Ember.inject.service(),
-                isTFT: s.Ember.computed.alias("gameflow.isTFT"),
-                isLocalPlayerInGame: s.Ember.computed.or("gameclientPostgame.isLocalPlayerInGame", "postgame.isLocalPlayerInGame"),
+                postgame: a.Ember.inject.service(),
+                parties: a.Ember.inject.service(),
+                gameflow: a.Ember.inject.service(),
+                gameclientPostgame: a.Ember.inject.service(),
+                endOfGame: a.Ember.inject.service(),
+                teamPlannerButtonAssets: a.Ember.computed.alias("endOfGame.genericAsset.lcu-assets-tft-team-planner-button"),
+                skillTree: a.Ember.inject.service(),
+                promethium: a.Ember.inject.service(),
+                isTFT: a.Ember.computed.alias("gameflow.isTFT"),
+                isLocalPlayerInGame: a.Ember.computed.or("gameclientPostgame.isLocalPlayerInGame", "postgame.isLocalPlayerInGame"),
                 init() {
-                    this._super(...arguments), this.set("extEmberModel", s.extEmberModel)
+                    this._super(...arguments), this.set("extEmberModel", a.extEmberModel)
                 },
-                teams: s.Ember.computed.alias("postgame.eogStatsBlock.teams"),
-                populatedTeams: s.Ember.computed.filter("teams", (function(e) {
+                teams: a.Ember.computed.alias("postgame.eogStatsBlock.teams"),
+                populatedTeams: a.Ember.computed.filter("teams", (function(e) {
                     return e.players && e.players.length
                 })),
                 isFooterDisabled: !1,
-                canNotPlayAgain: s.Ember.computed("gameflow.canPlayAgain", "gameId", "extEmberModel.playAgainOverride", "isTFT", "parties.partyGameMode", (function() {
+                canNotPlayAgain: a.Ember.computed("gameflow.canPlayAgain", "gameId", "extEmberModel.playAgainOverride", "isTFT", "parties.partyGameMode", (function() {
                     let e = this.get("gameflow.canPlayAgain");
                     return this.get("gameId") && this.hasPlayAgainOverride() ? e = !0 : this.get("isTFT") && (e = !!this.get("parties.partyGameMode")), !e
                 })),
-                isPlayAgainDisabled: s.Ember.computed.or("canNotPlayAgain", "isFooterDisabled", "isUnsupportedGameMode"),
+                isPlayAgainDisabled: a.Ember.computed.or("canNotPlayAgain", "isFooterDisabled", "isUnsupportedGameMode"),
                 backButtonDisabled: !0,
                 isDetailsTabOpen: !1,
-                gameId: s.Ember.computed.alias("gameflow.gameId"),
-                confirmButtonText: s.Ember.computed("parties.confirmButtonText", "gameId", "extEmberModel.playAgainOverride", (function() {
+                gameId: a.Ember.computed.alias("gameflow.gameId"),
+                confirmButtonText: a.Ember.computed("parties.confirmButtonText", "gameId", "extEmberModel.playAgainOverride", (function() {
                     let e = this.get("parties.confirmButtonText");
                     if (this.get("gameId") && this.hasPlayAgainOverride()) {
                         e = this.get("extEmberModel.playAgainOverride").confirmButtonText
                     }
                     return e || ""
                 })),
-                closeButtonText: s.Ember.computed.alias("tra.postgame_scoreboard_button_nav_quit"),
-                bridgeService: s.Ember.inject.service("bridge"),
-                isUnsupportedGameMode: s.Ember.computed.and("bridgeService.bridgeEnabled", "bridgeService.blockTFTMode", "isTFT"),
-                unsupportedGameModeTooltipText: s.Ember.computed("tra.tft_mode_unsupportedclientplatform_tooltip", "tra.tft_mode_unsupportedclientplatform_link", (function() {
+                closeButtonText: a.Ember.computed.alias("tra.postgame_scoreboard_button_nav_quit"),
+                bridgeService: a.Ember.inject.service("bridge"),
+                isUnsupportedGameMode: a.Ember.computed.and("bridgeService.bridgeEnabled", "bridgeService.blockTFTMode", "isTFT"),
+                unsupportedGameModeTooltipText: a.Ember.computed("tra.tft_mode_unsupportedclientplatform_tooltip", "tra.tft_mode_unsupportedclientplatform_link", (function() {
                     return `${this.get("tra.tft_mode_unsupportedclientplatform_tooltip")} ${this.get("tra.tft_mode_unsupportedclientplatform_link")}`
                 })),
-                isTftPromethiumRunSummary: s.Ember.computed.and("promethium.isPromethiumEnabled", "promethium.isPromethiumQueue"),
-                isTftPromethiumPostgame: s.Ember.computed("gameclientPostgame.skillTreeEoG", "promethium.isPromethiumEnabled", "gameflow", (function() {
+                isTftPromethiumRunSummary: a.Ember.computed.and("promethium.isPromethiumEnabled", "promethium.isPromethiumQueue"),
+                isTftPromethiumPostgame: a.Ember.computed("gameclientPostgame.skillTreeEoG", "promethium.isPromethiumEnabled", "gameflow", (function() {
                     if (!this.get("promethium.isPromethiumEnabled")) return !1;
                     if (!(6130 === this.get("gameflow.queue.id"))) return !1;
                     const e = this.get("gameclientPostgame.skillTreeEoG"),
                         t = e?.eventSkillToScore?.length >= 0;
                     return t ? this.get("promethium").playBackgroundAudio() : this.get("promethium").stopBackgroundAudio(), t
                 })),
-                showTftPromethiumRunSummary: s.Ember.computed("isTftPromethiumRunSummary", "isTftPromethiumPostgame", (function() {
+                showTftPromethiumRunSummary: a.Ember.computed("isTftPromethiumRunSummary", "isTftPromethiumPostgame", (function() {
                     return this.get("isTftPromethiumRunSummary") && this.get("isTftPromethiumPostgame")
                 })),
-                isSkillTreeOrPromethiumPostgame: s.Ember.computed.or("isTftSkillTreePostgame", "isTftPromethiumPostgame"),
-                promethiumData: s.Ember.computed("gameclientPostgame.players", "isTftPromethiumPostgame", (function() {
+                isSkillTreeOrPromethiumPostgame: a.Ember.computed.or("isTftSkillTreePostgame", "isTftPromethiumPostgame"),
+                promethiumData: a.Ember.computed("gameclientPostgame.players", "isTftPromethiumPostgame", (function() {
                     if (this.get("isTftPromethiumPostgame")) {
                         const e = this.get("gameclientPostgame.players");
                         for (let t = 0; t < e.length; t++)
@@ -2158,29 +2108,29 @@
                     }
                     return !1
                 })),
-                tftPlayers: s.Ember.computed.alias("gameclientPostgame.players", "isTftPromethiumPostgame", (function() {
+                tftPlayers: a.Ember.computed.alias("gameclientPostgame.players", "isTftPromethiumPostgame", (function() {
                     return this.get("gameclientPostgame.players")
                 })),
-                tftPartnerGroupsByPlacement: s.Ember.computed("tftPlayers", (function() {
+                tftPartnerGroupsByPlacement: a.Ember.computed("tftPlayers", (function() {
                     const e = (this.get("gameclientPostgame.players") || []).map((e => e.partnerGroupId));
                     return [...new Set(e)]
                 })),
-                hasPartnerGroups: s.Ember.computed.gt("tftPartnerGroupsByPlacement.0", 0),
+                hasPartnerGroups: a.Ember.computed.gt("tftPartnerGroupsByPlacement.0", 0),
                 isTftSkillTreeBonusScore: !0,
-                showTftSkillTreeBonusScore: s.Ember.computed("isTftSkillTreeBonusScore", "isTftSkillTreePostgame", (function() {
+                showTftSkillTreeBonusScore: a.Ember.computed("isTftSkillTreeBonusScore", "isTftSkillTreePostgame", (function() {
                     return this.get("isTftSkillTreeBonusScore") && this.get("isTftSkillTreePostgame")
                 })),
-                isTftSkillTreePostgame: s.Ember.computed("gameclientPostgame.hasSkillTreeEoG", "skillTree.skillTreeEnabled", (function() {
+                isTftSkillTreePostgame: a.Ember.computed("gameclientPostgame.hasSkillTreeEoG", "skillTree.skillTreeEnabled", (function() {
                     const e = this.get("gameclientPostgame.skillTreeEoG");
                     return e?.eventSkillToScore.length > 0 && this.get("gameclientPostgame.hasSkillTreeEoG") && this.get("skillTree.skillTreeEnabled")
                 })),
-                isPlaybookEnabled: s.Ember.computed.alias("gameclientPostgame.isPlaybookEnabled"),
+                isPlaybookEnabled: a.Ember.computed.alias("gameclientPostgame.isPlaybookEnabled"),
                 hasPlayAgainOverride: function() {
                     const e = this.get("extEmberModel.playAgainOverride");
                     return e && e.gameflowGameId && e.navigationCallback && e.gameflowGameId === this.get("gameId")
                 },
-                tftGameAssets: s.Ember.computed.alias("endOfGame.genericAsset"),
-                tftSkilltreeAssets: s.Ember.computed("tftGameAssets.lcu-assets-tft-skill-tree", (function() {
+                tftGameAssets: a.Ember.computed.alias("endOfGame.genericAsset"),
+                tftSkilltreeAssets: a.Ember.computed("tftGameAssets.lcu-assets-tft-skill-tree", (function() {
                     return this.get("tftGameAssets.lcu-assets-tft-skill-tree")
                 })),
                 lockFooterButtons: function() {
@@ -2197,20 +2147,20 @@
                 },
                 showTeamPlannerButton: !1,
                 didInsertElement() {
-                    this._super(...arguments), this.set("showTeamPlannerButton", this.get("isTFT")), s.db.observe("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_teamPlanner_endOfGameImport", this, (e => {
+                    this._super(...arguments), this.set("showTeamPlannerButton", this.get("isTFT")), a.db.observe("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_teamPlanner_endOfGameImport", this, (e => {
                         this.set("showTeamPlannerButton", this.get("isTFT") && e)
                     }))
                 },
                 willDestroyElement() {
-                    this._super(...arguments), s.db.unobserve("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_teamPlanner_endOfGameImport", this)
+                    this._super(...arguments), a.db.unobserve("/lol-client-config/v3/client-config/lol.client_settings.tft.tft_teamPlanner_endOfGameImport", this)
                 },
                 actions: {
                     goToHome: function() {
                         const e = this.get("gameflow.lastQueuedMemberSummonerIds"),
                             t = this.get("parties.hasActiveParty");
-                        if (s.datadogRum.startOperation(s.datadogRum.XP_CGL_POSTGAME_EXIT, {
+                        if (a.datadogRum.startOperation(a.datadogRum.XP_CGL_POSTGAME_EXIT, {
                                 game: {
-                                    key: a.GAME_CONTEXT_KEYS.TFT
+                                    key: o.GAME_CONTEXT_KEYS.TFT
                                 },
                                 postgame: {
                                     has_active_party: t
@@ -2230,7 +2180,7 @@
                             }).acceptPromise.then((() => {
                                 this.lockFooterAndLeavePostgame()
                             })).catch((() => {
-                                s.datadogRum.stopOperationWithAbort(s.datadogRum.XP_CGL_POSTGAME_EXIT, {
+                                a.datadogRum.stopOperationWithAbort(a.datadogRum.XP_CGL_POSTGAME_EXIT, {
                                     stop: {
                                         source: "declined-leave-party"
                                     }
@@ -2242,9 +2192,9 @@
                         if (this.lockFooterButtons(), this.hasPlayAgainOverride()) {
                             return void this.get("extEmberModel.playAgainOverride").navigationCallback()
                         }
-                        s.datadogRum.startOperation(s.datadogRum.XP_CGL_POSTGAME_PLAY_AGAIN, {
+                        a.datadogRum.startOperation(a.datadogRum.XP_CGL_POSTGAME_PLAY_AGAIN, {
                             game: {
-                                key: a.GAME_CONTEXT_KEYS.TFT
+                                key: o.GAME_CONTEXT_KEYS.TFT
                             },
                             start: {
                                 source: "tft-scoreboard"
@@ -2256,7 +2206,7 @@
                                     source: "tft-promethium-play-again"
                                 }
                             };
-                            return this.sendAction("leavePostgame", !1, e), s.Router.navigateTo("rcp-fe-lol-tft", {
+                            return this.sendAction("leavePostgame", !1, e), a.Router.navigateTo("rcp-fe-lol-tft", {
                                 page: "event-page"
                             })
                         }
@@ -2265,7 +2215,7 @@
                                 stop: {
                                     source: "tft-play-again"
                                 }
-                            }), this.get("isTFT") && s.Navigation.sendTFTScreenLoadTelemetryEvent({
+                            }), this.get("isTFT") && a.Navigation.sendTFTScreenLoadTelemetryEvent({
                                 path: "/rcp-fe-lol-parties/root-component/parties-root tft-lobby",
                                 screen: "game-lobby",
                                 subScreen: "TFT-game-lobby"
@@ -2277,11 +2227,7 @@
                                     source: "failed-tft-play-again"
                                 }
                             };
-                            this.sendAction("leavePostgame", !1, t), (0, l.default)().sendTelemetryEvent("feature_error", {
-                                id: "POSTGAME_PLAY_AGAIN_FAILURE",
-                                message: "play again clicked, but failed to create new lobby",
-                                severity: "critical"
-                            })
+                            this.sendAction("leavePostgame", !1, t)
                         }))
                     },
                     hideSkillTreeBonusScore: function() {
@@ -2289,11 +2235,11 @@
                     },
                     hidePromethiumRunSummary: async function() {
                         this.set("isTftPromethiumRunSummary", !1);
-                        const e = await (0, s.getProvider)().getOptional("rcp-fe-lol-tft"),
+                        const e = await (0, a.getProvider)().getOptional("rcp-fe-lol-tft"),
                             t = this.get("promethium.pveEoGMissionRewards"),
                             n = this.get("promethium.journeyTrack.currentLevel"),
-                            a = this.get("promethium.xpEarned"),
-                            o = this.get("promethium.journeyTrack.totalPointsEarned") - a,
+                            s = this.get("promethium.xpEarned"),
+                            o = this.get("promethium.journeyTrack.totalPointsEarned") - s,
                             l = Math.floor(o / 1e3),
                             i = this.get("promethium.journeyTrack.milestones").slice(l + 1, n + 1).filter((e => !0 === e.isKeystone && e.title.includes("Guide"))),
                             r = [];
@@ -2304,7 +2250,7 @@
                     },
                     displayAdvancedDetails: function() {
                         const e = () => this.set("isDetailsTabOpen", !1);
-                        (0, s.getProvider)().getOptional("rcp-fe-lol-match-history").then((t => {
+                        (0, a.getProvider)().getOptional("rcp-fe-lol-match-history").then((t => {
                             t.displayMatchDetails({
                                 sections: ["stats", "graph", "runes"],
                                 defaultSection: "stats",
@@ -2312,30 +2258,30 @@
                                 hideHeader: !0,
                                 closeModalCallback: e
                             })
-                        }), (e => s.logger.error("Provider getOptional failure", e))), this.set("isDetailsTabOpen", !0), this.get("postgame").trigger("advancedDetailsDisplayed")
+                        }), (e => a.logger.error("Provider getOptional failure", e))), this.set("isDetailsTabOpen", !0), this.get("postgame").trigger("advancedDetailsDisplayed")
                     },
                     showTeamPlanner() {
-                        s.TeamPlanner && s.TeamPlanner.show("tft-home")
+                        a.TeamPlanner && a.TeamPlanner.show("tft-home")
                     },
                     skillTreeShortcutOnHover() {
-                        s.Audio.getChannel(r.SFX_SUB_CHANNEL_UI_NAME).playSound(r.UI_AUDIO_SFX_PATH.MAGIC_BUTTON_HOVER)
+                        a.Audio.getChannel(r.SFX_SUB_CHANNEL_UI_NAME).playSound(r.UI_AUDIO_SFX_PATH.MAGIC_BUTTON_HOVER)
                     },
                     overrideTftLandingPage(e) {
-                        s.Audio.getChannel(r.SFX_SUB_CHANNEL_UI_NAME).playSound(r.UI_AUDIO_SFX_PATH.BUTTON_GOLD_CLICK), (0, s.getProvider)().getOptional("rcp-fe-lol-tft").then((t => {
+                        a.Audio.getChannel(r.SFX_SUB_CHANNEL_UI_NAME).playSound(r.UI_AUDIO_SFX_PATH.BUTTON_GOLD_CLICK), (0, a.getProvider)().getOptional("rcp-fe-lol-tft").then((t => {
                             t.setLandingRouteIdentifier(t.getSkillTreeRouteIdentifier()), t.overrideLandingRoute(e)
                         })).catch((e => {
-                            s.logger.error("Error overriding TFT landing page", e)
+                            a.logger.error("Error overriding TFT landing page", e)
                         })).finally((() => {
                             try {
                                 (0, i.trackButtonClickedGeneric)(i.PHASE.SKILL_TREE, "revival-ladder-button"), this.lockFooterAndLeavePostgame()
                             } catch (e) {
-                                s.logger.error("Error leaving postgame", e)
+                                a.logger.error("Error leaving postgame", e)
                             }
                         }))
                     }
                 }
             });
-            t.default = d
+            t.default = c
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -2387,7 +2333,7 @@
                     region: "",
                     timestamp: 0
                 },
-                l = n(46);
+                l = n(45);
 
             function i(e, t, n, i = !1) {
                 ! function(e, t, n = !1) {
@@ -2411,8 +2357,8 @@
                 }
             }()
         }, (e, t, n) => {
-            var s = n(47),
-                a = n(48);
+            var s = n(46),
+                a = n(47);
             e.exports = function(e, t, n) {
                 var o = t && n || 0;
                 "string" == typeof e && (t = "binary" === e ? new Array(16) : null, e = null);
@@ -3924,7 +3870,7 @@
                 value: !0
             }), t.default = void 0;
             var s, a = n(1),
-                o = n(45),
+                o = n(44),
                 l = (s = n(38)) && s.__esModule ? s : {
                     default: s
                 };
@@ -5399,7 +5345,7 @@
         }, (e, t, n) => {
             "use strict";
             var s = n(1),
-                a = n(90);
+                a = n(89);
             const o = [a.OBJECTIVES_TRACKER_TAGS.LOL_DAILY, a.OBJECTIVES_TRACKER_TAGS.LOL_WEEKLY],
                 l = `/lol-objectives/v1/missions-by-tag?tags=${JSON.stringify(o)}`;
             e.exports = s.Ember.Service.extend({
@@ -6232,10 +6178,10 @@
             }), t.default = void 0;
             var s, a = n(1),
                 o = n(30),
-                l = (s = n(130)) && s.__esModule ? s : {
+                l = (s = n(129)) && s.__esModule ? s : {
                     default: s
                 };
-            n(131);
+            n(130);
             const i = a.UIKit.getVignetteCelebrationManager();
             var r = a.Ember.Component.extend({
                 classNames: [`${o.PLUGIN_NAME}-reward-celebration`],
@@ -6504,7 +6450,7 @@
             }), t.default = void 0;
             var s, a = n(1),
                 o = n(3),
-                l = n(39),
+                l = n(134),
                 i = (s = n(38)) && s.__esModule ? s : {
                     default: s
                 };
@@ -6590,6 +6536,28 @@
                 }
             });
             t.default = r
+        }, (e, t) => {
+            "use strict";
+            Object.defineProperty(t, "__esModule", {
+                value: !0
+            }), t.TELEMETRY_EVENT_TYPE = t.TELEMETRY_EVENT_ORIGIN_LOCATIONS = t.TELEMETRY_EVENT_NAMES = t.TELEMETRY_EVENT_NAME = void 0;
+            t.TELEMETRY_EVENT_NAMES = {
+                RENDER_POST_GAME: "eog-post-game",
+                RENDER_PROGRESSION_SCREEN: "postgame-progression-render",
+                TIME_ON_PROGRESSION_SCREEN: "eog-time-on-progression-screen",
+                TIME_ON_SCOREBOARD_SCREEN: "eog-time-on-scoreboard-screen",
+                TIME_ON_EOG: "eog-time-on-post-game"
+            };
+            t.TELEMETRY_EVENT_TYPE = {
+                CLICK: "click"
+            };
+            t.TELEMETRY_EVENT_NAME = {
+                SEASON_PASS_WIDGET_CLICKED: "season_pass_widget_clicked",
+                OBJECTIVES_TRACKER_CLICKED: "objectives_tracker_clicked"
+            };
+            t.TELEMETRY_EVENT_ORIGIN_LOCATIONS = {
+                POSTGAME: "postgame"
+            }
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -7036,7 +7004,7 @@
             var s = n(1),
                 a = n(4),
                 o = n(3),
-                l = n(39);
+                l = n(134);
             const {
                 RunMixin: i
             } = s.EmberAddons.EmberLifeline, r = "/lol-summoner/v1/current-summoner", m = "/lol-lobby/v2/party/eog-status", c = "PROGRESSION", d = "SCOREBOARD", p = s.Ember.Object.extend(s.Ember.PromiseProxyMixin);
@@ -7666,7 +7634,7 @@
             var s, a = n(4),
                 o = n(1),
                 l = n(137),
-                i = n(39),
+                i = n(134),
                 r = n(149),
                 m = n(3),
                 c = (s = n(38)) && s.__esModule ? s : {
@@ -8991,7 +8959,7 @@
             }), t.default = void 0;
             var s, a = n(1),
                 o = n(3),
-                l = n(39),
+                l = n(134),
                 i = (s = n(38)) && s.__esModule ? s : {
                     default: s
                 };
@@ -9868,8 +9836,8 @@
                 value: !0
             }), t.default = void 0;
             var s = n(1),
-                a = n(90),
-                o = n(39),
+                a = n(89),
+                o = n(134),
                 l = n(3);
             var i = s.Ember.Component.extend({
                 classNames: ["season-pass-progression"],

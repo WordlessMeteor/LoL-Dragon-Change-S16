@@ -2953,10 +2953,7 @@
                     recordEvent_codeOfConductSeen: () => l(r.codeOfConductSeen),
                     customEvent_rgmNotifications: e => c(r.rgmNotifications, e),
                     recordDmReportInitiated: () => l(r.dmReportInitiated),
-                    recordDmReportSubmitted: () => l(r.dmReportSubmitted),
-                    error: p,
-                    removeFriend: u,
-                    blockFriend: m
+                    recordDmReportSubmitted: () => l(r.dmReportSubmitted)
                 })
             };
             let n = null;
@@ -3021,20 +3018,7 @@
                 },
                 c = (e, t) => {
                     n.sendCustomData(e.event, t)
-                },
-                d = (e, t, r, o = {}) => {
-                    o.eventContext = e, o.eventType = t, o.eventAction = r;
-                    const i = o.eventNameOverride || "social_panel";
-                    return n.sendCustomData(i, o)
-                },
-                p = (e, t, n, r = {}) => d("app", "general", "error", {
-                    action: e,
-                    errorDescription: t,
-                    errorData: n,
-                    ...r
-                }),
-                u = () => d("removeFriend", "friend", "sent"),
-                m = () => d("blockFriend", "friend", "sent")
+                }
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -3080,11 +3064,11 @@
                 N = H(n(135)),
                 P = H(n(136)),
                 z = H(n(137)),
-                j = H(n(138)),
-                L = H(n(139)),
+                L = H(n(138)),
+                j = H(n(139)),
                 F = H(n(140)),
-                G = H(n(141)),
-                q = H(n(142)),
+                q = H(n(141)),
+                G = H(n(142)),
                 U = H(n(143));
 
             function H(e) {
@@ -3092,7 +3076,7 @@
                     default: e
                 }
             }
-            const W = [r.default, o.default, i.default, a.default, s.default, l.default, c.default, d.default, p.default, u.default, m.default, g.default, h.default, f.default, _.default, A.default, b.default, y.default, x.default, v.default, k.default, E.default, w.default, C.default, $.default, B.default, S.default, I.default, T.default, O.default, R.default, M.default, D.default, N.default, P.default, z.default, j.default, L.default, F.default, G.default, q.default, U.default]
+            const W = [r.default, o.default, i.default, a.default, s.default, l.default, c.default, d.default, p.default, u.default, m.default, g.default, h.default, f.default, _.default, A.default, b.default, y.default, x.default, v.default, k.default, E.default, w.default, C.default, $.default, B.default, S.default, I.default, T.default, O.default, R.default, M.default, D.default, N.default, P.default, z.default, L.default, j.default, F.default, q.default, G.default, U.default]
         }, e => {
             "use strict";
             e.exports = '\x3c!-- @format --\x3e\r\n\r\n<lol-social-element name="lol-social-arrow-toggle" noshadow>\r\n  <template>\r\n    <div class="arrow-toggle" class-use-animation="{{!data.disableAnimations}}"></div>\r\n  </template>\r\n</lol-social-element>\r\n'
@@ -3406,44 +3390,43 @@
             }
         }, (e, t, n) => {
             var r = {
-                "./analytics.js": 148,
-                "./blocked-players.js": 149,
-                "./chat/active-conversations.js": 150,
-                "./chat/chat-config.js": 151,
-                "./chat/chat-rooms.js": 152,
-                "./chat/chat-window.js": 153,
-                "./chat/conversations.js": 155,
-                "./chat/errors.js": 157,
-                "./chat/friend-groups.js": 158,
-                "./chat/friends.js": 160,
-                "./chat/session.js": 162,
-                "./chat/status-updates.js": 164,
-                "./clash.js": 165,
-                "./client-config.js": 166,
-                "./data-store.js": 167,
-                "./end-of-game.js": 168,
-                "./game-data.js": 169,
-                "./game-invites.js": 170,
-                "./game-queues.js": 171,
-                "./game-spectate.js": 172,
-                "./game-timer.js": 173,
-                "./gameflow.js": 174,
-                "./gifting-data.js": 175,
-                "./honor.js": 176,
-                "./maps.js": 177,
-                "./open-parties.js": 178,
-                "./parental-controls.js": 203,
-                "./patcher.js": 204,
-                "./platform-config.js": 205,
-                "./products.js": 206,
-                "./profiles.js": 207,
-                "./reported-players.js": 208,
-                "./restriction-view.js": 209,
-                "./riotclient.js": 210,
-                "./settings.js": 211,
-                "./summoners.js": 212,
-                "./system.js": 213,
-                "./ux-settings.js": 214
+                "./blocked-players.js": 148,
+                "./chat/active-conversations.js": 149,
+                "./chat/chat-config.js": 150,
+                "./chat/chat-rooms.js": 151,
+                "./chat/chat-window.js": 152,
+                "./chat/conversations.js": 154,
+                "./chat/errors.js": 156,
+                "./chat/friend-groups.js": 157,
+                "./chat/friends.js": 159,
+                "./chat/session.js": 161,
+                "./chat/status-updates.js": 163,
+                "./clash.js": 164,
+                "./client-config.js": 165,
+                "./data-store.js": 166,
+                "./end-of-game.js": 167,
+                "./game-data.js": 168,
+                "./game-invites.js": 169,
+                "./game-queues.js": 170,
+                "./game-spectate.js": 171,
+                "./game-timer.js": 172,
+                "./gameflow.js": 173,
+                "./gifting-data.js": 174,
+                "./honor.js": 175,
+                "./maps.js": 176,
+                "./open-parties.js": 177,
+                "./parental-controls.js": 202,
+                "./patcher.js": 203,
+                "./platform-config.js": 204,
+                "./products.js": 205,
+                "./profiles.js": 206,
+                "./reported-players.js": 207,
+                "./restriction-view.js": 208,
+                "./riotclient.js": 209,
+                "./settings.js": 210,
+                "./summoners.js": 211,
+                "./system.js": 212,
+                "./ux-settings.js": 213
             };
 
             function o(e) {
@@ -3461,107 +3444,6 @@
             o.keys = function() {
                 return Object.keys(r)
             }, o.resolve = i, e.exports = o, o.id = 147
-        }, e => {
-            "use strict";
-            e.exports = {
-                init: function(e) {
-                    const t = e.getService("/telemetry");
-                    e.analytics = {}, e.analytics.action = function(t, n, r, o) {
-                        o || (o = {}), o.eventContext = t, o.eventType = n, o.eventAction = r;
-                        const i = o.eventNameOverride || "social_panel";
-                        e.analytics.logDradisEvent(i, o)
-                    }, e.analytics.logDradisEvent = function(e, n) {
-                        return t.post("/v1/events/" + e, n)
-                    }, e.analytics.error = function(t, n, r, o = {}) {
-                        return e.analytics.action("app", "general", "error", {
-                            action: t,
-                            errorDescription: n,
-                            errorData: r,
-                            ...o
-                        })
-                    }, e.analytics.navigationAddFriend = function() {
-                        return e.analytics.action("navigation", "view", "add_friend", {
-                            eventNameOverride: "friend_finder"
-                        })
-                    }, e.analytics.navigationStartChat = function() {
-                        return e.analytics.action("navigation", "view", "start_chat")
-                    }, e.analytics.viewConversation = function(t) {
-                        return e.analytics.action("messages", "view", "conversation", {
-                            type: t
-                        })
-                    }, e.analytics.conversationClearHistory = function(t) {
-                        return e.analytics.action("conversation", "conversation", "clearHistory", {
-                            count: t
-                        })
-                    }, e.analytics.conversationMessageReceived = function(t) {
-                        return e.analytics.action("conversation", "message", "received", {
-                            type: t
-                        })
-                    }, e.analytics.conversationMessageSent = function(t) {
-                        return e.analytics.action("conversation", "message", "sent", {
-                            type: t
-                        })
-                    }, e.analytics.conversationMute = function() {
-                        return e.analytics.action("conversation", "conversation", "mute")
-                    }, e.analytics.rosterAddFriend = function() {
-                        return e.analytics.action("roster", "friend", "add")
-                    }, e.analytics.rosterFriendRequestAccept = function() {
-                        return e.analytics.action("roster", "friendRequest", "accept")
-                    }, e.analytics.rosterFriendRequestDecline = function() {
-                        return e.analytics.action("roster", "friendRequest", "decline")
-                    }, e.analytics.rosterGBG = t => e.analytics.action("roster", "action", "gbg", {
-                        state: t
-                    }), e.analytics.rosterGroupMobile = function(t) {
-                        return e.analytics.action("roster", "action", "groupMobile", {
-                            state: t
-                        })
-                    }, e.analytics.rosterGroupOffline = function(t) {
-                        return e.analytics.action("roster", "action", "groupOffline", {
-                            state: t
-                        })
-                    }, e.analytics.rosterEditGroup = function() {
-                        return e.analytics.action("roster", "group", "edit")
-                    }, e.analytics.rosterDeleteGroup = function() {
-                        return e.analytics.action("roster", "group", "delete")
-                    }, e.analytics.rosterCreateGroup = function() {
-                        return e.analytics.action("roster", "group", "create")
-                    }, e.analytics.messagesConversation = function(t) {
-                        return e.analytics.action("messages", "view", "conversation", {
-                            type: t
-                        })
-                    }, e.analytics.messagesProfile = function() {
-                        return e.analytics.action("messages", "view", "profile")
-                    }, e.analytics.addFriendViewShow = function() {
-                        return e.analytics.action("addFriend", "view", "show")
-                    }, e.analytics.addFriendSent = function() {
-                        return e.analytics.action("addFriend", "friend", "sent", {
-                            eventNameOverride: "friend_finder"
-                        })
-                    }, e.analytics.moveFriend = function(t) {
-                        return e.analytics.action("moveFriend", "friend", "sent", {
-                            newGroup: t
-                        })
-                    }, e.analytics.removeFriend = function() {
-                        return e.analytics.action("removeFriend", "friend", "sent")
-                    }, e.analytics.blockFriend = function() {
-                        return e.analytics.action("blockFriend", "friend", "sent")
-                    }, e.analytics.editFriendNote = function(t) {
-                        return e.analytics.action("editFriendNote", "friend", "sent", {
-                            action: t
-                        })
-                    }, e.analytics.setStatusMessage = function() {
-                        return e.analytics.action("identity", "statusMessage", "set")
-                    }, e.analytics.sidebarReportBug = function() {
-                        return e.analytics.action("sidebar", "reportBug", "open")
-                    }, e.analytics.gameInviteAccept = function() {
-                        return e.analytics.action("gamePanel", "gameInvite", "accept")
-                    }, e.analytics.gameInviteDecline = function() {
-                        return e.analytics.action("gamePanel", "gameInvite", "decline")
-                    }, e.analytics.chatWindowResize = function() {
-                        return e.analytics.action("attachedChatWindow", "size", "set")
-                    }
-                }
-            }
         }, e => {
             "use strict";
             e.exports = {
@@ -3741,7 +3623,7 @@
                 {
                     components: o
                 } = r,
-                i = n(154),
+                i = n(153),
                 a = o.observations.createHash();
             let s;
             e.exports = a, a.observersEnabled = !1, a.init = function(e) {
@@ -3793,7 +3675,7 @@
             });
             let l = !0;
             a.watch("isOpen", (e => {
-                l ? l = !1 : e ? (i.play("chatWindowOpen"), s.analytics.viewConversation("chat")) : i.play("chatWindowClose")
+                l ? l = !1 : e ? i.play("chatWindowOpen") : i.play("chatWindowClose")
             }))
         }, (e, t, n) => {
             "use strict";
@@ -3874,8 +3756,8 @@
                 {
                     computed: i
                 } = o,
-                a = n(154),
-                s = n(156),
+                a = n(153),
+                s = n(155),
                 l = {},
                 c = {};
             let d = 0;
@@ -4066,7 +3948,7 @@
                                     body: r
                                 },
                                 s = e.messages[n];
-                            s && s.push(a), o.sync(), t.post("/v1/conversations/" + encodeURIComponent(n) + "/messages", a), e.analytics.conversationMessageSent(e.getConversation(n).type)
+                            s && s.push(a), o.sync(), t.post("/v1/conversations/" + encodeURIComponent(n) + "/messages", a)
                         }
                     }, e.sendSystemMessage = function(e, n) {
                         t.post(`/v1/conversations/${encodeURIComponent(n)}/messages`, {
@@ -4126,7 +4008,7 @@
             e.exports = {
                 init: function(e) {
                     const t = e.getService("/lol-chat"),
-                        r = n(159);
+                        r = n(158);
                     e.addComputed({
                         friendGroups: a.resource("/lol-chat/v1/friend-groups | filter(groupFilter) | sort(groupSort)")
                     }), e.groupFilter = function(e) {
@@ -4192,8 +4074,8 @@
                 {
                     computed: a
                 } = o,
-                s = n(161),
-                l = n(159),
+                s = n(160),
+                l = n(158),
                 c = {
                     "": 5,
                     offline: 5,
@@ -4329,7 +4211,7 @@
             const r = n(1),
                 {
                     sum: o
-                } = n(163),
+                } = n(162),
                 {
                     _: i
                 } = r;
@@ -4409,11 +4291,11 @@
                         N = "[object Float32Array]",
                         P = "[object Float64Array]",
                         z = "[object Int8Array]",
-                        j = "[object Int16Array]",
-                        L = "[object Int32Array]",
+                        L = "[object Int16Array]",
+                        j = "[object Int32Array]",
                         F = "[object Uint8Array]",
-                        G = "[object Uint8ClampedArray]",
-                        q = "[object Uint16Array]",
+                        q = "[object Uint8ClampedArray]",
+                        G = "[object Uint16Array]",
                         U = "[object Uint32Array]",
                         H = /\b__p \+= '';/g,
                         W = /\b(__p \+=) '' \+/g,
@@ -4463,33 +4345,33 @@
                         Ne = "[" + Ce + "]",
                         Pe = "[" + $e + "]",
                         ze = "[^" + Ee + Ie + De + Ce + $e + Be + "]",
-                        je = "\\ud83c[\\udffb-\\udfff]",
-                        Le = "[^" + Ee + "]",
+                        Le = "\\ud83c[\\udffb-\\udfff]",
+                        je = "[^" + Ee + "]",
                         Fe = "(?:\\ud83c[\\udde6-\\uddff]){2}",
-                        Ge = "[\\ud800-\\udbff][\\udc00-\\udfff]",
-                        qe = "[" + Be + "]",
+                        qe = "[\\ud800-\\udbff][\\udc00-\\udfff]",
+                        Ge = "[" + Be + "]",
                         Ue = "\\u200d",
                         He = "(?:" + Pe + "|" + ze + ")",
-                        We = "(?:" + qe + "|" + ze + ")",
+                        We = "(?:" + Ge + "|" + ze + ")",
                         Ye = "(?:['’](?:d|ll|m|re|s|t|ve))?",
                         Ve = "(?:['’](?:D|LL|M|RE|S|T|VE))?",
-                        Qe = "(?:" + Me + "|" + je + ")" + "?",
+                        Qe = "(?:" + Me + "|" + Le + ")" + "?",
                         Ke = "[" + Se + "]?",
-                        Xe = Ke + Qe + ("(?:" + Ue + "(?:" + [Le, Fe, Ge].join("|") + ")" + Ke + Qe + ")*"),
-                        Ze = "(?:" + [Ne, Fe, Ge].join("|") + ")" + Xe,
-                        Je = "(?:" + [Le + Me + "?", Me, Fe, Ge, Oe].join("|") + ")",
+                        Xe = Ke + Qe + ("(?:" + Ue + "(?:" + [je, Fe, qe].join("|") + ")" + Ke + Qe + ")*"),
+                        Ze = "(?:" + [Ne, Fe, qe].join("|") + ")" + Xe,
+                        Je = "(?:" + [je + Me + "?", Me, Fe, qe, Oe].join("|") + ")",
                         et = RegExp(Te, "g"),
                         tt = RegExp(Me, "g"),
-                        nt = RegExp(je + "(?=" + je + ")|" + Je + Xe, "g"),
-                        rt = RegExp([qe + "?" + Pe + "+" + Ye + "(?=" + [Re, qe, "$"].join("|") + ")", We + "+" + Ve + "(?=" + [Re, qe + He, "$"].join("|") + ")", qe + "?" + He + "+" + Ye, qe + "+" + Ve, "\\d*(?:1ST|2ND|3RD|(?![123])\\dTH)(?=\\b|[a-z_])", "\\d*(?:1st|2nd|3rd|(?![123])\\dth)(?=\\b|[A-Z_])", De, Ze].join("|"), "g"),
+                        nt = RegExp(Le + "(?=" + Le + ")|" + Je + Xe, "g"),
+                        rt = RegExp([Ge + "?" + Pe + "+" + Ye + "(?=" + [Re, Ge, "$"].join("|") + ")", We + "+" + Ve + "(?=" + [Re, Ge + He, "$"].join("|") + ")", Ge + "?" + He + "+" + Ye, Ge + "+" + Ve, "\\d*(?:1ST|2ND|3RD|(?![123])\\dTH)(?=\\b|[a-z_])", "\\d*(?:1st|2nd|3rd|(?![123])\\dth)(?=\\b|[A-Z_])", De, Ze].join("|"), "g"),
                         ot = RegExp("[" + Ue + Ee + we + Se + "]"),
                         it = /[a-z][A-Z]|[A-Z]{2,}[a-z]|[0-9][a-zA-Z]|[a-zA-Z][0-9]|[^a-zA-Z0-9 ]/,
                         at = ["Array", "Buffer", "DataView", "Date", "Error", "Float32Array", "Float64Array", "Function", "Int8Array", "Int16Array", "Int32Array", "Map", "Math", "Object", "Promise", "RegExp", "Set", "String", "Symbol", "TypeError", "Uint8Array", "Uint8ClampedArray", "Uint16Array", "Uint32Array", "WeakMap", "_", "clearTimeout", "isFinite", "parseInt", "setTimeout"],
                         st = -1,
                         lt = {};
-                    lt[N] = lt[P] = lt[z] = lt[j] = lt[L] = lt[F] = lt[G] = lt[q] = lt[U] = !0, lt[A] = lt[b] = lt[M] = lt[y] = lt[D] = lt[x] = lt[v] = lt[k] = lt[w] = lt[C] = lt[$] = lt[S] = lt[I] = lt[T] = lt[R] = !1;
+                    lt[N] = lt[P] = lt[z] = lt[L] = lt[j] = lt[F] = lt[q] = lt[G] = lt[U] = !0, lt[A] = lt[b] = lt[M] = lt[y] = lt[D] = lt[x] = lt[v] = lt[k] = lt[w] = lt[C] = lt[$] = lt[S] = lt[I] = lt[T] = lt[R] = !1;
                     var ct = {};
-                    ct[A] = ct[b] = ct[M] = ct[D] = ct[y] = ct[x] = ct[N] = ct[P] = ct[z] = ct[j] = ct[L] = ct[w] = ct[C] = ct[$] = ct[S] = ct[I] = ct[T] = ct[O] = ct[F] = ct[G] = ct[q] = ct[U] = !0, ct[v] = ct[k] = ct[R] = !1;
+                    ct[A] = ct[b] = ct[M] = ct[D] = ct[y] = ct[x] = ct[N] = ct[P] = ct[z] = ct[L] = ct[j] = ct[w] = ct[C] = ct[$] = ct[S] = ct[I] = ct[T] = ct[O] = ct[F] = ct[q] = ct[G] = ct[U] = !0, ct[v] = ct[k] = ct[R] = !1;
                     var dt = {
                             "\\": "\\",
                             "'": "'",
@@ -4567,7 +4449,7 @@
                     }
 
                     function Rt(e, t) {
-                        return !!(null == e ? 0 : e.length) && qt(e, t, 0) > -1
+                        return !!(null == e ? 0 : e.length) && Gt(e, t, 0) > -1
                     }
 
                     function Mt(e, t, n) {
@@ -4599,12 +4481,12 @@
                         return n
                     }
 
-                    function jt(e, t) {
+                    function Lt(e, t) {
                         for (var n = -1, r = null == e ? 0 : e.length; ++n < r;)
                             if (t(e[n], n, e)) return !0;
                         return !1
                     }
-                    var Lt = Yt("length");
+                    var jt = Yt("length");
 
                     function Ft(e, t, n) {
                         var r;
@@ -4613,20 +4495,20 @@
                         })), r
                     }
 
-                    function Gt(e, t, n, r) {
+                    function qt(e, t, n, r) {
                         for (var o = e.length, i = n + (r ? 1 : -1); r ? i-- : ++i < o;)
                             if (t(e[i], i, e)) return i;
                         return -1
                     }
 
-                    function qt(e, t, n) {
+                    function Gt(e, t, n) {
                         return t == t ? function(e, t, n) {
                             var r = n - 1,
                                 o = e.length;
                             for (; ++r < o;)
                                 if (e[r] === t) return r;
                             return -1
-                        }(e, t, n) : Gt(e, Ht, n)
+                        }(e, t, n) : qt(e, Ht, n)
                     }
 
                     function Ut(e, t, n, r) {
@@ -4692,12 +4574,12 @@
                     }
 
                     function tn(e, t) {
-                        for (var n = -1, r = e.length; ++n < r && qt(t, e[n], 0) > -1;);
+                        for (var n = -1, r = e.length; ++n < r && Gt(t, e[n], 0) > -1;);
                         return n
                     }
 
                     function nn(e, t) {
-                        for (var n = e.length; n-- && qt(t, e[n], 0) > -1;);
+                        for (var n = e.length; n-- && Gt(t, e[n], 0) > -1;);
                         return n
                     }
                     var rn = Vt({
@@ -4955,7 +4837,7 @@
                             var t = nt.lastIndex = 0;
                             for (; nt.test(e);) ++t;
                             return t
-                        }(e) : Lt(e)
+                        }(e) : jt(e)
                     }
 
                     function hn(e) {
@@ -4989,11 +4871,11 @@
                             Ne = Re.toString,
                             Pe = Me.hasOwnProperty,
                             ze = 0,
-                            je = (n = /[^.]+$/.exec(De && De.keys && De.keys.IE_PROTO || "")) ? "Symbol(src)_1." + n : "",
-                            Le = Me.toString,
+                            Le = (n = /[^.]+$/.exec(De && De.keys && De.keys.IE_PROTO || "")) ? "Symbol(src)_1." + n : "",
+                            je = Me.toString,
                             Fe = Ne.call(Be),
-                            Ge = ht._,
-                            qe = Se("^" + Ne.call(Pe).replace(oe, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"),
+                            qe = ht._,
+                            Ge = Se("^" + Ne.call(Pe).replace(oe, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"),
                             Ue = At ? t.Buffer : o,
                             He = t.Symbol,
                             We = t.Uint8Array,
@@ -5018,7 +4900,7 @@
                             _t = $e.floor,
                             bt = Be.getOwnPropertySymbols,
                             yt = Ue ? Ue.isBuffer : o,
-                            Lt = t.isFinite,
+                            jt = t.isFinite,
                             Vt = Oe.join,
                             An = cn(Be.keys, Be),
                             bn = $e.max,
@@ -5041,17 +4923,17 @@
                             Nn = zi(Bn),
                             Pn = zi(Sn),
                             zn = He ? He.prototype : o,
-                            jn = zn ? zn.valueOf : o,
-                            Ln = zn ? zn.toString : o;
+                            Ln = zn ? zn.valueOf : o,
+                            jn = zn ? zn.toString : o;
 
                         function Fn(e) {
                             if (ts(e) && !Ua(e) && !(e instanceof Hn)) {
                                 if (e instanceof Un) return e;
-                                if (Pe.call(e, "__wrapped__")) return ji(e)
+                                if (Pe.call(e, "__wrapped__")) return Li(e)
                             }
                             return new Un(e)
                         }
-                        var Gn = function() {
+                        var qn = function() {
                             function e() {}
                             return function(t) {
                                 if (!es(t)) return {};
@@ -5062,7 +4944,7 @@
                             }
                         }();
 
-                        function qn() {}
+                        function Gn() {}
 
                         function Un(e, t) {
                             this.__wrapped__ = e, this.__actions__ = [], this.__chain__ = !!t, this.__index__ = 0, this.__values__ = o
@@ -5112,7 +4994,7 @@
 
                         function Xn(e, t) {
                             var n = Ua(e),
-                                r = !n && qa(e),
+                                r = !n && Ga(e),
                                 o = !n && !r && Va(e),
                                 i = !n && !r && !o && cs(e),
                                 a = n || r || o || i,
@@ -5136,17 +5018,17 @@
                         }
 
                         function tr(e, t, n) {
-                            (n !== o && !La(e[t], n) || n === o && !(t in e)) && ar(e, t, n)
+                            (n !== o && !ja(e[t], n) || n === o && !(t in e)) && ar(e, t, n)
                         }
 
                         function nr(e, t, n) {
                             var r = e[t];
-                            Pe.call(e, t) && La(r, n) && (n !== o || t in e) || ar(e, t, n)
+                            Pe.call(e, t) && ja(r, n) && (n !== o || t in e) || ar(e, t, n)
                         }
 
                         function rr(e, t) {
                             for (var n = e.length; n--;)
-                                if (La(e[n][0], t)) return n;
+                                if (ja(e[n][0], t)) return n;
                             return -1
                         }
 
@@ -5222,11 +5104,11 @@
                                             case N:
                                             case P:
                                             case z:
-                                            case j:
                                             case L:
+                                            case j:
                                             case F:
-                                            case G:
                                             case q:
+                                            case G:
                                             case U:
                                                 return $o(e, n);
                                             case w:
@@ -5242,7 +5124,7 @@
                                             case I:
                                                 return new r;
                                             case O:
-                                                return o = e, jn ? Be(jn.call(o)) : {}
+                                                return o = e, Ln ? Be(Ln.call(o)) : {}
                                         }
                                         var o
                                     }(e, u, l)
@@ -5310,7 +5192,7 @@
                             imports: {
                                 _: Fn
                             }
-                        }, Fn.prototype = qn.prototype, Fn.prototype.constructor = Fn, Un.prototype = Gn(qn.prototype), Un.prototype.constructor = Un, Hn.prototype = Gn(qn.prototype), Hn.prototype.constructor = Hn, Wn.prototype.clear = function() {
+                        }, Fn.prototype = Gn.prototype, Fn.prototype.constructor = Fn, Un.prototype = qn(Gn.prototype), Un.prototype.constructor = Un, Hn.prototype = qn(Gn.prototype), Hn.prototype.constructor = Hn, Wn.prototype.clear = function() {
                             this.__data__ = In ? In(null) : {}, this.size = 0
                         }, Wn.prototype.delete = function(e) {
                             var t = this.has(e) && delete this.__data__[e];
@@ -5455,11 +5337,11 @@
                                     e[nt] = o;
                                     var r = !0
                                 } catch (e) {}
-                                var i = Le.call(e);
+                                var i = je.call(e);
                                 r && (t ? e[nt] = n : delete e[nt]);
                                 return i
                             }(e) : function(e) {
-                                return Le.call(e)
+                                return je.call(e)
                             }(e)
                         }
 
@@ -5529,7 +5411,7 @@
                                         case y:
                                         case x:
                                         case C:
-                                            return La(+e, +t);
+                                            return ja(+e, +t);
                                         case v:
                                             return e.name == t.name && e.message == t.message;
                                         case S:
@@ -5546,7 +5428,7 @@
                                             var d = ri(s(e), s(t), r, o, i, a);
                                             return a.delete(e), d;
                                         case O:
-                                            if (jn) return jn.call(e) == jn.call(t)
+                                            if (Ln) return Ln.call(e) == Ln.call(t)
                                     }
                                     return !1
                                 }(e, t, c, n, r, i, a);
@@ -5623,12 +5505,12 @@
                         }
 
                         function Dr(e) {
-                            return !(!es(e) || (t = e, je && je in t)) && (Xa(e) ? qe : Ae).test(zi(e));
+                            return !(!es(e) || (t = e, Le && Le in t)) && (Xa(e) ? Ge : Ae).test(zi(e));
                             var t
                         }
 
                         function Nr(e) {
-                            return "function" == typeof e ? e : null == e ? rl : "object" == typeof e ? Ua(e) ? Gr(e[0], e[1]) : Fr(e) : ul(e)
+                            return "function" == typeof e ? e : null == e ? rl : "object" == typeof e ? Ua(e) ? qr(e[0], e[1]) : Fr(e) : ul(e)
                         }
 
                         function Pr(e) {
@@ -5651,11 +5533,11 @@
                             return n
                         }
 
-                        function jr(e, t) {
+                        function Lr(e, t) {
                             return e < t
                         }
 
-                        function Lr(e, t) {
+                        function jr(e, t) {
                             var n = -1,
                                 o = Wa(e) ? r(e.length) : [];
                             return mr(e, (function(e, r, i) {
@@ -5670,14 +5552,14 @@
                             }
                         }
 
-                        function Gr(e, t) {
+                        function qr(e, t) {
                             return vi(e) && Ci(t) ? $i(Pi(e), t) : function(n) {
                                 var r = Cs(n, e);
                                 return r === o && r === t ? $s(n, e) : Rr(t, r, 3)
                             }
                         }
 
-                        function qr(e, t, n, r, i) {
+                        function Gr(e, t, n, r, i) {
                             e !== t && br(t, (function(a, s) {
                                 if (es(a)) i || (i = new Kn),
                                     function(e, t, n, r, i, a, s) {
@@ -5691,11 +5573,11 @@
                                             var m = Ua(c),
                                                 g = !m && Va(c),
                                                 h = !m && !g && cs(c);
-                                            p = c, m || g || h ? Ua(l) ? p = l : Ya(l) ? p = To(l) : g ? (u = !1, p = wo(c, !0)) : h ? (u = !1, p = $o(c, !0)) : p = [] : os(c) || qa(c) ? (p = l, qa(l) ? p = _s(l) : (!es(l) || r && Xa(l)) && (p = Ai(c))) : u = !1
+                                            p = c, m || g || h ? Ua(l) ? p = l : Ya(l) ? p = To(l) : g ? (u = !1, p = wo(c, !0)) : h ? (u = !1, p = $o(c, !0)) : p = [] : os(c) || Ga(c) ? (p = l, Ga(l) ? p = _s(l) : (!es(l) || r && Xa(l)) && (p = Ai(c))) : u = !1
                                         }
                                         u && (s.set(c, p), i(p, c, r, a, s), s.delete(c));
                                         tr(e, n, p)
-                                    }(e, t, s, n, qr, r, i);
+                                    }(e, t, s, n, Gr, r, i);
                                 else {
                                     var l = r ? r(pn(e, s), a, s + "", e, t, i) : o;
                                     l === o && (l = a), tr(e, s, l)
@@ -5711,7 +5593,7 @@
                         function Hr(e, t, n) {
                             var r = -1;
                             t = Dt(t.length ? t : [rl], Zt(di()));
-                            var o = Lr(e, (function(e, n, o) {
+                            var o = jr(e, (function(e, n, o) {
                                 var i = Dt(t, (function(t) {
                                     return t(e)
                                 }));
@@ -5751,7 +5633,7 @@
                         }
 
                         function Yr(e, t, n, r) {
-                            var o = r ? Ut : qt,
+                            var o = r ? Ut : Gt,
                                 i = -1,
                                 a = t.length,
                                 s = e;
@@ -5790,11 +5672,11 @@
                         }
 
                         function Zr(e) {
-                            return Zn(Ls(e))
+                            return Zn(js(e))
                         }
 
                         function Jr(e, t) {
-                            var n = Ls(e);
+                            var n = js(e);
                             return Di(n, lr(t, 0, n.length))
                         }
 
@@ -5824,7 +5706,7 @@
                             } : rl;
 
                         function ro(e) {
-                            return Di(Ls(e))
+                            return Di(js(e))
                         }
 
                         function oo(e, t, n) {
@@ -5876,7 +5758,7 @@
                             for (var n = -1, r = e.length, o = 0, i = []; ++n < r;) {
                                 var a = e[n],
                                     s = t ? t(a) : a;
-                                if (!n || !La(s, l)) {
+                                if (!n || !ja(s, l)) {
                                     var l = s;
                                     i[o++] = 0 === a ? 0 : a
                                 }
@@ -5891,7 +5773,7 @@
                         function po(e) {
                             if ("string" == typeof e) return e;
                             if (Ua(e)) return Dt(e, po) + "";
-                            if (ls(e)) return Ln ? Ln.call(e) : "";
+                            if (ls(e)) return jn ? jn.call(e) : "";
                             var t = e + "";
                             return "0" == t && 1 / e == -1 / 0 ? "-0" : t
                         }
@@ -6097,11 +5979,11 @@
 
                         function zo(e) {
                             return function(t) {
-                                return Pt(Xs(qs(t).replace(et, "")), e, "")
+                                return Pt(Xs(Gs(t).replace(et, "")), e, "")
                             }
                         }
 
-                        function jo(e) {
+                        function Lo(e) {
                             return function() {
                                 var t = arguments;
                                 switch (t.length) {
@@ -6122,13 +6004,13 @@
                                     case 7:
                                         return new e(t[0], t[1], t[2], t[3], t[4], t[5], t[6])
                                 }
-                                var n = Gn(e.prototype),
+                                var n = qn(e.prototype),
                                     r = e.apply(n, t);
                                 return es(r) ? r : n
                             }
                         }
 
-                        function Lo(e) {
+                        function jo(e) {
                             return function(t, n, r) {
                                 var i = Be(t);
                                 if (!Wa(t)) {
@@ -6167,13 +6049,13 @@
                             }))
                         }
 
-                        function Go(e, t, n, i, a, s, l, c, d, u) {
+                        function qo(e, t, n, i, a, s, l, c, d, u) {
                             var m = t & p,
                                 g = 1 & t,
                                 h = 2 & t,
                                 f = 24 & t,
                                 _ = 512 & t,
-                                A = h ? o : jo(e);
+                                A = h ? o : Lo(e);
                             return function p() {
                                 for (var b = arguments.length, y = r(b), x = b; x--;) y[x] = arguments[x];
                                 if (f) var v = ci(p),
@@ -6183,7 +6065,7 @@
                                     }(y, v);
                                 if (i && (y = So(y, i, a, f)), s && (y = Io(y, s, l, f)), b -= k, f && b < u) {
                                     var E = dn(y, v);
-                                    return Qo(e, t, Go, p.placeholder, n, y, E, c, d, u - b)
+                                    return Qo(e, t, qo, p.placeholder, n, y, E, c, d, u - b)
                                 }
                                 var w = g ? n : this,
                                     C = h ? w[e] : e;
@@ -6196,11 +6078,11 @@
                                         e[r] = yi(a, n) ? i[a] : o
                                     }
                                     return e
-                                }(y, c) : _ && b > 1 && y.reverse(), m && d < b && (y.length = d), this && this !== ht && this instanceof p && (C = A || jo(C)), C.apply(w, y)
+                                }(y, c) : _ && b > 1 && y.reverse(), m && d < b && (y.length = d), this && this !== ht && this instanceof p && (C = A || Lo(C)), C.apply(w, y)
                             }
                         }
 
-                        function qo(e, t) {
+                        function Go(e, t) {
                             return function(n, r) {
                                 return function(e, t, n, r) {
                                     return xr(e, (function(e, o, i) {
@@ -6318,15 +6200,15 @@
                                     null == e[9] && (e[9] = t[9]);
                                     e[0] = t[0], e[1] = o
                                 }(v, x), e = v[0], t = v[1], n = v[2], a = v[3], m = v[4], !(f = v[9] = v[9] === o ? _ ? 0 : e.length : bn(v[9] - A, 0)) && 24 & t && (t &= -25), t && 1 != t) k = 8 == t || t == l ? function(e, t, n) {
-                                var i = jo(e);
+                                var i = Lo(e);
                                 return function a() {
                                     for (var s = arguments.length, l = r(s), c = s, d = ci(a); c--;) l[c] = arguments[c];
                                     var p = s < 3 && l[0] !== d && l[s - 1] !== d ? [] : dn(l, d);
-                                    return (s -= p.length) < n ? Qo(e, t, Go, a.placeholder, o, l, p, o, o, n - s) : $t(this && this !== ht && this instanceof a ? i : e, this, l)
+                                    return (s -= p.length) < n ? Qo(e, t, qo, a.placeholder, o, l, p, o, o, n - s) : $t(this && this !== ht && this instanceof a ? i : e, this, l)
                                 }
-                            }(e, t, f) : t != c && 33 != t || m.length ? Go.apply(o, v) : function(e, t, n, o) {
+                            }(e, t, f) : t != c && 33 != t || m.length ? qo.apply(o, v) : function(e, t, n, o) {
                                 var i = 1 & t,
-                                    a = jo(e);
+                                    a = Lo(e);
                                 return function t() {
                                     for (var s = -1, l = arguments.length, c = -1, d = o.length, p = r(d + l), u = this && this !== ht && this instanceof t ? a : e; ++c < d;) p[c] = o[c];
                                     for (; l--;) p[c++] = arguments[++s];
@@ -6335,7 +6217,7 @@
                             }(e, t, n, a);
                             else var k = function(e, t, n) {
                                 var r = 1 & t,
-                                    o = jo(e);
+                                    o = Lo(e);
                                 return function t() {
                                     return (this && this !== ht && this instanceof t ? o : e).apply(r ? n : this, arguments)
                                 }
@@ -6344,11 +6226,11 @@
                         }
 
                         function ei(e, t, n, r) {
-                            return e === o || La(e, Me[n]) && !Pe.call(r, n) ? t : e
+                            return e === o || ja(e, Me[n]) && !Pe.call(r, n) ? t : e
                         }
 
                         function ti(e, t, n, r, i, a) {
-                            return es(e) && es(t) && (a.set(t, e), qr(e, t, o, ti, a), a.delete(t)), e
+                            return es(e) && es(t) && (a.set(t, e), Gr(e, t, o, ti, a), a.delete(t)), e
                         }
 
                         function ni(e) {
@@ -6375,7 +6257,7 @@
                                     break
                                 }
                                 if (m) {
-                                    if (!jt(t, (function(e, t) {
+                                    if (!Lt(t, (function(e, t) {
                                             if (!en(m, t) && (g === e || i(g, e, n, r, a))) return m.push(t)
                                         }))) {
                                         u = !1;
@@ -6462,15 +6344,15 @@
                                 if (!(i = null != e && n(e, a))) break;
                                 e = e[a]
                             }
-                            return i || ++r != o ? i : !!(o = null == e ? 0 : e.length) && Ja(o) && yi(a, o) && (Ua(e) || qa(e))
+                            return i || ++r != o ? i : !!(o = null == e ? 0 : e.length) && Ja(o) && yi(a, o) && (Ua(e) || Ga(e))
                         }
 
                         function Ai(e) {
-                            return "function" != typeof e.constructor || wi(e) ? {} : Gn(Ve(e))
+                            return "function" != typeof e.constructor || wi(e) ? {} : qn(Ve(e))
                         }
 
                         function bi(e) {
-                            return Ua(e) || qa(e) || !!(Ze && e && e[Ze])
+                            return Ua(e) || Ga(e) || !!(Ze && e && e[Ze])
                         }
 
                         function yi(e, t) {
@@ -6481,7 +6363,7 @@
                         function xi(e, t, n) {
                             if (!es(n)) return !1;
                             var r = typeof t;
-                            return !!("number" == r ? Wa(n) && yi(t, n.length) : "string" == r && t in n) && La(n[t], e)
+                            return !!("number" == r ? Wa(n) && yi(t, n.length) : "string" == r && t in n) && ja(n[t], e)
                         }
 
                         function vi(e, t) {
@@ -6624,35 +6506,35 @@
                             return ""
                         }
 
-                        function ji(e) {
+                        function Li(e) {
                             if (e instanceof Hn) return e.clone();
                             var t = new Un(e.__wrapped__, e.__chain__);
                             return t.__actions__ = To(e.__actions__), t.__index__ = e.__index__, t.__values__ = e.__values__, t
                         }
-                        var Li = Xr((function(e, t) {
+                        var ji = Xr((function(e, t) {
                                 return Ya(e) ? ur(e, Ar(t, 1, Ya, !0)) : []
                             })),
                             Fi = Xr((function(e, t) {
                                 var n = Ki(t);
                                 return Ya(n) && (n = o), Ya(e) ? ur(e, Ar(t, 1, Ya, !0), di(n, 2)) : []
                             })),
-                            Gi = Xr((function(e, t) {
+                            qi = Xr((function(e, t) {
                                 var n = Ki(t);
                                 return Ya(n) && (n = o), Ya(e) ? ur(e, Ar(t, 1, Ya, !0), o, n) : []
                             }));
 
-                        function qi(e, t, n) {
+                        function Gi(e, t, n) {
                             var r = null == e ? 0 : e.length;
                             if (!r) return -1;
                             var o = null == n ? 0 : gs(n);
-                            return o < 0 && (o = bn(r + o, 0)), Gt(e, di(t, 3), o)
+                            return o < 0 && (o = bn(r + o, 0)), qt(e, di(t, 3), o)
                         }
 
                         function Ui(e, t, n) {
                             var r = null == e ? 0 : e.length;
                             if (!r) return -1;
                             var i = r - 1;
-                            return n !== o && (i = gs(n), i = n < 0 ? bn(r + i, 0) : yn(i, r - 1)), Gt(e, di(t, 3), i, !0)
+                            return n !== o && (i = gs(n), i = n < 0 ? bn(r + i, 0) : yn(i, r - 1)), qt(e, di(t, 3), i, !0)
                         }
 
                         function Hi(e) {
@@ -6773,8 +6655,8 @@
                         var ha = Ro((function(e, t, n) {
                             Pe.call(e, n) ? ++e[n] : ar(e, n, 1)
                         }));
-                        var fa = Lo(qi),
-                            _a = Lo(Ui);
+                        var fa = jo(Gi),
+                            _a = jo(Ui);
 
                         function Aa(e, t) {
                             return (Ua(e) ? St : mr)(e, di(t, 3))
@@ -6799,7 +6681,7 @@
                             }));
 
                         function ka(e, t) {
-                            return (Ua(e) ? Dt : Lr)(e, di(t, 3))
+                            return (Ua(e) ? Dt : jr)(e, di(t, 3))
                         }
                         var Ea = Ro((function(e, t, n) {
                             e[n ? 0 : 1].push(t)
@@ -6948,18 +6830,18 @@
                                 var n = dn(t, ci(za));
                                 return Jo(e, d, o, t, n)
                             })),
-                            ja = oi((function(e, t) {
+                            La = oi((function(e, t) {
                                 return Jo(e, u, o, o, o, t)
                             }));
 
-                        function La(e, t) {
+                        function ja(e, t) {
                             return e === t || e != e && t != t
                         }
                         var Fa = Vo($r),
-                            Ga = Vo((function(e, t) {
+                            qa = Vo((function(e, t) {
                                 return e >= t
                             })),
-                            qa = Or(function() {
+                            Ga = Or(function() {
                                 return arguments
                             }()) ? Or : function(e) {
                                 return ts(e) && Pe.call(e, "callee") && !Ke.call(e, "callee")
@@ -7041,7 +6923,7 @@
                         var cs = Ct ? Zt(Ct) : function(e) {
                             return ts(e) && Ja(e.length) && !!lt[Cr(e)]
                         };
-                        var ds = Vo(jr),
+                        var ds = Vo(Lr),
                             ps = Vo((function(e, t) {
                                 return e <= t
                             }));
@@ -7054,7 +6936,7 @@
                                 return n
                             }(e[Je]());
                             var t = fi(e);
-                            return (t == w ? ln : t == I ? un : Ls)(e)
+                            return (t == w ? ln : t == I ? un : js)(e)
                         }
 
                         function ms(e) {
@@ -7115,7 +6997,7 @@
                                     for (var a = t[n], s = Os(a), l = -1, c = s.length; ++l < c;) {
                                         var d = s[l],
                                             p = e[d];
-                                        (p === o || La(p, Me[d]) && !Pe.call(e, d)) && (e[d] = a[d])
+                                        (p === o || ja(p, Me[d]) && !Pe.call(e, d)) && (e[d] = a[d])
                                     }
                                 return e
                             })),
@@ -7131,11 +7013,11 @@
                         function $s(e, t) {
                             return null != e && _i(e, t, Sr)
                         }
-                        var Bs = qo((function(e, t, n) {
-                                null != t && "function" != typeof t.toString && (t = Le.call(t)), e[t] = n
+                        var Bs = Go((function(e, t, n) {
+                                null != t && "function" != typeof t.toString && (t = je.call(t)), e[t] = n
                             }), el(rl)),
-                            Ss = qo((function(e, t, n) {
-                                null != t && "function" != typeof t.toString && (t = Le.call(t)), Pe.call(e, t) ? e[t].push(n) : e[t] = [n]
+                            Ss = Go((function(e, t, n) {
+                                null != t && "function" != typeof t.toString && (t = je.call(t)), Pe.call(e, t) ? e[t].push(n) : e[t] = [n]
                             }), di),
                             Is = Xr(Tr);
 
@@ -7147,10 +7029,10 @@
                             return Wa(e) ? Xn(e, !0) : zr(e)
                         }
                         var Rs = Mo((function(e, t, n) {
-                                qr(e, t, n)
+                                Gr(e, t, n)
                             })),
                             Ms = Mo((function(e, t, n, r) {
-                                qr(e, t, n, r)
+                                Gr(e, t, n, r)
                             })),
                             Ds = oi((function(e, t) {
                                 var n = {};
@@ -7180,20 +7062,20 @@
                             }))
                         }
                         var zs = Zo(Ts),
-                            js = Zo(Os);
+                            Ls = Zo(Os);
 
-                        function Ls(e) {
+                        function js(e) {
                             return null == e ? [] : Jt(e, Ts(e))
                         }
                         var Fs = zo((function(e, t, n) {
-                            return t = t.toLowerCase(), e + (n ? Gs(t) : t)
+                            return t = t.toLowerCase(), e + (n ? qs(t) : t)
                         }));
 
-                        function Gs(e) {
+                        function qs(e) {
                             return Ks(As(e).toLowerCase())
                         }
 
-                        function qs(e) {
+                        function Gs(e) {
                             return (e = As(e)) && e.replace(xe, rn).replace(tt, "")
                         }
                         var Us = zo((function(e, t, n) {
@@ -7288,7 +7170,7 @@
                         function ll() {}
                         var cl = Ho(Dt),
                             dl = Ho(Tt),
-                            pl = Ho(jt);
+                            pl = Ho(Lt);
 
                         function ul(e) {
                             return vi(e) ? Yt(Pi(e)) : function(e) {
@@ -7369,7 +7251,7 @@
                                 }
                             }(cr(e, 1))
                         }, Fn.constant = el, Fn.countBy = ha, Fn.create = function(e, t) {
-                            var n = Gn(e);
+                            var n = qn(e);
                             return null == t ? n : ir(n, t)
                         }, Fn.curry = function e(t, n, r) {
                             var i = Jo(t, 8, o, o, o, o, o, n = r ? o : n);
@@ -7377,7 +7259,7 @@
                         }, Fn.curryRight = function e(t, n, r) {
                             var i = Jo(t, l, o, o, o, o, o, n = r ? o : n);
                             return i.placeholder = e.placeholder, i
-                        }, Fn.debounce = Ta, Fn.defaults = Es, Fn.defaultsDeep = ws, Fn.defer = Oa, Fn.delay = Ra, Fn.difference = Li, Fn.differenceBy = Fi, Fn.differenceWith = Gi, Fn.drop = function(e, t, n) {
+                        }, Fn.debounce = Ta, Fn.defaults = Es, Fn.defaultsDeep = ws, Fn.defer = Oa, Fn.delay = Ra, Fn.difference = ji, Fn.differenceBy = Fi, Fn.differenceWith = qi, Fn.drop = function(e, t, n) {
                             var r = null == e ? 0 : e.length;
                             return r ? oo(e, (t = n || t === o ? 1 : gs(t)) < 0 ? 0 : t, r) : []
                         }, Fn.dropRight = function(e, t, n) {
@@ -7433,7 +7315,7 @@
                         }, Fn.matches = function(e) {
                             return Fr(cr(e, 1))
                         }, Fn.matchesProperty = function(e, t) {
-                            return Gr(e, cr(t, 1))
+                            return qr(e, cr(t, 1))
                         }, Fn.memoize = Ma, Fn.merge = Rs, Fn.mergeWith = Ms, Fn.method = il, Fn.methodOf = al, Fn.mixin = sl, Fn.negate = Da, Fn.nthArg = function(e) {
                             return e = gs(e), Xr((function(t) {
                                 return Ur(t, e)
@@ -7452,7 +7334,7 @@
                             return e && e.length && t && t.length ? Yr(e, t, di(n, 2)) : e
                         }, Fn.pullAllWith = function(e, t, n) {
                             return e && e.length && t && t.length ? Yr(e, t, o, n) : e
-                        }, Fn.pullAt = Ji, Fn.range = ml, Fn.rangeRight = gl, Fn.rearg = ja, Fn.reject = function(e, t) {
+                        }, Fn.pullAt = Ji, Fn.range = ml, Fn.rangeRight = gl, Fn.rearg = La, Fn.reject = function(e, t) {
                             return (Ua(e) ? Ot : _r)(e, Da(di(t, 3)))
                         }, Fn.remove = function(e, t) {
                             var n = [];
@@ -7515,14 +7397,14 @@
                                 maxWait: t,
                                 trailing: o
                             })
-                        }, Fn.thru = ma, Fn.toArray = us, Fn.toPairs = zs, Fn.toPairsIn = js, Fn.toPath = function(e) {
+                        }, Fn.thru = ma, Fn.toArray = us, Fn.toPairs = zs, Fn.toPairsIn = Ls, Fn.toPath = function(e) {
                             return Ua(e) ? Dt(e, Pi) : ls(e) ? [e] : To(Ni(As(e)))
                         }, Fn.toPlainObject = _s, Fn.transform = function(e, t, n) {
                             var r = Ua(e),
                                 o = r || Va(e) || cs(e);
                             if (t = di(t, 4), null == n) {
                                 var i = e && e.constructor;
-                                n = o ? r ? new i : [] : es(e) && Xa(i) ? Gn(Ve(e)) : {}
+                                n = o ? r ? new i : [] : es(e) && Xa(i) ? qn(Ve(e)) : {}
                             }
                             return (o ? St : xr)(e, (function(e, r, o) {
                                 return t(n, e, r, o)
@@ -7541,7 +7423,7 @@
                             return null == e ? e : go(e, t, yo(n))
                         }, Fn.updateWith = function(e, t, n, r) {
                             return r = "function" == typeof r ? r : o, null == e ? e : go(e, t, yo(n), r)
-                        }, Fn.values = Ls, Fn.valuesIn = function(e) {
+                        }, Fn.values = js, Fn.valuesIn = function(e) {
                             return null == e ? [] : Jt(e, Os(e))
                         }, Fn.without = aa, Fn.words = Xs, Fn.wrap = function(e, t) {
                             return Pa(yo(t), e)
@@ -7549,7 +7431,7 @@
                             return Ao(e || [], t || [], nr)
                         }, Fn.zipObjectDeep = function(e, t) {
                             return Ao(e || [], t || [], eo)
-                        }, Fn.zipWith = pa, Fn.entries = zs, Fn.entriesIn = js, Fn.extend = ys, Fn.extendWith = xs, sl(Fn, Fn), Fn.add = _l, Fn.attempt = Zs, Fn.camelCase = Fs, Fn.capitalize = Gs, Fn.ceil = Al, Fn.clamp = function(e, t, n) {
+                        }, Fn.zipWith = pa, Fn.entries = zs, Fn.entriesIn = Ls, Fn.extend = ys, Fn.extendWith = xs, sl(Fn, Fn), Fn.add = _l, Fn.attempt = Zs, Fn.camelCase = Fs, Fn.capitalize = qs, Fn.ceil = Al, Fn.clamp = function(e, t, n) {
                             return n === o && (n = t, t = o), n !== o && (n = (n = fs(n)) == n ? n : 0), t !== o && (t = (t = fs(t)) == t ? t : 0), lr(fs(e), t, n)
                         }, Fn.clone = function(e) {
                             return cr(e, 4)
@@ -7561,21 +7443,21 @@
                             return cr(e, 4, t = "function" == typeof t ? t : o)
                         }, Fn.conformsTo = function(e, t) {
                             return null == t || dr(e, t, Ts(t))
-                        }, Fn.deburr = qs, Fn.defaultTo = function(e, t) {
+                        }, Fn.deburr = Gs, Fn.defaultTo = function(e, t) {
                             return null == e || e != e ? t : e
                         }, Fn.divide = bl, Fn.endsWith = function(e, t, n) {
                             e = As(e), t = po(t);
                             var r = e.length,
                                 i = n = n === o ? r : lr(gs(n), 0, r);
                             return (n -= t.length) >= 0 && e.slice(n, i) == t
-                        }, Fn.eq = La, Fn.escape = function(e) {
+                        }, Fn.eq = ja, Fn.escape = function(e) {
                             return (e = As(e)) && X.test(e) ? e.replace(Q, on) : e
                         }, Fn.escapeRegExp = function(e) {
                             return (e = As(e)) && ie.test(e) ? e.replace(oe, "\\$&") : e
                         }, Fn.every = function(e, t, n) {
                             var r = Ua(e) ? Tt : hr;
                             return n && xi(e, t, n) && (t = o), r(e, di(t, 3))
-                        }, Fn.find = fa, Fn.findIndex = qi, Fn.findKey = function(e, t) {
+                        }, Fn.find = fa, Fn.findIndex = Gi, Fn.findKey = function(e, t) {
                             return Ft(e, di(t, 3), xr)
                         }, Fn.findLast = _a, Fn.findLastIndex = Ui, Fn.findLastKey = function(e, t) {
                             return Ft(e, di(t, 3), vr)
@@ -7587,29 +7469,29 @@
                             return e && xr(e, di(t, 3))
                         }, Fn.forOwnRight = function(e, t) {
                             return e && vr(e, di(t, 3))
-                        }, Fn.get = Cs, Fn.gt = Fa, Fn.gte = Ga, Fn.has = function(e, t) {
+                        }, Fn.get = Cs, Fn.gt = Fa, Fn.gte = qa, Fn.has = function(e, t) {
                             return null != e && _i(e, t, Br)
                         }, Fn.hasIn = $s, Fn.head = Wi, Fn.identity = rl, Fn.includes = function(e, t, n, r) {
-                            e = Wa(e) ? e : Ls(e), n = n && !r ? gs(n) : 0;
+                            e = Wa(e) ? e : js(e), n = n && !r ? gs(n) : 0;
                             var o = e.length;
-                            return n < 0 && (n = bn(o + n, 0)), ss(e) ? n <= o && e.indexOf(t, n) > -1 : !!o && qt(e, t, n) > -1
+                            return n < 0 && (n = bn(o + n, 0)), ss(e) ? n <= o && e.indexOf(t, n) > -1 : !!o && Gt(e, t, n) > -1
                         }, Fn.indexOf = function(e, t, n) {
                             var r = null == e ? 0 : e.length;
                             if (!r) return -1;
                             var o = null == n ? 0 : gs(n);
-                            return o < 0 && (o = bn(r + o, 0)), qt(e, t, o)
+                            return o < 0 && (o = bn(r + o, 0)), Gt(e, t, o)
                         }, Fn.inRange = function(e, t, n) {
                             return t = ms(t), n === o ? (n = t, t = 0) : n = ms(n),
                                 function(e, t, n) {
                                     return e >= yn(t, n) && e < bn(t, n)
                                 }(e = fs(e), t, n)
-                        }, Fn.invoke = Is, Fn.isArguments = qa, Fn.isArray = Ua, Fn.isArrayBuffer = Ha, Fn.isArrayLike = Wa, Fn.isArrayLikeObject = Ya, Fn.isBoolean = function(e) {
+                        }, Fn.invoke = Is, Fn.isArguments = Ga, Fn.isArray = Ua, Fn.isArrayBuffer = Ha, Fn.isArrayLike = Wa, Fn.isArrayLikeObject = Ya, Fn.isBoolean = function(e) {
                             return !0 === e || !1 === e || ts(e) && Cr(e) == y
                         }, Fn.isBuffer = Va, Fn.isDate = Qa, Fn.isElement = function(e) {
                             return ts(e) && 1 === e.nodeType && !os(e)
                         }, Fn.isEmpty = function(e) {
                             if (null == e) return !0;
-                            if (Wa(e) && (Ua(e) || "string" == typeof e || "function" == typeof e.splice || Va(e) || cs(e) || qa(e))) return !e.length;
+                            if (Wa(e) && (Ua(e) || "string" == typeof e || "function" == typeof e.splice || Va(e) || cs(e) || Ga(e))) return !e.length;
                             var t = fi(e);
                             if (t == w || t == I) return !e.size;
                             if (wi(e)) return !Pr(e).length;
@@ -7622,7 +7504,7 @@
                             var r = (n = "function" == typeof n ? n : o) ? n(e, t) : o;
                             return r === o ? Rr(e, t, o, n) : !!r
                         }, Fn.isError = Ka, Fn.isFinite = function(e) {
-                            return "number" == typeof e && Lt(e)
+                            return "number" == typeof e && jt(e)
                         }, Fn.isFunction = Xa, Fn.isInteger = Za, Fn.isLength = Ja, Fn.isMap = ns, Fn.isMatch = function(e, t) {
                             return e === t || Mr(e, t, ui(t))
                         }, Fn.isMatchWith = function(e, t, n) {
@@ -7654,7 +7536,7 @@
                                 for (var r = n + 1; r--;)
                                     if (e[r] === t) return r;
                                 return r
-                            }(e, t, i) : Gt(e, Ht, i, !0)
+                            }(e, t, i) : qt(e, Ht, i, !0)
                         }, Fn.lowerCase = Hs, Fn.lowerFirst = Ws, Fn.lt = ds, Fn.lte = ps, Fn.max = function(e) {
                             return e && e.length ? fr(e, rl, $r) : o
                         }, Fn.maxBy = function(e, t) {
@@ -7664,9 +7546,9 @@
                         }, Fn.meanBy = function(e, t) {
                             return Wt(e, di(t, 2))
                         }, Fn.min = function(e) {
-                            return e && e.length ? fr(e, rl, jr) : o
+                            return e && e.length ? fr(e, rl, Lr) : o
                         }, Fn.minBy = function(e, t) {
-                            return e && e.length ? fr(e, di(t, 2), jr) : o
+                            return e && e.length ? fr(e, di(t, 2), Lr) : o
                         }, Fn.stubArray = hl, Fn.stubFalse = fl, Fn.stubObject = function() {
                             return {}
                         }, Fn.stubString = function() {
@@ -7676,7 +7558,7 @@
                         }, Fn.multiply = vl, Fn.nth = function(e, t) {
                             return e && e.length ? Ur(e, gs(t)) : o
                         }, Fn.noConflict = function() {
-                            return ht._ === this && (ht._ = Ge), this
+                            return ht._ === this && (ht._ = qe), this
                         }, Fn.noop = ll, Fn.now = Ca, Fn.pad = function(e, t, n) {
                             e = As(e);
                             var r = (t = gs(t)) ? gn(e) : 0;
@@ -7733,7 +7615,7 @@
                             var t = fi(e);
                             return t == w || t == I ? e.size : Pr(e).length
                         }, Fn.snakeCase = Ys, Fn.some = function(e, t, n) {
-                            var r = Ua(e) ? jt : io;
+                            var r = Ua(e) ? Lt : io;
                             return n && xi(e, t, n) && (t = o), r(e, di(t, 3))
                         }, Fn.sortedIndex = function(e, t) {
                             return ao(e, t)
@@ -7743,7 +7625,7 @@
                             var n = null == e ? 0 : e.length;
                             if (n) {
                                 var r = ao(e, t);
-                                if (r < n && La(e[r], t)) return r
+                                if (r < n && ja(e[r], t)) return r
                             }
                             return -1
                         }, Fn.sortedLastIndex = function(e, t) {
@@ -7753,7 +7635,7 @@
                         }, Fn.sortedLastIndexOf = function(e, t) {
                             if (null == e ? 0 : e.length) {
                                 var n = ao(e, t, !0) - 1;
-                                if (La(e[n], t)) return n
+                                if (ja(e[n], t)) return n
                             }
                             return -1
                         }, Fn.startCase = Vs, Fn.startsWith = function(e, t, n) {
@@ -7956,7 +7838,7 @@
                                     func: n
                                 })
                             }
-                        })), On[Go(o, 2).name] = [{
+                        })), On[qo(o, 2).name] = [{
                             name: "wrapper",
                             func: o
                         }], Hn.prototype.clone = function() {
@@ -8036,8 +7918,8 @@
                                 value: e ? o : this.__values__[this.__index__++]
                             }
                         }, Fn.prototype.plant = function(e) {
-                            for (var t, n = this; n instanceof qn;) {
-                                var r = ji(n);
+                            for (var t, n = this; n instanceof Gn;) {
+                                var r = Li(n);
                                 r.__index__ = 0, r.__values__ = o, t ? i.__wrapped__ = r : t = r;
                                 var i = r;
                                 n = n.__wrapped__
@@ -8562,7 +8444,7 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var r = n(179);
+            var r = n(178);
             const o = {
                 queue_id_800: "Intermediate",
                 queue_id_810: "Intro",
@@ -8709,19 +8591,19 @@
                     return i.getGameKeyFromGameMode
                 }
             });
-            var r = f(n(180)),
-                o = f(n(181)),
-                i = n(182),
-                a = f(n(183)),
-                s = f(n(184)),
-                l = f(n(195)),
-                c = f(n(196)),
-                d = f(n(197)),
-                p = f(n(198)),
-                u = f(n(199)),
-                m = f(n(200)),
-                g = f(n(201)),
-                h = f(n(202));
+            var r = f(n(179)),
+                o = f(n(180)),
+                i = n(181),
+                a = f(n(182)),
+                s = f(n(183)),
+                l = f(n(194)),
+                c = f(n(195)),
+                d = f(n(196)),
+                p = f(n(197)),
+                u = f(n(198)),
+                m = f(n(199)),
+                g = f(n(200)),
+                h = f(n(201));
 
             function f(e) {
                 return e && e.__esModule ? e : {
@@ -8768,7 +8650,7 @@
             }), t.default = t.GAME_CONTEXT_KEYS = void 0, t.getGameKeyFromGameMode = function(e) {
                 return e === o.default.TFT ? i.TFT : i.LEAGUE_OF_LEGENDS
             };
-            var r, o = (r = n(183)) && r.__esModule ? r : {
+            var r, o = (r = n(182)) && r.__esModule ? r : {
                 default: r
             };
             const i = {
@@ -8802,16 +8684,16 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var r = m(n(185)),
-                o = m(n(186)),
-                i = m(n(187)),
-                a = m(n(188)),
-                s = m(n(189)),
-                l = m(n(190)),
-                c = m(n(191)),
-                d = m(n(192)),
-                p = m(n(193)),
-                u = m(n(194));
+            var r = m(n(184)),
+                o = m(n(185)),
+                i = m(n(186)),
+                a = m(n(187)),
+                s = m(n(188)),
+                l = m(n(189)),
+                c = m(n(190)),
+                d = m(n(191)),
+                p = m(n(192)),
+                u = m(n(193));
 
             function m(e) {
                 return e && e.__esModule ? e : {
@@ -9810,14 +9692,14 @@
                     components: o
                 } = r,
                 i = n(145),
-                a = n(154);
+                a = n(153);
 
             function s(e) {
                 e.keys().forEach((function(t) {
                     e(t)
                 }))
             }
-            n(216), s(n(217));
+            n(215), s(n(216));
             const l = {
                 left: {
                     targetAnchor: {
@@ -9911,7 +9793,7 @@
                     hideTooltips: function(e) {
                         i.tooltipManager && i.tooltipManager.hide(e || this)
                     }
-                }), s(n(228))
+                }), s(n(227))
             };
             const d = o.animation("slide"),
                 p = d.options;
@@ -9957,24 +9839,24 @@
             }))
         }, (e, t, n) => {
             var r = {
-                "./chat-message": 218,
-                "./chat-message.js": 218,
-                "./contextmenu": 220,
-                "./contextmenu.js": 220,
-                "./draggable-element": 221,
-                "./draggable-element.js": 221,
-                "./error": 222,
-                "./error.js": 222,
-                "./framed": 223,
-                "./framed.js": 223,
-                "./on-unfocus": 224,
-                "./on-unfocus.js": 224,
-                "./scroll-bottom": 225,
-                "./scroll-bottom.js": 225,
-                "./scroll-top": 226,
-                "./scroll-top.js": 226,
-                "./tooltip": 227,
-                "./tooltip.js": 227
+                "./chat-message": 217,
+                "./chat-message.js": 217,
+                "./contextmenu": 219,
+                "./contextmenu.js": 219,
+                "./draggable-element": 220,
+                "./draggable-element.js": 220,
+                "./error": 221,
+                "./error.js": 221,
+                "./framed": 222,
+                "./framed.js": 222,
+                "./on-unfocus": 223,
+                "./on-unfocus.js": 223,
+                "./scroll-bottom": 224,
+                "./scroll-bottom.js": 224,
+                "./scroll-top": 225,
+                "./scroll-top.js": 225,
+                "./tooltip": 226,
+                "./tooltip.js": 226
             };
 
             function o(e) {
@@ -9991,11 +9873,11 @@
             }
             o.keys = function() {
                 return Object.keys(r)
-            }, o.resolve = i, e.exports = o, o.id = 217
+            }, o.resolve = i, e.exports = o, o.id = 216
         }, (e, t, n) => {
             "use strict";
             var r, o = n(1),
-                i = n(219),
+                i = n(218),
                 a = (r = n(145)) && r.__esModule ? r : {
                     default: r
                 };
@@ -10496,41 +10378,41 @@
             })
         }, (e, t, n) => {
             var r = {
-                "./arrow-toggle/arrow-toggle.js": 229,
-                "./availability-hitbox/availability-hitbox.js": 233,
-                "./avatar/avatar.js": 238,
-                "./chat-room/chat-room.js": 244,
-                "./chat-toggle-button/chat-toggle-button.js": 263,
-                "./chat-window/chat-input/chat-input.js": 266,
-                "./chat-window/chat-message/chat-message.js": 268,
-                "./chat-window/chat-messages/chat-messages.js": 269,
-                "./chat-window/chat-messages/virtualized-messages.js": 270,
-                "./chat-window/chat-window-controller.js": 274,
-                "./chat-window/chat-window/chat-window.js": 275,
-                "./clash-roster-panel-item/clash-roster-panel-item.js": 286,
-                "./clash-roster-panel/clash-roster-panel.js": 288,
-                "./friend-request-modal/friend-request-modal.js": 290,
-                "./friend-request/friend-request.js": 292,
-                "./friend-requests/friend-requests.js": 299,
-                "./game-invite/game-invite.js": 301,
-                "./game-invites/game-invites.js": 304,
-                "./game-panel/game-panel.js": 307,
-                "./game-queue/game-queue.js": 309,
-                "./input/input.js": 312,
-                "./link-warning-dialog/link-warning-dialog.js": 313,
-                "./link-warning/link-warning.js": 315,
-                "./menu-input/menu-input.js": 317,
-                "./menu-item/menu-item.js": 320,
-                "./menu/menu.js": 323,
-                "./panel/panel.js": 325,
-                "./restriction-banner/restriction-banner.js": 328,
-                "./roster-group-name/roster-group-name.js": 339,
-                "./roster-group/roster-group.js": 341,
-                "./roster-member/context-menu-items.js": 278,
-                "./roster-member/roster-member.js": 345,
-                "./roster/roster.js": 352,
-                "./roster/virtualize-roster-members.js": 353,
-                "./status/status.js": 356
+                "./arrow-toggle/arrow-toggle.js": 228,
+                "./availability-hitbox/availability-hitbox.js": 232,
+                "./avatar/avatar.js": 237,
+                "./chat-room/chat-room.js": 243,
+                "./chat-toggle-button/chat-toggle-button.js": 262,
+                "./chat-window/chat-input/chat-input.js": 265,
+                "./chat-window/chat-message/chat-message.js": 267,
+                "./chat-window/chat-messages/chat-messages.js": 268,
+                "./chat-window/chat-messages/virtualized-messages.js": 269,
+                "./chat-window/chat-window-controller.js": 273,
+                "./chat-window/chat-window/chat-window.js": 274,
+                "./clash-roster-panel-item/clash-roster-panel-item.js": 285,
+                "./clash-roster-panel/clash-roster-panel.js": 287,
+                "./friend-request-modal/friend-request-modal.js": 289,
+                "./friend-request/friend-request.js": 291,
+                "./friend-requests/friend-requests.js": 298,
+                "./game-invite/game-invite.js": 300,
+                "./game-invites/game-invites.js": 303,
+                "./game-panel/game-panel.js": 306,
+                "./game-queue/game-queue.js": 308,
+                "./input/input.js": 311,
+                "./link-warning-dialog/link-warning-dialog.js": 312,
+                "./link-warning/link-warning.js": 314,
+                "./menu-input/menu-input.js": 316,
+                "./menu-item/menu-item.js": 319,
+                "./menu/menu.js": 322,
+                "./panel/panel.js": 324,
+                "./restriction-banner/restriction-banner.js": 327,
+                "./roster-group-name/roster-group-name.js": 338,
+                "./roster-group/roster-group.js": 340,
+                "./roster-member/context-menu-items.js": 277,
+                "./roster-member/roster-member.js": 344,
+                "./roster/roster.js": 351,
+                "./roster/virtualize-roster-members.js": 352,
+                "./status/status.js": 355
             };
 
             function o(e) {
@@ -10547,7 +10429,7 @@
             }
             o.keys = function() {
                 return Object.keys(r)
-            }, o.resolve = i, e.exports = o, o.id = 228
+            }, o.resolve = i, e.exports = o, o.id = 227
         }, (e, t, n) => {
             "use strict";
             const r = n(1),
@@ -10555,11 +10437,11 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-arrow-toggle", {
-                styles: n(230)
+                styles: n(229)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, "lol-social-arrow-toggle {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  outline: none;\n  border: 0;\n  background: none;\n  min-width: 8px;\n  min-height: 8px;\n  box-sizing: border-box;\n  cursor: pointer;\n/* an arrow with a point-down attribute of true will override the\n     rotations so the arrow will point down when closed and up when\n     open (as per the design for game invites header) */\n}\nlol-social-arrow-toggle .arrow-toggle {\n  border: 4px solid transparent;\n  margin: 2px 0 -2px;\n  border-top-color: #a09b8c;\n  transform: rotate(-90deg);\n  transform-origin: 50% 25%;\n}\nlol-social-arrow-toggle .arrow-toggle.use-animation {\n  transition: transform 0.2s cubic-bezier(0, 0, 0, 1);\n}\nlol-social-arrow-toggle .arrow-toggle:lang(ar-ae) {\n  transform: rotate(90deg);\n}\nlol-social-arrow-toggle.medium .arrow-toggle {\n  border-width: 6px 4px;\n}\nlol-social-arrow-toggle.golden {\n  border-top-color: #cdbe91;\n}\nlol-social-arrow-toggle[open] .arrow-toggle {\n  transform: rotate(0deg);\n}\nlol-social-arrow-toggle[point-down] .arrow-toggle {\n  transform: rotate(0deg);\n}\nlol-social-arrow-toggle[open][point-down] .arrow-toggle {\n  transform: rotate(180deg);\n}\n.social-arrow-hit:hover:not(:disabled) lol-social-arrow-toggle .arrow-toggle,\nlol-social-arrow-toggle:hover:not(:disabled) .arrow-toggle {\n  border-top-color: #f0e6d2;\n}\n.social-arrow-hit:active:not(:disabled) lol-social-arrow-toggle .arrow-toggle,\nlol-social-arrow-toggle:active:not(:disabled) .arrow-toggle {\n  border-top-color: #cdbe91;\n}\n.social-arrow-hit.active.golden lol-social-arrow-toggle .arrow-toggle {\n  border-top-color: #785a28;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-social/src/web-components/arrow-toggle/arrow-toggle.styl"],
@@ -10612,7 +10494,7 @@
             "use strict";
             var r = n(1);
             r.components.defineElement("lol-social-availability-hitbox", {
-                styles: n(234),
+                styles: n(233),
                 getAvailabilityIcon: function() {
                     return this.member && this.data.showOpenParty(this.member) ? "open-party" : this.getAttribute("availability") || "offline"
                 },
@@ -10640,11 +10522,11 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(236),
-                s = n(237),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(235),
+                s = n(236),
                 l = o(r),
                 c = i(a),
                 d = i(s);
@@ -10671,7 +10553,7 @@
             "use strict";
             var r = n(1);
             r.components.defineElement("lol-social-avatar", {
-                styles: n(239),
+                styles: n(238),
                 computed: {
                     remoteProduct: "data.isFriendRemoteProduct(member)",
                     summonerIconUrl: 'data.gameData.profileIcons.byId[getAttribute("icon")].imagePath',
@@ -10704,13 +10586,13 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(240),
-                s = n(241),
-                l = n(242),
-                c = n(243),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(239),
+                s = n(240),
+                l = n(241),
+                c = n(242),
                 d = o(r),
                 p = i(a),
                 u = i(s),
@@ -10740,10 +10622,10 @@
             "use strict";
             const {
                 components: r
-            } = n(1), o = n(245), i = n(260), a = "focused-chat-box", s = ["INPUT", "TEXTAREA", "LOL-PARTIES-COSMETICS-PANEL"];
+            } = n(1), o = n(244), i = n(259), a = "focused-chat-box", s = ["INPUT", "TEXTAREA", "LOL-PARTIES-COSMETICS-PANEL"];
             r.defineElement("lol-social-chat-room", o, i, {
-                styles: n(261),
-                frameStyles: n(262),
+                styles: n(260),
+                frameStyles: n(261),
                 isClickingInChat: !1,
                 isOpeningLink: !1,
                 isPlayerChatMessagesVisible: !0,
@@ -10877,8 +10759,8 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var r = n(246),
-                o = n(247);
+            var r = n(245),
+                o = n(246);
             e.exports = {
                 showInputContextMenu: function(e) {
                     e.preventDefault(), e.stopPropagation(), this.data.contextMenuManager && (this.data.contextMenuManager.setMenuItems([{
@@ -11108,12 +10990,12 @@
                         dismissibleType: "inside",
                         onAccept: () => {
                             Promise.resolve().then((() => t(e))).then((() => h())).then((() => {
-                                r.SocialTelemetry.removeFriend(), r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, {
+                                r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, {
                                     action: "unfriend"
                                 })
                             })).catch((e => {
                                 ! function(e, t) {
-                                    r.SocialTelemetry.error("removeFriend", t.translationKey, t.translationKey), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, t, {
+                                    r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, t, {
                                         action: "unfriend"
                                     }), r.logger.error("error removing friend", t);
                                     o(t.translationKey ? r.tra.get(t.translationKey) : t, {
@@ -11126,12 +11008,12 @@
                             g ? r.datadogRum.stopOperationWithAbort(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, {
                                 action: "cancel"
                             }) : Promise.resolve().then((() => n(e))).then((() => h())).then((() => {
-                                r.SocialTelemetry.blockFriend(), r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, {
+                                r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, {
                                     action: "block"
                                 })
                             })).catch((e => {
                                 ! function(e, t) {
-                                    r.SocialTelemetry.error("blockFriend", t.translationKey, t.translationKey), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, t, {
+                                    r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_UNFRIEND_BLOCK, t, {
                                         action: "block"
                                     }), r.logger.error("error blocking friend", t);
                                     o(t.translationKey ? r.tra.get(t.translationKey) : t, {
@@ -11160,18 +11042,18 @@
             }
         }, (e, t, n) => {
             "use strict";
-            const r = n(248),
-                o = n(249),
-                i = n(250),
-                a = n(251),
-                s = n(252),
-                l = n(253),
-                c = n(254),
-                d = n(255),
-                p = n(256),
-                u = n(257),
-                m = n(258),
-                g = n(259),
+            const r = n(247),
+                o = n(248),
+                i = n(249),
+                a = n(250),
+                s = n(251),
+                l = n(252),
+                c = n(253),
+                d = n(254),
+                p = n(255),
+                u = n(256),
+                m = n(257),
+                g = n(258),
                 h = "#ff2345",
                 f = {
                     ADD_FRIEND: "add-friend",
@@ -11304,8 +11186,8 @@
                 }
             }
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-social-chat-room {\n  font-family: var(--font-body);\n}\nlol-social-chat-room {\n  -webkit-user-select: none;\n}\nlol-social-chat-room {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-chat-room {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-chat-room:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-social-chat-room:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.shadow-effect,\nlol-social-chat-room.scoreboard-v2.focused-chat-box:not(.chat-room-disabled)::after,\nlol-social-chat-room.focused-chat-box:not(.chat-room-disabled)::after {\n  content: "";\n  position: absolute;\n  top: 0px;\n  bottom: 0;\n  left: 0px;\n  right: 0px;\n  box-shadow: inset 0px 15px 15px -8px rgba(0,0,0,0.75);\n  pointer-events: none;\n}\n.embiggened-embedded-chat,\nlol-social-chat-room.focused-chat-box:not(.chat-room-disabled) {\n  height: 225px;\n}\nlol-social-chat-room {\n  display: block;\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 320px;\n  height: 125px;\n  -webkit-user-drag: none;\n  -webkit-user-select: none;\n  -webkit-mask-image: -webkit-gradient(linear, left top, left 15%, from(rgba(0,0,0,0)), to(#000));\n/* 1px transparent border is used so when a border is added on focus\n     the chat room won\'t jump slightly by 1 px */\n  border: thin solid transparent;\n}\nlol-social-chat-room.scoreboard-v2 {\n  height: 80px;\n  pointer-events: all;\n}\nlol-social-chat-room.scoreboard-v2.focused-chat-box:not(.chat-room-disabled) {\n  height: 225px;\n  background-color: rgba(1,10,19,0.95);\n  border: thin solid #1e282d;\n  -webkit-mask-image: none;\n}\nlol-social-chat-room.scoreboard-v2.focused-chat-box:not(.chat-room-disabled) .chat-box {\n  height: 100%;\n}\nlol-social-chat-room.scoreboard-v2 .chat-box {\n  height: 80px;\n}\nlol-social-chat-room.focused-chat-box:not(.chat-room-disabled) {\n  background-color: rgba(1,10,19,0.95);\n  border: thin solid #1e282d;\n  -webkit-mask-image: none;\n}\nlol-social-chat-room .chat-box {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  box-sizing: border-box;\n  background: linear-gradient(transparent, #010a13);\n}\nlol-social-chat-room .parental-controls-disabled {\n  flex: 1 1 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\nlol-social-chat-room #embedded-messages-frame {\n  display: flex;\n  flex: 1 1 100%;\n  height: 0;\n  border: none;\n  -webkit-user-select: text;\n  overflow-y: auto;\n}\nlol-social-chat-room .chat-room-input {\n  flex-shrink: 0;\n  box-sizing: border-box;\n  background-color: #010a13;\n  box-shadow: 0 0 2px 1px rgba(0,0,0,0.5), inset 0 0 1px 1px #000, inset 0 -1px 1px 1px rgba(255,255,255,0.15);\n  padding: 7px 8px;\n  border: thin solid #3e3501;\n  border-radius: 1px;\n  margin-top: 1px;\n}\nlol-social-chat-room .chat-room-input:lang(ar-ae) {\n  direction: rtl;\n}\nlol-social-chat-room .chat-message {\n  position: relative;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/chat-room/chat-room.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -11315,8 +11197,8 @@
                 sourceRoot: ""
             }]), e.exports = o
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.messages,\n.message-name,\n.mine {\n  font-family: var(--font-body);\n}\n.messages,\n.message-name,\n.mine {\n  -webkit-user-select: none;\n}\n.messages,\n.message-name,\n.mine {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.messages,\n.message-name,\n.mine {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n.messages:lang(ja-jp),\n.message-name:lang(ja-jp),\n.mine:lang(ja-jp) {\n  font-size: 13px;\n}\n.messages:lang(ar-ae),\n.message-name:lang(ar-ae),\n.mine:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.messages,\n.message-name,\n.mine {\n  font-weight: 400;\n  letter-spacing: 0.05em;\n}\nbody {\n  display: flex;\n  flex-wrap: wrap;\n  overflow-y: auto;\n}\n.messages {\n  color: #f0e6d2;\n  flex: 1 1 100%;\n  overflow: hidden;\n  -webkit-user-select: text;\n  display: flex;\n  flex-direction: column;\n  align-self: flex-end;\n  padding: 5px 7px 7px 10px;\n}\n.messages:lang(ar-ae) {\n  direction: rtl;\n  padding: 5px 10px 7px 7px;\n}\n.messages::-webkit-scrollbar-thumb,\n::-webkit-scrollbar-thumb {\n  background-color: #695625;\n}\n.messages::-webkit-scrollbar-track,\n::-webkit-scrollbar-track {\n  -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);\n  background-color: transparent;\n  border-radius: 7px;\n}\n.messages::-webkit-scrollbar,\n::-webkit-scrollbar {\n  width: 7px;\n  background-color: transparent;\n}\n.messages::-webkit-scrollbar-thumb,\n::-webkit-scrollbar-thumb {\n  border-radius: 7px;\n  border: thin solid transparent;\n  background-clip: padding-box;\n}\n.message-box {\n  margin: 1px;\n  overflow: hidden;\n}\n.message-name {\n  display: inline-flex;\n  color: #a09b8c;\n  vertical-align: bottom;\n}\n.message-tag {\n  margin: 0 0 0 6px;\n}\n.message-tag:lang(ar-ae) {\n  margin: 0 6px 0 0;\n}\n.mine .message-name {\n  color: #16cae5;\n  margin: 0;\n}\n.mine .message-name-end {\n  color: #c89b3c;\n  margin: 0 4px 0 0;\n}\n.mine .message-name-end:lang(ar-ae) {\n  margin: 0 0 0 4px;\n}\n.mine .message-tag {\n  margin: 0 0 0 3px;\n}\n.mine .message-tag:lang(ar-ae) {\n  margin: 0 3px 0 0;\n}\n.my-team .message-name {\n  color: #0a96aa;\n}\n.other-team .message-name {\n  color: #be1e37;\n}\n.message {\n  word-break: break-word;\n  overflow: hidden;\n  vertical-align: bottom;\n}\n.message a:link,\n.message a:visited {\n  color: #0596aa;\n}\n.mine .message a:link,\n.mine .message a:visited {\n  color: #a09b8c;\n}\n.action-name {\n  font-weight: 900;\n}\n.system-message {\n  color: #5b5a56;\n}\n.system-message .celebration {\n  color: #fabe0a;\n}\n.system-message .action {\n  color: #c8aa6e;\n  font-style: italic;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/chat-room/chat-room-frame.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -11332,7 +11214,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-chat-toggle-button", {
-                styles: n(264),
+                styles: n(263),
                 attached: function() {
                     this.closeChatWindowImmediatelyIfOpen()
                 },
@@ -11350,10 +11232,10 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(265),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(264),
                 s = o(r),
                 l = i(a);
             s.push([e.id, ".social-count-badge {\n  font-family: var(--font-body);\n}\n.social-count-badge {\n  font-weight: bold;\n  border-radius: 3px;\n  background-color: #c89b3c;\n  color: #010a13;\n  padding: 0 6px;\n  height: 16px;\n  font-size: 12px;\n  display: flex;\n  align-items: center;\n}\n.social-count-badge.will-animate-in {\n  opacity: 0;\n}\n.social-count-badge.animate-in {\n  opacity: 1;\n  transition: opacity 0.3s ease-in-out;\n}\n@-moz-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-webkit-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-o-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-moz-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-webkit-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-o-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\nlol-social-chat-toggle-button .chat-button,\nlol-social-chat-toggle-button .chat-button.toggled {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n}\nlol-social-chat-toggle-button {\n  background-color: #010a13;\n  z-index: 0;\n}\nlol-social-chat-toggle-button .chat-button {\n  background-image: url(" + l + ");\n  background-size: cover;\n  background-position-y: 0px;\n  width: 38px;\n  height: 32px;\n}\nlol-social-chat-toggle-button .chat-button:hover {\n  background-position-y: -32px;\n}\nlol-social-chat-toggle-button .chat-button:active {\n  background-position-y: -64px;\n}\nlol-social-chat-toggle-button .chat-button:disabled,\nlol-social-chat-toggle-button .chat-button[disabled],\nlol-social-chat-toggle-button .chat-button.disabled {\n  cursor: default;\n  background-position-y: -96px;\n}\nlol-social-chat-toggle-button .chat-button.toggled {\n  background-image: url(" + l + ");\n  background-size: cover;\n  background-position-y: -96px;\n}\nlol-social-chat-toggle-button .chat-button.toggled:hover {\n  background-position-y: -128px;\n}\nlol-social-chat-toggle-button .chat-button.toggled:active {\n  background-position-y: -160px;\n}\nlol-social-chat-toggle-button .chat-button.toggled:disabled,\nlol-social-chat-toggle-button .chat-button.toggled[disabled],\nlol-social-chat-toggle-button .chat-button.toggled.disabled {\n  cursor: default;\n  background-position-y: -192px;\n}\nlol-social-chat-toggle-button .chat-button.unread.use-animation {\n  animation: pulseChatButton 750ms infinite alternate ease-in-out;\n}\nlol-social-chat-toggle-button .chat-button.unread:not(.use-animation) {\n  -webkit-filter: brightness(1.5) saturate(1.5);\n}\nlol-social-chat-toggle-button .chat-button[disabled] {\n  background-position-y: 0;\n  opacity: 0.5;\n  cursor: default;\n}\nlol-social-chat-toggle-button .social-count-badge {\n  width: fit-content;\n  transform: translate(25px, -50%);\n  box-shadow: 0 0 2px rgba(1,10,19,0.5);\n}\n@-moz-keyframes pulseChatButton {\n  from {\n    filter: brightness(1) saturate(1);\n  }\n  to {\n    filter: brightness(1.5) saturate(1.5);\n  }\n}\n@-webkit-keyframes pulseChatButton {\n  from {\n    filter: brightness(1) saturate(1);\n  }\n  to {\n    filter: brightness(1.5) saturate(1.5);\n  }\n}\n@-o-keyframes pulseChatButton {\n  from {\n    filter: brightness(1) saturate(1);\n  }\n  to {\n    filter: brightness(1.5) saturate(1.5);\n  }\n}\n@keyframes pulseChatButton {\n  from {\n    filter: brightness(1) saturate(1);\n  }\n  to {\n    filter: brightness(1.5) saturate(1.5);\n  }\n}\n", "", {
@@ -11373,13 +11255,13 @@
                 {
                     components: o
                 } = r,
-                i = n(245),
+                i = n(244),
                 a = "lol-social-chat-room",
                 s = "lobby",
                 l = "championSelect",
                 c = "postGame";
             o.defineElement("lol-social-chat-input", i, {
-                styles: n(267),
+                styles: n(266),
                 isPlayerChatToggledOn: !0,
                 computed: {
                     canHidePlayerMessages: "hasAttribute('can-hide-player-messages')",
@@ -11489,8 +11371,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-social-chat-input .chat-placeholder-text,\nlol-social-chat-input .chat-placeholder-text kbd,\nlol-social-chat-input .unrecoverable-chat-placeholder {\n  font-family: var(--font-body);\n}\nlol-social-chat-input .chat-placeholder-text,\nlol-social-chat-input .chat-placeholder-text kbd,\nlol-social-chat-input .unrecoverable-chat-placeholder {\n  -webkit-user-select: none;\n}\nlol-social-chat-input .chat-placeholder-text,\nlol-social-chat-input .chat-placeholder-text kbd,\nlol-social-chat-input .unrecoverable-chat-placeholder {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-chat-input .unrecoverable-chat-placeholder {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 20px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-chat-input .unrecoverable-chat-placeholder:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-chat-input .chat-placeholder-text,\nlol-social-chat-input .chat-placeholder-text kbd {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-chat-input .chat-placeholder-text:lang(ja-jp),\nlol-social-chat-input .chat-placeholder-text kbd:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-social-chat-input .chat-placeholder-text:lang(ar-ae),\nlol-social-chat-input .chat-placeholder-text kbd:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-chat-input .chat-placeholder-text,\nlol-social-chat-input .chat-placeholder-text kbd {\n  font-weight: 400;\n  letter-spacing: 0.05em;\n}\nlol-social-chat-input {\n  display: block;\n  position: relative;\n  max-height: 96px;\n  min-height: 20px;\n  font-size: 12px;\n  overflow: hidden;\n/*\n  These styles should mostly inherit from the host so that they can be set from the outside. Any default font, size,\n  line-height, etc. should be set on the host. If anything needs to be set explicitly on #input then #sizer should likely\n  get the same styles so that it can correctly size the component for the text-area.\n  */\n}\nlol-social-chat-input .chat-placeholder-text {\n  white-space: nowrap;\n  color: #5b5a56;\n  position: absolute;\n  padding-left: 36px;\n  padding-top: 2px;\n  pointer-events: none;\n}\nlol-social-chat-input .chat-placeholder-text:lang(ar-ae) {\n  padding-left: 0;\n  padding-right: 36px;\n}\nlol-social-chat-input .chat-placeholder-text kbd {\n  color: #a09b8c;\n  background: #3c3c41;\n  padding: 2px 4px 2px 4px;\n  border-radius: 2px;\n  pointer-events: none;\n}\nlol-social-chat-input .chat-placeholder-visible {\n  visibility: visible;\n}\nlol-social-chat-input .chat-placeholder-invisible {\n  visibility: hidden;\n}\nlol-social-chat-input .chat-toggle-button {\n  position: absolute;\n  top: 6px;\n  width: 20px;\n  height: 20px;\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: contain;\n  background-image: url("/fe/lol-static-assets/images/buttons/chat-enabled.png");\n}\nlol-social-chat-input .chat-toggle-button:hover {\n  background-image: url("/fe/lol-static-assets/images/buttons/chat-enabled-hover.png");\n}\nlol-social-chat-input .chat-toggle-button.disabled {\n  background-image: url("/fe/lol-static-assets/images/buttons/chat-disabled.png");\n}\nlol-social-chat-input .chat-toggle-button.disabled:hover {\n  background-image: url("/fe/lol-static-assets/images/buttons/chat-disabled-hover.png");\n}\nlol-social-chat-input .chat-toggle-button.cant-hide-player-messages {\n  visibility: visible;\n  pointer-events: none;\n}\nlol-social-chat-input .chat-toggle-button.can-hide-player-messages {\n  visibility: visible;\n}\nlol-social-chat-input .chat-toggle-button.invisible {\n  visibility: hidden;\n}\nlol-social-chat-input .chat-divider {\n  cursor: auto;\n  position: absolute;\n  height: 20px;\n  width: 1px;\n  margin-left: 28px;\n  background: linear-gradient(180deg, rgba(160,155,140,0) 0%, #5b5a56 50.52%, rgba(160,155,140,0) 100%);\n}\nlol-social-chat-input .chat-divider:lang(ar-ae) {\n  margin-left: 0;\n  margin-right: 28px;\n}\nlol-social-chat-input .chat-divider.can-hide-player-messages {\n  visibility: visible;\n}\nlol-social-chat-input .chat-divider.invisible {\n  visibility: hidden;\n}\nlol-social-chat-input .chat-input {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  top: 0;\n  left: 0;\n  box-sizing: border-box;\n  background: none;\n  border: none;\n  padding: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  color: inherit;\n  outline: none;\n  resize: none;\n  white-space: pre-wrap;\n  overflow-wrap: break-word;\n  word-break: break-word;\n  box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset, 0 0 0 1px rgba(0,0,0,0.25);\n  border-style: solid;\n  border-image: linear-gradient(#a09b8c, #3c3c41) 1;\n  border-width: 1px;\n  padding-left: 45px;\n}\nlol-social-chat-input .chat-input:lang(ar-ae) {\n  padding-left: 0;\n  padding-right: 45px;\n}\nlol-social-chat-input .chat-input::-webkit-scrollbar {\n  width: 0;\n}\nlol-social-chat-input .chat-input::-webkit-input-placeholder {\n  color: #5b5a56;\n}\nlol-social-chat-input .chat-input:focus {\n  background: linear-gradient(to bottom, rgba(7,16,25,0.7), rgba(32,39,44,0.7));\n  border-image: linear-gradient(#c8aa6e, #785a28) 1;\n}\nlol-social-chat-input .chat-input[disabled] {\n  border: 1px solid #3c3c41;\n}\nlol-social-chat-input .chat-input[disabled]::placeholder {\n  color: #5b5a56;\n}\nlol-social-chat-input .chat-input.can-hide-player-messages {\n  padding-left: 44px;\n}\nlol-social-chat-input .chat-input.can-hide-player-messages:lang(ar-ae) {\n  padding-left: 0;\n  padding-right: 44px;\n}\nlol-social-chat-input .chat-input.can-hide-player-messages::-webkit-input-placeholder {\n  color: #3c3c41;\n  padding-top: 1px;\n  font-style: normal;\n}\nlol-social-chat-input:has(.chat-toggle-button.invisible) .chat-input {\n  padding-left: 10px;\n}\nlol-social-chat-input:has(.chat-toggle-button.invisible) .chat-input:lang(ar-ae) {\n  padding-right: 10px;\n}\nlol-social-chat-input .input-sizer {\n/* The sizer is what gives this component its height */\n/* http://alistapart.com/article/expanding-text-areas-made-elegant */\n  display: block;\n  visibility: hidden;\n  font: inherit;\n  letter-spacing: inherit;\n  margin: 0;\n  white-space: pre-wrap;\n  overflow-wrap: break-word;\n  word-break: break-all;\n  padding: 1px;\n}\nlol-social-chat-input .unrecoverable-chat-placeholder {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  color: #5b5a56;\n  border: 1px solid #3c3c41;\n  pointer-events: none;\n  padding: 0 8px;\n  font-style: italic;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/chat-window/chat-input/chat-input.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -11607,11 +11489,11 @@
                 {
                     components: o
                 } = r,
-                i = n(245),
-                a = n(270);
+                i = n(244),
+                a = n(269);
             o.defineElement("lol-social-chat-messages", i, a, {
-                styles: n(272),
-                frameStyles: n(273),
+                styles: n(271),
+                frameStyles: n(272),
                 computed: {
                     filteredMessages: "messages | filter(notJoinLeaveMessages)",
                     roomType: "getAttribute('room-type')",
@@ -11668,7 +11550,7 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var r, o = (r = n(271)) && r.__esModule ? r : {
+            var r, o = (r = n(270)) && r.__esModule ? r : {
                 default: r
             };
             const i = n(1),
@@ -11990,8 +11872,8 @@
                 }
             }
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-social-chat-messages {\n  font-family: var(--font-body);\n}\nlol-social-chat-messages {\n  -webkit-user-select: none;\n}\nlol-social-chat-messages {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-chat-messages {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 20px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-chat-messages:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.social-scroll {\n  overflow-y: auto;\n  overflow-x: hidden;\n}\n.social-scroll::-webkit-scrollbar {\n  width: 11px;\n  background: none;\n}\n.social-scroll::-webkit-scrollbar-thumb {\n  border: 3px solid transparent;\n  background-color: #1e2328;\n  border-radius: 6px;\n  background-clip: padding-box;\n}\n.social-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #785a28;\n}\n.social-scroll::-webkit-scrollbar-thumb:hover {\n  background-color: #cdbe91;\n}\n.social-scroll::-webkit-scrollbar-thumb:active {\n  background-color: #463714;\n}\n.social-blue-scroll {\n  overflow-x: hidden;\n  overflow-y: auto;\n}\n.social-blue-scroll::-webkit-scrollbar {\n  width: 9px;\n  background: transparent;\n}\n.social-blue-scroll::-webkit-scrollbar-thumb {\n  background: transparent;\n  border-radius: 6px;\n  border: 2px solid transparent;\n  background-clip: padding-box;\n}\n.social-blue-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #0596aa;\n}\nlol-social-chat-messages {\n  display: flex;\n  color: #f0e6d2;\n}\nlol-social-chat-messages #chat-messages-frame {\n  display: flex;\n  flex: 1 1 100%;\n  border: none;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/chat-window/chat-messages/chat-messages.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/styles/scroll.styl"],
@@ -12001,8 +11883,8 @@
                 sourceRoot: ""
             }]), e.exports = o
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, ".messages,\n.warning-message,\n.date-divider,\n.system-bubble,\n.author-name,\n.timestamp,\n.system-message-container,\n.system-message-container .system-message-username {\n  font-family: var(--font-body);\n}\n.messages,\n.warning-message,\n.date-divider,\n.system-bubble,\n.author-name,\n.timestamp,\n.system-message-container,\n.system-message-container .system-message-username {\n  -webkit-user-select: none;\n}\n.messages,\n.warning-message,\n.date-divider,\n.system-bubble,\n.author-name,\n.timestamp,\n.system-message-container,\n.system-message-container .system-message-username {\n  font-kerning: normal;\n  -webkit-font-feature-settings: \"kern\" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.messages,\n.system-message-container {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 20px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n.messages:lang(ar-ae),\n.system-message-container:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.warning-message,\n.date-divider,\n.system-bubble,\n.author-name,\n.timestamp {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n.warning-message:lang(ja-jp),\n.date-divider:lang(ja-jp),\n.system-bubble:lang(ja-jp),\n.author-name:lang(ja-jp),\n.timestamp:lang(ja-jp) {\n  font-size: 13px;\n}\n.warning-message:lang(ar-ae),\n.date-divider:lang(ar-ae),\n.system-bubble:lang(ar-ae),\n.author-name:lang(ar-ae),\n.timestamp:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.system-message-container .system-message-username {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 18px;\n  letter-spacing: 0.01em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\n.system-message-container .system-message-username:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.system-message-container .system-message-username {\n  font-weight: 550;\n}\n.social-scroll {\n  overflow-y: auto;\n  overflow-x: hidden;\n}\n.social-scroll::-webkit-scrollbar {\n  width: 11px;\n  background: none;\n}\n.social-scroll::-webkit-scrollbar-thumb {\n  border: 3px solid transparent;\n  background-color: #1e2328;\n  border-radius: 6px;\n  background-clip: padding-box;\n}\n.social-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #785a28;\n}\n.social-scroll::-webkit-scrollbar-thumb:hover {\n  background-color: #cdbe91;\n}\n.social-scroll::-webkit-scrollbar-thumb:active {\n  background-color: #463714;\n}\n.social-blue-scroll {\n  overflow-x: hidden;\n  overflow-y: auto;\n}\n.social-blue-scroll::-webkit-scrollbar {\n  width: 9px;\n  background: transparent;\n}\n.social-blue-scroll::-webkit-scrollbar-thumb {\n  background: transparent;\n  border-radius: 6px;\n  border: 2px solid transparent;\n  background-clip: padding-box;\n}\n.social-blue-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #0596aa;\n}\n/********\n\nNOTE: any style changes that alter the height or width of messages (padding, margin, elements that give them less\nspace such as avatars, etc) should also be reflected in virtualized-messages.js in the guessedHeight algorithm which\nguesses the height of each message based on its data.\n\n*********/\nbody {\n  display: flex;\n  overflow: hidden;\n}\n.messages {\n  flex: 1 1 100%;\n  position: relative;\n  color: #f0e6d2;\n  -webkit-user-select: text;\n  display: flex;\n  flex-direction: column;\n  padding: 5px 7px 0 10px;\n}\n.messages:lang(ar-ae) {\n  direction: rtl;\n}\n.inner-messages {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  flex: 1 0 auto;\n  padding-bottom: 6px;\n}\n.inner-messages.virtualized lol-social-chat-message {\n  position: absolute;\n  width: 100%;\n}\n.warning-message {\n  color: #5b5a56;\n  line-height: 16px;\n  margin-top: 4px;\n  margin-bottom: 10px;\n}\n.date-divider {\n  display: flex;\n  margin: 6px 0 10px;\n  color: #3c3c41;\n  align-items: center;\n}\n.date-divider::after {\n  background-color: #3c3c41;\n  content: '';\n  flex: 1;\n  height: 1px;\n  margin: 0 0 0 5px;\n}\n.date-divider:lang(ar-ae)::after {\n  margin: 0 5px 0 0;\n}\n.bubble-container {\n  display: flex;\n  align-items: flex-end;\n  justify-content: flex-start;\n  margin-bottom: 4px;\n}\n.bubble-container.mine,\n.bubble-container.my-action {\n  justify-content: flex-end;\n}\n.bubble-container.new-sender {\n  margin-top: 6px;\n}\n.system-bubble {\n  padding: 2px 0;\n  color: #a09b8c;\n  font-style: italic;\n}\n.chat-bubble {\n  order: 1;\n  padding: 4px 8px;\n  border-radius: 5px;\n  position: relative;\n  word-wrap: break-word;\n  max-width: 80%;\n}\n.chat-bubble::after {\n  content: '';\n  position: absolute;\n  top: 0;\n  border: 5px solid transparent;\n}\n.message {\n  overflow: hidden;\n}\n.message a:link,\n.message a:visited {\n  color: #0596aa;\n}\n.mine .message a:link,\n.mine .message a:visited {\n  color: #f0e6d2;\n}\n.action-name {\n  font-weight: 900;\n}\n.my-bubble {\n  margin: 0 5px 0 0;\n  background-color: #785a28;\n}\n.my-bubble:lang(ar-ae) {\n  margin: 0 0 0 5px;\n}\n.my-bubble::after {\n  right: -5px;\n  border-top-color: #785a28;\n}\n.my-bubble:lang(ar-ae)::after {\n  right: auto;\n  left: -5px;\n}\n.their-bubble {\n  margin: 0 0 0 5px;\n  background-color: #1e2328;\n}\n.their-bubble:lang(ar-ae) {\n  margin: 0 5px 0 0;\n}\n.their-bubble::after {\n  left: -5px;\n  border-top-color: #1e2328;\n}\n.their-bubble:lang(ar-ae)::after {\n  left: auto;\n  right: -5px;\n}\n.room-bubble .their-bubble {\n  margin-left: 40px;\n}\n.author-name {\n  color: #a09b8c;\n  margin-bottom: 4px;\n}\n.avatar {\n  float: left;\n  margin-right: -40px;\n  margin-bottom: -4px; /* makes the height of that first message line be normal, vs taller because of the image */\n}\n.system-message {\n  margin-left: 13px;\n  color: #5b5a56;\n}\n.system-message.celebration {\n  color: #c89b3c;\n}\n.system-message.action {\n  color: #c8aa6e;\n}\n.system-message.room {\n  margin-left: 48px;\n}\n.timestamp {\n  color: #a09b8c;\n  order: 2;\n  white-space: nowrap;\n  margin: 5px 10px;\n  opacity: 0;\n  transition: opacity 300ms;\n}\n.bubble-container:hover .timestamp {\n  opacity: 1;\n}\n.mine .timestamp {\n  order: 0;\n}\n.system-message-container {\n  display: flex;\n  align-items: center;\n  width: 100%;\n  margin-bottom: 6px;\n}\n.system-message-container .system-message-line {\n  flex-grow: 1;\n  height: 1px;\n  background-color: #3c3c41;\n}\n.system-message-container .system-message-diamond {\n  content: \"\";\n  display: inline-block;\n  width: 5px;\n  height: 5px;\n  margin: 0 0 0 0;\n  background-color: #3c3c41;\n  transform: rotate(45deg);\n}\n.system-message-container .system-message-text {\n  text-align: center;\n  white-space: normal;\n  margin-left: 5px;\n  margin-right: 5px;\n}\n.system-message-container .system-message-username {\n  margin-left: 3px;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/chat-window/chat-messages/chat-messages-frame.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/hextech-ui.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/styles/scroll.styl"],
@@ -12078,12 +11960,12 @@
         }, (e, t, n) => {
             "use strict";
             var r = n(1),
-                o = n(246);
+                o = n(245);
             const {
                 computed: i
-            } = r.components, a = n(260), s = n(276), l = n(277), c = n(278);
+            } = r.components, a = n(259), s = n(275), l = n(276), c = n(277);
             r.components.defineElement("lol-social-chat-window", a, s, l, {
-                styles: n(279),
+                styles: n(278),
                 computed: {
                     disconnected: 'data.chatSession.sessionState === "disconnected"',
                     visible: "data.chatWindow.isOpen && !disconnected",
@@ -12167,7 +12049,7 @@
                             this.ownerDocument.removeEventListener("mouseup", a), this.ownerDocument.removeEventListener("mousemove", i), this.updateScrollInfo(), [].forEach.call(r, (e => {
                                 e.style.pointerEvents = e.previousPointerEvents, delete e.previousPointerEvents
                             })), this.saveChatWindowHeightTimeout = setTimeout((() => {
-                                this.data.chatSettings.chatWindowDockedHeight = parseInt(this.style.height), this.data.saveChatSettings(), this.data.analytics.chatWindowResize()
+                                this.data.chatSettings.chatWindowDockedHeight = parseInt(this.style.height), this.data.saveChatSettings()
                             }), 1e3)
                         };
                     this.ownerDocument.addEventListener("mousemove", i), this.ownerDocument.addEventListener("mouseup", a)
@@ -12254,13 +12136,13 @@
                     this.settingsOpen = !1, this.sync()
                 },
                 toggleMute: function() {
-                    this.active && (this.data.setMute(this.active.id, !this.active.isMuted), this.data.analytics.conversationMute(), this.settingsOpen = !1, this.sync())
+                    this.active && (this.data.setMute(this.active.id, !this.active.isMuted), this.settingsOpen = !1, this.sync())
                 },
                 toggleDateDivider: function() {
                     this.data.playerSettings.hideDateDividers = !this.data.playerSettings.hideDateDividers, this.data.savePlayerSettings(), this.settingsOpen = !1, this.sync()
                 },
                 clearHistory: function() {
-                    this.sounds.play("click"), this.data.rest.delete("/lol-chat/v1/conversations/" + encodeURIComponent(this.active.id) + "/messages"), this.data.analytics.conversationClearHistory(), this.settingsOpen = !1, this.sync()
+                    this.sounds.play("click"), this.data.rest.delete("/lol-chat/v1/conversations/" + encodeURIComponent(this.active.id) + "/messages"), this.settingsOpen = !1, this.sync()
                 },
                 getConversationContextMenu: function(e) {
                     if ("chat" !== e.type || this.showChatToggleButton) return;
@@ -12336,11 +12218,11 @@
                 } = n(1),
                 {
                     confirmReportFriendForAbusiveTextHelper: l
-                } = n(246),
+                } = n(245),
                 {
                     createContextMenuIcon: c,
                     ICON_NAMES: d
-                } = n(247);
+                } = n(246);
             let p = null;
             e.exports = {
                 giveGift: function(e) {
@@ -12504,14 +12386,14 @@
         }, (e, t, n) => {
             "use strict";
             const r = n(145),
-                o = n(276),
+                o = n(275),
                 {
                     ICON_NAMES: i,
                     createContextMenuIcon: a
-                } = n(247),
+                } = n(246),
                 {
                     confirmUnfriendOrBlockFriendHelper: s
-                } = n(246);
+                } = n(245);
             e.exports = {
                 inviteToGame: (e, t) => ({
                     action: "inviteToGame",
@@ -12628,16 +12510,16 @@
                 }
             }
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(280),
-                s = n(281),
-                l = n(282),
-                c = n(283),
-                d = n(284),
-                p = n(285),
-                u = n(257),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(279),
+                s = n(280),
+                l = n(281),
+                c = n(282),
+                d = n(283),
+                p = n(284),
+                u = n(256),
                 m = o(r),
                 g = i(a),
                 h = i(s),
@@ -12679,7 +12561,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-clash-roster-panel-item", {
-                styles: n(287),
+                styles: n(286),
                 computed: {
                     conversation: "data.getClashConversation(roster.multiUserChatId)",
                     clashRosterParticipants: "data.participants[conversation.id]",
@@ -12690,8 +12572,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, ".social-count-badge {\n  font-family: var(--font-body);\n}\nlol-social-clash-roster-panel-item .clash-roster-item.unread .clash-roster-name-container,\nlol-social-clash-roster-panel-item .clash-roster-item.unread .clash-roster-members-online {\n  color: #f0e6d2;\n}\n.social-count-badge {\n  font-weight: bold;\n  border-radius: 3px;\n  background-color: #c89b3c;\n  color: #010a13;\n  padding: 0 6px;\n  height: 16px;\n  font-size: 12px;\n  display: flex;\n  align-items: center;\n}\n.social-count-badge.will-animate-in {\n  opacity: 0;\n}\n.social-count-badge.animate-in {\n  opacity: 1;\n  transition: opacity 0.3s ease-in-out;\n}\n@-moz-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-webkit-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-o-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-moz-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-webkit-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-o-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\nlol-social-clash-roster-panel-item .clash-roster-item {\n  display: flex;\n  height: 48px;\n  width: 100%;\n  flex-shrink: 0;\n  cursor: pointer;\n  justify-content: flex-start;\n  overflow: hidden;\n  transition: opacity 0.3s ease-out;\n}\nlol-social-clash-roster-panel-item .clash-roster-item.unread {\n  background: rgba(240,230,210,0.18);\n}\nlol-social-clash-roster-panel-item .clash-roster-item.unread.use-animation {\n  animation: highlight 825ms 4 alternate;\n}\nlol-social-clash-roster-panel-item .clash-roster-item.unread.use-animation .social-count-badge {\n  animation: highlightBadge 825ms 4 alternate;\n}\nlol-social-clash-roster-panel-item .clash-roster-item.unread .clash-roster-name-container {\n  font-weight: bold;\n}\nlol-social-clash-roster-panel-item .clash-roster-name {\n  color: #f0e6d2;\n  flex: 1;\n  width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\nlol-social-clash-roster-panel-item .clash-roster-shortName {\n  color: #c8aa6e;\n  margin: 0 3px 0 0;\n  vertical-align: top;\n}\nlol-social-clash-roster-panel-item .clash-roster-shortName:lang(ar-ae) {\n  margin: 0 0 0 3px;\n}\nlol-social-clash-roster-panel-item .clash-roster-name-container {\n  display: flex;\n  flex: 1;\n  flex-direction: row;\n  width: 100%;\n}\nlol-social-clash-roster-panel-item .clash-roster-members-online {\n  color: #5b5a56;\n}\nlol-social-clash-roster-panel-item .clash-roster-info-container {\n  display: flex;\n  align-items: center;\n  overflow: hidden;\n  width: 100%;\n  padding: 0 10px;\n}\nlol-social-clash-roster-panel-item .clash-roster-info-container:hover,\nlol-social-clash-roster-panel-item .clash-roster-info-container.context-menu-open {\n  background: rgba(240,230,210,0.1);\n}\nlol-social-clash-roster-panel-item .clash-roster-info-container:hover .clash-roster-members-online,\nlol-social-clash-roster-panel-item .clash-roster-info-container.context-menu-open .clash-roster-members-online {\n  color: #a09b8c;\n}\nlol-social-clash-roster-panel-item .clash-roster-info-text {\n  display: flex;\n  flex-direction: column;\n  line-height: 16px;\n  padding-top: 1px;\n  flex: 1;\n  width: 100%;\n  justify-content: center;\n  overflow: hidden;\n  margin: 0 2px 0 10px;\n}\nlol-social-clash-roster-panel-item .clash-roster-info-text > * {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\nlol-social-clash-roster-panel-item .clash-roster-icon {\n  width: 32px;\n  height: 32px;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/clash-roster-panel-item/clash-roster-panel-item.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/styles/count-badge.styl"],
@@ -12707,11 +12589,11 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-clash-roster-panel", {
-                styles: n(289)
+                styles: n(288)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, "lol-social-clash-roster-panel .clash-roster-item-scroll {\n  flex-grow: 1;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-social/src/web-components/clash-roster-panel/clash-roster-panel.styl"],
@@ -12727,7 +12609,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-friend-request-modal", {
-                styles: n(291),
+                styles: n(290),
                 attached: function() {
                     this.honorRecognitionHistoryPuuids = new Set((this.data.honorRecognitionHistory || []).map((({
                         puuid: e
@@ -12741,8 +12623,8 @@
                 }))
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-social-friend-request-modal .friend-request-title {\n  font-family: var(--font-display);\n}\nlol-social-friend-request-modal {\n  font-family: var(--font-body);\n}\nlol-social-friend-request-modal .friend-request-title {\n  -webkit-user-select: none;\n}\nlol-social-friend-request-modal .friend-request-title {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-friend-request-modal .friend-request-title {\n  text-transform: uppercase;\n}\nlol-social-friend-request-modal .friend-request-title:lang(ko-kr),\nlol-social-friend-request-modal .friend-request-title:lang(ja-jp),\nlol-social-friend-request-modal .friend-request-title:lang(tr-tr),\nlol-social-friend-request-modal .friend-request-title:lang(el-gr),\nlol-social-friend-request-modal .friend-request-title:lang(th-th),\nlol-social-friend-request-modal .friend-request-title:lang(zh-tw) {\n  text-transform: none;\n}\nlol-social-friend-request-modal .friend-request-title {\n  color: #f0e6d2;\n  font-size: 14px;\n  font-weight: 700;\n  line-height: 18px;\n  letter-spacing: 0.075em;\n}\nlol-social-friend-request-modal .friend-request-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-friend-request-modal {\n  width: 400px;\n  height: 470px;\n  border: thin solid #1e282d;\n  background: #010a13;\n  display: flex;\n  flex-direction: column;\n  font-size: 12px;\n}\nlol-social-friend-request-modal .friend-request-header {\n  padding: 10px 0;\n  border-bottom: thin solid #1e282d;\n}\nlol-social-friend-request-modal .friend-request-title {\n  text-align: center;\n}\nlol-social-friend-request-modal .friend-request-title:lang(ar-ae) {\n  direction: rtl;\n}\nlol-social-friend-request-modal .friend-request-list {\n  margin-bottom: 29px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/friend-request-modal/friend-request-modal.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -12754,14 +12636,14 @@
         }, (e, t, n) => {
             "use strict";
             var r = n(1),
-                o = n(246);
-            const i = n(293),
-                a = n(276),
+                o = n(245);
+            const i = n(292),
+                a = n(275),
                 {
                     computed: s
                 } = r.components;
             r.components.defineElement("lol-social-friend-request", i, a, {
-                styles: n(294),
+                styles: n(293),
                 computed: {
                     summonerInfo: s.resource("/lol-summoner/v2/summoner-icons?ids=[{{friend.summonerId}}]"),
                     icon: "summonerInfo[0].profileIconId"
@@ -12770,17 +12652,13 @@
                     this.accepted = !1, this.declined = !1, this.blocked = !1, this.isUsingAlias = r.playerNames.isUsingAlias
                 },
                 acceptRequest: function(e) {
-                    this.sounds.play("click"), this.accepted = !0, this.sync(), this.data.acceptFriendRequest(e).then((() => {
-                        this.data.analytics.rosterFriendRequestAccept()
-                    })).catch((e => {
-                        r.logger.error("error accepting friend request", e), this.data.analytics.error("acceptFriendRequest", e.translationKey, e.translationKey)
+                    this.sounds.play("click"), this.accepted = !0, this.sync(), this.data.acceptFriendRequest(e).catch((e => {
+                        r.logger.error("error accepting friend request", e)
                     }))
                 },
                 declineRequest: function(e) {
-                    this.sounds.play("click"), this.declined = !0, this.sync(), this.data.declineFriendRequest(e).then((() => {
-                        this.data.analytics.rosterFriendRequestDecline()
-                    })).catch((e => {
-                        r.logger.error("error declining friend request", e), this.data.analytics.error("declineFriendRequest", e.translationKey, e.translationKey)
+                    this.sounds.play("click"), this.declined = !0, this.sync(), this.data.declineFriendRequest(e).catch((e => {
+                        r.logger.error("error declining friend request", e)
                     }))
                 },
                 confirmBlockFriend: function(e) {
@@ -12792,9 +12670,9 @@
                     this.sounds.play("click"), this.blocked = !0, this.sync(), this.data.blockPlayer({
                         puuid: e.puuid
                     }).then((() => {
-                        this.data.analytics.blockFriend(), this.sync()
+                        this.sync()
                     })).catch((e => {
-                        r.logger.error("error blocking friend", e), this.data.analytics.error("blockFriend", e.translationKey, e.translationKey), this.sync()
+                        r.logger.error("error blocking friend", e), this.sync()
                     }))
                 },
                 closeModalAndViewProfile: function(e) {
@@ -12842,15 +12720,15 @@
                 }
             }
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(295),
-                s = n(296),
-                l = n(297),
-                c = n(298),
-                d = n(281),
-                p = n(236),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(294),
+                s = n(295),
+                l = n(296),
+                c = n(297),
+                d = n(280),
+                p = n(235),
                 u = o(r),
                 m = i(a),
                 g = i(s),
@@ -12888,7 +12766,7 @@
                     computed: i
                 } = o;
             o.defineElement("lol-social-friend-requests", {
-                styles: n(300),
+                styles: n(299),
                 computed: {
                     gameflow: i.resource("/lol-gameflow/v1/session"),
                     inGame: "gameflow.gameClient.running"
@@ -12938,8 +12816,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.social-count-badge,\nlol-social-friend-requests .friend-requests-header {\n  font-family: var(--font-body);\n}\nlol-social-friend-requests .friend-requests-header {\n  -webkit-user-select: none;\n}\nlol-social-friend-requests .friend-requests-header {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-friend-requests .friend-requests-header {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 20px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-friend-requests .friend-requests-header:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.social-count-badge {\n  font-weight: bold;\n  border-radius: 3px;\n  background-color: #c89b3c;\n  color: #010a13;\n  padding: 0 6px;\n  height: 16px;\n  font-size: 12px;\n  display: flex;\n  align-items: center;\n}\n.social-count-badge.will-animate-in {\n  opacity: 0;\n}\n.social-count-badge.animate-in {\n  opacity: 1;\n  transition: opacity 0.3s ease-in-out;\n}\n@-moz-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-webkit-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-o-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-moz-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-webkit-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-o-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\nlol-social-friend-requests .friend-requests {\n  height: 44px;\n  padding: 0 10px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  cursor: pointer;\n  background: rgba(1,10,19,0.45);\n}\nlol-social-friend-requests .friend-requests[disabled] {\n  cursor: default;\n  opacity: 0.5;\n}\nlol-social-friend-requests .friend-requests:not([disabled]):hover {\n  background: rgba(240,230,210,0.1);\n}\nlol-social-friend-requests .friend-requests:not([disabled]):hover .friend-requests-header {\n  color: #fabe0a;\n}\nlol-social-friend-requests .friend-requests:not([disabled]):hover > .social-count-badge {\n  background-color: #fabe0a;\n}\nlol-social-friend-requests .friend-requests:not([disabled]):active .friend-requests-header {\n  color: #785a28;\n}\nlol-social-friend-requests .friend-requests:not([disabled]):active > .social-count-badge {\n  background-color: #785a28;\n}\nlol-social-friend-requests .friend-requests-header {\n  color: #c89b3c;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  overflow: hidden;\n  margin-right: 5px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/friend-requests/friend-requests.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/styles/count-badge.styl"],
@@ -12951,9 +12829,9 @@
         }, (e, t, n) => {
             "use strict";
             var r = n(1);
-            const o = n(293);
+            const o = n(292);
             r.components.defineElement("lol-social-game-invite", o, {
-                styles: n(302),
+                styles: n(301),
                 computed: {
                     inviterName: "data.getFormattedDisplayName(gameInvite)",
                     isAcceptable: "data.isGameInviteAcceptable(gameInvite)",
@@ -12994,9 +12872,9 @@
                 },
                 accept: function() {
                     this.sounds.play("gameInviteAccept"), this.data.acceptGameInvite(this.gameInvite).then((() => {
-                        this.errorOpen = !1, this.data.analytics.gameInviteAccept(), this.sync()
+                        this.errorOpen = !1, this.sync()
                     })).catch((e => {
-                        switch (r.logger.error("error accepting game invite", e), this.data.analytics.error("gameInviteAccept", e.translationKey, e.translationKey), e.status) {
+                        switch (r.logger.error("error accepting game invite", e), e.status) {
                             case 403:
                                 this.errorMessage = this.t("game_invite_system_message_game_full");
                                 break;
@@ -13016,10 +12894,8 @@
                     }), 5e3)
                 },
                 decline: function() {
-                    this.sounds.play("click"), this.data.declineGameInvite(this.gameInvite).then((() => {
-                        this.data.analytics.gameInviteDecline()
-                    })).catch((e => {
-                        r.logger.error("error declining game invite", e), this.data.analytics.error("declineGameInvite", e.translationKey, e.translationKey)
+                    this.sounds.play("click"), this.data.declineGameInvite(this.gameInvite).catch((e => {
+                        r.logger.error("error declining game invite", e)
                     }))
                 },
                 closeError: function() {
@@ -13034,11 +12910,11 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(303),
-                s = n(281),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(302),
+                s = n(280),
                 l = o(r),
                 c = i(a),
                 d = i(s);
@@ -13060,7 +12936,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-game-invites", {
-                styles: n(305),
+                styles: n(304),
                 clearAll: function() {
                     this.sounds.play("click");
                     for (let e = this.data.gameInvites.length - 1; e >= 0; e--) this.data.declineGameInvite(this.data.gameInvites[e])
@@ -13070,10 +12946,10 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(306),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(305),
                 s = o(r),
                 l = i(a);
             s.push([e.id, 'lol-social-game-invites .game-invite-heading {\n  font-family: var(--font-display);\n}\n.social-count-badge {\n  font-family: var(--font-body);\n}\nlol-social-game-invites .game-invite-heading {\n  -webkit-user-select: none;\n}\nlol-social-game-invites .game-invite-heading {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-game-invites .game-invite-heading {\n  text-transform: uppercase;\n}\nlol-social-game-invites .game-invite-heading:lang(ko-kr),\nlol-social-game-invites .game-invite-heading:lang(ja-jp),\nlol-social-game-invites .game-invite-heading:lang(tr-tr),\nlol-social-game-invites .game-invite-heading:lang(el-gr),\nlol-social-game-invites .game-invite-heading:lang(th-th),\nlol-social-game-invites .game-invite-heading:lang(zh-tw) {\n  text-transform: none;\n}\nlol-social-game-invites .game-invite-heading {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\nlol-social-game-invites .game-invite-heading:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-social-game-invites .game-invite-heading:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.social-scroll {\n  overflow-y: auto;\n  overflow-x: hidden;\n}\n.social-scroll::-webkit-scrollbar {\n  width: 11px;\n  background: none;\n}\n.social-scroll::-webkit-scrollbar-thumb {\n  border: 3px solid transparent;\n  background-color: #1e2328;\n  border-radius: 6px;\n  background-clip: padding-box;\n}\n.social-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #785a28;\n}\n.social-scroll::-webkit-scrollbar-thumb:hover {\n  background-color: #cdbe91;\n}\n.social-scroll::-webkit-scrollbar-thumb:active {\n  background-color: #463714;\n}\n.social-blue-scroll {\n  overflow-x: hidden;\n  overflow-y: auto;\n}\n.social-blue-scroll::-webkit-scrollbar {\n  width: 9px;\n  background: transparent;\n}\n.social-blue-scroll::-webkit-scrollbar-thumb {\n  background: transparent;\n  border-radius: 6px;\n  border: 2px solid transparent;\n  background-clip: padding-box;\n}\n.social-blue-scroll:hover::-webkit-scrollbar-thumb {\n  background-color: #0596aa;\n}\n.social-count-badge {\n  font-weight: bold;\n  border-radius: 3px;\n  background-color: #c89b3c;\n  color: #010a13;\n  padding: 0 6px;\n  height: 16px;\n  font-size: 12px;\n  display: flex;\n  align-items: center;\n}\n.social-count-badge.will-animate-in {\n  opacity: 0;\n}\n.social-count-badge.animate-in {\n  opacity: 1;\n  transition: opacity 0.3s ease-in-out;\n}\n@-moz-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-webkit-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-o-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-moz-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-webkit-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-o-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\nlol-social-game-invites .clear-all-button {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n}\nlol-social-game-invites .game-invite-heading {\n  display: flex;\n  align-items: center;\n  height: 32px;\n  color: #a09b8c;\n  padding: 0 5px 0 9px;\n  flex-shrink: 0;\n  pointer-events: none;\n  margin-top: 1px;\n}\nlol-social-game-invites .hover-highlight {\n  pointer-events: auto;\n}\nlol-social-game-invites .hover-highlight:hover {\n  background: linear-gradient(to right, rgba(10,203,230,0.2), rgba(10,203,230,0));\n  cursor: pointer;\n  color: #f0e6d2;\n}\nlol-social-game-invites .hover-highlight:active {\n  color: #cdbe91;\n}\nlol-social-game-invites .game-invite-heading-container {\n  flex: 1;\n  display: flex;\n  margin-right: 7px;\n  overflow: hidden;\n}\nlol-social-game-invites .game-invite-heading-text {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\nlol-social-game-invites .game-invite-count {\n  padding-left: 5px;\n}\nlol-social-game-invites .clear-all-button {\n  -webkit-mask: url(' + l + ") no-repeat center;\n  -webkit-mask-size: 18px;\n  background-color: #c8aa6e;\n  width: 18px;\n  height: 18px;\n  pointer-events: auto;\n}\nlol-social-game-invites .clear-all-button:hover {\n  background-color: #f0e6d2;\n}\nlol-social-game-invites .clear-all-button:active {\n  background-color: #463714;\n}\nlol-social-game-invites lol-social-arrow-toggle {\n  width: 18px;\n  height: 18px;\n}\nlol-social-game-invites lol-social-game-invite {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  flex-shrink: 0;\n}\nlol-social-game-invites .game-invite-scroll {\n  flex-grow: 1;\n}\n", "", {
@@ -13094,7 +12970,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-game-panel", {
-                styles: n(308),
+                styles: n(307),
                 created: function() {
                     this.listen("gameInviteAdded", this.playVideo), this.listen("partyInviteAdded", this.playVideo), this.listen("gameSearchStarted", this.playVideo), this.watch("data.gameInvites.length > 0 || data.gameSearch", (function(e, t) {
                         e ? this.sounds.delayedPlay("menuOpen", 150) : t && this.sounds.delayedPlay("menuClose", 150)
@@ -13105,8 +12981,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, "lol-social-game-panel .game-section {\n  flex: 0 0 auto;\n  position: relative;\n  overflow: hidden;\n}\nlol-social-game-panel .video-background-container {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n}\nlol-social-game-panel .game-section-content {\n  display: flex;\n  flex-direction: column;\n  position: relative;\n  max-height: 202px;\n}\nlol-social-game-panel .game-invites {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-social/src/web-components/game-panel/game-panel.styl"],
@@ -13122,7 +12998,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-game-queue", {
-                styles: n(310),
+                styles: n(309),
                 createLowPriorityTooltip: function(e, t) {
                     const n = document.createElement("lol-uikit-tooltip"),
                         r = t.templateHelper.contentBlockTooltip(t.t("tooltip_low_priority_queue_title"), t.t("tooltip_low_priority_queue_body"), "tooltip-large"),
@@ -13170,11 +13046,11 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(311),
-                s = n(281),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(310),
+                s = n(280),
                 l = o(r),
                 c = i(a),
                 d = i(s);
@@ -13195,7 +13071,7 @@
                 {
                     components: o
                 } = r,
-                i = n(245);
+                i = n(244);
             o.defineElement("lol-social-input", i, {
                 created: function() {
                     this.addEventListener("dragstart", (e => {
@@ -13210,14 +13086,14 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-link-warning-dialog", {
-                styles: n(314),
+                styles: n(313),
                 dispatch: function(e) {
                     this.dispatchEvent(new Event(e))
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, "lol-social-link-warning-dialog .link-warning-dialog-wrapper {\n  position: absolute;\n  left: 0px;\n  right: 0px;\n  top: 0px;\n  bottom: 0px;\n  z-index: 9000;\n}\nlol-social-link-warning-dialog .backdrop {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  position: absolute;\n  top: 0px;\n  bottom: 0px;\n  right: 0px;\n  left: 0px;\n}\nlol-social-link-warning-dialog .dialog-confirm {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  position: absolute;\n  top: 0px;\n  bottom: 0px;\n  right: 0px;\n  left: 0px;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-social/src/web-components/link-warning-dialog/link-warning-dialog.styl"],
@@ -13233,15 +13109,15 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-link-warning", {
-                styles: n(316),
+                styles: n(315),
                 doNotShowAgain: !1,
                 toggleChatLinkWarning: function() {
                     this.data.playerSettings.linkClickWarningEnabled = !this.doNotShowAgain
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-social-link-warning .warning-title {\n  font-family: var(--font-display);\n}\nlol-social-link-warning .warning-body {\n  font-family: var(--font-body);\n}\nlol-social-link-warning .warning-title,\nlol-social-link-warning .warning-body {\n  -webkit-user-select: none;\n}\nlol-social-link-warning .warning-title,\nlol-social-link-warning .warning-body {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-link-warning .warning-title {\n  text-transform: uppercase;\n}\nlol-social-link-warning .warning-title:lang(ko-kr),\nlol-social-link-warning .warning-title:lang(ja-jp),\nlol-social-link-warning .warning-title:lang(tr-tr),\nlol-social-link-warning .warning-title:lang(el-gr),\nlol-social-link-warning .warning-title:lang(th-th),\nlol-social-link-warning .warning-title:lang(zh-tw) {\n  text-transform: none;\n}\nlol-social-link-warning .warning-title {\n  color: #f0e6d2;\n  font-size: 18px;\n  font-weight: 700;\n  line-height: 22px;\n  letter-spacing: 0.05em;\n}\nlol-social-link-warning .warning-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-link-warning .warning-body {\n  color: #a09b8c;\n  font-size: 14px;\n  font-weight: normal;\n  line-height: 20px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-link-warning .warning-body:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-link-warning {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  width: 360px;\n  height: 220px;\n  padding: 0 18px;\n  cursor: default;\n}\nlol-social-link-warning .warning-title {\n  margin: 15px 10px;\n}\nlol-social-link-warning .warning-body {\n  margin: 0 15px 10px 15px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/link-warning/link-warning.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -13257,7 +13133,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-menu-input", {
-                styles: n(318),
+                styles: n(317),
                 attached: function() {
                     this.saved = !1, this.saving = !1, this.closing = !1, this.afterSync((() => {
                         this.input && (this.input.focus(), this.input.select())
@@ -13290,10 +13166,10 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(319),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(318),
                 s = o(r),
                 l = i(a);
             s.push([e.id, "lol-social-menu-input {\n  display: block;\n}\nlol-social-menu-input .wrapper {\n  width: 100%;\n  position: relative;\n  overflow: hidden;\n}\nlol-social-menu-input .note,\nlol-social-menu-input .note-saving {\n  -webkit-mask: url(" + l + ") no-repeat center;\n  -webkit-mask-size: contain;\n  background-color: #c8aa6e;\n}\nlol-social-menu-input .note-saving {\n  background-color: #f0e6d2;\n}\nlol-social-menu-input .input-icon {\n  width: 18px;\n  height: 18px;\n  position: absolute;\n  left: 10px;\n  top: 5px;\n  cursor: default;\n}\nlol-social-menu-input .input-icon:lang(ar-ae) {\n  left: auto;\n  right: 10px;\n}\nlol-social-menu-input .input.has-icon {\n  padding: 0 6px 0 34px;\n}\nlol-social-menu-input .input.has-icon:lang(ar-ae) {\n  padding: 0 34px 0 6px;\n}\nlol-social-menu-input .input {\n  width: 100%;\n  padding: 0 30px 0 6px;\n  height: 34px;\n}\nlol-social-menu-input .input:lang(ar-ae) {\n  padding: 0 6px 0 30px;\n}\nlol-social-menu-input .input.saving {\n  display: block;\n  border-color: transparent;\n  border-image: none;\n  box-shadow: none;\n  background: none;\n}\nlol-social-menu-input .input.saving:not(.saved) {\n  visibility: hidden;\n}\nlol-social-menu-input .animation {\n  position: absolute;\n  background: #785a28;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 100%;\n  transition: all 0.3s cubic-bezier(0, 0, 0, 1);\n  overflow: hidden;\n}\nlol-social-menu-input .animation .input-message {\n  position: absolute;\n  box-sizing: border-box;\n  font-size: 12px;\n  letter-spacing: 0.05em;\n  line-height: 16px;\n  color: #f0e6d2;\n  height: 30px;\n  padding: 7px;\n  width: 222px;\n}\nlol-social-menu-input .animation .input-message.has-icon {\n  padding-left: 34px;\n}\nlol-social-menu-input .animation.will-animate-in {\n  right: 100%;\n}\nlol-social-menu-input .animation.animate-in {\n  right: 0;\n}\nlol-social-menu-input .animation.animate-in .input-message {\n  left: 0;\n  right: auto;\n}\nlol-social-menu-input .animation.will-animate-out {\n  right: 0;\n  left: 0;\n}\nlol-social-menu-input .animation.animate-out {\n  transition-delay: 0.3s;\n  left: 100%;\n}\nlol-social-menu-item lol-social-menu-input {\n  margin: -10px -11px;\n}\nlol-social-menu-item:last-child lol-social-menu-input {\n  margin-bottom: -11px;\n}\n", "", {
@@ -13314,13 +13190,13 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-menu-item", {
-                styles: n(321)
+                styles: n(320)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(322),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(321),
                 s = o(r),
                 l = i(a);
             s.push([e.id, "lol-social-menu-item {\n  font-family: var(--font-body);\n}\nlol-social-menu-item {\n  display: block;\n  width: 100%;\n  box-sizing: border-box;\n  word-break: break-word;\n  color: #cdbe91;\n  font-size: 12px;\n  line-height: 16px;\n  text-align: left;\n  cursor: pointer;\n  padding: 8px 10px;\n  outline: none;\n  transition: padding 0.05s ease-in-out;\n}\nlol-social-menu-item:hover:not([has-input]) {\n  color: #f0e6d2;\n  background: rgba(240,230,210,0.1);\n}\n.context lol-social-menu-item:active,\n.context lol-social-menu-item.active,\n.context lol-social-menu-item:hover:active {\n  color: #cdbe91;\n  background: none;\n}\n.context lol-social-menu-item:active,\n.context lol-social-menu-item.active {\n  background: url(" + l + ") no-repeat top;\n  padding-left: 16px;\n  padding-right: 4px;\n}\n.context lol-social-menu-item:hover:active {\n  background-position-y: -18px;\n}\n", "", {
@@ -13341,7 +13217,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-menu", {
-                styles: n(324),
+                styles: n(323),
                 created: function() {
                     this.listen("focusout", this.handleFocusOut), this.listen("click", this.handleClick), this.hasAttribute("keep-open-on-scroll") || this.listen(window, "mousewheel", this.requestClose)
                 },
@@ -13363,8 +13239,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, ":host {\n  outline: none;\n}\n#container {\n  background: rgba(1,10,19,0.86);\n  padding: 2px 1px;\n  outline: none;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-social/src/web-components/menu/menu.styl"],
@@ -13381,7 +13257,7 @@
                     logger: i
                 } = r;
             o.defineElement("lol-social-panel", {
-                styles: n(326),
+                styles: n(325),
                 created: function() {
                     this.data.track("chatErrors", (e => {
                         this.onChatError(e)
@@ -13402,11 +13278,11 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(280),
-                s = n(327),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(279),
+                s = n(326),
                 l = o(r),
                 c = i(a),
                 d = i(s);
@@ -13459,7 +13335,7 @@
                 return t && t.expirationMillis && t.expirationMillis > 0 ? 0 : t && Array.isArray(t.redemptions) && t.redemptions.length > 0 ? 1 : 2
             }
             o.defineElement("lol-social-restriction-banner", {
-                styles: n(329),
+                styles: n(328),
                 restrictionIconType: e => e && e.restrictionType && a[e.restrictionType] || "chat-restriction",
                 formatDurationLong(e) {
                     const t = d();
@@ -13611,18 +13487,18 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(330),
-                s = n(331),
-                l = n(332),
-                c = n(333),
-                d = n(334),
-                p = n(335),
-                u = n(336),
-                m = n(337),
-                g = n(338),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(329),
+                s = n(330),
+                l = n(331),
+                c = n(332),
+                d = n(333),
+                p = n(334),
+                u = n(335),
+                m = n(336),
+                g = n(337),
                 h = o(r),
                 f = i(a),
                 _ = i(s),
@@ -13674,7 +13550,7 @@
             const o = "offline",
                 i = "mobile";
             r.components.defineElement("lol-social-roster-group-name", {
-                styles: n(340),
+                styles: n(339),
                 computed: {
                     filterByName: 'group.isMetaGroup ? "displayGroupId" : "groupId"',
                     groupFriends: "data.friends | filter(filterByName, group.id)",
@@ -13724,9 +13600,9 @@
                     if (null === this.data.validateGroupName(this.groupName, this.group.id)) {
                         const e = this.group.name;
                         this.group.name = this.groupName, this.sync(), this.data.saveGroup(this.group).then((() => {
-                            this.sounds.play("success"), this.data.analytics.rosterEditGroup(), this.animateSave(), this.sync()
+                            this.sounds.play("success"), this.animateSave(), this.sync()
                         })).catch((t => {
-                            r.logger.error("error changing group name", t), this.data.analytics.error("changeGroupName", t.errorCode, t.message), this.errorMessage = this.t("group_error_rename"), this.sounds.play("error"), this.group.name = e, this.sync()
+                            r.logger.error("error changing group name", t), this.errorMessage = this.t("group_error_rename"), this.sounds.play("error"), this.group.name = e, this.sync()
                         }))
                     } else this.groupNameInput.focus()
                 },
@@ -13739,8 +13615,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, "lol-social-roster-group-name {\n  display: block;\n  overflow: hidden;\n}\nlol-social-roster-group-name .group-name-text {\n  position: relative;\n  display: flex;\n  align-items: center;\n  padding: 0 9px;\n  width: 100%;\n  box-sizing: border-box;\n}\nlol-social-roster-group-name .group-name-text.error {\n  border: thin solid #bc213b;\n}\nlol-social-roster-group-name .group-label {\n  flex: 1;\n  cursor: pointer;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\nlol-social-roster-group-name .group-label-locale-direction-override {\n  direction: ltr;\n  unicode-bidi: isolate;\n}\nlol-social-roster-group-name .group-label-localized {\n  text-transform: none;\n}\nlol-social-roster-group-name .group-name-input {\n  font: inherit;\n  padding: 0;\n  width: 100%;\n  background: none;\n  color: #fff;\n  letter-spacing: inherit;\n  text-transform: inherit;\n  outline: none;\n  border: none;\n}\nlol-social-roster-group-name .group-name-animation {\n  position: absolute;\n  background: #785a28;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 24px;\n  transition: all 0.3s ease-out;\n}\nlol-social-roster-group-name .group-name-animation.will-animate-in {\n  right: 100%;\n}\nlol-social-roster-group-name .group-name-animation.animate-in {\n  right: 0;\n}\nlol-social-roster-group-name .group-name-animation.animate-out {\n  transition-delay: 0.3s;\n  left: 100%;\n}\n", "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-social/src/web-components/roster-group-name/roster-group-name.styl"],
@@ -13752,12 +13628,12 @@
         }, (e, t, n) => {
             "use strict";
             var r = n(1);
-            const o = n(342);
+            const o = n(341);
             r.components.defineElement("lol-social-roster-group", o, {
                 FRIEND_HEIGHT: 48,
                 ARROW_CONTAIN_HEIGHT: 56,
                 GROUP_NAME_HEIGHT: 28,
-                styles: n(343),
+                styles: n(342),
                 acceptMimes: ["application/riot.roster-member+json"],
                 computed: {
                     groupFriendsLength: "data.friends.filter(friendFilter.bind(this)).length",
@@ -13791,7 +13667,7 @@
                     this.group && this.data.deleteGroup(this.group.id).then((() => {
                         this.errorOpen = !1, this.sync()
                     })).catch((e => {
-                        r.logger.error("error deleting group", e), this.data.analytics.error("deleteGroup", "error_server_throttled", "error_server_throttled"), this.showError(this, "error_tooltip_title_too_fast", "error_server_throttled")
+                        r.logger.error("error deleting group", e), this.showError(this, "error_tooltip_title_too_fast", "error_server_throttled")
                     }))
                 },
                 dropped: function(e, t) {
@@ -13799,9 +13675,9 @@
                         const e = document.querySelector('body lol-social-roster-member[member-id="' + t.id + '"]'),
                             n = e || this;
                         this.sounds.play("drop"), this.data.setGroup(t.id, this.group.id).then((() => {
-                            n.errorOpen = !1, this.data.analytics.moveFriend(this.group), n.sync()
+                            n.errorOpen = !1, n.sync()
                         })).catch((e => {
-                            r.logger.error("error moving friend", e), this.data.analytics.error("moveFriend", "error_server_throttled", "error_server_throttled"), this.showError(n, "error_tooltip_title_too_fast", "error_server_throttled")
+                            r.logger.error("error moving friend", e), this.showError(n, "error_tooltip_title_too_fast", "error_server_throttled")
                         }))
                     }
                 },
@@ -13876,10 +13752,10 @@
             });
             t.default = o
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(344),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(343),
                 s = o(r),
                 l = i(a);
             s.push([e.id, "lol-social-roster-group .group-header {\n  font-family: var(--font-display);\n}\n.social-count-badge {\n  font-family: var(--font-body);\n}\nlol-social-roster-group .group-header {\n  -webkit-user-select: none;\n}\nlol-social-roster-group .group-header {\n  font-kerning: normal;\n  -webkit-font-feature-settings: \"kern\" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-roster-group .group-header {\n  text-transform: uppercase;\n}\nlol-social-roster-group .group-header:lang(ko-kr),\nlol-social-roster-group .group-header:lang(ja-jp),\nlol-social-roster-group .group-header:lang(tr-tr),\nlol-social-roster-group .group-header:lang(el-gr),\nlol-social-roster-group .group-header:lang(th-th),\nlol-social-roster-group .group-header:lang(zh-tw) {\n  text-transform: none;\n}\nlol-social-roster-group .group-header {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\nlol-social-roster-group .group-header:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-social-roster-group .group-header:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-roster-group .group-header {\n  color: #a09b8c;\n}\nlol-social-roster-group .group.unread .group-header {\n  color: #f0e6d2;\n}\n.social-count-badge {\n  font-weight: bold;\n  border-radius: 3px;\n  background-color: #c89b3c;\n  color: #010a13;\n  padding: 0 6px;\n  height: 16px;\n  font-size: 12px;\n  display: flex;\n  align-items: center;\n}\n.social-count-badge.will-animate-in {\n  opacity: 0;\n}\n.social-count-badge.animate-in {\n  opacity: 1;\n  transition: opacity 0.3s ease-in-out;\n}\n@-moz-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-webkit-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-o-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-moz-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-webkit-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-o-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\nlol-social-roster-group {\n  display: block;\n}\nlol-social-roster-group:lang(ar-ae) {\n  direction: rtl;\n}\nlol-social-roster-group .hidden {\n  display: none !important;\n}\nlol-social-roster-group .group {\n  position: relative;\n}\nlol-social-roster-group .group.unread .group-header {\n  font-weight: bold;\n  background: rgba(240,230,210,0.18);\n}\nlol-social-roster-group .group.unread .unread-count {\n  margin-top: 4px;\n  margin-right: 10px;\n}\nlol-social-roster-group .group.unread.use-animation .group-header {\n  animation: highlight 825ms 4 alternate;\n}\nlol-social-roster-group .group.unread.use-animation .social-count-badge {\n  animation: highlightBadge 825ms 4 alternate;\n}\nlol-social-roster-group .group .unread-dot {\n  height: 10px;\n  width: 10px;\n  border-radius: 5px;\n  background-color: #c89b3c;\n}\nlol-social-roster-group .group-header {\n  background: rgba(1,10,19,0.45);\n  height: 24px;\n  cursor: pointer;\n  display: flex;\n  margin-bottom: 4px;\n}\nlol-social-roster-group .group-header:hover {\n  background: rgba(240,230,210,0.1);\n  color: #f0e6d2;\n}\nlol-social-roster-group .group-header:active {\n  color: #cdbe91;\n}\nlol-social-roster-group .group-header.dragging {\n  opacity: 0.5;\n}\nlol-social-roster-group .group-header.drag-capture {\n  border: thin solid #785a28;\n  padding: 0 9px;\n  line-height: 20px;\n}\nlol-social-roster-group .group-header.drag-capture .arrow-container {\n  display: none;\n}\nlol-social-roster-group .group-name {\n  width: 100%;\n  height: 100%;\n  display: flex;\n}\nlol-social-roster-group.drop-available .drop-area {\n  overflow: hidden;\n  position: absolute;\n  margin-top: -28px;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  z-index: 2;\n}\nlol-social-roster-group.dropping .drop-area {\n  border: thin solid transparent;\n  border-image: linear-gradient(to bottom, #785a28 0%, #c89b3c 100%) 1 1;\n  background: linear-gradient(to bottom, transparent 28px, rgba(1,10,19,0.75) 28px);\n}\nlol-social-roster-group.dropping .drop-area .drop-area-arrow {\n  content: '';\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  margin: auto;\n  width: 32px;\n  height: 28px;\n  background-image: url(" + l + ");\n  background-position-y: -28px;\n  background-size: cover;\n  align-self: center;\n}\nlol-social-roster-group.dropping .group-header {\n  background-color: #3c3c41;\n  color: #f0e6d2;\n}\nlol-social-roster-group.dropping .arrow {\n  -webkit-filter: brightness(2);\n}\nlol-social-roster-group .arrow-container {\n  display: flex;\n  justify-content: flex-end;\n  width: 18px;\n  opacity: 1;\n}\nlol-social-roster-group .arrow-container.use-animation {\n  transition: width 250ms cubic-bezier(0, 0, 0, 1), opacity 250ms ease-out;\n}\nlol-social-roster-group .arrow-container.hide {\n  width: 0;\n  opacity: 0;\n}\n@-moz-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-webkit-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-o-keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@keyframes highlight {\n  from {\n    background: rgba(240,230,210,0.18);\n  }\n  to {\n    background: rgba(240,230,210,0.4);\n  }\n}\n@-moz-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-webkit-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@-o-keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n@keyframes highlightBadge {\n  from {\n    -webkit-filter: brightness(1) saturate(1);\n  }\n  to {\n    -webkit-filter: brightness(1.35) saturate(1.35);\n  }\n}\n", "", {
@@ -13896,12 +13772,12 @@
         }, (e, t, n) => {
             "use strict";
             var r = n(1),
-                o = n(246);
-            const i = n(278),
-                a = n(293),
-                s = n(276);
+                o = n(245);
+            const i = n(277),
+                a = n(292),
+                s = n(275);
             r.components.defineElement("lol-social-roster-member", a, s, {
-                styles: n(346),
+                styles: n(345),
                 computed: {
                     conversation: "member && data.getConversation(member.id)",
                     isInQueueOrGame: 'member.availability === "dnd"',
@@ -13990,15 +13866,15 @@
                 },
                 moveToGroup: function(e) {
                     this.data.setGroup(this.member.id, e.id).then((() => {
-                        this.errorOpen = !1, this.data.analytics.moveFriend(e), this.sync()
+                        this.errorOpen = !1, this.sync()
                     })).catch((e => {
-                        r.logger.error("error moving friend", e), this.data.analytics.error("moveFriend", "error_server_throttled", "error_server_throttled"), this.errorOpen && this.clearErrorMessage(), setTimeout((() => {
+                        r.logger.error("error moving friend", e), this.errorOpen && this.clearErrorMessage(), setTimeout((() => {
                             this.errorOpen = !0, this.errorMessage = this.t("error_server_throttled"), this.errorTitle = this.t("error_tooltip_title_too_fast"), this.sounds.play("error"), this.sync()
                         }), 700)
                     }))
                 },
                 toggleMute: function() {
-                    this.data.setMute(this.member.id, !this.member.isP2PConversationMuted), this.data.analytics.conversationMute()
+                    this.data.setMute(this.member.id, !this.member.isP2PConversationMuted)
                 },
                 displayErrorMessage: function(e) {
                     this.errorOpen = !0, this.errorMessage = e, this.toast(this.errorMessage), this.sounds.play("error"), this.sync(), setTimeout((() => {
@@ -14007,11 +13883,11 @@
                 },
                 openChat: function() {
                     this.data.createConversation(this.member).then((e => {
-                        e && (this.data.analytics.navigationStartChat(), this.data.activeConversations.setActive({
+                        e && (this.data.activeConversations.setActive({
                             id: e.id
                         }), this.data.chatWindow.focus())
                     })).catch((e => {
-                        r.logger.error("error opening chat", e), self.data.analytics.error("openChat", e.translationKey, e.translationKey)
+                        r.logger.error("error opening chat", e)
                     }))
                 },
                 onDragStart: function(e) {
@@ -14075,18 +13951,18 @@
                 },
                 removeFriend: function() {
                     this.data.removeFriend(this.member.id).then((() => {
-                        this.data.analytics.removeFriend(), this.errorOpen = !1, this.sync()
+                        this.errorOpen = !1, this.sync()
                     })).catch((e => {
-                        r.logger.error("error removing friend", e), this.data.analytics.error("removeFriend", e.translationKey, e.translationKey), this.errorOpen = !0, this.errorMessage = e.translationKey ? this.t(e.translationKey) : e, this.sync()
+                        r.logger.error("error removing friend", e), this.errorOpen = !0, this.errorMessage = e.translationKey ? this.t(e.translationKey) : e, this.sync()
                     }))
                 },
                 blockFriend: function() {
                     this.data.blockPlayer({
                         id: this.member.id
                     }).then((() => {
-                        this.data.analytics.blockFriend(), this.errorOpen = !1, this.sync()
+                        this.errorOpen = !1, this.sync()
                     })).catch((e => {
-                        r.logger.error("error blocking friend", e), this.data.analytics.error("blockFriend", e.translationKey, e.translationKey), this.errorOpen = !0, this.errorMessage = e.translationKey ? this.t(e.translationKey) : e, this.sync()
+                        r.logger.error("error blocking friend", e), this.errorOpen = !0, this.errorMessage = e.translationKey ? this.t(e.translationKey) : e, this.sync()
                     }))
                 },
                 confirmBlockFriend: function() {
@@ -14107,9 +13983,9 @@
                 },
                 saveNote: function(e) {
                     this.sounds.play("click"), this.member.note = e.trim(), this.clearErrorMessage(), this.data.updateFriend(this.member).then((() => {
-                        this.data.analytics.editFriendNote(), this.errorOpen = !1, this.sync()
+                        this.errorOpen = !1, this.sync()
                     })).catch((e => {
-                        this.data.analytics.error("editFriendNote", e.translationKey, e.translationKey), this.errorOpen = !0, this.errorMessage = e.translationKey ? this.t(e.translationKey) : e, this.sync()
+                        this.errorOpen = !0, this.errorMessage = e.translationKey ? this.t(e.translationKey) : e, this.sync()
                     }))
                 },
                 clearErrorMessage: function() {
@@ -14138,16 +14014,16 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(347),
-                s = n(283),
-                l = n(348),
-                c = n(349),
-                d = n(350),
-                p = n(327),
-                u = n(351),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(346),
+                s = n(282),
+                l = n(347),
+                c = n(348),
+                d = n(349),
+                p = n(326),
+                u = n(350),
                 m = o(r),
                 g = i(a),
                 h = i(s),
@@ -14185,9 +14061,9 @@
                 components: r,
                 SocialTelemetry: o,
                 logger: i
-            } = n(1), a = n(353), s = n(342), l = n(277);
+            } = n(1), a = n(352), s = n(341), l = n(276);
             r.defineElement("lol-social-roster", s, l, a, {
-                styles: n(354),
+                styles: n(353),
                 acceptMimes: ["application/riot.roster-group+json"],
                 groupMime: "application/riot.roster-group+json",
                 created: function() {
@@ -14255,11 +14131,11 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var r, o = (r = n(271)) && r.__esModule ? r : {
+            var r, o = (r = n(270)) && r.__esModule ? r : {
                 default: r
             };
             const i = n(145),
-                a = n(277),
+                a = n(276),
                 s = {
                     useUniquePool: !0,
                     minItemHeight: 28,
@@ -14352,11 +14228,11 @@
                 }
             }
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(347),
-                s = n(355),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(346),
+                s = n(354),
                 l = o(r),
                 c = i(a),
                 d = i(s);
@@ -14378,7 +14254,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-social-status", {
-                styles: n(357),
+                styles: n(356),
                 computed: {
                     gameStatus: 'friend.lol.gameStatus || "outOfGame"',
                     tournamentStatus: 'friend.lol.clashTournamentState || "NONE"',
@@ -14402,8 +14278,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-social-status .status-message,\nlol-social-status .status-message-wrapper {\n  font-family: var(--font-body);\n}\nlol-social-status .status-message,\nlol-social-status .status-message-wrapper {\n  -webkit-user-select: none;\n}\nlol-social-status .status-message,\nlol-social-status .status-message-wrapper {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-social-status .status-message,\nlol-social-status .status-message-wrapper {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-social-status .status-message:lang(ja-jp),\nlol-social-status .status-message-wrapper:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-social-status .status-message:lang(ar-ae),\nlol-social-status .status-message-wrapper:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-social-status {\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n}\nlol-social-status .status-message {\n  flex: 1 1 auto;\n  color: inherit;\n  font: inherit;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  position: relative;\n}\nlol-social-status .status-message-availability-text {\n  display: flex;\n}\nlol-social-status .status-message-wrapper {\n  color: inherit;\n  font: inherit;\n  display: inline-flex;\n  white-space: nowrap;\n  flex: 1 1 auto;\n}\nlol-social-status .status-message.chat,\nlol-social-status .status-message-wrapper.chat {\n  color: #00a741;\n}\nlol-social-status .status-message.dnd,\nlol-social-status .status-message-wrapper.dnd,\nlol-social-status .status-message.spectating,\nlol-social-status .status-message-wrapper.spectating {\n  color: #16cae5;\n}\nlol-social-status .status-message.away,\nlol-social-status .status-message-wrapper.away {\n  color: #a09b8c;\n}\nlol-social-status .status-message.open-party,\nlol-social-status .status-message-wrapper.open-party {\n  color: #00a741;\n}\nlol-social-status .status-message.open-party.away,\nlol-social-status .status-message-wrapper.open-party.away {\n  color: #a09b8c;\n}\nlol-social-status .status-message-quoted,\nlol-social-status .status-message {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 20px;\n  flex: 0 0 auto;\n}\nlol-social-status .status-message-quoted:lang(ar-ae),\nlol-social-status .status-message:lang(ar-ae) {\n  direction: rtl;\n  text-align: right;\n}\nlol-social-status .status-message-product-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  flex: 1 1 auto;\n  text-transform: capitalize;\n}\nlol-social-status .status-message-quoted {\n  flex: 0 1 auto;\n}\nlol-social-status .status-message-quoted + .status-message-product-name {\n  flex: 1 0 auto;\n}\n.identity-message .status-message-wrapper {\n  width: 100px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/web-components/status/status.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -14435,49 +14311,49 @@
                     Router: r.Ember.Router.extend({
                         location: "none"
                     }),
-                    ApplicationController: n(362).default,
-                    ActionsBarComponent: n(363).default,
-                    ActionsFolderInputComponent: n(365).default,
-                    ArrowToggleComponent: n(366).default,
-                    AvailabilityHitboxComponent: n(368).default,
-                    ChatToggleButtonComponent: n(370).default,
-                    ClashRosterPanelComponent: n(371).default,
-                    ClashRosterPanelItemComponent: n(373).default,
-                    DiscordBannerComponent: n(375).default,
-                    FriendFinderAddSummonerByNameComponent: n(377).default,
-                    FriendFinderButtonComponent: n(379).default,
-                    FriendFinderDiscordComponent: n(380).default,
-                    FriendFinderModalComponent: n(381).default,
-                    FriendFinderRecentlyPlayedComponent: n(380).default,
-                    FriendFinderRecentSummonerComponent: n(382).default,
-                    FriendFinderRequestedPlayerComponent: n(386).default,
-                    FriendFinderRequestedPlayersComponent: n(387).default,
-                    HovercardComponentComponent: n(388).default,
-                    HovercardContentComponent: n(391).default,
-                    HovercardShellComponent: n(396).default,
-                    IdentityAndPartiesComponent: n(399).default,
-                    SidebarMainComponent: n(400).default,
-                    SocialAvatarComponent: n(402).default,
-                    SocialButtonComponent: n(404).default,
-                    SocialFriendRequestComponent: n(405).default,
-                    SocialFriendRequestsComponent: n(408).default,
-                    SocialFriendRequestsModalComponent: n(410).default,
-                    SocialIdentityComponent: n(412).default,
-                    SocialMenuComponent: n(413).default,
-                    SocialMenuInputComponent: n(415).default,
-                    SocialMenuItemComponent: n(416).default,
-                    SocialPanelComponent: n(418).default,
-                    SocialRosterComponent: n(419).default,
-                    SocialRosterGroupComponent: n(421).default,
-                    SocialRosterGroupNameComponent: n(425).default,
-                    SocialRosterMemberComponent: n(427).default,
-                    SocialStatusWrapperComponent: n(429).default,
-                    SocialTextTooltipComponent: n(431).default,
-                    SocialTooltipComponent: n(432).default,
-                    TooltipMessageComponent: n(433).default,
-                    UikitRadioComponent: n(434).default,
-                    VersionBarComponent: n(435).default,
-                    VngAgeRatingComponent: n(436).default,
+                    ApplicationController: n(361).default,
+                    ActionsBarComponent: n(362).default,
+                    ActionsFolderInputComponent: n(364).default,
+                    ArrowToggleComponent: n(365).default,
+                    AvailabilityHitboxComponent: n(367).default,
+                    ChatToggleButtonComponent: n(369).default,
+                    ClashRosterPanelComponent: n(370).default,
+                    ClashRosterPanelItemComponent: n(372).default,
+                    DiscordBannerComponent: n(374).default,
+                    FriendFinderAddSummonerByNameComponent: n(376).default,
+                    FriendFinderButtonComponent: n(378).default,
+                    FriendFinderDiscordComponent: n(379).default,
+                    FriendFinderModalComponent: n(380).default,
+                    FriendFinderRecentlyPlayedComponent: n(379).default,
+                    FriendFinderRecentSummonerComponent: n(381).default,
+                    FriendFinderRequestedPlayerComponent: n(385).default,
+                    FriendFinderRequestedPlayersComponent: n(386).default,
+                    HovercardComponentComponent: n(387).default,
+                    HovercardContentComponent: n(390).default,
+                    HovercardShellComponent: n(395).default,
+                    IdentityAndPartiesComponent: n(398).default,
+                    SidebarMainComponent: n(399).default,
+                    SocialAvatarComponent: n(401).default,
+                    SocialButtonComponent: n(403).default,
+                    SocialFriendRequestComponent: n(404).default,
+                    SocialFriendRequestsComponent: n(407).default,
+                    SocialFriendRequestsModalComponent: n(409).default,
+                    SocialIdentityComponent: n(411).default,
+                    SocialMenuComponent: n(412).default,
+                    SocialMenuInputComponent: n(414).default,
+                    SocialMenuItemComponent: n(415).default,
+                    SocialPanelComponent: n(417).default,
+                    SocialRosterComponent: n(418).default,
+                    SocialRosterGroupComponent: n(420).default,
+                    SocialRosterGroupNameComponent: n(424).default,
+                    SocialRosterMemberComponent: n(426).default,
+                    SocialStatusWrapperComponent: n(428).default,
+                    SocialTextTooltipComponent: n(430).default,
+                    SocialTooltipComponent: n(431).default,
+                    TooltipMessageComponent: n(432).default,
+                    UikitRadioComponent: n(433).default,
+                    VersionBarComponent: n(434).default,
+                    VngAgeRatingComponent: n(435).default,
                     DiscordBetaComponent: d,
                     DiscordButtonComponent: p,
                     DiscordPopupComponent: m,
@@ -14488,105 +14364,104 @@
                     PlayerNameComponent: a,
                     ...s.fetchPlayerNameInputAndDependencies(),
                     SharedNotificationsService: c,
-                    AnalyticsService: n(438).default,
-                    BanNotificationService: n(439).default,
-                    ChatErrorsService: n(440).default,
-                    ChatRestrictionService: n(441).default,
-                    ChatWindowSettingsService: n(442).default,
-                    ClashService: n(443).default,
-                    ClientConfigService: n(444).default,
-                    CodeOfConductService: n(445).default,
-                    ConversationsService: n(448).default,
-                    DiagnosticAssistantService: n(449).default,
-                    DiscordIntegrationService: n(450).default,
-                    DragStateService: n(451).default,
-                    EogService: n(452).default,
-                    FriendFinderService: n(453).default,
-                    FriendGroupsService: n(454).default,
-                    FriendHovercardsService: n(455).default,
-                    FriendRequestsService: n(456).default,
-                    FriendsService: n(457).default,
-                    GameDataService: n(458).default,
-                    GameflowService: n(459).default,
-                    GameInvitesService: n(460).default,
-                    GameQueuesService: n(461).default,
-                    GenericAssetsService: n(462).default,
-                    HoneyfruitService: n(463).default,
-                    LeaverBusterService: n(464).default,
-                    LobbyService: n(468).default,
-                    MapsService: n(469).default,
-                    MatchmakingService: n(470).default,
-                    NotificationsService: n(471).default,
-                    OpenPartiesService: n(472).default,
-                    PatcherService: n(473).default,
-                    PlatformConfigService: n(474).default,
-                    ProductsService: n(475).default,
-                    ProfileChampionInfoService: n(476).default,
-                    ProfilesService: n(477).default,
-                    ReformCardService: n(478).default,
-                    RemedyService: n(496).default,
-                    ReportedPlayersService: n(497).default,
-                    ReporterFeedbackMessagesService: n(498).default,
-                    ReporterFeedbackService: n(499).default,
-                    RequestCacheService: n(500).default,
-                    SettingsService: n(501).default,
-                    SocialButtonsService: n(502).default,
-                    SocialPlatformConfigService: n(503).default,
-                    SocialSessionService: n(504).default,
-                    SocialSettingsService: n(505).default,
-                    SpectatorService: n(506).default,
-                    StatusUpdatesService: n(507).default,
-                    StoreService: n(508).default,
-                    SummonerService: n(509).default,
-                    SystemService: n(510).default,
-                    UxSettingsService: n(511).default,
+                    BanNotificationService: n(437).default,
+                    ChatErrorsService: n(438).default,
+                    ChatRestrictionService: n(439).default,
+                    ChatWindowSettingsService: n(440).default,
+                    ClashService: n(441).default,
+                    ClientConfigService: n(442).default,
+                    CodeOfConductService: n(443).default,
+                    ConversationsService: n(446).default,
+                    DiagnosticAssistantService: n(447).default,
+                    DiscordIntegrationService: n(448).default,
+                    DragStateService: n(449).default,
+                    EogService: n(450).default,
+                    FriendFinderService: n(451).default,
+                    FriendGroupsService: n(452).default,
+                    FriendHovercardsService: n(453).default,
+                    FriendRequestsService: n(454).default,
+                    FriendsService: n(455).default,
+                    GameDataService: n(456).default,
+                    GameflowService: n(457).default,
+                    GameInvitesService: n(458).default,
+                    GameQueuesService: n(459).default,
+                    GenericAssetsService: n(460).default,
+                    HoneyfruitService: n(461).default,
+                    LeaverBusterService: n(462).default,
+                    LobbyService: n(466).default,
+                    MapsService: n(467).default,
+                    MatchmakingService: n(468).default,
+                    NotificationsService: n(469).default,
+                    OpenPartiesService: n(470).default,
+                    PatcherService: n(471).default,
+                    PlatformConfigService: n(472).default,
+                    ProductsService: n(473).default,
+                    ProfileChampionInfoService: n(474).default,
+                    ProfilesService: n(475).default,
+                    ReformCardService: n(476).default,
+                    RemedyService: n(494).default,
+                    ReportedPlayersService: n(495).default,
+                    ReporterFeedbackMessagesService: n(496).default,
+                    ReporterFeedbackService: n(497).default,
+                    RequestCacheService: n(498).default,
+                    SettingsService: n(499).default,
+                    SocialButtonsService: n(500).default,
+                    SocialPlatformConfigService: n(501).default,
+                    SocialSessionService: n(502).default,
+                    SocialSettingsService: n(503).default,
+                    SpectatorService: n(504).default,
+                    StatusUpdatesService: n(505).default,
+                    StoreService: n(506).default,
+                    SummonerService: n(507).default,
+                    SystemService: n(508).default,
+                    UxSettingsService: n(509).default,
                     MissionsService: g.MissionsService,
-                    SummonersJourneyService: n(512).default,
+                    SummonersJourneyService: n(510).default,
                     TEMPLATES: {
-                        application: n(514),
-                        index: n(515),
-                        "components/actions-bar": n(516),
-                        "components/actions-folder-input": n(517),
-                        "components/arrow-toggle": n(518),
-                        "components/availability-hitbox": n(519),
-                        "components/chat-toggle-button": n(520),
-                        "components/clash-roster-panel": n(521),
-                        "components/clash-roster-panel-item": n(522),
-                        "components/content-block-attention": n(523),
-                        "components/discord-banner": n(524),
-                        "components/friend-finder-add-summoner-by-name": n(525),
-                        "components/friend-finder-button": n(526),
-                        "components/friend-finder-discord": n(527),
-                        "components/friend-finder-modal": n(528),
-                        "components/friend-finder-recent-summoner": n(529),
-                        "components/friend-finder-recently-played": n(530),
-                        "components/friend-finder-requested-player": n(531),
-                        "components/friend-finder-requested-players": n(532),
-                        "components/hovercard-name-alias-mode": n(533),
-                        "components/hovercard-name-summoner-mode": n(534),
-                        "components/identity-and-parties": n(535),
-                        "components/sidebar-main": n(536),
-                        "components/social-avatar": n(537),
-                        "components/social-button": n(538),
-                        "components/social-friend-request": n(539),
-                        "components/social-friend-requests-modal": n(540),
-                        "components/social-friend-requests": n(541),
-                        "components/social-identity": n(542),
-                        "components/social-menu-input": n(543),
-                        "components/social-menu-item": n(544),
-                        "components/social-menu": n(545),
-                        "components/social-panel": n(546),
-                        "components/social-roster-group-name": n(547),
-                        "components/social-roster-group": n(548),
-                        "components/social-roster-member": n(549),
-                        "components/social-roster": n(550),
-                        "components/social-status-wrapper": n(551),
-                        "components/social-text-tooltip": n(552),
-                        "components/social-tooltip": n(553),
-                        "components/tooltip-message": n(554),
-                        "components/uikit-radio": n(555),
-                        "components/version-bar": n(556),
-                        "components/vng-age-rating": n(557),
+                        application: n(512),
+                        index: n(513),
+                        "components/actions-bar": n(514),
+                        "components/actions-folder-input": n(515),
+                        "components/arrow-toggle": n(516),
+                        "components/availability-hitbox": n(517),
+                        "components/chat-toggle-button": n(518),
+                        "components/clash-roster-panel": n(519),
+                        "components/clash-roster-panel-item": n(520),
+                        "components/content-block-attention": n(521),
+                        "components/discord-banner": n(522),
+                        "components/friend-finder-add-summoner-by-name": n(523),
+                        "components/friend-finder-button": n(524),
+                        "components/friend-finder-discord": n(525),
+                        "components/friend-finder-modal": n(526),
+                        "components/friend-finder-recent-summoner": n(527),
+                        "components/friend-finder-recently-played": n(528),
+                        "components/friend-finder-requested-player": n(529),
+                        "components/friend-finder-requested-players": n(530),
+                        "components/hovercard-name-alias-mode": n(531),
+                        "components/hovercard-name-summoner-mode": n(532),
+                        "components/identity-and-parties": n(533),
+                        "components/sidebar-main": n(534),
+                        "components/social-avatar": n(535),
+                        "components/social-button": n(536),
+                        "components/social-friend-request": n(537),
+                        "components/social-friend-requests-modal": n(538),
+                        "components/social-friend-requests": n(539),
+                        "components/social-identity": n(540),
+                        "components/social-menu-input": n(541),
+                        "components/social-menu-item": n(542),
+                        "components/social-menu": n(543),
+                        "components/social-panel": n(544),
+                        "components/social-roster-group-name": n(545),
+                        "components/social-roster-group": n(546),
+                        "components/social-roster-member": n(547),
+                        "components/social-roster": n(548),
+                        "components/social-status-wrapper": n(549),
+                        "components/social-text-tooltip": n(550),
+                        "components/social-tooltip": n(551),
+                        "components/tooltip-message": n(552),
+                        "components/uikit-radio": n(553),
+                        "components/version-bar": n(554),
+                        "components/vng-age-rating": n(555),
                         "components/missions-button": g.MissionsButtonComponentTemplate
                     }
                 };
@@ -14597,30 +14472,30 @@
                     name: "RemedyReceived",
                     tra: r.traService,
                     ComponentFactory: r.ComponentFactory,
-                    RemediesReceivedComponent: n(558).default,
-                    RemedyRewardCardComponent: n(566).default,
+                    RemediesReceivedComponent: n(556).default,
+                    RemedyRewardCardComponent: n(564).default,
                     PlayerNameComponent: a,
                     ...s.fetchPlayerNameInputAndDependencies(),
-                    RemedyService: n(496).default
+                    RemedyService: n(494).default
                 }), r.emberApplicationFactory.setFactoryDefinition({
                     name: "HostageDetectedComponent",
                     tra: r.traService,
                     ComponentFactory: r.ComponentFactory,
-                    HostageDetectedComponent: n(359).HostageDetectedComponent,
+                    HostageDetectedComponent: n(358).HostageDetectedComponent,
                     PlayerNameComponent: a,
                     ...s.fetchPlayerNameInputAndDependencies(),
-                    RemedyService: n(496).default
+                    RemedyService: n(494).default
                 }), r.emberApplicationFactory.setFactoryDefinition({
                     name: "CredibilityBehaviorWarning",
                     tra: r.traService,
                     ComponentFactory: r.ComponentFactory,
-                    CredibilityBehaviorWarningComponent: n(569).default,
-                    CredibilityBehaviorWarningOptionComponent: n(573).default,
-                    RemedyService: n(496).default
+                    CredibilityBehaviorWarningComponent: n(567).default,
+                    CredibilityBehaviorWarningOptionComponent: n(571).default,
+                    RemedyService: n(494).default
                 })
             };
             var r = n(1);
-            n(359);
+            n(358);
             const o = {
                     EMBER_CLI_COMPAT: !0
                 },
@@ -14635,9 +14510,9 @@
                 value: !0
             }), t.HostageDetectedComponent = void 0;
             const r = n(1);
-            n(360), t.HostageDetectedComponent = r.Ember.Component.extend({
+            n(359), t.HostageDetectedComponent = r.Ember.Component.extend({
                 classNames: ["hostage-detected-component"],
-                layout: n(361),
+                layout: n(360),
                 offenderPuuid: "",
                 didReceiveAttrs: function() {
                     this._super(...arguments);
@@ -14701,14 +14576,13 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
             const {
                 RunMixin: a
             } = o.EmberAddons.EmberLifeline;
             var s = o.Ember.Component.extend(a, {
-                analyticsService: o.Ember.inject.service("analytics"),
                 baseSettingsService: o.Ember.inject.service("settings"),
                 discordIntegrationService: o.Ember.inject.service("discord-integration"),
                 friendsService: o.Ember.inject.service("friends"),
@@ -14894,35 +14768,31 @@
                         }))), this.set("optionsOpen", !1)
                     },
                     saveRosterGBG(e) {
-                        const t = this.get("analyticsService"),
-                            n = e.target.checked;
-                        t.rosterGBG(n ? "on" : "off"), this.get("settingsService").updateChatSettings((e => ({
+                        const t = e.target.checked;
+                        this.get("settingsService").updateChatSettings((e => ({
                             ...e,
-                            chatGBG: n
+                            chatGBG: t
                         }))), this.set("optionsOpen", !1)
                     },
                     saveRosterGroupDiscord(e) {
-                        const t = this.get("analyticsService"),
-                            n = e.target.checked;
-                        t.rosterGroupMobile(n ? "on" : "off"), this.get("settingsService").updateChatSettings((e => ({
+                        const t = e.target.checked;
+                        this.get("settingsService").updateChatSettings((e => ({
                             ...e,
-                            chatGroupDiscord: n
+                            chatGroupDiscord: t
                         }))), this.set("optionsOpen", !1)
                     },
                     saveRosterGroupMobile(e) {
-                        const t = this.get("analyticsService"),
-                            n = e.target.checked;
-                        t.rosterGroupMobile(n ? "on" : "off"), this.get("settingsService").updateChatSettings((e => ({
+                        const t = e.target.checked;
+                        this.get("settingsService").updateChatSettings((e => ({
                             ...e,
-                            chatGroupMobile: n
+                            chatGroupMobile: t
                         }))), this.set("optionsOpen", !1)
                     },
                     saveRosterGroupOffline(e) {
-                        const t = this.get("analyticsService"),
-                            n = e.target.checked;
-                        t.rosterGroupOffline(n ? "on" : "off"), this.get("settingsService").updateChatSettings((e => ({
+                        const t = e.target.checked;
+                        this.get("settingsService").updateChatSettings((e => ({
                             ...e,
-                            chatGroupOffline: n
+                            chatGroupOffline: t
                         }))), this.set("optionsOpen", !1)
                     },
                     closeAttentionTooltip() {
@@ -14962,7 +14832,7 @@
                         } r.default = e, n && n.set(e, r);
                     return r
                 }(n(1)),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
 
@@ -15010,10 +14880,8 @@
                 submitAddFolder: function() {
                     const e = this.get("folderNameText"),
                         t = o.default.data.validateGroupName(e);
-                    this.set("validationError", t), null === t && (o.default.data.createGroup(e).then((() => {
-                        o.default.data.analytics.rosterCreateGroup()
-                    })).catch((e => {
-                        o.default.logger.error("error creating group", e), o.default.data.analytics.error("rosterCreateGroup", e.translationKey, e.translationKey)
+                    this.set("validationError", t), null === t && (o.default.data.createGroup(e).catch((e => {
+                        o.default.logger.error("error creating group", e)
                     })), this.runSaveAnimation()), o.default.sounds.play(null === t ? "success" : "error")
                 },
                 runSaveAnimation: function() {
@@ -15045,7 +14913,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(367);
+            n(366);
             var o = r.Ember.Component.extend({
                 classNames: ["lol-social-arrow-toggle"],
                 attributeBindings: ["open", "point-down"],
@@ -15064,10 +14932,10 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
-            n(369);
+            n(368);
             var a = o.Ember.Component.extend({
                 availability: "",
                 large: !1,
@@ -15120,7 +14988,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
             var a = o.Ember.Component.extend({
@@ -15150,7 +15018,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(372);
+            n(371);
             var o = r.Ember.Component.extend({
                 classNames: ["lol-social-clash-roster-panel-item"],
                 clashService: r.Ember.inject.service("clash"),
@@ -15166,7 +15034,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(374);
+            n(373);
             var o = r.Ember.Component.extend({
                 classNames: ["lol-social-clash-roster-panel-item"],
                 roster: {},
@@ -15201,7 +15069,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(376);
+            n(375);
             var o = r.Ember.Component.extend({
                 classNames: ["discord-banner"],
                 bannerText: "",
@@ -15227,7 +15095,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(378);
+                o = n(377);
             const {
                 RunMixin: i
             } = r.EmberAddons.EmberLifeline, a = (e, t) => "string" == typeof e && "string" == typeof t && e.toUpperCase() === t.toUpperCase();
@@ -15235,7 +15103,6 @@
                 classNames: ["lol-friend-finder-by-summoner-name"],
                 working: !1,
                 playerNames: r.playerNames,
-                analyticsService: r.Ember.inject.service("analytics"),
                 sessionService: r.Ember.inject.service("social-session"),
                 friendsService: r.Ember.inject.service("friends"),
                 friendRequestsService: r.Ember.inject.service("friendRequests"),
@@ -15361,10 +15228,9 @@
                         return r = this.get("shouldUseGameNameAndTagline") ? this.validateGameNameAndTagLine(e, t) : this.validateSummonerName(n), r
                     },
                     successHandler() {
-                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
+                        return r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
                             source: "search"
-                        });
-                        return this.get("analyticsService").addFriendSent(), {
+                        }), {
                             text: this.get("tra.friend_request_sent_details"),
                             displayOnGameName: !0,
                             isError: !1
@@ -15377,25 +15243,22 @@
                     }, i) {
                         if (!i) return null;
                         let a = "";
-                        const s = this.get("analyticsService");
                         a = e && t ? `${e} #${t}` : n;
-                        const l = (0, o.getAddFriendErrorTranslationKey)(i);
-                        "roster_invite_system_message_server_error" === l ? (r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, i, {
+                        const s = (0, o.getAddFriendErrorTranslationKey)(i);
+                        "roster_invite_system_message_server_error" === s ? (r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, i, {
                             source: "search",
                             status: i?.status,
-                            reason: l
+                            reason: s
                         }), r.logger.error(`Failed to add friend from search with error: ${JSON.stringify(i)}`)) : (r.datadogRum.stopOperationWithAbort(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
                             source: "search",
                             status: i?.status,
-                            reason: l
+                            reason: s
                         }), r.logger.warning(`Failed to add friend from search with warning: ${JSON.stringify(i)}`));
-                        const c = this.get("tra").formatString(l, {
+                        const l = this.get("tra").formatString(s, {
                             name: a
                         });
-                        return s.error("addFriend", i.status.toString(), c, {
-                            eventNameOverride: "friend_finder"
-                        }), r.sounds.error.play(), {
-                            text: c,
+                        return r.sounds.error.play(), {
+                            text: l,
                             displayOnGameName: !0,
                             isError: !0
                         }
@@ -15444,7 +15307,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
             var a = o.Ember.Component.extend({
@@ -15452,7 +15315,6 @@
                 classNames: ["action-bar-button"],
                 dim: !1,
                 disabled: !1,
-                analyticsService: o.Ember.inject.service("analytics"),
                 friendRequestsService: o.Ember.inject.service("friendRequests"),
                 friendFinderService: o.Ember.inject.service("friendFinder"),
                 isModalOpen: o.Ember.computed.alias("friendFinderService.isFriendFinderModalOpen"),
@@ -15465,9 +15327,8 @@
                 })),
                 openModalHelper: function() {
                     if (this.get("isModalOpen")) return;
-                    const e = this.get("analyticsService");
                     o.sounds.click.play(), this.get("friendRequestsService").fetchRecentlyPlayedSummoners(), this.get("friendRequestsService").fetchRecentlyHonoredSummoners();
-                    this.get("friendFinderService").openFriendFinderModal(), e.navigationAddFriend()
+                    this.get("friendFinderService").openFriendFinderModal()
                 },
                 actions: {
                     openModal() {
@@ -15550,11 +15411,11 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(383),
-                i = n(384),
-                a = n(385),
-                s = n(378),
-                l = n(247),
+                o = n(382),
+                i = n(383),
+                a = n(384),
+                s = n(377),
+                l = n(246),
                 c = r.Ember.Component.extend({
                     classNames: ["lol-friend-finder-recent-summoner"],
                     summoner: {},
@@ -15564,7 +15425,6 @@
                     isUsingAlias: !1,
                     playerName: null,
                     source: "",
-                    analyticsService: r.Ember.inject.service("analytics"),
                     friendRequestsService: r.Ember.inject.service("friendRequests"),
                     discordId: r.Ember.computed.alias("summoner.discordId"),
                     gameName: r.Ember.computed.alias("summoner.gameName"),
@@ -15608,7 +15468,6 @@
                     },
                     actions: {
                         submitAddFriend() {
-                            const e = this.get("analyticsService");
                             this.set("working", !0), r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
                                 source: this.get("source")
                             }), Promise.resolve(this.get("friendRequestsService").addFriendRequest({
@@ -15616,25 +15475,23 @@
                             })).then((() => {
                                 r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
                                     source: this.get("source")
-                                }), this.set("requested", !0), e.addFriendSent(), this.showTooltipMessage(this.get("tra.friend_request_sent"), this.get("tra.friend_request_sent_details"))
-                            }), (t => {
-                                const n = (0, s.getAddFriendErrorTranslationKey)(t),
-                                    o = this.get("source");
-                                "roster_invite_system_message_server_error" === n ? (r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, t, {
-                                    source: o,
-                                    status: t?.status,
-                                    reason: n
-                                }), r.logger.error(`Failed to add friend from ${o} with error: ${JSON.stringify(t)}`)) : (r.datadogRum.stopOperationWithAbort(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
-                                    source: o,
-                                    status: t?.status,
-                                    reason: n
-                                }), r.logger.warning(`Failed to add friend from ${o} with warning: ${JSON.stringify(t)}`));
-                                const i = this.get("tra").formatString(n, {
+                                }), this.set("requested", !0), this.showTooltipMessage(this.get("tra.friend_request_sent"), this.get("tra.friend_request_sent_details"))
+                            }), (e => {
+                                const t = (0, s.getAddFriendErrorTranslationKey)(e),
+                                    n = this.get("source");
+                                "roster_invite_system_message_server_error" === t ? (r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, e, {
+                                    source: n,
+                                    status: e?.status,
+                                    reason: t
+                                }), r.logger.error(`Failed to add friend from ${n} with error: ${JSON.stringify(e)}`)) : (r.datadogRum.stopOperationWithAbort(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_SEND, {
+                                    source: n,
+                                    status: e?.status,
+                                    reason: t
+                                }), r.logger.warning(`Failed to add friend from ${n} with warning: ${JSON.stringify(e)}`));
+                                const o = this.get("tra").formatString(t, {
                                     name: this.get("playerName") ? this.get("playerName.playerName") : ""
                                 });
-                                e.error("addFriend", t.status.toString(), this.errorMessage, {
-                                    eventNameOverride: "friend_finder"
-                                }), this.showTooltipMessage(this.get("tra.error_tooltip_title"), i)
+                                this.showTooltipMessage(this.get("tra.error_tooltip_title"), o)
                             })).finally((() => this.set("working", !1)))
                         }
                     },
@@ -15709,13 +15566,13 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 },
-                a = n(384),
-                s = n(385),
-                l = n(383),
-                c = n(247);
+                a = n(383),
+                s = n(384),
+                l = n(382),
+                c = n(246);
             var d = o.Ember.Component.extend({
                 classNames: ["lol-friend-finder-requested-player"],
                 tra: o.Ember.inject.service("tra"),
@@ -15806,7 +15663,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(389);
+                o = n(388);
             const {
                 RunMixin: i
             } = r.EmberAddons.EmberLifeline, a = "show-hovercard", s = "hide-hovercard", l = {
@@ -15830,7 +15687,7 @@
             let c = !1;
             var d = r.Ember.Component.extend(i, {
                 tagName: "template",
-                layout: n(390),
+                layout: n(389),
                 socialPlatformConfig: r.Ember.inject.service(),
                 puuid: null,
                 summonerId: null,
@@ -15982,9 +15839,9 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(392),
-                i = n(393),
-                a = n(394);
+                o = n(391),
+                i = n(392),
+                a = n(393);
             const s = "PRACTICE_GAME",
                 l = "NONE",
                 c = "PRACTICETOOL",
@@ -15995,7 +15852,7 @@
             var g = r.Ember.Component.extend({
                 clientConfig: r.Ember.inject.service("client-config"),
                 tagName: "",
-                layout: n(395),
+                layout: n(394),
                 loggedIn: null,
                 isKnown: null,
                 me: null,
@@ -16536,17 +16393,17 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = n(389),
-                a = n(392),
-                s = n(397),
-                l = n(394),
-                c = (r = n(364)) && r.__esModule ? r : {
+                i = n(388),
+                a = n(391),
+                s = n(396),
+                l = n(393),
+                c = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
             const d = /\W+/g;
             var p = o.Ember.Component.extend({
                 tagName: "",
-                layout: n(398),
+                layout: n(397),
                 friendHovercardsService: o.Ember.inject.service("friend-hovercards"),
                 profileChampionInfo: o.Ember.inject.service(),
                 socialPlatformConfig: o.Ember.inject.service(),
@@ -16763,8 +16620,8 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            const o = n(154),
-                i = n(401),
+            const o = n(153),
+                i = n(400),
                 a = (0, r.emberDataBinding)({
                     Ember: r.Ember,
                     websocket: (0, r.getProvider)().getSocket(),
@@ -16794,7 +16651,6 @@
                 });
             var s = r.Ember.Component.extend(a, {
                 classNames: ["lol-social-sidebar"],
-                analyticsService: r.Ember.inject.service("analytics"),
                 systemService: r.Ember.inject.service("system"),
                 socialButtonsService: r.Ember.inject.service("social-buttons"),
                 diagnosticAssistantService: r.Ember.inject.service("diagnostic-assistant"),
@@ -16817,7 +16673,7 @@
                 actions: {
                     async reportBug() {
                         if (!this.get("bugReportUrl")) return;
-                        this.get("analyticsService").sidebarReportBug(), o.play("click");
+                        o.play("click");
                         let e = !1;
                         if (this.get("isTencentRegion") && this.get("diagnosticAssistantEnabled")) try {
                             e = await this.get("api.diagnosticAssistant").post("/v1/invoke")
@@ -16860,11 +16716,11 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = n(394),
-                a = (r = n(364)) && r.__esModule ? r : {
+                i = n(393),
+                a = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
-            n(403);
+            n(402);
             var s = o.Ember.Component.extend({
                 avatarClassNames: "",
                 championId: null,
@@ -16951,16 +16807,16 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(246),
-                i = s(n(364)),
-                a = s(n(406));
+                o = n(245),
+                i = s(n(363)),
+                a = s(n(405));
 
             function s(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(407);
+            n(406);
             var l = r.Ember.Component.extend({
                 classNames: ["lol-social-friend-request"],
                 closeModal: null,
@@ -16970,7 +16826,6 @@
                 blocked: !1,
                 isContextMenuOpened: !1,
                 recentlyHonoredImage: a.default,
-                analyticsService: r.Ember.inject.service("analytics"),
                 friendRequestsService: r.Ember.inject.service("friendRequests"),
                 profilesService: r.Ember.inject.service("profiles"),
                 discordId: r.Ember.computed.alias("friendRequest.discordId"),
@@ -17065,37 +16920,34 @@
                     r.contextMenuManager.setMenuItems(t), r.contextMenuManager.openAtEvent(e)
                 },
                 _acceptFriendRequest: function() {
-                    const e = this.get("analyticsService"),
-                        t = this.get("friendRequest"),
-                        n = this.get("friendRequestsService");
-                    r.sounds.play("click"), this.set("accepted", !0), r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_ACCEPT), n.acceptFriendRequest(t).then((() => {
-                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_ACCEPT), e.rosterFriendRequestAccept()
-                    }), (t => {
-                        r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_ACCEPT, t), r.logger.error("error accepting friend request", t), e.error("acceptFriendRequest", t.translationKey, t.translationKey)
+                    const e = this.get("friendRequest"),
+                        t = this.get("friendRequestsService");
+                    r.sounds.play("click"), this.set("accepted", !0), r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_ACCEPT), t.acceptFriendRequest(e).then((() => {
+                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_ACCEPT)
+                    }), (e => {
+                        r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_ACCEPT, e), r.logger.error("error accepting friend request", e)
                     }))
                 },
                 _declineFriendRequest: function() {
-                    const e = this.get("analyticsService"),
-                        t = this.get("friendRequest"),
-                        n = this.get("friendRequestsService");
-                    r.sounds.play("click"), this.set("declined", !0), r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_DECLINE), n.declineFriendRequest(t).then((() => {
-                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_DECLINE), e.rosterFriendRequestDecline()
-                    }), (t => {
-                        r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_DECLINE, t), r.logger.error("error declining friend request", t), e.error("declineFriendRequest", t.translationKey, t.translationKey)
+                    const e = this.get("friendRequest"),
+                        t = this.get("friendRequestsService");
+                    r.sounds.play("click"), this.set("declined", !0), r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_DECLINE), t.declineFriendRequest(e).then((() => {
+                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_DECLINE)
+                    }), (e => {
+                        r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_DECLINE, e), r.logger.error("error declining friend request", e)
                     }))
                 },
                 _blockFriendRequest: function() {
-                    const e = this.get("analyticsService"),
-                        t = this.get("friendRequest"),
-                        n = this.get("friendRequestsService");
-                    r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK), (0, o.confirmBlockFriendHelper)(t, "friend_request_block").then((() => {
-                        r.sounds.play("click"), this.set("blocked", !0), n.blockPlayer({
-                            summonerId: t.id,
-                            puuid: t.puuid
+                    const e = this.get("friendRequest"),
+                        t = this.get("friendRequestsService");
+                    r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK), (0, o.confirmBlockFriendHelper)(e, "friend_request_block").then((() => {
+                        r.sounds.play("click"), this.set("blocked", !0), t.blockPlayer({
+                            summonerId: e.id,
+                            puuid: e.puuid
                         }).then((() => {
-                            r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK), e.blockFriend()
-                        }), (t => {
-                            r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK, t), r.logger.error("error blocking friend", t), e.error("blockFriend", t.translationKey, t.translationKey)
+                            r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK)
+                        }), (e => {
+                            r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK, e), r.logger.error("error blocking friend", e)
                         }))
                     })).catch((e => {
                         r.datadogRum.stopOperationWithAbort(r.datadogRum.XP_SOCIAL_FRIEND_REQUEST_BLOCK)
@@ -17135,7 +16987,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(409);
+            n(408);
             var o = r.Ember.Component.extend({
                 classNames: ["lol-social-friend-requests"],
                 alertNewFriendRequests: !1,
@@ -17205,7 +17057,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(411);
+            n(410);
             var o = r.Ember.Component.extend({
                 friendsService: r.Ember.inject.service("friends"),
                 friendRequestsService: r.Ember.inject.service("friendRequests"),
@@ -17230,8 +17082,8 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = a(n(364)),
-                i = a(n(154));
+                o = a(n(363)),
+                i = a(n(153));
 
             function a(e) {
                 return e && e.__esModule ? e : {
@@ -17404,7 +17256,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(414);
+            n(413);
             var o = r.Ember.Component.extend({
                 classNames: ["lol-social-menu"],
                 keepOpenOnScroll: !1,
@@ -17434,7 +17286,7 @@
                 value: !0
             }), t.default = t.SAVING_ANIMATION_MS = void 0;
             var r, o = n(1),
-                i = (r = n(364)) && r.__esModule ? r : {
+                i = (r = n(363)) && r.__esModule ? r : {
                     default: r
                 };
             t.SAVING_ANIMATION_MS = 300;
@@ -17505,7 +17357,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(417);
+            n(416);
             var o = r.Ember.Component.extend({
                 classNames: ["lol-social-menu-item"]
             });
@@ -17557,16 +17409,16 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(394),
-                i = s(n(364)),
-                a = s(n(342));
+                o = n(393),
+                i = s(n(363)),
+                a = s(n(341));
 
             function s(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(420);
+            n(419);
             const l = 28;
             var c = r.Ember.Component.extend(a.default, {
                 classNames: ["lol-social-roster", "social-ember-fade-in"],
@@ -17802,18 +17654,18 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(394),
-                i = c(n(364)),
-                a = c(n(422)),
-                s = c(n(342)),
-                l = c(n(423));
+                o = n(393),
+                i = c(n(363)),
+                a = c(n(421)),
+                s = c(n(341)),
+                l = c(n(422));
 
             function c(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(424);
+            n(423);
             var d = r.Ember.Component.extend(a.default, s.default, l.default, {
                 classNames: ["lol-social-roster-group"],
                 attributeBindings: ["draggable"],
@@ -17821,7 +17673,6 @@
                 isDragActive: !1,
                 isEditingName: !1,
                 shouldHideElement: !1,
-                analyticsService: r.Ember.inject.service("analytics"),
                 dragStateService: r.Ember.inject.service("drag-state"),
                 friendsService: r.Ember.inject.service("friends"),
                 friendGroupsService: r.Ember.inject.service("friend-groups"),
@@ -17873,12 +17724,10 @@
                     return this.get("dropAreaHeight") > 56
                 })),
                 deleteGroup: function() {
-                    const e = this.get("analyticsService"),
-                        t = this.get("friendGroupsService"),
-                        n = this.get("group");
-                    n && t.deleteGroup(n.id).catch((t => {
-                        const n = "error_server_throttled";
-                        r.logger.error("error deleting group", t), e.error("deleteGroup", n, n), this.showToast(r.tra.formatString(n))
+                    const e = this.get("friendGroupsService"),
+                        t = this.get("group");
+                    t && e.deleteGroup(t.id).catch((e => {
+                        r.logger.error("error deleting group", e), this.showToast(r.tra.formatString("error_server_throttled"))
                     }))
                 },
                 editGroupName: function() {
@@ -17923,14 +17772,10 @@
                         })
                     }
                     if (!n) return;
-                    const i = this.get("analyticsService"),
-                        a = this.get("friendGroupsService"),
-                        s = this.get("group");
-                    r.sounds.play("drop"), a.setGroup(n.id, s.id).then((() => {
-                        i.moveFriend(s)
-                    }), (e => {
-                        const t = "error_server_throttled";
-                        r.logger.error("error moving friend", e), i.error("moveFriend", t, t), this.showToast(r.tra.formatString(t))
+                    const i = this.get("friendGroupsService"),
+                        a = this.get("group");
+                    r.sounds.play("drop"), i.setGroup(n.id, a.id).catch((e => {
+                        r.logger.error("error moving friend", e), this.showToast(r.tra.formatString("error_server_throttled"))
                     }))
                 },
                 actions: {
@@ -18050,10 +17895,10 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
-            n(426);
+            n(425);
             var a = o.Ember.Component.extend(i.default, {
                 classNames: ["lol-social-roster-group-name"],
                 group: null,
@@ -18061,7 +17906,6 @@
                 onCancelEdit: () => {},
                 isSaved: !1,
                 tra: o.tra,
-                analyticsService: o.Ember.inject.service("analytics"),
                 friendsService: o.Ember.inject.service("friends"),
                 friendGroupsService: o.Ember.inject.service("friend-groups"),
                 groupId: o.Ember.computed.alias("group.id"),
@@ -18103,22 +17947,21 @@
                         this.get("onCancelEdit")()
                     },
                     handleSubmit(e) {
-                        const t = this.get("analyticsService"),
-                            n = this.get("friendGroupsService"),
-                            r = this.get("onCancelEdit"),
-                            i = n.validateGroupName(e, this.get("groupId"));
-                        if (i) {
-                            const e = o.tra.formatString(i.translationKey);
+                        const t = this.get("friendGroupsService"),
+                            n = this.get("onCancelEdit"),
+                            r = t.validateGroupName(e, this.get("groupId"));
+                        if (r) {
+                            const e = o.tra.formatString(r.translationKey);
                             return this.showToast(e), Promise.resolve()
                         }
-                        const a = {
+                        const i = {
                             ...this.get("group"),
                             name: e
                         };
-                        return o.sounds.play("click"), this.set("groupName", e), r(), n.saveGroup(a).then((() => {
-                            o.sounds.play("success"), t.rosterEditGroup()
+                        return o.sounds.play("click"), this.set("groupName", e), n(), t.saveGroup(i).then((() => {
+                            o.sounds.play("success")
                         }), (e => {
-                            o.logger.error("error changing group name", e), t.error("changeGroupName", e.errorCode, e.message), o.sounds.play("error")
+                            o.logger.error("error changing group name", e), o.sounds.play("error")
                         }))
                     }
                 }
@@ -18133,25 +17976,24 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = p(n(423)),
-                i = n(394),
-                a = n(378),
-                s = p(n(364)),
-                l = n(246),
-                c = n(247),
-                d = p(n(422));
+                o = p(n(422)),
+                i = n(393),
+                a = n(377),
+                s = p(n(363)),
+                l = n(245),
+                c = n(246),
+                d = p(n(421));
 
             function p(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(428);
+            n(427);
             var u = r.Ember.Component.extend(d.default, o.default, {
                 classNames: ["lol-social-roster-member"],
                 classNameBindings: ["useMessagesMutedClass:muted", "showUnreadMessageCount:has-unread", "isOffline:offline"],
                 attributeBindings: ["draggable"],
-                analyticsService: r.Ember.inject.service("analytics"),
                 clashService: r.Ember.inject.service("clash"),
                 clientConfigService: r.Ember.inject.service("client-config"),
                 conversationsService: r.Ember.inject.service("conversations"),
@@ -18480,17 +18322,16 @@
                 },
                 addFriend(e) {
                     if (r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_DISCORD_ADD_FRIEND), !e) return r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_DISCORD_ADD_FRIEND, "Friend was not valid"), this.showToast(r.tra.get("error_generic")), void r.logger.error("friend was null when attempting to add friend");
-                    const t = this.get("analyticsService");
                     this.get("friendRequestsService").addFriendRequest({
                         puuid: e.puuid
                     }).then((() => {
                         r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_DISCORD_ADD_FRIEND)
-                    })).catch((n => {
-                        const o = (0, a.getAddFriendErrorTranslationKey)(n),
-                            i = this.get("tra").formatString(o, {
+                    })).catch((t => {
+                        const n = (0, a.getAddFriendErrorTranslationKey)(t),
+                            o = this.get("tra").formatString(n, {
                                 name: e.name
                             });
-                        this.showToast(i), t.error("addFriend", n.status.toString(), i), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_DISCORD_ADD_FRIEND, n), r.sounds.error.play()
+                        this.showToast(o), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_DISCORD_ADD_FRIEND, t), r.sounds.error.play()
                     }))
                 },
                 inviteFriend(e) {
@@ -18516,34 +18357,31 @@
                 },
                 openChat(e = !1) {
                     if (this.get("isFriendDiscordOnly")) return void this.showToast(r.tra.get("chat_error_create_conversation_discord_only"));
-                    const t = this.get("analyticsService"),
-                        n = this.get("conversationsService"),
-                        o = this.get("friend"),
-                        i = {
+                    const t = this.get("conversationsService"),
+                        n = this.get("friend"),
+                        o = {
                             source: e ? "context_menu" : "friends_list"
                         };
-                    r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_SEND_MESSAGE, i), n.createConversation(o).then((e => {
-                        e && (r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_SEND_MESSAGE, i), t.navigationStartChat(), n.setActive({
+                    r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_SEND_MESSAGE, o), t.createConversation(n).then((e => {
+                        e && (r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_SEND_MESSAGE, o), t.setActive({
                             id: e.id
                         }))
                     })).catch((e => {
-                        r.logger.error("error opening chat", e), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_SEND_MESSAGE, e, i);
-                        const n = e?.translationKey ? r.tra.get(e.translationKey) : r.tra.get("chat_error_create_conversation_unknown");
-                        t.error("openChat", n, n), this.showToast(n)
+                        r.logger.error("error opening chat", e), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_SEND_MESSAGE, e, o);
+                        const t = e?.translationKey ? r.tra.get(e.translationKey) : r.tra.get("chat_error_create_conversation_unknown");
+                        this.showToast(t)
                     }))
                 },
                 click() {
                     this.isEditingNote || (r.sounds.play("click"), this.openChat())
                 },
                 moveToGroup(e) {
-                    const t = this.get("analyticsService"),
-                        n = this.get("friend"),
-                        o = this.get("friendGroupsService");
-                    r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_MOVE_TO_GROUP), o.setGroup(n.id, e.id).then((() => {
-                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_MOVE_TO_GROUP), t.moveFriend(e)
+                    const t = this.get("friend"),
+                        n = this.get("friendGroupsService");
+                    r.datadogRum.startOperation(r.datadogRum.XP_SOCIAL_FRIEND_MOVE_TO_GROUP), n.setGroup(t.id, e.id).then((() => {
+                        r.datadogRum.stopOperationWithOk(r.datadogRum.XP_SOCIAL_FRIEND_MOVE_TO_GROUP)
                     }), (e => {
-                        const n = "error_server_throttled";
-                        r.logger.error("error moving friend", e), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_MOVE_TO_GROUP, e), t.error("moveFriend", n, n), this.showToast(r.tra.get(n))
+                        r.logger.error("error moving friend", e), r.datadogRum.stopOperationWithError(r.datadogRum.XP_SOCIAL_FRIEND_MOVE_TO_GROUP, e), this.showToast(r.tra.get("error_server_throttled"))
                     }))
                 },
                 async spectateGame() {
@@ -18753,18 +18591,14 @@
                         }
                     },
                     saveNote(e) {
-                        const t = this.get("analyticsService"),
-                            n = this.get("friend"),
-                            o = this.get("friendsService");
-                        return r.sounds.play("click"), Promise.resolve(o.updateFriend({
-                            ...n,
+                        const t = this.get("friend"),
+                            n = this.get("friendsService");
+                        return r.sounds.play("click"), Promise.resolve(n.updateFriend({
+                            ...t,
                             note: e.trim()
-                        })).then((() => {
-                            t.editFriendNote()
                         })).catch(((e = {}) => {
-                            t.error("editFriendNote", e.translationKey, e.translationKey);
-                            const n = e.translationKey ? r.tra.get(e.translationKey) : e;
-                            this.showToast(n)
+                            const t = e.translationKey ? r.tra.get(e.translationKey) : e;
+                            this.showToast(t)
                         })).finally((() => {
                             setTimeout((() => {
                                 this.doneEditingNote()
@@ -18808,8 +18642,8 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(394);
-            n(430);
+                o = n(393);
+            n(429);
             const i = "outOfGame",
                 a = "NONE";
             var s = r.Ember.Component.extend({
@@ -18920,7 +18754,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(394),
+                o = n(393),
                 i = r.Ember.Component.extend({
                     tagName: "template",
                     type: "top",
@@ -19067,7 +18901,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            const o = n(154);
+            const o = n(153);
             var i = r.Ember.Component.extend({
                 classNames: ["lol-social-version-bar"],
                 lolTextShorthand: r.tra.get("navbar_league"),
@@ -19165,7 +18999,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1);
-            n(437);
+            n(436);
             var o = r.Ember.Component.extend({
                 classNames: ["vng-age-rating"],
                 classNameBindings: ["isHidden:vng-age-rating-hidden"],
@@ -19214,153 +19048,8 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var r = n(1),
-                o = r.Ember.Service.extend({
-                    init: function() {
-                        this._super(...arguments)
-                    },
-                    _logDradisEvent: (e, t) => r.Telemetry.sendCustomData(e, t),
-                    _action(e, t, n, r = {}) {
-                        r.eventContext = e, r.eventType = t, r.eventAction = n;
-                        const o = r.eventNameOverride || "social_panel";
-                        this._logDradisEvent(o, r)
-                    },
-                    error(e, t, n, r = {}) {
-                        return this._action("app", "general", "error", {
-                            action: e,
-                            errorDescription: t,
-                            errorData: n,
-                            ...r
-                        })
-                    },
-                    navigationAddFriend() {
-                        return this._action("navigation", "view", "add_friend", {
-                            eventNameOverride: "friend_finder"
-                        })
-                    },
-                    navigationStartChat() {
-                        return this._action("navigation", "view", "start_chat")
-                    },
-                    viewConversation(e) {
-                        return this._action("messages", "view", "conversation", {
-                            type: e
-                        })
-                    },
-                    conversationClearHistory(e) {
-                        return this._action("conversation", "conversation", "clearHistory", {
-                            count: e
-                        })
-                    },
-                    conversationMessageReceived(e) {
-                        return this._action("conversation", "message", "received", {
-                            type: e
-                        })
-                    },
-                    conversationMessageSent(e) {
-                        return this._action("conversation", "message", "sent", {
-                            type: e
-                        })
-                    },
-                    conversationMute() {
-                        return this._action("conversation", "conversation", "mute")
-                    },
-                    rosterAddFriend() {
-                        return this._action("roster", "friend", "add")
-                    },
-                    rosterFriendRequestAccept() {
-                        return this._action("roster", "friendRequest", "accept")
-                    },
-                    rosterFriendRequestDecline() {
-                        return this._action("roster", "friendRequest", "decline")
-                    },
-                    rosterGBG(e) {
-                        return this._action("roster", "action", "gbg", {
-                            state: e
-                        })
-                    },
-                    rosterGroupDiscord(e) {
-                        return this._action("roster", "action", "groupDiscord", {
-                            state: e
-                        })
-                    },
-                    rosterGroupMobile(e) {
-                        return this._action("roster", "action", "groupMobile", {
-                            state: e
-                        })
-                    },
-                    rosterGroupOffline(e) {
-                        return this._action("roster", "action", "groupOffline", {
-                            state: e
-                        })
-                    },
-                    rosterEditGroup() {
-                        return this._action("roster", "group", "edit")
-                    },
-                    rosterDeleteGroup() {
-                        return this._action("roster", "group", "delete")
-                    },
-                    rosterCreateGroup() {
-                        return this._action("roster", "group", "create")
-                    },
-                    messagesConversation(e) {
-                        return this._action("messages", "view", "conversation", {
-                            type: e
-                        })
-                    },
-                    messagesProfile() {
-                        return this._action("messages", "view", "profile")
-                    },
-                    addFriendViewShow() {
-                        return this._action("addFriend", "view", "show")
-                    },
-                    addFriendSent() {
-                        return this._action("addFriend", "friend", "sent", {
-                            eventNameOverride: "friend_finder"
-                        })
-                    },
-                    moveFriend(e) {
-                        return this._action("moveFriend", "friend", "sent", {
-                            newGroup: e
-                        })
-                    },
-                    removeFriend() {
-                        return this._action("removeFriend", "friend", "sent")
-                    },
-                    blockFriend() {
-                        return this._action("blockFriend", "friend", "sent")
-                    },
-                    editFriendNote(e) {
-                        return this._action("editFriendNote", "friend", "sent", {
-                            action: e
-                        })
-                    },
-                    setStatusMessage() {
-                        return this._action("identity", "statusMessage", "set")
-                    },
-                    sidebarReportBug() {
-                        return this._action("sidebar", "reportBug", "open")
-                    },
-                    gameInviteAccept() {
-                        return this._action("gamePanel", "gameInvite", "accept")
-                    },
-                    gameInviteDecline() {
-                        return this._action("gamePanel", "gameInvite", "decline")
-                    },
-                    chatWindowResize() {
-                        return this._action("attachedChatWindow", "size", "set")
-                    },
-                    willDestroy() {
-                        this._super(...arguments)
-                    }
-                });
-            t.default = o
-        }, (e, t, n) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             const a = "ForcedShutdown",
@@ -19454,7 +19143,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -19762,7 +19451,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             var a = o.Ember.Service.extend(i.default, {
@@ -19774,7 +19463,7 @@
                         name: "CodeOfConduct",
                         tra: o.traService,
                         ComponentFactory: o.ComponentFactory,
-                        CodeOfConductComponent: n(446).default
+                        CodeOfConductComponent: n(444).default
                     })
                 },
                 handleCodeOfConductNotification: function(e) {
@@ -19803,7 +19492,7 @@
             const o = (0, r.getProvider)().get("rcp-fe-lol-uikit").getTemplateHelper();
             var i = r.Ember.Component.extend({
                 classNames: ["code-of-conduct"],
-                layout: n(447),
+                layout: n(445),
                 didInsertElement: function() {
                     this._super(...arguments), this.unlockRule(1)
                 },
@@ -19897,7 +19586,6 @@
                     shouldCloseImmediately: !1,
                     isShowingCreateTab: !1,
                     isShowingCreatePanel: !1,
-                    analyticsService: r.Ember.inject.service("analytics"),
                     socialPlatformConfigService: r.Ember.inject.service("social-platform-config"),
                     socialSessionService: r.Ember.inject.service("social-session"),
                     activeConversationId: r.Ember.computed.alias("activeInfo.id"),
@@ -20117,7 +19805,7 @@
                                     },
                                     a = this.get("messagesMap"),
                                     s = a[e];
-                                s && s.push(i), a[e] = s, this.set("messagesMap", a), this.notifyPropertyChange("messagesMap"), r.db.post("/lol-chat/v1/conversations/" + encodeURIComponent(e) + "/messages", i), this.get("analyticsService").conversationMessageSent(this.getConversation(e).type)
+                                s && s.push(i), a[e] = s, this.set("messagesMap", a), this.notifyPropertyChange("messagesMap"), r.db.post("/lol-chat/v1/conversations/" + encodeURIComponent(e) + "/messages", i)
                             }
                         } else r.logger.error("Could not send system message without conversation Id")
                     },
@@ -20335,10 +20023,10 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(159)) && r.__esModule ? r : {
+                i = (r = n(158)) && r.__esModule ? r : {
                     default: r
                 },
-                a = n(394);
+                a = n(393);
             var s = o.Ember.Service.extend({
                 friendsService: o.Ember.inject.service("friends"),
                 systemService: o.Ember.inject.service("system"),
@@ -20472,8 +20160,8 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(394),
-                i = n(392);
+                o = n(393),
+                i = n(391);
             const a = "/lol-chat/v2/friend-requests",
                 s = "/lol-chat/v1/blocked-players",
                 l = "/lol-client-config/v3/client-config/lol.client_settings.match_history.recently_played_summoners.friend_finder_disabled",
@@ -20578,11 +20266,11 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(161)) && r.__esModule ? r : {
+                i = (r = n(160)) && r.__esModule ? r : {
                     default: r
                 },
-                a = n(392),
-                s = n(394);
+                a = n(391),
+                s = n(393);
             const l = "/lol-chat/v1/friends",
                 c = "/lol-honor-v2/v1/recognition-history",
                 d = "/lol-client-config/v3/client-config/lol.client_settings.discordIntegration.enabled";
@@ -20777,7 +20465,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(394);
+                o = n(393);
             const i = {
                     NORMAL_GAME: "game_type_normal",
                     TUTORIAL_GAME: "game_type_tutorial",
@@ -20969,7 +20657,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -20986,7 +20674,7 @@
                 d = "OnLockoutWarning",
                 p = "RankedRestrictedGames",
                 u = ["InProgress", "WaitingForStats", "PreEndOfGame"],
-                m = n(465),
+                m = n(463),
                 g = o.Ember.get;
             var h = o.Ember.Service.extend(a, i.default, {
                 init() {
@@ -20997,7 +20685,7 @@
                         name: "LeaverBusterWarning",
                         tra: o.traService,
                         ComponentFactory: o.ComponentFactory,
-                        LeaverBusterWarningComponent: n(466).default
+                        LeaverBusterWarningComponent: n(464).default
                     })
                 },
                 notificationObserver: o.Ember.on("init", o.Ember.observer("leaverBusterNotifications.[]", "gameflow.phase", (function() {
@@ -21118,7 +20806,7 @@
             var r = n(1),
                 o = r.Ember.Component.extend({
                     classNames: ["leaver-buster-dialog"],
-                    layout: n(467),
+                    layout: n(465),
                     agreeText: r.Ember.computed("tra.leaver_buster_warning_agree", "tra.leaver_buster_warning_agree_prompt$html", "notificationContext.agreeText", (function() {
                         return this.get("tra").formatString("leaver_buster_warning_agree_prompt$html", {
                             leaverBusterWarningAgree: this.get("notificationContext.agreeText")
@@ -21297,8 +20985,8 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(179),
-                i = n(394);
+                o = n(178),
+                i = n(393);
             const a = {
                 queue_id_800: "Intermediate",
                 queue_id_810: "Intro",
@@ -21482,7 +21170,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var r = n(392);
+            var r = n(391);
             const o = n(1),
                 {
                     dataBinding: i,
@@ -21564,7 +21252,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             const a = "PERMA_BAN";
@@ -21577,22 +21265,22 @@
                         name: "ReformCard",
                         tra: o.traService,
                         ComponentFactory: o.ComponentFactory,
-                        ReformCardComponent: n(479).default,
-                        ReformCardChatLogComponent: n(481).default,
-                        ReformCardMatchHistoryComponent: n(483).default
+                        ReformCardComponent: n(477).default,
+                        ReformCardChatLogComponent: n(479).default,
+                        ReformCardMatchHistoryComponent: n(481).default
                     }), o.emberApplicationFactory.setFactoryDefinition({
                         name: "ReformCardV2",
                         tra: o.traService,
                         ComponentFactory: o.ComponentFactory,
-                        ReformCardV2Component: n(485).default,
-                        ReformCardV2ChatLogComponent: n(487).default,
-                        ReformCardV2MatchHistoryComponent: n(489).default
+                        ReformCardV2Component: n(483).default,
+                        ReformCardV2ChatLogComponent: n(485).default,
+                        ReformCardV2MatchHistoryComponent: n(487).default
                     }), o.emberApplicationFactory.setFactoryDefinition({
                         name: "ReformCardV3",
                         tra: o.traService,
                         ComponentFactory: o.ComponentFactory,
-                        ReformCardV3Component: n(491).default,
-                        ReformCardV3ChatLogComponent: n(494).default
+                        ReformCardV3Component: n(489).default,
+                        ReformCardV3ChatLogComponent: n(492).default
                     }))
                 },
                 initDataBindings() {
@@ -21675,7 +21363,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(480)) && r.__esModule ? r : {
+                i = (r = n(478)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -21819,7 +21507,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(482)) && r.__esModule ? r : {
+                i = (r = n(480)) && r.__esModule ? r : {
                     default: r
                 };
             var a = o.Ember.Component.extend({
@@ -21893,7 +21581,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(484)) && r.__esModule ? r : {
+                i = (r = n(482)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -21931,7 +21619,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(486)) && r.__esModule ? r : {
+                i = (r = n(484)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -22109,7 +21797,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(488)) && r.__esModule ? r : {
+                i = (r = n(486)) && r.__esModule ? r : {
                     default: r
                 };
             var a = o.Ember.Component.extend({
@@ -22164,7 +21852,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(490)) && r.__esModule ? r : {
+                i = (r = n(488)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -22202,10 +21890,10 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(492)) && r.__esModule ? r : {
+                i = (r = n(490)) && r.__esModule ? r : {
                     default: r
                 },
-                a = n(493);
+                a = n(491);
             const s = o.Ember.Object.extend(o.Ember.PromiseProxyMixin);
             var l = o.Ember.Component.extend({
                 classNames: ["player-behavior-reform-card-v3"],
@@ -22262,7 +21950,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(495)) && r.__esModule ? r : {
+                i = (r = n(493)) && r.__esModule ? r : {
                     default: r
                 };
             var a = o.Ember.Component.extend({
@@ -22308,7 +21996,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             const a = "/client-config/v2/config/lol.client_settings.remedy.obfuscated_player_name";
@@ -22457,7 +22145,7 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(423)) && r.__esModule ? r : {
+                i = (r = n(422)) && r.__esModule ? r : {
                     default: r
                 };
             const a = (0, o.emberDataBinding)({
@@ -22963,7 +22651,7 @@
                 value: !0
             }), t.default = void 0;
             var r = n(1),
-                o = n(513);
+                o = n(511);
             const i = "c3e84157-4b03-4887-b342-0fb8c9f78ac3",
                 a = `/lol-progression/v1/groups/${i}/configuration`,
                 s = `/lol-progression/v1/groups/${i}/instanceData`,
@@ -23371,11 +23059,11 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(559)) && r.__esModule ? r : {
+                i = (r = n(557)) && r.__esModule ? r : {
                     default: r
                 };
-            n(560);
-            var a = n(561);
+            n(558);
+            var a = n(559);
             var s = o.Ember.Component.extend({
                 classNames: ["remedies-received-component"],
                 layout: i.default,
@@ -23465,13 +23153,13 @@
             t.ARAM_REROLL_REFUND_REWARD_TYPE = f;
             const _ = "LP_CONSOLATION";
             t.LP_CONSOLATION_REWARD_TYPE = _;
-            const A = n(562);
+            const A = n(560);
             t.ARAM_REROLL_ICON_PATH = A;
-            const b = n(563);
+            const b = n(561);
             t.XP_BOOST_ICON_PATH = b;
-            const y = n(564);
+            const y = n(562);
             t.AUTOFILL_PROTECTION_REMEDY_ICON_PATH = y;
-            const x = n(565);
+            const x = n(563);
             t.LP_CONSOLATION_REMEDY_ICON_PATH = x;
             const v = {};
             t.REMEDY_ICON_MAP = v, v[g] = b, v[h] = y, v[f] = A, v[_] = x
@@ -23493,11 +23181,11 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = n(561),
-                a = (r = n(567)) && r.__esModule ? r : {
+                i = n(559),
+                a = (r = n(565)) && r.__esModule ? r : {
                     default: r
                 };
-            n(568);
+            n(566);
             const s = {};
             s[i.XP_BOOSTED_GAMES_REWARD_TYPE] = "xp_boosted_games_reward_description", s[i.AUTOFILL_PROTECTED_GAMES_REWARD_TYPE] = "autofill_protected_games_reward_description", s[i.ARAM_REROLL_REFUND_REWARD_TYPE] = "aram_reroll_refund_reward_description", s[i.LP_CONSOLATION_REWARD_TYPE] = "lp_consolation_reward_description";
             var l = o.Ember.Component.extend({
@@ -23532,11 +23220,11 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = n(570),
-                a = (r = n(571)) && r.__esModule ? r : {
+                i = n(568),
+                a = (r = n(569)) && r.__esModule ? r : {
                     default: r
                 };
-            n(572);
+            n(570);
             var s = o.Ember.Component.extend({
                 classNames: ["credibility-behavior-warning-component"],
                 layout: a.default,
@@ -23602,10 +23290,10 @@
                 value: !0
             }), t.default = void 0;
             var r, o = n(1),
-                i = (r = n(574)) && r.__esModule ? r : {
+                i = (r = n(572)) && r.__esModule ? r : {
                     default: r
                 };
-            n(575);
+            n(573);
             var a = o.Ember.Component.extend({
                 classNames: ["credibility-behavior-warning-option"],
                 layout: i.default,
@@ -23631,7 +23319,7 @@
             n.r(t)
         }, (e, t, n) => {
             "use strict";
-            n(577), n(578), n(579), n(582), n(584), n(597), n(599), n(602), n(603), n(605), n(606), n(608), n(609), n(611), n(612), n(613), n(615), n(616), n(618), n(619)
+            n(575), n(576), n(577), n(580), n(582), n(595), n(597), n(600), n(601), n(603), n(604), n(606), n(607), n(609), n(610), n(611), n(613), n(614), n(616), n(617)
         }, (e, t, n) => {
             "use strict";
             const r = n(1);
@@ -23733,7 +23421,7 @@
                     computed: i
                 } = o;
             o.defineElement("lol-player-notifications-button", {
-                styles: n(580),
+                styles: n(578),
                 computed: {
                     notifications: i.resource("/player-notifications/v1/notifications"),
                     toastNotifications: "notifications.reduce(reduceToasts, [])",
@@ -23812,10 +23500,10 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(581),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(579),
                 s = o(r),
                 l = i(a);
             s.push([e.id, "/* notifications button styles */\n.player-notifications-button {\n  position: relative;\n  cursor: pointer;\n  width: 18px;\n  height: 18px;\n}\n.player-notifications-button-icon {\n  outline: none;\n  border: none;\n  background: none;\n  padding: 0;\n  width: 18px;\n  height: 18px;\n  -webkit-mask: url(" + l + ") no-repeat center;\n  background-color: #c8aa6e;\n  -webkit-mask-size: contain;\n}\n.player-notifications-button-icon:hover {\n  background-color: #f0e6d2;\n}\n.player-notifications-button-icon:active,\n.player-notifications-button.open .player-notifications-button-icon {\n  background-color: #785a28;\n}\n.player-notifications-button.disabled .player-notifications-button-icon {\n  background-color: #5c5b57;\n}\n.player-notifications-button.disabled {\n  pointer-events: none;\n}\n.player-notifications-button-unread-pip {\n  position: absolute;\n  top: 1px;\n  right: -1px;\n  width: 8px;\n  height: 8px;\n  box-sizing: border-box;\n  border-radius: 50%;\n  flex-shrink: 0;\n  background: #010a13;\n  box-shadow: 0 0 0 2px #010a13;\n  background-color: #c89b3c;\n}\n", "", {
@@ -23836,11 +23524,11 @@
                     components: o
                 } = r;
             o.defineElement("lol-player-notifications-default-toast", {
-                styles: n(583)
+                styles: n(581)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications-default-toast-title {\n  font-family: var(--font-display);\n}\n.player-notifications-default-toast-title {\n  -webkit-user-select: none;\n}\n.player-notifications-default-toast-title {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications-default-toast-title {\n  text-transform: uppercase;\n}\n.player-notifications-default-toast-title:lang(ko-kr),\n.player-notifications-default-toast-title:lang(ja-jp),\n.player-notifications-default-toast-title:lang(tr-tr),\n.player-notifications-default-toast-title:lang(el-gr),\n.player-notifications-default-toast-title:lang(th-th),\n.player-notifications-default-toast-title:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications-default-toast-title {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n.player-notifications-default-toast-title:lang(ja-jp) {\n  font-size: 13px;\n}\n.player-notifications-default-toast-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.player-notifications-default-toast-title {\n  font-family: var(--font-display);\n}\n.player-notifications-default-toast-title {\n  margin-bottom: 16px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.player-notifications-default-toast-details {\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/components/notifications-default-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -23851,7 +23539,7 @@
             }]), e.exports = o
         }, (e, t, n) => {
             "use strict";
-            var r, o = (r = n(585)) && r.__esModule ? r : {
+            var r, o = (r = n(583)) && r.__esModule ? r : {
                 default: r
             };
             const i = n(1),
@@ -23860,7 +23548,7 @@
                     tra: s
                 } = i;
             a.defineElement("lol-player-notifications-item", {
-                styles: n(595),
+                styles: n(593),
                 dismiss: function() {
                     Object.prototype.hasOwnProperty.call(this.notification, "dismissible") && !this.notification.dismissible || (this.notification.state = "dismissed", i.ajax.delete("/player-notifications/v1/notifications/" + this.notification.id).then((() => {
                         i.playerNotificationsPrivateApi.dispatch("remove", this.notification)
@@ -23892,15 +23580,15 @@
             }), t.default = function(e) {
                 return m.get(e) || e
             };
-            var r = u(n(586)),
-                o = u(n(587)),
-                i = u(n(588)),
-                a = u(n(589)),
-                s = u(n(590)),
-                l = u(n(591)),
-                c = u(n(592)),
-                d = u(n(593)),
-                p = u(n(594));
+            var r = u(n(584)),
+                o = u(n(585)),
+                i = u(n(586)),
+                a = u(n(587)),
+                s = u(n(588)),
+                l = u(n(589)),
+                c = u(n(590)),
+                d = u(n(591)),
+                p = u(n(592));
 
             function u(e) {
                 return e && e.__esModule ? e : {
@@ -23946,10 +23634,10 @@
             "use strict";
             e.exports = n.p + "tft-tc-notification-logo.svg"
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(596),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(594),
                 s = o(r),
                 l = i(a);
             s.push([e.id, ".player-notifications-item {\n  display: flex;\n  padding: 12px 18px 10px;\n  border-bottom: thin solid #1e282d;\n}\n.player-notifications-item:hover {\n  background: #1e2328;\n}\n.player-notifications-item:hover .text {\n  color: #f0e6d2;\n}\n.player-notifications-item:hover .time {\n  color: #a09b8c;\n}\n.player-notifications-item-image {\n  width: 56px;\n  height: 56px;\n  flex: 0 0 auto;\n  margin: 0 18px 0 0;\n}\n.player-notifications-item-image:lang(ar-ae) {\n  margin: 0 0 0 18px;\n}\n.player-notifications-item-text {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 auto;\n  overflow: hidden;\n}\n.player-notifications-item-dismiss-button {\n  outline: none;\n  border: none;\n  background: none;\n  cursor: pointer;\n  padding: 0;\n}\n.player-notifications-item-dismiss-button {\n  -webkit-mask: url(" + l + ") no-repeat center;\n  background-color: #cdbe91;\n  -webkit-mask-size: contain;\n  width: 18px;\n  height: 18px;\n  flex: 0 0 auto;\n}\n.player-notifications-item-dismiss-button:hover {\n  background-color: #f0e6d2;\n}\n.player-notifications-item-dismiss-button:active {\n  background-color: #463714;\n}\n.text {\n  color: #a09b8c;\n  text-overflow: ellipsis;\n  overflow: hidden;\n}\nh6.unread,\nh6.toast {\n  color: #c89b3c;\n}\n.text-unread,\n.text-toast {\n  color: #f0e6d2;\n}\n.time {\n  color: #3c3c41;\n}\n.time-unread,\n.time-toast {\n  color: #a09b8c;\n}\n", "", {
@@ -23971,7 +23659,7 @@
                 } = r,
                 i = /^(\/|https?:\/\/)/;
             o.defineElement("lol-player-notifications-toast", {
-                styles: n(598),
+                styles: n(596),
                 attached: function() {
                     const e = this.querySelector(".player-notifications-toast-container");
                     let t = this.notification.backgroundUrl;
@@ -23986,8 +23674,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, 'lol-player-notifications-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-toast {\n  -webkit-user-select: none;\n}\nlol-player-notifications-toast {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\nlol-player-notifications-toast {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-toast:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-toast:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-toast {\n  display: block;\n}\n.player-notifications-toast-container {\n  width: 284px;\n  min-height: 34px;\n  max-height: 84px;\n  padding: 18px;\n  background-size: cover;\n  background-repeat: no-repeat;\n  overflow: hidden;\n}\n.player-notifications-toast-container:lang(ar-ae) {\n  padding: 30px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/components/notifications-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24003,7 +23691,7 @@
                     components: o
                 } = r;
             o.defineElement("lol-player-notifications-tray", {
-                styles: n(600),
+                styles: n(598),
                 dismissAll: function() {
                     r.modalManager.add({
                         type: "DialogConfirm",
@@ -24032,10 +23720,10 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232),
-                i = n(235),
-                a = n(601),
+            var r = n(230),
+                o = n(231),
+                i = n(234),
+                a = n(599),
                 s = o(r),
                 l = i(a);
             s.push([e.id, "lol-player-notifications-tray {\n  display: block;\n  width: 414px;\n  height: 402px;\n}\n.notifications-tray {\n  display: flex;\n  flex-direction: column;\n}\n.notifications-tray-header {\n  display: flex;\n  align-items: center;\n  height: 46px;\n  padding: 0 18px;\n  border-bottom: thin solid #463714;\n}\n.notifications-tray-title {\n  flex-grow: 1;\n}\n.notifications-dismiss-all-btn {\n  width: 16px;\n  height: 16px;\n  -webkit-mask: url(" + l + ") no-repeat center;\n  background-color: #cdbe91;\n  -webkit-mask-size: contain;\n  cursor: pointer;\n}\n.notifications-dismiss-all-btn:hover {\n  background-color: #f0e6d2;\n}\n.notifications-dismiss-all-btn:active {\n  background-color: #463714;\n}\n.notifications-dismiss-all-btn:lang(ar-ae) {\n  transform: scaleX(-1);\n}\n.notifications-tray-body {\n  flex-grow: 1;\n  height: 355px;\n}\n", "", {
@@ -24065,11 +23753,11 @@
                     components: o
                 } = r;
             o.defineElement("lol-player-notifications-esports-toast", {
-                styles: n(604)
+                styles: n(602)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications-esports-toast-title,\n.player-notifications-esports-toast-secondary-title {\n  font-family: var(--font-display);\n}\nlol-player-notifications-esports-toast,\n.player-notifications-esports-toast-divider {\n  font-family: var(--font-body);\n}\nlol-player-notifications-esports-toast,\n.player-notifications-esports-toast-title,\n.player-notifications-esports-toast-secondary-title,\n.player-notifications-esports-toast-divider {\n  -webkit-user-select: none;\n}\nlol-player-notifications-esports-toast,\n.player-notifications-esports-toast-title,\n.player-notifications-esports-toast-secondary-title,\n.player-notifications-esports-toast-divider {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications-esports-toast-title,\n.player-notifications-esports-toast-secondary-title {\n  text-transform: uppercase;\n}\n.player-notifications-esports-toast-title:lang(ko-kr),\n.player-notifications-esports-toast-secondary-title:lang(ko-kr),\n.player-notifications-esports-toast-title:lang(ja-jp),\n.player-notifications-esports-toast-secondary-title:lang(ja-jp),\n.player-notifications-esports-toast-title:lang(tr-tr),\n.player-notifications-esports-toast-secondary-title:lang(tr-tr),\n.player-notifications-esports-toast-title:lang(el-gr),\n.player-notifications-esports-toast-secondary-title:lang(el-gr),\n.player-notifications-esports-toast-title:lang(th-th),\n.player-notifications-esports-toast-secondary-title:lang(th-th),\n.player-notifications-esports-toast-title:lang(zh-tw),\n.player-notifications-esports-toast-secondary-title:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications-esports-toast-title,\n.player-notifications-esports-toast-secondary-title {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n.player-notifications-esports-toast-title:lang(ja-jp),\n.player-notifications-esports-toast-secondary-title:lang(ja-jp) {\n  font-size: 13px;\n}\n.player-notifications-esports-toast-title:lang(ar-ae),\n.player-notifications-esports-toast-secondary-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-esports-toast,\n.player-notifications-esports-toast-divider {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-esports-toast:lang(ja-jp),\n.player-notifications-esports-toast-divider:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-esports-toast:lang(ar-ae),\n.player-notifications-esports-toast-divider:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.player-notifications-esports-toast-title,\n.player-notifications-esports-toast-secondary-title {\n  font-family: var(--font-display);\n}\nlol-player-notifications-esports-toast,\n.player-notifications-esports-toast-divider {\n  font-family: var(--font-body);\n}\nlol-player-notifications-esports-toast {\n  display: flex;\n  align-items: center;\n  height: 84px;\n  width: 280px;\n}\n.player-notifications-esports-toast-container {\n  display: inherit;\n  align-items: center;\n}\n.player-notifications-esports-toast-leftSide-content {\n  padding-top: 16px;\n}\n.player-notifications-esports-toast-rightSide {\n  display: flex;\n  width: 100px;\n  margin: 0 0 0 10px;\n}\n.player-notifications-esports-toast-rightSide:lang(ar-ae) {\n  margin: 0 10px 0 0;\n}\n.player-notifications-esports-toast-teamA {\n  background-repeat: no-repeat;\n  height: 40px;\n  width: 40px;\n}\n.player-notifications-esports-toast-divider {\n  height: 40px;\n  line-height: 40px;\n  text-align: center;\n  width: 20px;\n}\n.player-notifications-esports-toast-teamB {\n  background-repeat: no-repeat;\n  height: 40px;\n  width: 40px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/renderers/esports/esports-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24089,14 +23777,14 @@
             }))
         }, (e, t, n) => {
             "use strict";
-            var r, o = (r = n(585)) && r.__esModule ? r : {
+            var r, o = (r = n(583)) && r.__esModule ? r : {
                 default: r
             };
             const {
                 components: i
             } = n(1);
             i.defineElement("lol-player-notifications-esports-tft-toast", {
-                styles: n(607),
+                styles: n(605),
                 getIcon() {
                     const {
                         iconUrl: e
@@ -24105,8 +23793,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications__esports-tft-title {\n  font-family: var(--font-display);\n}\nlol-player-notifications-esports-tft-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-esports-tft-toast,\n.player-notifications__esports-tft-title {\n  -webkit-user-select: none;\n}\nlol-player-notifications-esports-tft-toast,\n.player-notifications__esports-tft-title {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications__esports-tft-title {\n  text-transform: uppercase;\n}\n.player-notifications__esports-tft-title:lang(ko-kr),\n.player-notifications__esports-tft-title:lang(ja-jp),\n.player-notifications__esports-tft-title:lang(tr-tr),\n.player-notifications__esports-tft-title:lang(el-gr),\n.player-notifications__esports-tft-title:lang(th-th),\n.player-notifications__esports-tft-title:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications__esports-tft-title {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n.player-notifications__esports-tft-title:lang(ja-jp) {\n  font-size: 13px;\n}\n.player-notifications__esports-tft-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-esports-tft-toast {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-esports-tft-toast:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-esports-tft-toast:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-esports-tft-toast {\n  display: flex;\n  align-items: center;\n  width: 280px;\n}\n.player-notifications__esports-tft-container {\n  display: flex;\n  flex-direction: row;\n  gap: 10px;\n  width: 256px;\n  align-items: center;\n}\n.player-notifications__esports-tft-content {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}\n.player-notifications__esports-tft-title {\n  margin-bottom: 2px;\n}\n.player-notifications__esports-tft-icon {\n  height: 56px;\n  width: 56px;\n  flex-shrink: 0;\n}\n.player-notifications__esports-tft-icon > img {\n  display: block;\n  height: 100%;\n  width: 100%;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/renderers/esports-tft/esports-tft-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24131,11 +23819,11 @@
                     components: o
                 } = r;
             o.defineElement("lol-player-notifications-merch-toast", {
-                styles: n(610)
+                styles: n(608)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications-merch-toast-title,\n.player-notifications-merch-toast-secondary-title {\n  font-family: var(--font-display);\n}\nlol-player-notifications-merch-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-merch-toast,\n.player-notifications-merch-toast-title,\n.player-notifications-merch-toast-secondary-title {\n  -webkit-user-select: none;\n}\nlol-player-notifications-merch-toast,\n.player-notifications-merch-toast-title,\n.player-notifications-merch-toast-secondary-title {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications-merch-toast-title,\n.player-notifications-merch-toast-secondary-title {\n  text-transform: uppercase;\n}\n.player-notifications-merch-toast-title:lang(ko-kr),\n.player-notifications-merch-toast-secondary-title:lang(ko-kr),\n.player-notifications-merch-toast-title:lang(ja-jp),\n.player-notifications-merch-toast-secondary-title:lang(ja-jp),\n.player-notifications-merch-toast-title:lang(tr-tr),\n.player-notifications-merch-toast-secondary-title:lang(tr-tr),\n.player-notifications-merch-toast-title:lang(el-gr),\n.player-notifications-merch-toast-secondary-title:lang(el-gr),\n.player-notifications-merch-toast-title:lang(th-th),\n.player-notifications-merch-toast-secondary-title:lang(th-th),\n.player-notifications-merch-toast-title:lang(zh-tw),\n.player-notifications-merch-toast-secondary-title:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications-merch-toast-title,\n.player-notifications-merch-toast-secondary-title {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n.player-notifications-merch-toast-title:lang(ja-jp),\n.player-notifications-merch-toast-secondary-title:lang(ja-jp) {\n  font-size: 13px;\n}\n.player-notifications-merch-toast-title:lang(ar-ae),\n.player-notifications-merch-toast-secondary-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-merch-toast {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-merch-toast:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-merch-toast:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-merch-toast {\n  display: flex;\n  align-items: center;\n  height: 84px;\n  width: 280px;\n}\n.player-notifications-merch-toast-container {\n  display: inherit;\n  align-items: center;\n}\n.player-notifications-merch-toast-leftSide-content {\n  padding-top: 16px;\n}\n.player-notifications-merch-toast-rightSide {\n  display: flex;\n  width: 100px;\n  align-items: center;\n  justify-content: center;\n  margin: 0 0 0 10px;\n}\n.player-notifications-merch-toast-rightSide:lang(ar-ae) {\n  margin: 0 10px 0 0;\n}\n.player-notifications-merch-toast-item-icon {\n  background-repeat: no-repeat;\n  height: 40px;\n  width: 80px;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/renderers/merch/merch-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24166,14 +23854,14 @@
             }))
         }, (e, t, n) => {
             "use strict";
-            var r, o = (r = n(585)) && r.__esModule ? r : {
+            var r, o = (r = n(583)) && r.__esModule ? r : {
                 default: r
             };
             const {
                 components: i
             } = n(1);
             i.defineElement("lol-player-notifications-rewards-program-toast", {
-                styles: n(614),
+                styles: n(612),
                 getIcon() {
                     const {
                         iconUrl: e
@@ -24182,8 +23870,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications__rewards-title {\n  font-family: var(--font-display);\n}\nlol-player-notifications-rewards-program-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-rewards-program-toast,\n.player-notifications__rewards-title {\n  -webkit-user-select: none;\n}\nlol-player-notifications-rewards-program-toast,\n.player-notifications__rewards-title {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications__rewards-title {\n  text-transform: uppercase;\n}\n.player-notifications__rewards-title:lang(ko-kr),\n.player-notifications__rewards-title:lang(ja-jp),\n.player-notifications__rewards-title:lang(tr-tr),\n.player-notifications__rewards-title:lang(el-gr),\n.player-notifications__rewards-title:lang(th-th),\n.player-notifications__rewards-title:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications__rewards-title {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n.player-notifications__rewards-title:lang(ja-jp) {\n  font-size: 13px;\n}\n.player-notifications__rewards-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-rewards-program-toast {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-rewards-program-toast:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-rewards-program-toast:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-rewards-program-toast {\n  display: flex;\n  align-items: center;\n  width: 280px;\n}\n.player-notifications__rewards-container {\n  display: flex;\n  flex-direction: row;\n  gap: 10px;\n  width: 256px;\n  align-items: center;\n}\n.player-notifications__rewards-content {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}\n.player-notifications__rewards-title {\n  margin-bottom: 2px;\n}\n.player-notifications__rewards-icon {\n  height: 62px;\n  width: 62px;\n  flex-shrink: 0;\n}\n.player-notifications__rewards-icon > img {\n  display: block;\n  height: 100%;\n  width: 100%;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/renderers/rewards-program/rewards-program-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24231,11 +23919,11 @@
                     components: o
                 } = r;
             o.defineElement("lol-player-notifications-rgm-toast", {
-                styles: n(617)
+                styles: n(615)
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications-rgm-toast-header,\n.player-notifications-rgm-toast-title,\n.player-notifications-rgm-toast-detail {\n  font-family: var(--font-display);\n}\nlol-player-notifications-rgm-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-rgm-toast,\n.player-notifications-rgm-toast-header,\n.player-notifications-rgm-toast-title,\n.player-notifications-rgm-toast-detail {\n  -webkit-user-select: none;\n}\nlol-player-notifications-rgm-toast,\n.player-notifications-rgm-toast-header,\n.player-notifications-rgm-toast-title,\n.player-notifications-rgm-toast-detail {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications-rgm-toast-header,\n.player-notifications-rgm-toast-title,\n.player-notifications-rgm-toast-detail {\n  text-transform: uppercase;\n}\n.player-notifications-rgm-toast-header:lang(ko-kr),\n.player-notifications-rgm-toast-title:lang(ko-kr),\n.player-notifications-rgm-toast-detail:lang(ko-kr),\n.player-notifications-rgm-toast-header:lang(ja-jp),\n.player-notifications-rgm-toast-title:lang(ja-jp),\n.player-notifications-rgm-toast-detail:lang(ja-jp),\n.player-notifications-rgm-toast-header:lang(tr-tr),\n.player-notifications-rgm-toast-title:lang(tr-tr),\n.player-notifications-rgm-toast-detail:lang(tr-tr),\n.player-notifications-rgm-toast-header:lang(el-gr),\n.player-notifications-rgm-toast-title:lang(el-gr),\n.player-notifications-rgm-toast-detail:lang(el-gr),\n.player-notifications-rgm-toast-header:lang(th-th),\n.player-notifications-rgm-toast-title:lang(th-th),\n.player-notifications-rgm-toast-detail:lang(th-th),\n.player-notifications-rgm-toast-header:lang(zh-tw),\n.player-notifications-rgm-toast-title:lang(zh-tw),\n.player-notifications-rgm-toast-detail:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications-rgm-toast-header {\n  color: #f0e6d2;\n  font-size: 18px;\n  font-weight: 700;\n  line-height: 22px;\n  letter-spacing: 0.05em;\n}\n.player-notifications-rgm-toast-header:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.player-notifications-rgm-toast-title,\n.player-notifications-rgm-toast-detail {\n  color: #f0e6d2;\n  font-size: 14px;\n  font-weight: 700;\n  line-height: 18px;\n  letter-spacing: 0.075em;\n}\n.player-notifications-rgm-toast-title:lang(ar-ae),\n.player-notifications-rgm-toast-detail:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-rgm-toast {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-rgm-toast:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-rgm-toast:lang(ar-ae) {\n  letter-spacing: 0;\n}\n.player-notifications-rgm-toast-header,\n.player-notifications-rgm-toast-title,\n.player-notifications-rgm-toast-detail {\n  font-family: var(--font-display);\n}\nlol-player-notifications-rgm-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-rgm-toast {\n  display: flex;\n  align-items: center;\n  height: 84px;\n  width: 280px;\n}\n.player-notifications-rgm-toast-container {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n}\n.player-notifications-rgm-toast-icon {\n  background-repeat: no-repeat;\n  background-size: 60px;\n  height: 60px;\n  width: 60px;\n  margin: 0 10px 0 0;\n}\n.player-notifications-rgm-toast-icon:lang(ar-ae) {\n  margin: 0 0 0 10px;\n}\n.player-notifications-rgm-toast-content {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  width: 210px;\n  text-shadow: 1px 1px 6px #000;\n}\n.player-notifications-rgm-toast-header {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  margin-bottom: 3px;\n}\n.player-notifications-rgm-toast-title {\n  color: #c89b3c;\n  margin-bottom: 3px;\n}\n.player-notifications-rgm-toast-detail {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  font-weight: 500;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/renderers/rgm/rgm-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24255,14 +23943,14 @@
             }))
         }, (e, t, n) => {
             "use strict";
-            var r, o = (r = n(585)) && r.__esModule ? r : {
+            var r, o = (r = n(583)) && r.__esModule ? r : {
                 default: r
             };
             const {
                 components: i
             } = n(1);
             i.defineElement("lol-player-notifications-xbox-gamepass-toast", {
-                styles: n(620),
+                styles: n(618),
                 getIcon() {
                     const {
                         iconUrl: e
@@ -24271,8 +23959,8 @@
                 }
             })
         }, (e, t, n) => {
-            var r = n(231),
-                o = n(232)(r);
+            var r = n(230),
+                o = n(231)(r);
             o.push([e.id, '.player-notifications__gamepass-title {\n  font-family: var(--font-display);\n}\nlol-player-notifications-xbox-gamepass-toast {\n  font-family: var(--font-body);\n}\nlol-player-notifications-xbox-gamepass-toast,\n.player-notifications__gamepass-title {\n  -webkit-user-select: none;\n}\nlol-player-notifications-xbox-gamepass-toast,\n.player-notifications__gamepass-title {\n  font-kerning: normal;\n  -webkit-font-feature-settings: "kern" 1;\n  -webkit-font-smoothing: antialiased;\n}\n.player-notifications__gamepass-title {\n  text-transform: uppercase;\n}\n.player-notifications__gamepass-title:lang(ko-kr),\n.player-notifications__gamepass-title:lang(ja-jp),\n.player-notifications__gamepass-title:lang(tr-tr),\n.player-notifications__gamepass-title:lang(el-gr),\n.player-notifications__gamepass-title:lang(th-th),\n.player-notifications__gamepass-title:lang(zh-tw) {\n  text-transform: none;\n}\n.player-notifications__gamepass-title {\n  color: #f0e6d2;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 16px;\n  letter-spacing: 0.075em;\n}\n.player-notifications__gamepass-title:lang(ja-jp) {\n  font-size: 13px;\n}\n.player-notifications__gamepass-title:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-xbox-gamepass-toast {\n  color: #a09b8c;\n  font-size: 12px;\n  font-weight: normal;\n  line-height: 16px;\n  letter-spacing: 0.025em;\n  -webkit-font-smoothing: subpixel-antialiased;\n}\nlol-player-notifications-xbox-gamepass-toast:lang(ja-jp) {\n  font-size: 13px;\n}\nlol-player-notifications-xbox-gamepass-toast:lang(ar-ae) {\n  letter-spacing: 0;\n}\nlol-player-notifications-xbox-gamepass-toast {\n  display: flex;\n  align-items: center;\n  width: 280px;\n}\n.player-notifications__gamepass-container {\n  display: flex;\n  flex-direction: row;\n  gap: 10px;\n  width: 256px;\n  align-items: center;\n}\n.player-notifications__gamepass-content {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}\n.player-notifications__gamepass-title {\n  margin-bottom: 2px;\n}\n.player-notifications__gamepass-icon {\n  height: 62px;\n  width: 62px;\n  flex-shrink: 0;\n}\n.player-notifications__gamepass-icon > img {\n  display: block;\n  height: 100%;\n  width: 100%;\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./node_modules/riotclient-lol-asset-csslib/styles/fonts.styl", "webpack://./fe/rcp-fe-lol-social/src/player-notifications/renderers/xbox-gamepass/xbox-gamepass-toast.styl", "webpack://./node_modules/riotclient-lol-asset-csslib/styles/typekit.styl"],
@@ -24322,21 +24010,21 @@
                         r.tournaments.persistentPanel = e || null, i.sync()
                     },
                     getHovercardTemplates: () => ({
-                        "components/hovercard-name-alias-mode": n(533),
-                        "components/hovercard-name-summoner-mode": n(534)
+                        "components/hovercard-name-alias-mode": n(531),
+                        "components/hovercard-name-summoner-mode": n(532)
                     }),
                     getHovercardComponent: () => {
                         const {
                             PlayerNameComponent: e
                         } = s;
                         return {
-                            HovercardComponentComponent: n(388).default,
-                            HovercardShellComponent: n(396).default,
-                            HovercardContentComponent: n(391).default,
-                            SocialSessionService: n(504).default,
-                            SocialPlatformConfigService: n(503).default,
-                            SocialSettingsService: n(505).default,
-                            ProfileChampionInfoService: n(476).default,
+                            HovercardComponentComponent: n(387).default,
+                            HovercardShellComponent: n(395).default,
+                            HovercardContentComponent: n(390).default,
+                            SocialSessionService: n(502).default,
+                            SocialPlatformConfigService: n(501).default,
+                            SocialSettingsService: n(503).default,
+                            ProfileChampionInfoService: n(474).default,
                             PlayerNameComponent: e
                         }
                     },
@@ -24474,23 +24162,23 @@
                     ajax: p
                 }), m.startEvent_avatar(), m.startEvent_friends();
                 const g = n(145),
-                    h = n(154);
+                    h = n(153);
                 u.setBoundDataBinding(p), e.default.socket = d, e.default.rest = p, g.rest = p, g.profilePlugin = e.default.profilePlugin, g.init(d, l.baseURI, e.default.l10n), g.tooltipManager = e.default.tooltipManager, g.contextMenuManager = e.default.contextMenuManager, g.toastManager = e.default.toastManager, g.modalManager = e.default.modalManager, g.templateHelper = e.default.templateHelper, g.layerManager = e.default.layerManager, g.hovercard = e.default.hovercard, g.iconPicker = e.default.iconPicker, g.missionTracker = e.default.missionTracker, g.patcher = e.default.navigation, g.socialButtons = [], g.tournaments = {
                     gameInfoPanel: null,
                     persistentPanel: null
-                }, n(215).init(), h.init(e.default.audioPlugin), await e.default.add({
+                }, n(214).init(), h.init(e.default.audioPlugin), await e.default.add({
                     data: g,
                     sounds: h
                 });
                 const {
                     ComponentFactory: f
-                } = e.default, _ = e.default.Viewport.sidebar().getScreenRoot("social"), A = n(358).default, b = document.createElement("div");
+                } = e.default, _ = e.default.Viewport.sidebar().getScreenRoot("social"), A = n(357).default, b = document.createElement("div");
                 b.classList.add("social-plugin-home"), A(b, (e => {
                     const t = e.__container__.lookup("service:conversations");
                     g.setChatWindowVisibility = e => {
                         t.setVisibility(e)
                     }
-                })), e.default.playerNotificationsApi = new r.default, e.default.playerNotificationsPrivateApi = e.default.playerNotificationsApi._api, n(576);
+                })), e.default.playerNotificationsApi = new r.default, e.default.playerNotificationsPrivateApi = e.default.playerNotificationsApi._api, n(574);
                 const y = f.create("rcp-fe-lol-social");
                 _.bump().then((e => {
                     e.getElement().appendChild(b)
@@ -24500,7 +24188,7 @@
                         friendFinder: x.__container__.lookup("service:friend-finder"),
                         socialButtons: x.__container__.lookup("service:social-buttons")
                     };
-                return n(621)(v)
+                return n(619)(v)
             }))
         }), {
             once: !0
