@@ -7490,19 +7490,11 @@
                     }))
                 },
                 setFeaturedStatstone(e, t, n) {
-                    const o = {
+                    const s = {
                         index: n,
                         existingFeatured: e
                     };
-                    return this.binding.get("/lol-summoner/v1/current-summoner").then((e => {
-                        const o = {
-                            puuid: e.puuid,
-                            statstoneId: t.statstoneId,
-                            index: n,
-                            type: "eternal_featured"
-                        };
-                        s.Telemetry.sendCustomData("eternals_telemetry_event", o)
-                    })), this.binding.post(`${a}/${r}/${t.boundChampionItemId}/${t.statstoneId}`, o)
+                    return this.binding.post(`${a}/${r}/${t.boundChampionItemId}/${t.statstoneId}`, s)
                 },
                 stripRarityFromCategory(e) {
                     const t = e.indexOf("_");

@@ -16387,11 +16387,7 @@
                         return this.attrs.openInviteModal(e)
                     },
                     openSmsVerificationModal() {
-                        this._closeContextualNotification(this.get("_smsTutorialStepTooltip")), a.AccountVerification.show("phone-entry", this), a.Telemetry.sendCustomData("rcp-fe-lol-account-verification", {
-                            event_name: "account_verification_clash_verify",
-                            screen_id: "clash",
-                            message: "Player clicked Verify button."
-                        })
+                        this._closeContextualNotification(this.get("_smsTutorialStepTooltip")), a.AccountVerification.show("phone-entry", this)
                     },
                     joinTeam() {
                         const e = this.attrs.joinTeam();

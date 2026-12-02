@@ -4769,18 +4769,10 @@
                 },
                 actions: {
                     showVerificationProcess() {
-                        this.get("cannotVerify") || (l.AccountVerification.show("phone-entry", this.element), l.Telemetry.sendCustomData("rcp-fe-lol-account-verification", {
-                            event_name: "account_verification_settings_verify",
-                            screen_id: "settings",
-                            message: "Player clicked Verify button."
-                        }))
+                        this.get("cannotVerify") || l.AccountVerification.show("phone-entry", this.element)
                     },
                     showRemoveProcess() {
-                        l.AccountVerification.show("phone-remove", this.element), l.Telemetry.sendCustomData("rcp-fe-lol-account-verification", {
-                            event_name: "account_verification_settings_remove",
-                            screen_id: "settings",
-                            message: "Player clicked Remove button."
-                        })
+                        l.AccountVerification.show("phone-remove", this.element)
                     }
                 }
             });

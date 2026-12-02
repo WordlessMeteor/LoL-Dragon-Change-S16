@@ -480,20 +480,20 @@
                     r.Regalia = f, a.getApi_Regalia = () => _, a.getApi_TelemetryService = () => n(189).default;
                     const b = (0, n(190).default)(c);
                     a.getApi_AccountVerification = () => b;
-                    const y = (0, n(288).default)(e);
-                    a.getApi_Eternals = () => y, a.getSharedEmberComponents = () => n(303).default;
+                    const y = (0, n(287).default)(e);
+                    a.getApi_Eternals = () => y, a.getSharedEmberComponents = () => n(301).default;
                     const v = await s.get("/lol-chat/v1/is-discord-integration-enabled").then((e => e ? s.get("/lol-client-config/v3/client-config/lol.client_settings.discordIntegrationBeta.enabled") : Promise.resolve(!1))),
                         E = new Promise((e => setTimeout(e, 1500))).then((() => !1)),
                         A = await Promise.race([v, E]);
-                    a.getRuneSwapAndNotifyMessage = n(529).default, a.getDataBoundEmberService = n(530).default, a.getRewardTrackerEmberComponents = () => n(531).default, a.getRewardUtils = () => n(538).default, a.getRewardConstants = () => n(542).default, a.getPassProgressionWidgetComponents = () => n(553).default, a.getMultiPurchaseSliderEmberComponents = () => n(562).default;
-                    const x = new(0, n(567).default);
-                    a.getApi_SharedChallengesConstants = () => n(681).default, a.getApi_SharedChallengesComponents = () => n(682).default, a.getApi_SharedDiscordPopupComponents = () => n(689).getDiscordComponents(A), a.getApi_SharedChallengesApps = () => x, a.getApi_SharedRankedComponents = () => n(690).default;
-                    const k = new(0, n(706).default);
+                    a.getRuneSwapAndNotifyMessage = n(528).default, a.getDataBoundEmberService = n(529).default, a.getRewardTrackerEmberComponents = () => n(530).default, a.getRewardUtils = () => n(537).default, a.getRewardConstants = () => n(541).default, a.getPassProgressionWidgetComponents = () => n(552).default, a.getMultiPurchaseSliderEmberComponents = () => n(561).default;
+                    const x = new(0, n(566).default);
+                    a.getApi_SharedChallengesConstants = () => n(680).default, a.getApi_SharedChallengesComponents = () => n(681).default, a.getApi_SharedDiscordPopupComponents = () => n(688).getDiscordComponents(A), a.getApi_SharedChallengesApps = () => x, a.getApi_SharedRankedComponents = () => n(689).default;
+                    const k = new(0, n(705).default);
                     a.getApi_SharedReportModalApps = () => k;
-                    const C = new(0, n(715).default);
-                    a.getApi_SharedPlayerBehaviorApps = () => C, a.getShoppefrontComponents = () => n(773).default;
-                    const T = (0, n(823).default)();
-                    a.getApi_Payments = () => T, a.getApi_SharedChampionMasteryComponents = () => n(833).default, a.getApi_SharedChampionMasteryConstants = () => n(854).default, a.getApi_SfxUiAudioManager = () => n(866).default
+                    const C = new(0, n(714).default);
+                    a.getApi_SharedPlayerBehaviorApps = () => C, a.getShoppefrontComponents = () => n(772).default;
+                    const T = (0, n(822).default)();
+                    a.getApi_Payments = () => T, a.getApi_SharedChampionMasteryComponents = () => n(832).default, a.getApi_SharedChampionMasteryConstants = () => n(853).default, a.getApi_SfxUiAudioManager = () => n(865).default
                 },
                 privateApi: r,
                 publicApi: a
@@ -7326,11 +7326,10 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = o(n(193)),
-                s = o(n(196)),
-                i = o(n(197));
+                r = i(n(193)),
+                s = i(n(196));
 
-            function o(e) {
+            function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
@@ -7344,17 +7343,7 @@
                             i = a[s.default.jmxHooks.keyKrPhoneDisplayEnabled],
                             o = a[s.default.jmxHooks.keyTencentPhoneDisplayEnabled];
                         r && (n = s.default.screens.passwordEntry), i && (e = s.default.screens.krPhoneDisplay, n = s.default.screens.krPhoneDisplay), o && (e = s.default.screens.tencentPhoneDisplay, n = s.default.screens.tencentPhoneDisplay), this.show(e, t, n)
-                    })).catch((e => {
-                        n = s.default.screens.unexpectedError, (0, i.default)({
-                            event_name: "account_verification_private_api_platform_config_error",
-                            screen_id: "private-api",
-                            message: e.message
-                        })
-                    })) : n === s.default.screens.phoneRemove ? this.show(e, t, e) : (a.logger.trace("Account Verification API only works with these two flows: `phone-entry` and `phone-remove`."), (0, i.default)({
-                        event_name: "account_verification_private_api_",
-                        screen_id: "private-api",
-                        message: "Another Plugin tried to call this Plugin with invalid init screen."
-                    }))
+                    })).catch((() => {})) : n === s.default.screens.phoneRemove ? this.show(e, t, e) : a.logger.trace("Account Verification API only works with these two flows: `phone-entry` and `phone-remove`.")
                 }
                 show(e, t, n) {
                     return this.tra = a.tra, this.application = this._createEmberApplication(this.tra, e, n), this.application.renderPromise.then((() => this.tra.ready())).then((() => {
@@ -7380,16 +7369,16 @@
                         name: "rcp-fe-lol-account-verification",
                         tra: a.traService,
                         ComponentFactory: a.ComponentFactory,
-                        AccountVerificationRootComponent: n(198),
-                        AccountVerificationPasswordEntryComponent: n(202),
-                        AccountVerificationPhoneEntryComponent: n(204),
-                        AccountVerificationTokenEntryComponent: n(251),
-                        AccountVerificationPhoneRemoveComponent: n(274),
-                        AccountVerificationLoadingComponent: n(276),
-                        AccountVerificationSuccessComponent: n(279),
-                        AccountVerificationUnexpectedErrorComponent: n(281),
-                        AccountVerificationKrPhoneDisplayComponent: n(284),
-                        AccountVerificationTencentPhoneDisplayComponent: n(286)
+                        AccountVerificationRootComponent: n(197),
+                        AccountVerificationPasswordEntryComponent: n(201),
+                        AccountVerificationPhoneEntryComponent: n(203),
+                        AccountVerificationTokenEntryComponent: n(250),
+                        AccountVerificationPhoneRemoveComponent: n(273),
+                        AccountVerificationLoadingComponent: n(275),
+                        AccountVerificationSuccessComponent: n(278),
+                        AccountVerificationUnexpectedErrorComponent: n(280),
+                        AccountVerificationKrPhoneDisplayComponent: n(283),
+                        AccountVerificationTencentPhoneDisplayComponent: n(285)
                     };
                     return a.EmberApplicationFactory.setFactoryDefinition(s), a.ComponentFactory.create(s.name, a.Ember.Object.create({
                         currentScreen: r,
@@ -7416,7 +7405,6 @@
                 },
                 verifyType: "SMS",
                 smsTokenExpireDurationInSec: 300,
-                telemetryTableName: "rcp-fe-lol-account-verification",
                 jmxHooks: {
                     keyEnabled: "Enabled",
                     keySettingsEnabled: "SettingsEnabled",
@@ -7432,30 +7420,18 @@
             t.default = n
         }, (e, t, n) => {
             "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.default = function(e) {
-                r.Telemetry.sendCustomData(s.default.telemetryTableName, e)
-            };
-            var a, r = n(1),
-                s = (a = n(196)) && a.__esModule ? a : {
-                    default: a
-                }
-        }, (e, t, n) => {
-            "use strict";
             var a = n(1),
-                r = o(n(196)),
-                s = o(n(199)),
-                i = o(n(197));
+                r = i(n(196)),
+                s = i(n(198));
 
-            function o(e) {
+            function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(200);
-            const l = (0, a.dataBinding)("/lol-account-verification", a.socket),
-                c = (0, a.emberDataBinding)({
+            n(199);
+            const o = (0, a.dataBinding)("/lol-account-verification", a.socket),
+                l = (0, a.emberDataBinding)({
                     Ember: a.Ember,
                     websocket: (0, a.getProvider)().getSocket(),
                     basePaths: {
@@ -7468,9 +7444,9 @@
                         }
                     }
                 });
-            e.exports = a.Ember.Component.extend(c, {
+            e.exports = a.Ember.Component.extend(l, {
                 classNames: ["account-verification-root"],
-                layout: n(201),
+                layout: n(200),
                 initScreen: null,
                 currentScreen: null,
                 phoneNumber: "",
@@ -7530,14 +7506,14 @@
                     return this.get("currentScreen") === r.default.screens.krPhoneDisplay
                 })),
                 _observeSendActivationPinResponse(e) {
-                    l.addObserver("v1/sendActivationPinResponse", this, (t => {
+                    o.addObserver("v1/sendActivationPinResponse", this, (t => {
                         if (t && t.clientMessageId) {
                             if (t.data && t.data.pinExpiresAtEpochMillis > 0) this.send("handleChangeScreen");
                             else if (t.error && t.error.errorCode) {
                                 const n = r.default.errorCodeMapping[t.error.errorCode] || 309;
                                 this.send("handlePhoneNumberNotValidated", n, 0, e)
                             }
-                            l.removeObserver("v1/sendActivationPinResponse", this)
+                            o.removeObserver("v1/sendActivationPinResponse", this)
                         }
                     }))
                 },
@@ -7546,87 +7522,39 @@
                         this.set("currentScreen", e)
                     },
                     handleChangeScreen() {
-                        this.send("changeScreen", r.default.screens.tokenEntry), (0, i.default)({
-                            event_name: "account_verification_phone_entry_response",
-                            screen_id: r.default.screens.phoneEntry,
-                            message: "Player successfully entered a phone number."
-                        })
+                        this.send("changeScreen", r.default.screens.tokenEntry)
                     },
                     handlePhoneNumberNotValidated(e, t, n) {
-                        303 === e ? (this.set("isPhoneNumberValid", !1), n ? this.send("changeScreen", r.default.screens.tencentPhoneDisplay) : this.send("changeScreen", r.default.screens.phoneEntry), (0, i.default)({
-                            event_name: "account_verification_phone_entry_response",
-                            screen_id: r.default.screens.phoneEntry,
-                            message: "Phone Number is not validated by Server."
-                        })) : 300 === e ? (this.set("isPhoneNumberNotRegistered", !1), n ? this.send("changeScreen", r.default.screens.tencentPhoneDisplay) : this.send("changeScreen", r.default.screens.phoneEntry), (0, i.default)({
-                            event_name: "account_verification_phone_entry_response",
-                            screen_id: r.default.screens.phoneEntry,
-                            message: "Phone Number is already registered."
-                        })) : 307 === e ? (this.set("isTokenRequestNotInProgress", !1), this.set("tokenRequestInProgressTimeLeftInSec", t), n ? this.send("changeScreen", r.default.screens.tencentPhoneDisplay) : this.send("changeScreen", r.default.screens.phoneEntry), (0, i.default)({
-                            event_name: "account_verification_phone_entry_response",
-                            screen_id: r.default.screens.phoneEntry,
-                            message: "Token request is already in progress."
-                        })) : this.send("unexpectedError", "Player entered a phone number but Server returned undefined status code.")
+                        303 === e ? (this.set("isPhoneNumberValid", !1), n ? this.send("changeScreen", r.default.screens.tencentPhoneDisplay) : this.send("changeScreen", r.default.screens.phoneEntry)) : 300 === e ? (this.set("isPhoneNumberNotRegistered", !1), n ? this.send("changeScreen", r.default.screens.tencentPhoneDisplay) : this.send("changeScreen", r.default.screens.phoneEntry)) : 307 === e ? (this.set("isTokenRequestNotInProgress", !1), this.set("tokenRequestInProgressTimeLeftInSec", t), n ? this.send("changeScreen", r.default.screens.tencentPhoneDisplay) : this.send("changeScreen", r.default.screens.phoneEntry)) : this.send("unexpectedError")
                     },
                     postPhoneNumberRequest(e) {
-                        this.set("isTokenRequestNotInProgress", !0), this.set("isPhoneNumberValid", !0), this.set("isPhoneNumberNotRegistered", !0), this.send("changeScreen", r.default.screens.loading), (0, i.default)({
-                            event_name: "account_verification_phone_entered",
-                            screen_id: r.default.screens.phoneEntry,
-                            message: "Player clicked Submit button. + phone number is " + this.get("phoneNumber")
-                        }), l.post("v1/sendActivationPin", {
+                        this.set("isTokenRequestNotInProgress", !0), this.set("isPhoneNumberValid", !0), this.set("isPhoneNumberNotRegistered", !0), this.send("changeScreen", r.default.screens.loading), o.post("v1/sendActivationPin", {
                             phoneNumber: "+" + this.get("phoneNumber")
-                        }).then((t => {
-                            (0, i.default)({
-                                event_name: "account_verification_handle_get_data",
-                                screen_id: r.default.screens.phoneEntry,
-                                message: "There was data from getting activation pin " + t
-                            }), this._observeSendActivationPinResponse(e)
-                        })).catch((e => {
-                            this.send("unexpectedError", e.message)
+                        }).then((() => {
+                            this._observeSendActivationPinResponse(e)
+                        })).catch((() => {
+                            this.send("unexpectedError")
                         }))
                     },
                     confirmRemovalRequest: function() {
-                        this.set("isTokenRequestNotInProgress", !0), this.send("changeScreen", r.default.screens.loading), (0, i.default)({
-                            event_name: "account_verification_phone_removed",
-                            screen_id: r.default.screens.phoneRemove,
-                            message: "Player clicked Submit button."
-                        }), l.post("v1/sendDeactivationPin").then((e => {
-                            this.send("changeScreen", r.default.screens.tokenEntry), (0, i.default)({
-                                event_name: "account_verification_handle_get_data",
-                                screen_id: r.default.screens.phoneEntry,
-                                message: "There was data from getting activation pin"
-                            })
-                        })).catch((e => {
-                            this.send("unexpectedError", e.message)
+                        this.set("isTokenRequestNotInProgress", !0), this.send("changeScreen", r.default.screens.loading), o.post("v1/sendDeactivationPin").then((() => {
+                            this.send("changeScreen", r.default.screens.tokenEntry)
+                        })).catch((() => {
+                            this.send("unexpectedError")
                         }))
                     },
                     confirmKrVerifyRequest: function() {
-                        this.set("isTokenRequestNotInProgress", !0), this.set("isKrPhoneRegistered", !0), this.set("isKrSsnRegistered", !0), this.send("changeScreen", r.default.screens.loading), (0, i.default)({
-                            event_name: "account_verification_kr_phone_display_proceed",
-                            screen_id: r.default.screens.krPhoneDisplay,
-                            message: "Player clicked Proceed button."
-                        }), l.post("v1/verify", {
+                        this.set("isTokenRequestNotInProgress", !0), this.set("isKrPhoneRegistered", !0), this.set("isKrSsnRegistered", !0), this.send("changeScreen", r.default.screens.loading), o.post("v1/verify", {
                             token: "123456",
                             mediator: r.default.verifyType
                         }).then((e => {
-                            e.success ? (this.send("changeScreen", r.default.screens.success), (0, i.default)({
-                                event_name: "account_verification_kr_phone_display_response",
-                                screen_id: r.default.screens.krPhoneDisplay,
-                                message: "Player successfully proceed from a Phone Display screen."
-                            })) : 413 === e.status ? (this.set("isKrSsnRegistered", !1), this.send("changeScreen", r.default.screens.krPhoneDisplay), (0, i.default)({
-                                event_name: "account_verification_kr_phone_display_response",
-                                screen_id: r.default.screens.krPhoneDisplay,
-                                message: "SSN is already registered."
-                            })) : this.send("unexpectedError", "Player proceed on KR Phone Display screen but can not able to get success response.")
-                        })).catch((e => {
-                            this.send("unexpectedError", e.message)
+                            e.success ? this.send("changeScreen", r.default.screens.success) : 413 === e.status ? (this.set("isKrSsnRegistered", !1), this.send("changeScreen", r.default.screens.krPhoneDisplay)) : this.send("unexpectedError")
+                        })).catch((() => {
+                            this.send("unexpectedError")
                         }))
                     },
-                    unexpectedError(e) {
-                        this.send("changeScreen", r.default.screens.unexpectedError), (0, i.default)({
-                            event_name: "account_verification_unexpected_error",
-                            screen_id: r.default.screens.unexpectedError,
-                            message: e
-                        })
+                    unexpectedError() {
+                        this.send("changeScreen", r.default.screens.unexpectedError)
                     },
                     restrictField: function(e) {
                         const t = window.event;
@@ -8592,40 +8520,23 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a = n(1),
-                r = i(n(196)),
-                s = i(n(197));
-
-            function i(e) {
-                return e && e.__esModule ? e : {
-                    default: e
-                }
-            }
-            const o = (0, a.dataBinding)("/lol-account-verification", a.socket);
-            e.exports = a.Ember.Component.extend({
-                layout: n(203),
+            var a, r = n(1),
+                s = (a = n(196)) && a.__esModule ? a : {
+                    default: a
+                };
+            const i = (0, r.dataBinding)("/lol-account-verification", r.socket);
+            e.exports = r.Ember.Component.extend({
+                layout: n(202),
                 classNames: ["account-verification-password-entry"],
                 postPassword: function() {
                     this.set("isPasswordValid", !0);
                     const e = this.get("password");
-                    this.changeScreen(r.default.screens.loading), (0, s.default)({
-                        event_name: "account_verification_password_entered",
-                        screen_id: r.default.screens.passwordEntry,
-                        message: "Player clicked Submit button."
-                    }), o.post("v1/authenticate", {
+                    this.changeScreen(s.default.screens.loading), i.post("v1/authenticate", {
                         password: e
                     }).then((e => {
-                        e.success ? (this.changeScreen(r.default.screens.phoneEntry), (0, s.default)({
-                            event_name: "account_verification_password_entry_response",
-                            screen_id: r.default.screens.passwordEntry,
-                            message: "Player successfully entered the password."
-                        })) : 401 === e.status ? (this.set("isPasswordValid", !1), this.changeScreen(r.default.screens.passwordEntry), (0, s.default)({
-                            event_name: "account_verification_password_entry_response",
-                            screen_id: r.default.screens.passwordEntry,
-                            message: "Player entered invalid password."
-                        })) : this.unexpectedError("Player entered password but can not be able to get success response from v1/authenticate endpoint.")
-                    })).catch((e => {
-                        this.unexpectedError(e.message)
+                        e.success ? this.changeScreen(s.default.screens.phoneEntry) : 401 === e.status ? (this.set("isPasswordValid", !1), this.changeScreen(s.default.screens.passwordEntry)) : this.unexpectedError()
+                    })).catch((() => {
+                        this.unexpectedError()
                     }))
                 },
                 actions: {
@@ -8647,7 +8558,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                r = n(205);
+                r = n(204);
             const s = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -8662,7 +8573,7 @@
                 }
             });
             e.exports = a.Ember.Component.extend(s, {
-                layout: n(250),
+                layout: n(249),
                 classNames: ["account-verification-phone-entry"],
                 accountVerification: a.Ember.inject.service("account-verification"),
                 phoneNumberPart1: "",
@@ -8728,13 +8639,13 @@
         }, (e, t, n) => {
             "use strict";
             n.r(t), n.d(t, {
-                AsYouType: () => G,
+                AsYouType: () => V,
                 AsYouTypeCustom: () => b.default,
                 DIGITS: () => x.DIGITS,
                 DIGIT_PLACEHOLDER: () => b.DIGIT_PLACEHOLDER,
                 Metadata: () => y.default,
                 ParseError: () => k.default,
-                PhoneNumberMatcher: () => V,
+                PhoneNumberMatcher: () => G,
                 PhoneNumberSearch: () => B,
                 PhoneNumberSearchCustom: () => h.PhoneNumberSearch,
                 findNumbers: () => H,
@@ -8771,28 +8682,28 @@
                 searchPhoneNumbers: () => $,
                 searchPhoneNumbersCustom: () => p.searchPhoneNumbers
             });
-            var a = n(211),
-                r = n(212),
-                s = n(226),
-                i = n(228),
-                o = n(229),
-                l = n(230),
-                c = n(231),
-                d = n(232),
-                u = n(233),
-                m = n(234),
-                p = n(236),
-                h = n(237),
-                g = n(243),
-                f = n(247),
-                _ = n(245),
-                b = n(248),
-                y = n(206),
-                v = n(222),
-                E = n(249),
-                A = n(208),
-                x = n(209),
-                k = n(210);
+            var a = n(210),
+                r = n(211),
+                s = n(225),
+                i = n(227),
+                o = n(228),
+                l = n(229),
+                c = n(230),
+                d = n(231),
+                u = n(232),
+                m = n(233),
+                p = n(235),
+                h = n(236),
+                g = n(242),
+                f = n(246),
+                _ = n(244),
+                b = n(247),
+                y = n(205),
+                v = n(221),
+                E = n(248),
+                A = n(207),
+                x = n(208),
+                k = n(209);
 
             function C() {
                 var e = Array.prototype.slice.call(arguments);
@@ -8873,11 +8784,11 @@
                 return e.push(a), f.default.apply(this, e)
             }
 
-            function V(e, t) {
+            function G(e, t) {
                 _.default.call(this, e, t, a)
             }
 
-            function G(e) {
+            function V(e) {
                 b.default.call(this, e, a)
             }
 
@@ -8917,7 +8828,7 @@
             function Q(e, t) {
                 return (0, y.getCountryCallingCode)(e, t)
             }
-            B.prototype = Object.create(h.PhoneNumberSearch.prototype, {}), B.prototype.constructor = B, V.prototype = Object.create(_.default.prototype, {}), V.prototype.constructor = V, G.prototype = Object.create(b.default.prototype, {}), G.prototype.constructor = G
+            B.prototype = Object.create(h.PhoneNumberSearch.prototype, {}), B.prototype.constructor = B, G.prototype = Object.create(_.default.prototype, {}), G.prototype.constructor = G, V.prototype = Object.create(b.default.prototype, {}), V.prototype.constructor = V
         }, (e, t, n) => {
             "use strict";
             n.r(t), n.d(t, {
@@ -8927,7 +8838,7 @@
                 isSupportedCountry: () => y,
                 validateMetadata: () => h
             });
-            var a = n(207),
+            var a = n(206),
                 r = n.n(a),
                 s = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
                     return typeof e
@@ -9218,7 +9129,7 @@
                 default: () => r,
                 parsePhoneNumberCharacter: () => s
             });
-            var a = n(209);
+            var a = n(208);
 
             function r(e) {
                 var t = "",
@@ -9340,7 +9251,7 @@
                 default: () => o,
                 normalizeArguments: () => l
             });
-            var a = n(213),
+            var a = n(212),
                 r = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
                     return typeof e
                 } : function(e) {
@@ -9415,7 +9326,7 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(214),
+            var a = n(213),
                 r = Object.assign || function(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var n = arguments[t];
@@ -9438,18 +9349,18 @@
                 find_country_code: () => E,
                 strip_national_prefix_and_carrier_code: () => v
             });
-            var a = n(215),
-                r = n(219),
-                s = n(210),
-                i = n(206),
-                o = n(223),
-                l = n(224),
-                c = n(208),
-                d = n(218),
-                u = n(217),
-                m = n(225),
-                p = n(222),
-                h = n(216),
+            var a = n(214),
+                r = n(218),
+                s = n(209),
+                i = n(205),
+                o = n(222),
+                l = n(223),
+                c = n(207),
+                d = n(217),
+                u = n(216),
+                m = n(224),
+                p = n(221),
+                h = n(215),
                 g = 250,
                 f = new RegExp("[" + a.PLUS_CHARS + a.VALID_DIGITS + "]"),
                 _ = new RegExp("[^" + a.VALID_DIGITS + "]+$");
@@ -9658,11 +9569,11 @@
             n.r(t), n.d(t, {
                 default: () => d
             });
-            var a = n(206),
-                r = n(217),
-                s = n(220),
-                i = n(218),
-                o = n(221),
+            var a = n(205),
+                r = n(216),
+                s = n(219),
+                i = n(217),
+                o = n(220),
                 l = Object.assign || function(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var n = arguments[t];
@@ -9750,8 +9661,8 @@
                 default: () => s,
                 is_possible_number: () => i
             });
-            var a = n(206),
-                r = n(218);
+            var a = n(205),
+                r = n(217);
 
             function s(e, t, n) {
                 if (void 0 === t && (t = {}), n = new a.default(n), t.v2) {
@@ -9781,8 +9692,8 @@
                 default: () => i,
                 is_of_type: () => o
             });
-            var a = n(206),
-                r = n(219),
+            var a = n(205),
+                r = n(218),
                 s = ["MOBILE", "PREMIUM_RATE", "TOLL_FREE", "SHARED_COST", "VOIP", "PERSONAL_NUMBER", "PAGER", "UAN", "VOICEMAIL"];
 
             function i(e) {
@@ -9866,9 +9777,9 @@
             n.r(t), n.d(t, {
                 default: () => i
             });
-            var a = n(206),
-                r = n(219),
-                s = n(218);
+            var a = n(205),
+                r = n(218),
+                s = n(217);
 
             function i(e) {
                 var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
@@ -9889,11 +9800,11 @@
                 formatIDDSameCountryCallingCodeNumber: () => _,
                 format_national_number_using_format: () => m
             });
-            var a = n(215),
-                r = n(219),
-                s = n(206),
-                i = n(225),
-                o = n(222),
+            var a = n(214),
+                r = n(218),
+                s = n(205),
+                i = n(224),
+                o = n(221),
                 l = Object.assign || function(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var n = arguments[t];
@@ -9994,7 +9905,7 @@
                 formatRFC3966: () => i,
                 parseRFC3966: () => s
             });
-            var a = n(223),
+            var a = n(222),
                 r = function(e, t) {
                     if (Array.isArray(e)) return e;
                     if (Symbol.iterator in Object(e)) return function(e, t) {
@@ -10067,8 +9978,8 @@
             n.r(t), n.d(t, {
                 default: () => l
             });
-            var a = n(215),
-                r = n(224),
+            var a = n(214),
+                r = n(223),
                 s = "[" + a.VALID_DIGITS + "]{" + a.MIN_LENGTH_FOR_NSN + "}",
                 i = "[" + a.PLUS_CHARS + "]{0,1}(?:[" + a.VALID_PUNCTUATION + "]*[" + a.VALID_DIGITS + "]){3,}[" + a.VALID_PUNCTUATION + a.VALID_DIGITS + "]*",
                 o = new RegExp("^" + s + "$|^" + i + "(?:" + r.EXTN_PATTERNS_FOR_PARSING + ")?$", "i");
@@ -10083,7 +9994,7 @@
                 EXTN_PATTERNS_FOR_PARSING: () => i,
                 extractExtension: () => c
             });
-            var a = n(215),
+            var a = n(214),
                 r = "([" + a.VALID_DIGITS + "]{1,7})";
 
             function s(e) {
@@ -10112,8 +10023,8 @@
                 getIDDPrefix: () => o,
                 stripIDDPrefix: () => l
             });
-            var a = n(206),
-                r = n(215),
+            var a = n(205),
+                r = n(214),
                 s = new RegExp("([" + r.VALID_DIGITS + "])"),
                 i = /^[\d]+(?:[~\u2053\u223C\uFF5E][\d]+)?$/;
 
@@ -10138,8 +10049,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(212),
-                r = n(227);
+            var a = n(211),
+                r = n(226);
 
             function s() {
                 var e = (0, a.normalizeArguments)(arguments),
@@ -10153,9 +10064,9 @@
             n.r(t), n.d(t, {
                 default: () => o
             });
-            var a = n(213),
-                r = n(210),
-                s = n(206),
+            var a = n(212),
+                r = n(209),
+                s = n(205),
                 i = Object.assign || function(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var n = arguments[t];
@@ -10179,8 +10090,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(214),
-                r = n(212);
+            var a = n(213),
+                r = n(211);
 
             function s() {
                 var e = (0, r.normalizeArguments)(arguments),
@@ -10194,8 +10105,8 @@
             n.r(t), n.d(t, {
                 default: () => o
             });
-            var a = n(221),
-                r = n(214),
+            var a = n(220),
+                r = n(213),
                 s = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
                     return typeof e
                 } : function(e) {
@@ -10275,9 +10186,9 @@
                 default: () => l,
                 normalizeArguments: () => c
             });
-            var a = n(223),
-                r = n(218),
-                s = n(214),
+            var a = n(222),
+                r = n(217),
+                s = n(213),
                 i = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
                     return typeof e
                 } : function(e) {
@@ -10345,7 +10256,7 @@
             n.r(t), n.d(t, {
                 default: () => r
             });
-            var a = n(216);
+            var a = n(215);
 
             function r(e, t, n) {
                 if (t[e]) return new a.default(e, t[e], n)
@@ -10355,8 +10266,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(230),
-                r = n(217);
+            var a = n(229),
+                r = n(216);
 
             function s() {
                 var e = (0, a.normalizeArguments)(arguments),
@@ -10370,8 +10281,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(220),
-                r = n(230);
+            var a = n(219),
+                r = n(229);
 
             function s() {
                 var e = (0, r.normalizeArguments)(arguments),
@@ -10385,9 +10296,9 @@
             n.r(t), n.d(t, {
                 default: () => i
             });
-            var a = n(223),
-                r = n(214),
-                s = n(235);
+            var a = n(222),
+                r = n(213),
+                s = n(234);
 
             function i(e, t, n) {
                 if ("string" != typeof e) throw new TypeError("number must be a string");
@@ -10402,7 +10313,7 @@
             n.r(t), n.d(t, {
                 default: () => r
             });
-            var a = n(220);
+            var a = n(219);
 
             function r(e, t) {
                 var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -10415,8 +10326,8 @@
                 default: () => s,
                 searchPhoneNumbers: () => i
             });
-            var a = n(237),
-                r = n(212);
+            var a = n(236),
+                r = n(211);
 
             function s() {
                 var e = (0, r.normalizeArguments)(arguments),
@@ -10440,12 +10351,12 @@
                 default: () => p,
                 searchPhoneNumbers: () => h
             });
-            var a = n(215),
-                r = n(224),
-                s = n(214),
-                i = n(238),
-                o = n(240),
-                l = n(241),
+            var a = n(214),
+                r = n(223),
+                s = n(213),
+                i = n(237),
+                o = n(239),
+                l = n(240),
                 c = function() {
                     function e(e, t) {
                         for (var n = 0; n < t.length; n++) {
@@ -10535,7 +10446,7 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(239),
+            var a = n(238),
                 r = /[\\/] *x/;
 
             function s(e) {
@@ -10590,9 +10501,9 @@
                 LEAD_CLASS: () => c,
                 default: () => h
             });
-            var a = n(215),
-                r = n(239),
-                s = n(242),
+            var a = n(214),
+                r = n(238),
+                s = n(241),
                 i = "(\\[（［",
                 o = ")\\]）］",
                 l = "[^" + i + o + "]",
@@ -10652,8 +10563,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(244),
-                r = n(212);
+            var a = n(243),
+                r = n(211);
 
             function s() {
                 var e = (0, r.normalizeArguments)(arguments),
@@ -10667,7 +10578,7 @@
             n.r(t), n.d(t, {
                 default: () => r
             });
-            var a = n(245);
+            var a = n(244);
 
             function r(e, t, n) {
                 for (var r = new a.default(e, t, n), s = []; r.hasNext();) s.push(r.next());
@@ -10678,17 +10589,17 @@
             n.r(t), n.d(t, {
                 default: () => T
             });
-            var a = n(216),
-                r = n(215),
-                s = n(224),
-                i = n(239),
-                o = n(242),
-                l = n(246),
-                c = n(238),
-                d = n(240),
-                u = n(241),
-                m = n(206),
-                p = n(214),
+            var a = n(215),
+                r = n(214),
+                s = n(223),
+                i = n(238),
+                o = n(241),
+                l = n(245),
+                c = n(237),
+                d = n(239),
+                u = n(240),
+                m = n(205),
+                p = n(213),
                 h = Object.assign || function(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var n = arguments[t];
@@ -10824,9 +10735,9 @@
                 containsMoreThanOneSlashInNationalNumber: () => c,
                 default: () => i
             });
-            var a = n(220),
-                r = n(209),
-                s = n(239);
+            var a = n(219),
+                r = n(208),
+                s = n(238);
             const i = {
                 POSSIBLE: function(e, t, n) {
                     return !0
@@ -10950,8 +10861,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(212),
-                r = n(245);
+            var a = n(211),
+                r = n(244);
 
             function s() {
                 var e, t, n, s = (0, a.normalizeArguments)(arguments),
@@ -10988,14 +10899,14 @@
                 repeat: () => C,
                 strip_dangling_braces: () => E
             });
-            var a = n(206),
-                r = n(216),
-                s = n(215),
-                i = n(219),
-                o = n(214),
-                l = n(221),
-                c = n(218),
-                d = n(208),
+            var a = n(205),
+                r = n(215),
+                s = n(214),
+                i = n(218),
+                o = n(213),
+                l = n(220),
+                c = n(217),
+                d = n(207),
                 u = function() {
                     function e(e, t) {
                         for (var n = 0; n < t.length; n++) {
@@ -11343,7 +11254,7 @@
             n.r(t), n.d(t, {
                 default: () => r
             });
-            var a = n(248);
+            var a = n(247);
 
             function r(e, t, n) {
                 return n || (n = t, t = void 0), new a.default(t, n).input(e)
@@ -11358,26 +11269,25 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                r = o(n(196)),
-                s = o(n(197)),
-                i = o(n(252));
+                r = i(n(196)),
+                s = i(n(251));
 
-            function o(e) {
+            function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            const l = (0, a.dataBinding)("/lol-account-verification", a.socket),
-                c = {
+            const o = (0, a.dataBinding)("/lol-account-verification", a.socket),
+                l = {
                     REQUEST: "v1/confirmActivationPin",
                     RESPONSE: "v1/confirmActivationPinResponse"
                 },
-                d = {
+                c = {
                     REQUEST: "v1/confirmDeactivationPin",
                     RESPONSE: "v1/confirmDeactivationPinResponse"
                 };
             e.exports = a.Ember.Component.extend({
-                layout: n(273),
+                layout: n(272),
                 classNames: ["account-verification-phone-entry"],
                 resendButtonText: "--:--",
                 resetCounter: !1,
@@ -11385,7 +11295,7 @@
                 initialTimeLeftInSec: null,
                 isKrEnabled: !1,
                 init: function() {
-                    this._super(...arguments), l.get("v1/is-verified").then((e => {
+                    this._super(...arguments), o.get("v1/is-verified").then((e => {
                         this.set("isVerified", e.success)
                     }))
                 },
@@ -11396,30 +11306,22 @@
                     const t = this.$(".previous-button")[0],
                         n = this.$(".resend-button")[0],
                         a = this.get("tra.account_verification_token_entry_tooltip_previous_button"),
-                        s = this.get("tra.account_verification_token_entry_tooltip_resend_button");
-                    (0, i.default)(t, a), (0, i.default)(n, s);
+                        i = this.get("tra.account_verification_token_entry_tooltip_resend_button");
+                    (0, s.default)(t, a), (0, s.default)(n, i);
                     this.get("initScreen") === r.default.screens.krPhoneDisplay && this.set("isKrEnabled", !0)
                 },
                 willDestroyElement() {
                     this._super(...arguments);
                     const e = this.get("tokenEndpoints");
-                    l.removeObserver(e.RESPONSE, this)
+                    o.removeObserver(e.RESPONSE, this)
                 },
                 tokenEndpoints: a.Ember.computed("isVerified", (function() {
-                    return this.get("isVerified") ? d : c
+                    return this.get("isVerified") ? c : l
                 })),
                 handleActivationPin: function(e) {
                     a.logger.warning("Received updating activation pin request = " + e.data.status), this.set("isLoading", !1);
                     const t = e.data.status;
-                    "VALID" === t ? ((0, s.default)({
-                        event_name: "account_verification_token_verified",
-                        screen_id: r.default.screens.tokenEntry,
-                        message: "Player did enter correct verification code from sms"
-                    }), this.send("handleTokenSuccess")) : ((0, s.default)({
-                        event_name: "account_verification_token_not_verified",
-                        screen_id: r.default.screens.tokenEntry,
-                        message: "Player did not enter correct verification code from sms"
-                    }), this.send("handleTokenInvalid", t))
+                    "VALID" === t ? this.send("handleTokenSuccess") : this.send("handleTokenInvalid", t)
                 },
                 counter: function(e) {
                     const t = this,
@@ -11441,37 +11343,21 @@
                 },
                 actions: {
                     handleTokenSuccess: function() {
-                        this.changeScreen(r.default.screens.success), (0, s.default)({
-                            event_name: "account_verification_token_entry_response",
-                            screen_id: r.default.screens.tokenEntry,
-                            message: "Player successfully entered a token."
-                        })
+                        this.changeScreen(r.default.screens.success)
                     },
                     handleTokenInvalid: function(e) {
-                        a.logger.warning("Handling token invalid logic block with status code = " + e), "INCORRECT_PIN" === e || 305 === e ? (this.set("isTokenValid", !1), this.changeScreen(r.default.screens.tokenEntry), (0, s.default)({
-                            event_name: "account_verification_token_entry_response",
-                            screen_id: r.default.screens.tokenEntry,
-                            message: "Token is not validated by Server."
-                        })) : "PIN_EXPIRED" === e || 409 === e ? (this.set("isTokenNotExpired", !1), this.set("smsTokenExpireDurationInSec", 0), this.changeScreen(r.default.screens.tokenEntry), (0, s.default)({
-                            event_name: "account_verification_token_entry_response",
-                            screen_id: r.default.screens.tokenEntry,
-                            message: "Token`s duration expired."
-                        })) : (a.logger.warning("Got unexpected status code from RMS message"), this.unexpectedError("Player entered a token value but Server returned undefined status code from v1/verify endpoint."))
+                        a.logger.warning("Handling token invalid logic block with status code = " + e), "INCORRECT_PIN" === e || 305 === e ? (this.set("isTokenValid", !1), this.changeScreen(r.default.screens.tokenEntry)) : "PIN_EXPIRED" === e || 409 === e ? (this.set("isTokenNotExpired", !1), this.set("smsTokenExpireDurationInSec", 0), this.changeScreen(r.default.screens.tokenEntry)) : (a.logger.warning("Got unexpected status code from RMS message"), this.unexpectedError())
                     },
                     postToken: function() {
                         const e = this.get("token");
                         if (e && e.match(/^\d+$/)) {
                             this.set("resetCounter", !0), this.set("isTokenValid", !0), this.set("isTokenNotExpired", !0);
                             const t = this.get("tokenEndpoints");
-                            (0, s.default)({
-                                event_name: "account_verification_token_entered",
-                                screen_id: r.default.screens.tokenEntry,
-                                message: "Player clicked Submit button."
-                            }), a.logger.warning("sending confirm activation pin, waiting for response from server"), l.post(t.REQUEST, {
+                            a.logger.warning("sending confirm activation pin, waiting for response from server"), o.post(t.REQUEST, {
                                 oneTimePin: e
-                            }).then((() => {})).catch((e => {
-                                this.unexpectedError(e.message)
-                            })), l.observe(t.RESPONSE, this, this.handleActivationPin), this.set("isLoading", !0)
+                            }).then((() => {})).catch((() => {
+                                this.unexpectedError()
+                            })), o.observe(t.RESPONSE, this, this.handleActivationPin), this.set("isLoading", !0)
                         } else this.set("isTokenValid", !1)
                     },
                     resetTokenScreenValues: function() {
@@ -11487,11 +11373,7 @@
                         returnToPreviousScreen: function() {
                             this.resetTokenScreenValues();
                             const e = this.get("initScreen");
-                            this.changeScreen(e), (0, s.default)({
-                                event_name: "account_verification_token_entry_previous_clicked",
-                                screen_id: r.default.screens.tokenEntry,
-                                message: "Player clicked Previous button."
-                            })
+                            this.changeScreen(e)
                         },
                         resendToken: function() {
                             this.resetTokenScreenValues();
@@ -11501,12 +11383,8 @@
                             t.setAttribute("disabled", "disabled"), e.setAttribute("disabled", "disabled"), n.removeAttribute("disabled", "");
                             const a = this.get("initScreen");
                             a === r.default.screens.phoneEntry ? this.postPhoneNumberRequest(!1) : a === r.default.screens.phoneRemove ? this.confirmRemovalRequest() : a === r.default.screens.krPhoneDisplay ? this.confirmKrVerifyRequest() : a === r.default.screens.tencentPhoneDisplay && this.postPhoneNumberRequest(!0);
-                            const i = this.get("initialTimeLeftInSec");
-                            this.counter(i), (0, s.default)({
-                                event_name: "account_verification_token_entry_resend_clicked",
-                                screen_id: r.default.screens.tokenEntry,
-                                message: "Player clicked Resend button."
-                            })
+                            const s = this.get("initialTimeLeftInSec");
+                            this.counter(s)
                         },
                         restrictField: function() {
                             this.restrictField(!0)
@@ -11524,7 +11402,7 @@
                 }), t, s)
             };
             var a = n(1);
-            const r = n(253),
+            const r = n(252),
                 s = {
                     ComponentFactory: a.ComponentFactory,
                     targetAnchor: {
@@ -11537,7 +11415,7 @@
                     }
                 }
         }, (e, t, n) => {
-            var a = n(254);
+            var a = n(253);
             e.exports = (a.default || a).template({
                 compiler: [7, ">= 4.0.0"],
                 main: function(e, t, n, a, r) {
@@ -11551,7 +11429,7 @@
                 useData: !0
             })
         }, (e, t, n) => {
-            e.exports = n(255).default
+            e.exports = n(254).default
         }, (e, t, n) => {
             "use strict";
 
@@ -11569,12 +11447,12 @@
                 return t.default = e, t
             }
             t.__esModule = !0;
-            var s = r(n(256)),
-                i = a(n(270)),
-                o = a(n(258)),
-                l = r(n(257)),
-                c = r(n(271)),
-                d = a(n(272));
+            var s = r(n(255)),
+                i = a(n(269)),
+                o = a(n(257)),
+                l = r(n(256)),
+                c = r(n(270)),
+                d = a(n(271));
 
             function u() {
                 var e = new s.HandlebarsEnvironment;
@@ -11593,11 +11471,11 @@
                 }
             }
             t.__esModule = !0, t.HandlebarsEnvironment = d;
-            var r = n(257),
-                s = a(n(258)),
-                i = n(259),
-                o = n(267),
-                l = a(n(269));
+            var r = n(256),
+                s = a(n(257)),
+                i = n(258),
+                o = n(266),
+                l = a(n(268));
             t.VERSION = "4.1.2";
             t.COMPILER_REVISION = 7;
             t.REVISION_CHANGES = {
@@ -11738,17 +11616,17 @@
             t.__esModule = !0, t.registerDefaultHelpers = function(e) {
                 r.default(e), s.default(e), i.default(e), o.default(e), l.default(e), c.default(e), d.default(e)
             };
-            var r = a(n(260)),
-                s = a(n(261)),
-                i = a(n(262)),
-                o = a(n(263)),
-                l = a(n(264)),
-                c = a(n(265)),
-                d = a(n(266))
+            var r = a(n(259)),
+                s = a(n(260)),
+                i = a(n(261)),
+                o = a(n(262)),
+                l = a(n(263)),
+                c = a(n(264)),
+                d = a(n(265))
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a = n(257);
+            var a = n(256);
             t.default = function(e) {
                 e.registerHelper("blockHelperMissing", (function(t, n) {
                     var r = n.inverse,
@@ -11768,8 +11646,8 @@
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a, r = n(257),
-                s = n(258),
+            var a, r = n(256),
+                s = n(257),
                 i = (a = s) && a.__esModule ? a : {
                     default: a
                 };
@@ -11802,7 +11680,7 @@
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a, r = n(258),
+            var a, r = n(257),
                 s = (a = r) && a.__esModule ? a : {
                     default: a
                 };
@@ -11814,7 +11692,7 @@
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a = n(257);
+            var a = n(256);
             t.default = function(e) {
                 e.registerHelper("if", (function(e, t) {
                     return a.isFunction(e) && (e = e.call(this)), !t.hash.includeZero && !e || a.isEmpty(e) ? t.inverse(this) : t.fn(this)
@@ -11845,7 +11723,7 @@
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a = n(257);
+            var a = n(256);
             t.default = function(e) {
                 e.registerHelper("with", (function(e, t) {
                     a.isFunction(e) && (e = e.call(this));
@@ -11863,14 +11741,14 @@
             t.__esModule = !0, t.registerDefaultDecorators = function(e) {
                 s.default(e)
             };
-            var a, r = n(268),
+            var a, r = n(267),
                 s = (a = r) && a.__esModule ? a : {
                     default: a
                 }
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a = n(257);
+            var a = n(256);
             t.default = function(e) {
                 e.registerDecorator("inline", (function(e, t, n, r) {
                     var s = e;
@@ -11885,7 +11763,7 @@
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
-            var a = n(257),
+            var a = n(256),
                 r = {
                     methodMap: ["debug", "info", "warn", "error"],
                     level: "info",
@@ -12027,12 +11905,12 @@
                     if (null != e)
                         for (var n in e) Object.prototype.hasOwnProperty.call(e, n) && (t[n] = e[n]);
                     return t.default = e, t
-                }(n(257)),
-                s = n(258),
+                }(n(256)),
+                s = n(257),
                 i = (a = s) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(256);
+                o = n(255);
 
             function l(e, t, n, a, r, s, i) {
                 function o(t) {
@@ -12075,7 +11953,7 @@
             var a = n(1);
             const r = (0, a.dataBinding)("/lol-account-verification", a.socket);
             e.exports = a.Ember.Component.extend({
-                layout: n(275),
+                layout: n(274),
                 classNames: ["account-verification-phone-remove"],
                 maskedPhoneNumber: "",
                 init() {
@@ -12092,7 +11970,7 @@
                         const t = e.data.phoneNumberObfuscated,
                             n = t.length - t.endsWith.length;
                         this.set("maskedPhoneNumber", "+" + t.countryCode + Array(n).join("*") + t.endsWith), this.set("phoneNumber", t.countryCode + Array(n).join("*") + t.endsWith)
-                    } else e.error && e.error.errorCode && this.unexpectedError(e.error.message)
+                    } else e.error && e.error.errorCode && this.unexpectedError()
                 },
                 actions: {
                     confirmRemoval: function() {
@@ -12110,8 +11988,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(277), e.exports = a.Ember.Component.extend({
-                layout: n(278),
+            n(276), e.exports = a.Ember.Component.extend({
+                layout: n(277),
                 classNames: ["account-verification-loading"]
             })
         }, (e, t, n) => {
@@ -12126,26 +12004,14 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a = n(1),
-                r = i(n(196)),
-                s = i(n(197));
-
-            function i(e) {
-                return e && e.__esModule ? e : {
-                    default: e
-                }
-            }
+            var a = n(1);
             e.exports = a.Ember.Component.extend({
-                layout: n(280),
+                layout: n(279),
                 classNames: ["account-verification-success"],
                 actions: {
                     closeModal: function() {
                         let e = a.ModalManager.getActiveModal();
-                        e.children && (e = e.children[0]), a.ModalManager.remove(e), (0, s.default)({
-                            event_name: "account_verification_closed",
-                            screen_id: r.default.screens.success,
-                            message: "Player clicked Close button."
-                        })
+                        e.children && (e = e.children[0]), a.ModalManager.remove(e)
                     }
                 }
             })
@@ -12159,8 +12025,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(282), e.exports = a.Ember.Component.extend({
-                layout: n(283),
+            n(281), e.exports = a.Ember.Component.extend({
+                layout: n(282),
                 classNames: ["account-verification-unexpected-error"]
             })
         }, (e, t, n) => {
@@ -12177,7 +12043,7 @@
             "use strict";
             var a = n(1);
             e.exports = a.Ember.Component.extend({
-                layout: n(285),
+                layout: n(284),
                 classNames: ["account-verification-kr-phone-display"],
                 actions: {
                     confirmKrVerify: function() {
@@ -12196,7 +12062,7 @@
             "use strict";
             var a = n(1);
             e.exports = a.Ember.Component.extend({
-                layout: n(287),
+                layout: n(286),
                 classNames: ["account-verification-tencent-phone-display"],
                 accountVerification: a.Ember.inject.service("account-verification"),
                 phoneNumberPart1: "+86",
@@ -12246,8 +12112,8 @@
             }), t.default = function(e) {
                 return (0, r.default)(e), new a.default
             };
-            var a = s(n(289)),
-                r = s(n(293));
+            var a = s(n(288)),
+                r = s(n(292));
 
             function s(e) {
                 return e && e.__esModule ? e : {
@@ -12260,9 +12126,9 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = o(n(290)),
-                s = n(291),
-                i = o(n(292));
+                r = o(n(289)),
+                s = n(290),
+                i = o(n(291));
 
             function o(e) {
                 return e && e.__esModule ? e : {
@@ -12387,7 +12253,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(291),
+            var a = n(290),
                 r = {
                     triggerVignette(e, t) {
                         let n;
@@ -12414,8 +12280,8 @@
                 a.webComponents.registerCustomElementV1(r.default), a.webComponents.registerCustomElementV1(s.default), o = !0
             };
             var a = n(1),
-                r = i(n(294)),
-                s = i(n(299));
+                r = i(n(293)),
+                s = i(n(297));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -12429,14 +12295,13 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = n(295),
-                s = n(296);
-            class i extends a.webComponents.ShadowElement {
+                r = n(294);
+            class s extends a.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(297)
+                    return n(295)
                 }
                 stylesheetMarkup() {
-                    return n(298)
+                    return n(296)
                 }
                 constructor() {
                     super(), this._selectors = {
@@ -12453,18 +12318,10 @@
                         e && (e.textContent = this._masteryFlairText)
                     }))
                 }
-                _sendTelemetryEvent(e, t) {
-                    const n = {
-                        puuid: e,
-                        type: r.TELEMETRY_EVENT_VIGNETTE_SEEN_TYPE,
-                        setsCompleted: t.join(",")
-                    };
-                    a.Telemetry.sendCustomData(r.TELEMETRY_EVENT_NAME, n)
-                }
                 _handleFrame(e) {
                     if (++this._frameCount, this._frameCount > 45) {
                         const t = `/fe/lol-shared-components/audio/sfx-eternals-eog-mastery-${e}.ogg`;
-                        return this._playMasteryVideo(), void(0, s.playSound)(t)
+                        return this._playMasteryVideo(), void(0, r.playSound)(t)
                     }
                     window.requestAnimationFrame((() => {
                         this._handleFrame(e)
@@ -12488,14 +12345,12 @@
                 async triggerCelebration(e) {
                     const t = e.champInfo,
                         n = e.lowSpecEnabled,
-                        r = e.vignetteInfo.numSetsCompleted,
-                        s = e.vignetteInfo.completedSetUuids,
-                        i = e.vignetteInfo.puuid;
+                        r = e.vignetteInfo.numSetsCompleted;
                     return await this._decorateVignette(e), this._fillInData().then((() => {
                         const e = {
                                 domNode: this
                             },
-                            o = {
+                            s = {
                                 data: {
                                     header: {
                                         title: this._titleText,
@@ -12508,23 +12363,16 @@
                                 onShow: () => {
                                     n || window.requestAnimationFrame((() => {
                                         this._handleFrame(r)
-                                    })), this._sendTelemetryEvent(i, s)
+                                    }))
                                 }
                             };
-                        a.VignetteManager.add(o)
+                        a.VignetteManager.add(s)
                     }))
                 }
             }
-            i.tagName = "lol-eternals-mastery-vignette";
-            var o = i;
-            t.default = o
-        }, (e, t) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.TELEMETRY_EVENT_VIGNETTE_SEEN_TYPE = t.TELEMETRY_EVENT_NAME = void 0;
-            t.TELEMETRY_EVENT_NAME = "eternals_telemetry_event";
-            t.TELEMETRY_EVENT_VIGNETTE_SEEN_TYPE = "series_rekindled_vignette_seen"
+            s.tagName = "lol-eternals-mastery-vignette";
+            var i = s;
+            t.default = i
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -12555,16 +12403,16 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = n(300),
-                s = n(291),
-                i = n(296);
+                r = n(298),
+                s = n(290),
+                i = n(294);
             const o = "webm";
             class l extends a.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(301)
+                    return n(299)
                 }
                 stylesheetMarkup() {
-                    return n(302)
+                    return n(300)
                 }
                 constructor() {
                     super(), this._selectors = {
@@ -12684,50 +12532,50 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = K(n(304)),
-                r = K(n(308)),
-                s = K(n(311)),
-                i = K(n(314)),
-                o = K(n(318)),
-                l = K(n(331)),
-                c = K(n(335)),
-                d = K(n(338)),
-                u = K(n(341)),
-                m = K(n(344)),
-                p = K(n(347)),
-                h = K(n(350)),
-                g = K(n(353)),
-                f = K(n(373)),
-                _ = K(n(376)),
-                b = K(n(379)),
-                y = K(n(382)),
-                v = K(n(386)),
-                E = K(n(424)),
-                A = K(n(428)),
-                x = K(n(431)),
-                k = K(n(436)),
-                C = K(n(439)),
-                T = K(n(445)),
-                w = K(n(449)),
-                S = K(n(452)),
-                I = K(n(455)),
-                R = K(n(458)),
-                L = K(n(461)),
-                P = K(n(464)),
-                N = K(n(467)),
-                M = K(n(470)),
-                O = K(n(473)),
-                D = K(n(481)),
-                $ = K(n(484)),
-                B = K(n(487)),
-                H = K(n(490)),
-                U = K(n(493)),
-                V = K(n(499)),
-                G = K(n(514)),
-                j = K(n(517)),
-                F = K(n(520)),
-                Y = K(n(523)),
-                z = K(n(526));
+            var a = K(n(302)),
+                r = K(n(306)),
+                s = K(n(309)),
+                i = K(n(312)),
+                o = K(n(316)),
+                l = K(n(329)),
+                c = K(n(333)),
+                d = K(n(336)),
+                u = K(n(339)),
+                m = K(n(342)),
+                p = K(n(345)),
+                h = K(n(348)),
+                g = K(n(351)),
+                f = K(n(371)),
+                _ = K(n(374)),
+                b = K(n(377)),
+                y = K(n(380)),
+                v = K(n(384)),
+                E = K(n(422)),
+                A = K(n(426)),
+                x = K(n(429)),
+                k = K(n(435)),
+                C = K(n(438)),
+                T = K(n(444)),
+                w = K(n(448)),
+                S = K(n(451)),
+                I = K(n(454)),
+                R = K(n(457)),
+                L = K(n(460)),
+                P = K(n(463)),
+                N = K(n(466)),
+                M = K(n(469)),
+                O = K(n(472)),
+                D = K(n(480)),
+                $ = K(n(483)),
+                B = K(n(486)),
+                H = K(n(489)),
+                U = K(n(492)),
+                G = K(n(498)),
+                V = K(n(513)),
+                j = K(n(516)),
+                F = K(n(519)),
+                Y = K(n(522)),
+                z = K(n(525));
 
             function K(e) {
                 return e && e.__esModule ? e : {
@@ -12773,8 +12621,8 @@
                 PlayerBlockSelectorComponent: B.default,
                 PlayerBlockSelectionComponent: H.default,
                 HonorV3ExplainerModalComponent: U.default,
-                HonorV3LevelExplainerCarouselComponent: V.default,
-                PlayerReadyStateBlockComponent: G.default,
+                HonorV3LevelExplainerCarouselComponent: G.default,
+                PlayerReadyStateBlockComponent: V.default,
                 WardSkinSelectComponent: j.default,
                 WardSkinPopupComponent: F.default,
                 WardSkinPopupButtonComponent: Y.default,
@@ -12787,15 +12635,15 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = i(n(305)),
-                s = i(n(306));
+                r = i(n(303)),
+                s = i(n(304));
 
             function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(307);
+            n(305);
             var o = a.Ember.Component.extend(s.default, {
                 layout: r.default,
                 classNames: ["arrow-footer"],
@@ -12952,10 +12800,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(309)) && a.__esModule ? a : {
+                s = (a = n(307)) && a.__esModule ? a : {
                     default: a
                 };
-            n(310);
+            n(308);
             var i = r.Ember.Component.extend({
                 classNames: ["button-mask-icon-component"],
                 layout: s.default,
@@ -12982,10 +12830,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(312)) && a.__esModule ? a : {
+                s = (a = n(310)) && a.__esModule ? a : {
                     default: a
                 };
-            n(313);
+            n(311);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["call-to-action-pip"],
@@ -13013,9 +12861,9 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = i(n(315));
-            n(316);
-            var s = i(n(317));
+                r = i(n(313));
+            n(314);
+            var s = i(n(315));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -13080,8 +12928,8 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = o(n(319)),
-                s = o(n(320)),
+                r = o(n(317)),
+                s = o(n(318)),
                 i = n(31);
 
             function o(e) {
@@ -13093,16 +12941,16 @@
                 classNames: ["shared-components-countdown-widget"],
                 style: r.default,
                 layout: s.default,
-                defaultCountdownFrameLeft: n(321),
-                defaultCountdownFrameCenter: n(322),
-                defaultCountdownFrameRight: n(323),
-                defaultCountdownCalendarIcon: n(324),
-                defaultCountdownClockIcon: n(325),
-                urgentCountdownFrameLeft: n(326),
-                urgentCountdownFrameCenter: n(327),
-                urgentCountdownFrameRight: n(328),
-                urgentCountdownCalenderIcon: n(329),
-                urgentCountdownClockIcon: n(330),
+                defaultCountdownFrameLeft: n(319),
+                defaultCountdownFrameCenter: n(320),
+                defaultCountdownFrameRight: n(321),
+                defaultCountdownCalendarIcon: n(322),
+                defaultCountdownClockIcon: n(323),
+                urgentCountdownFrameLeft: n(324),
+                urgentCountdownFrameCenter: n(325),
+                urgentCountdownFrameRight: n(326),
+                urgentCountdownCalenderIcon: n(327),
+                urgentCountdownClockIcon: n(328),
                 startDate: null,
                 endDate: null,
                 preCountdownEnabled: !0,
@@ -13212,11 +13060,11 @@
         }, (e, t, n) => {
             "use strict";
             var a, r = n(1),
-                s = (a = n(332)) && a.__esModule ? a : {
+                s = (a = n(330)) && a.__esModule ? a : {
                     default: a
                 };
-            n(333);
-            var i = n(334);
+            n(331);
+            var i = n(332);
             e.exports = r.Ember.Component.extend({
                 classNames: ["currency-container-component"],
                 attributeBindings: ["disabled"],
@@ -13327,11 +13175,11 @@
                 return n
             };
             var a, r = n(1),
-                s = (a = n(336)) && a.__esModule ? a : {
+                s = (a = n(334)) && a.__esModule ? a : {
                     default: a
                 };
-            n(337);
-            var i = n(334);
+            n(335);
+            var i = n(332);
             const o = r.dataBinding.bindTo(r.socket);
             var l = r.Ember.Component.extend({
                 classNames: ["shared-currency-purchase-modal-component"],
@@ -13540,10 +13388,10 @@
                 value: !0
             }), t.getDiscordBetaComponent = void 0;
             var a = n(1);
-            n(339);
+            n(337);
             t.getDiscordBetaComponent = e => a.Ember.Component.extend({
                 classNames: ["discord-beta"],
-                layout: e ? n(340) : null
+                layout: e ? n(338) : null
             })
         }, (e, t, n) => {
             "use strict";
@@ -13561,10 +13409,10 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1);
-            n(342);
+            n(340);
             const r = "/lol-chat/v1/discord-link-status";
             var s = a.Ember.Component.extend({
-                layout: n(343),
+                layout: n(341),
                 showDiscordPopup: !1,
                 showDiscordButton: !1,
                 isDiscordEnabled: !1,
@@ -13608,7 +13456,7 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1);
-            n(345);
+            n(343);
             const r = "/lol-chat/v1/discord-link-status",
                 s = a.Ember.Object.extend(a.Ember.PromiseProxyMixin);
             var i = a.Ember.Component.extend({
@@ -13618,7 +13466,7 @@
                 linkStatusLinked: !1,
                 linkStatusVisible: !1,
                 linkStatusError: null,
-                layout: n(346),
+                layout: n(344),
                 playerNameProxy: a.Ember.computed((function() {
                     return s.create({
                         promise: a.playerNames.getCurrentPlayerName()
@@ -13675,13 +13523,13 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1);
-            n(348);
+            n(346);
             const r = "account_already_linked",
                 s = "email_not_allowed",
                 i = "rate_limited",
                 o = a.Ember.Object.extend(a.Ember.PromiseProxyMixin);
             var l = a.Ember.Component.extend({
-                layout: n(349),
+                layout: n(347),
                 handleParentClose: () => {},
                 showModal: !1,
                 isLinked: !1,
@@ -13765,10 +13613,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(351)) && a.__esModule ? a : {
+                s = (a = n(349)) && a.__esModule ? a : {
                     default: a
                 };
-            n(352);
+            n(350);
             const i = ["TENCENT"],
                 o = r.dataBinding.bindTo((0, r.getProvider)().getSocket());
             var l = r.Ember.Component.extend({
@@ -13809,15 +13657,15 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = m(n(354)),
-                r = m(n(358)),
-                s = m(n(359)),
-                i = m(n(367)),
-                o = m(n(370)),
-                l = m(n(360)),
-                c = m(n(368)),
-                d = m(n(371)),
-                u = m(n(372));
+            var a = m(n(352)),
+                r = m(n(356)),
+                s = m(n(357)),
+                i = m(n(365)),
+                o = m(n(368)),
+                l = m(n(358)),
+                c = m(n(366)),
+                d = m(n(369)),
+                u = m(n(370));
 
             function m(e) {
                 return e && e.__esModule ? e : {
@@ -13849,9 +13697,9 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = o(n(355)),
-                s = o(n(356)),
-                i = o(n(357));
+                r = o(n(353)),
+                s = o(n(354)),
+                i = o(n(355));
 
             function o(e) {
                 return e && e.__esModule ? e : {
@@ -14052,7 +13900,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(360)) && a.__esModule ? a : {
+                s = (a = n(358)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Helper.helper((function(e, t) {
@@ -14064,10 +13912,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, r = (a = n(361)) && a.__esModule ? a : {
+            var a, r = (a = n(359)) && a.__esModule ? a : {
                     default: a
                 },
-                s = n(364);
+                s = n(362);
             t.default = class {
                 constructor(e, t) {
                     this.length = 0, this.bin = new r.default(this, e, t)
@@ -14105,7 +13953,7 @@
             n.r(t), n.d(t, {
                 default: () => r
             });
-            var a = n(362);
+            var a = n(360);
 
             function r(e, t, n) {
                 this._elementWidth = t, this._elementHeight = n, this._super$constructor(e)
@@ -14150,7 +13998,7 @@
                 default: () => a,
                 rangeError: () => s
             });
-            n(363);
+            n(361);
 
             function a(e, t) {
                 this.width = t || 0, this.content = e
@@ -14200,13 +14048,13 @@
                 let r = "position:absolute;top:0;left:0;";
                 return r += (0, a.translateCSS)(e.x, e.y), r += "width:" + t + "px;height:" + n + "px;", r
             };
-            var a = n(365)
+            var a = n(363)
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.translateCSS = t.translate = t.supports3D = t.supports2D = void 0, t.translatePosition = l, t.translatePositionCSS = u, t.translateTransform2D = c, t.translateTransform2DCSS = m, t.translateTransform3D = d, t.translateTransform3DCSS = p;
-            var a = n(366);
+            var a = n(364);
             const r = (0, a.cssProperty)("transform"),
                 s = (0, a.styleProperty)("transform"),
                 i = !!(0, a.styleProperty)("perspectiveOrigin");
@@ -14279,7 +14127,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(368)) && a.__esModule ? a : {
+                s = (a = n(366)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Helper.helper((function(e, t) {
@@ -14291,10 +14139,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, r = (a = n(369)) && a.__esModule ? a : {
+            var a, r = (a = n(367)) && a.__esModule ? a : {
                     default: a
                 },
-                s = n(364);
+                s = n(362);
             t.default = class {
                 constructor(e, t) {
                     this.content = e, this.bin = new r.default(e, t)
@@ -14332,8 +14180,8 @@
             n.r(t), n.d(t, {
                 default: () => s
             });
-            var a = n(362),
-                r = n(363);
+            var a = n(360),
+                r = n(361);
 
             function s(e, t) {
                 this._super$constructor(e, t), this._positionEntries = []
@@ -14410,7 +14258,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(371)) && a.__esModule ? a : {
+                s = (a = n(369)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Helper.helper((function(e, t) {
@@ -14422,11 +14270,11 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, r = (a = n(369)) && a.__esModule ? a : {
+            var a, r = (a = n(367)) && a.__esModule ? a : {
                     default: a
                 },
                 s = n(1),
-                i = n(364);
+                i = n(362);
             t.default = class {
                 constructor(e, t, n) {
                     let a = t.reduce((function(e, t) {
@@ -14479,7 +14327,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var r = ((a = n(354)) && a.__esModule ? a : {
+            var r = ((a = n(352)) && a.__esModule ? a : {
                 default: a
             }).default.extend({
                 updateScrollPosition() {
@@ -14496,10 +14344,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(374)) && a.__esModule ? a : {
+                s = (a = n(372)) && a.__esModule ? a : {
                     default: a
                 };
-            n(375);
+            n(373);
             var i = r.Ember.Component.extend({
                 classNames: ["framed-icon-button-component"],
                 classNameBindings: ["disabled"],
@@ -14542,10 +14390,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(377)) && a.__esModule ? a : {
+                s = (a = n(375)) && a.__esModule ? a : {
                     default: a
                 };
-            n(378);
+            n(376);
             var i = r.Ember.Component.extend({
                 classNames: ["button-counter"],
                 classNameBindings: ["clickInProgress:button-counter-claiming-in-progress"],
@@ -14586,10 +14434,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(380)) && a.__esModule ? a : {
+                s = (a = n(378)) && a.__esModule ? a : {
                     default: a
                 };
-            n(381);
+            n(379);
             var i = r.Ember.Component.extend({
                 classNames: ["game-id-clipboard-copy-component"],
                 layout: s.default,
@@ -14627,15 +14475,15 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = i(n(383)),
-                s = i(n(384));
+                r = i(n(381)),
+                s = i(n(382));
 
             function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(385);
+            n(383);
             var o = a.Ember.Component.extend({
                 classNames: ["hextech-loading-animation-component"],
                 layout: s.default,
@@ -14676,15 +14524,15 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                r = i(n(387)),
-                s = i(n(422));
+                r = i(n(385)),
+                s = i(n(420));
 
             function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(423);
+            n(421);
             const o = "RClientWindowMessenger";
             e.exports = a.Ember.Component.extend({
                 layout: s.default,
@@ -14864,37 +14712,37 @@
             }), t.default = function(e, t, n, M, O) {
                 (0, a.addAudioListeners)(e.allRegions, t, M), (0, r.addClientDataListener)(e.allRegions, t, n), (0, s.addEventHubListeners)(e.allRegions, t, n), (0, i.addEventShopListeners)(e.allRegions, t, n), (0, o.addFoundationListeners)(e.allRegions, t, n), (0, l.addGameDataListeners)(e.allRegions, t, n), (0, c.addGameflowListener)(e.allRegions, t, n), (0, d.addHubRoutingListener)(e.allRegions, t, O), (0, u.addHubSettingsListeners)(e.allRegions, t, n), (0, m.addLolSettingsListeners)(e.allRegions, t, n), (0, p.addMarketingPreferencesListeners)(e.allRegions, t, n), (0, h.addMissionsListeners)(e.allRegions, t, n), (0, g.addProgressionListeners)(e.allRegions, t, n), (0, f.addRewardsListeners)(e.allRegions, t, n), (0, _.addOpenFullPageModalListener)(e.allRegions, t, n, M), (0, b.addOpenPAWListener)(e.allRegions, t, n), (0, y.addOpenStoreListener)(e.allRegions, t), (0, v.addOpenUiListeners)(e.allRegions, t), (0, E.addPubHubConfigListener)(e.allRegions, t, n), (0, A.addQueuesListeners)(e.allRegions, t, n), (0, x.addSessionDataListener)(e.allRegions, t, n), (0, k.addTastesListeners)(e.allRegions, t, n), (0, C.addTFTPassListeners)(e.allRegions, t, n), (0, T.addTFTTrovesListeners)(e.allRegions, t, n), (0, w.addTokenListeners)(e.allRegions, t, n), (0, S.addSeasonListeners)(e.allRegions, t, n), (0, I.addActivityCenterListeners)(e.allRegions, t, n), (0, R.addMetagamesListeners)(e.allRegions, t, n), (0, L.addLaunchTFTListeners)(e.allRegions, t, n), (0, P.addDemaciaListener)(e.allRegions, t), (0, N.addKiwiVotingListener)(e.allRegions, t)
             };
-            var a = n(388),
-                r = n(389),
-                s = n(390),
-                i = n(391),
-                o = n(392),
-                l = n(393),
-                c = n(394),
-                d = n(395),
-                u = n(396),
-                m = n(397),
-                p = n(398),
-                h = n(399),
-                g = n(400),
-                f = n(401),
-                _ = n(402),
-                b = n(406),
-                y = n(407),
-                v = n(408),
-                E = n(409),
-                A = n(410),
-                x = n(411),
-                k = n(412),
-                C = n(413),
-                T = n(414),
-                w = n(415),
-                S = n(416),
-                I = n(417),
-                R = n(418),
-                L = n(419),
-                P = n(420),
-                N = n(421)
+            var a = n(386),
+                r = n(387),
+                s = n(388),
+                i = n(389),
+                o = n(390),
+                l = n(391),
+                c = n(392),
+                d = n(393),
+                u = n(394),
+                m = n(395),
+                p = n(396),
+                h = n(397),
+                g = n(398),
+                f = n(399),
+                _ = n(400),
+                b = n(404),
+                y = n(405),
+                v = n(406),
+                E = n(407),
+                A = n(408),
+                x = n(409),
+                k = n(410),
+                C = n(411),
+                T = n(412),
+                w = n(413),
+                S = n(414),
+                I = n(415),
+                R = n(416),
+                L = n(417),
+                P = n(418),
+                N = n(419)
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -16089,12 +15937,12 @@
                 }))
             };
             var a, r = n(1),
-                s = (a = n(387)) && a.__esModule ? a : {
+                s = (a = n(385)) && a.__esModule ? a : {
                     default: a
                 };
-            n(403);
-            const i = n(404).default,
-                o = n(405).default,
+            n(401);
+            const i = n(402).default,
+                o = n(403).default,
                 l = i({
                     WindowMessenger: r.WindowMessenger,
                     defer: o
@@ -16283,7 +16131,7 @@
                     }
                 })
             };
-            var a = n(407),
+            var a = n(405),
                 r = n(1),
                 s = n(31);
             const i = "quest-skin",
@@ -17381,9 +17229,9 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = i(n(425));
-            n(426);
-            var s = i(n(427));
+                r = i(n(423));
+            n(424);
+            var s = i(n(425));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -17415,10 +17263,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(429)) && a.__esModule ? a : {
+                s = (a = n(427)) && a.__esModule ? a : {
                     default: a
                 };
-            n(430);
+            n(428);
             const i = "kStatMod";
             var o = r.Ember.Component.extend({
                 classNames: ["perk-page-tooltip-component"],
@@ -17467,39 +17315,40 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = o(n(432)),
-                s = n(433),
-                i = o(n(434));
+                r = l(n(430)),
+                s = n(431),
+                i = l(n(432)),
+                o = l(n(433));
 
-            function o(e) {
+            function l(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(435);
-            const l = "/lol-honor-v2/v1/profile",
-                c = "/lol-player-behavior/v1/chat-restriction",
-                d = "/lol-leaver-buster/v1/ranked-restriction",
-                u = "/lol-summoner-profiles/v1/get-restriction-view",
-                m = "/lol-client-config/v3/client-config/lol.client_settings.summoner.restrictions_integration.enabled",
-                p = "/lol-client-config/v3/client-config/lol.client_settings.social_panel_restriction.enabled",
-                h = "SR_RANKED_RESTRICTION",
-                g = new Set(["QUEUE_DELAY", "TEXT_CHAT_RESTRICTION", "REPUTATION_LIMIT", h]);
-            var f = a.Ember.Component.extend({
+            n(434);
+            const c = "/lol-honor-v2/v1/profile",
+                d = "/lol-player-behavior/v1/chat-restriction",
+                u = "/lol-leaver-buster/v1/ranked-restriction",
+                m = "/lol-summoner-profiles/v1/get-restriction-view",
+                p = "/lol-client-config/v3/client-config/lol.client_settings.summoner.restrictions_integration.enabled",
+                h = "/lol-client-config/v3/client-config/lol.client_settings.social_panel_restriction.enabled",
+                g = "SR_RANKED_RESTRICTION",
+                f = new Set(["QUEUE_DELAY", "TEXT_CHAT_RESTRICTION", "REPUTATION_LIMIT", g]);
+            var _ = a.Ember.Component.extend({
                 layout: r.default,
                 classNames: ["player-restriction-info-component"],
                 init() {
                     this._super(...arguments), this._restrictionExpirationObserver = new i.default(((e, t) => {
                         this._updateRestrictionDescriptions(e, t)
-                    })), a.db.observe(p, this, (e => {
+                    })), a.db.observe(h, this, (e => {
                         this.set("isSocialPanelRestrictionEnabled", !!e)
-                    })), a.db.observe(m, this, (e => {
-                        if (this.set("isProfileRestrictionsIntegrationEnabled", e), !e) return this._restrictionExpirationObserver.cancel(), a.db.observe(c, this, this.onChatRestrictionChange), a.db.observe(d, this, this.onRankedRestrictionChange), a.db.observe(l, this, this.onHonorChange), void a.db.unobserve(u, this);
-                        a.db.unobserve(c, this), a.db.unobserve(d, this), a.db.unobserve(l, this), a.db.observe(u, this, this.onRestrictionChange)
+                    })), a.db.observe(p, this, (e => {
+                        if (this.set("isProfileRestrictionsIntegrationEnabled", e), !e) return this._restrictionExpirationObserver.cancel(), a.db.observe(d, this, this.onChatRestrictionChange), a.db.observe(u, this, this.onRankedRestrictionChange), a.db.observe(c, this, this.onHonorChange), void a.db.unobserve(m, this);
+                        a.db.unobserve(d, this), a.db.unobserve(u, this), a.db.unobserve(c, this), a.db.observe(m, this, this.onRestrictionChange)
                     }))
                 },
                 willDestroy() {
-                    this._restrictionExpirationObserver.cancel(), a.db.unobserve(p, this), a.db.unobserve(m, this), a.db.unobserve(c, this), a.db.unobserve(d, this), a.db.unobserve(l, this), a.db.unobserve(u, this)
+                    this._restrictionExpirationObserver.cancel(), a.db.unobserve(h, this), a.db.unobserve(p, this), a.db.unobserve(d, this), a.db.unobserve(u, this), a.db.unobserve(c, this), a.db.unobserve(m, this)
                 },
                 isProfileRestrictionsIntegrationEnabled: !1,
                 isSocialPanelRestrictionEnabled: !1,
@@ -17514,10 +17363,10 @@
                 },
                 onRestrictionChange: function(e) {
                     const t = e && Array.isArray(e.restrictions) ? e.restrictions : [];
-                    this.set("restrictions", t), this._restrictionExpirationObserver.update(t.filter((e => e && g.has(e.restrictionType))))
+                    this.set("restrictions", t), this._restrictionExpirationObserver.update(t.filter((e => e && f.has(e.restrictionType))))
                 },
                 _updateRestrictionDescriptions(e, t) {
-                    const n = e.map((e => {
+                    const n = (0, o.default)(e).map((e => {
                         const {
                             restrictionType: n
                         } = e, {
@@ -17532,7 +17381,7 @@
                             e && (i.GAMES = e.redemptionCountRemaining)
                         }
                         let o = `${n.toLowerCase()}_restriction_description`;
-                        return n === h && (i.TIME_REMAINING ? o = "sr_ranked_restriction_restriction_time_description" : i.GAMES && (o = "sr_ranked_restriction_restriction_games_description")), {
+                        return n === g && (i.TIME_REMAINING ? o = "sr_ranked_restriction_restriction_time_description" : i.GAMES && (o = "sr_ranked_restriction_restriction_games_description")), {
                             restrictionName: this.get("tra.formatString")(`${n.toLowerCase()}_restriction_name`, i),
                             restrictionDescription: this.get("tra.formatString")(o, i)
                         }
@@ -17575,7 +17424,7 @@
                     return ""
                 }))
             });
-            t.default = f
+            t.default = _
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
@@ -17659,6 +17508,45 @@
                     null !== this._timerId && (clearTimeout(this._timerId), this._timerId = null)
                 }
             }
+        }, (e, t) => {
+            "use strict";
+            Object.defineProperty(t, "__esModule", {
+                value: !0
+            }), t.default = function(e) {
+                const t = [],
+                    o = new Map;
+                return e.forEach((e => {
+                    const l = function(e) {
+                            if (s(e) > 0) return n;
+                            return i(e) > 0 ? a : r
+                        }(e),
+                        c = `${e.restrictionType}|${l}`;
+                    if (!o.has(c)) return o.set(c, t.length), void t.push(e);
+                    const d = o.get(c);
+                    (function(e, t, r) {
+                        if (r === n) return s(e) > s(t);
+                        if (r === a) return i(e) > i(t);
+                        return !1
+                    })(e, t[d], l) && (t[d] = e)
+                })), t
+            };
+            const n = "TIMED",
+                a = "GAMES",
+                r = "PERMANENT";
+
+            function s(e) {
+                const {
+                    expirationMillis: t
+                } = e.expirationData || {};
+                return t > 0 ? t : 0
+            }
+
+            function i(e) {
+                const {
+                    redemptions: t
+                } = e.expirationData || {}, n = Array.isArray(t) && t.find((e => e && e.redemptionCountRemaining > 0));
+                return n ? n.redemptionCountRemaining : 0
+            }
         }, (e, t, n) => {
             "use strict";
             n.r(t)
@@ -17668,8 +17556,8 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1);
-            n(437);
-            var r, s = (r = n(438)) && r.__esModule ? r : {
+            n(436);
+            var r, s = (r = n(437)) && r.__esModule ? r : {
                 default: r
             };
             const {
@@ -17813,8 +17701,8 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = s(n(440)),
-                r = s(n(443));
+            var a = s(n(439)),
+                r = s(n(442));
 
             function s(e) {
                 return e && e.__esModule ? e : {
@@ -17839,10 +17727,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(441)) && a.__esModule ? a : {
+                s = (a = n(440)) && a.__esModule ? a : {
                     default: a
                 };
-            n(442);
+            n(441);
             const i = "split",
                 o = "single",
                 l = [i, o],
@@ -18219,7 +18107,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(444)) && a.__esModule ? a : {
+                s = (a = n(443)) && a.__esModule ? a : {
                     default: a
                 };
             const {
@@ -18319,11 +18207,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = n(446),
-                i = (a = n(447)) && a.__esModule ? a : {
+                s = n(445),
+                i = (a = n(446)) && a.__esModule ? a : {
                     default: a
                 };
-            n(448);
+            n(447);
             const o = "/lol-client-config/v3/client-config/lol.client_settings.team_voice.enabled";
             var l = r.Ember.Component.extend({
                 layout: i.default,
@@ -18572,10 +18460,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(450)) && a.__esModule ? a : {
+                s = (a = n(449)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(451),
+                i = n(450),
                 o = n(31);
             var l = r.Ember.Component.extend({
                 layout: s.default,
@@ -18672,10 +18560,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(453)) && a.__esModule ? a : {
+                s = (a = n(452)) && a.__esModule ? a : {
                     default: a
                 };
-            n(454);
+            n(453);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 tagName: "",
@@ -18717,10 +18605,10 @@
             }), t.default = void 0;
             var a, r = n(1),
                 s = n(31),
-                i = (a = n(456)) && a.__esModule ? a : {
+                i = (a = n(455)) && a.__esModule ? a : {
                     default: a
                 };
-            n(457);
+            n(456);
             var o = r.Ember.Component.extend({
                 classNames: ["shared-reset-timer-component"],
                 layout: i.default,
@@ -18799,10 +18687,10 @@
             }), t.default = void 0;
             var a, r = n(1),
                 s = n(31),
-                i = (a = n(459)) && a.__esModule ? a : {
+                i = (a = n(458)) && a.__esModule ? a : {
                     default: a
                 };
-            n(460);
+            n(459);
             var o = r.Ember.Component.extend({
                 layout: i.default,
                 classNames: ["shared-skin-purchase-button"],
@@ -18843,10 +18731,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(462)) && a.__esModule ? a : {
+                s = (a = n(461)) && a.__esModule ? a : {
                     default: a
                 };
-            n(463);
+            n(462);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["shared-skin-chroma-button"],
@@ -18890,10 +18778,10 @@
             }), t.default = void 0;
             var a, r = n(1),
                 s = n(31),
-                i = (a = n(465)) && a.__esModule ? a : {
+                i = (a = n(464)) && a.__esModule ? a : {
                     default: a
                 };
-            n(466);
+            n(465);
             const o = r.UIKit.getFlyoutManager(),
                 l = r.SharedComponentsApi.getApi_UXSettings();
             var c = r.Ember.Component.extend({
@@ -19009,10 +18897,10 @@
             }), t.default = void 0;
             var a, r = n(1),
                 s = n(31),
-                i = (a = n(468)) && a.__esModule ? a : {
+                i = (a = n(467)) && a.__esModule ? a : {
                     default: a
                 };
-            n(469);
+            n(468);
             const o = r.UIKit.getFlyoutManager(),
                 l = r.SharedComponentsApi.getApi_UXSettings();
             var c = r.Ember.Component.extend({
@@ -19099,10 +18987,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(471)) && a.__esModule ? a : {
+                s = (a = n(470)) && a.__esModule ? a : {
                     default: a
                 };
-            n(472);
+            n(471);
             const i = ["kPrestige", "kMythic", "kLegendary", "kStandard"];
             var o = r.Ember.Component.extend({
                 layout: s.default,
@@ -19182,11 +19070,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(474)) && a.__esModule ? a : {
+                s = (a = n(473)) && a.__esModule ? a : {
                     default: a
                 };
-            n(475);
-            var i = n(476);
+            n(474);
+            var i = n(475);
             var o = r.Ember.Component.extend({
                 classNames: ["verbal-abuse-remedy-component"],
                 layout: s.default,
@@ -19236,13 +19124,13 @@
             t.PARTY_CHAT_CHANNEL = "0";
             t.ALLIED_CHAT_CHANNEL = "1";
             t.ALL_CHAT_CHANNEL = "2";
-            const a = n(477);
+            const a = n(476);
             t.ALLY_ICON_BORDER_PATH = a;
-            const r = n(478);
+            const r = n(477);
             t.ENEMY_ICON_BORDER_PATH = r;
-            const s = n(479);
+            const s = n(478);
             t.BLOCKED_ICON_BORDER_PATH = s;
-            const i = n(480);
+            const i = n(479);
             t.CHECKMARK_ICON = i
         }, (e, t, n) => {
             "use strict";
@@ -19262,11 +19150,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(482)) && a.__esModule ? a : {
+                s = (a = n(481)) && a.__esModule ? a : {
                     default: a
                 };
-            n(483);
-            var i = n(476);
+            n(482);
+            var i = n(475);
             var o = r.Ember.Component.extend({
                 classNames: ["chat-channel-selector-component"],
                 layout: s.default,
@@ -19308,10 +19196,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(485)) && a.__esModule ? a : {
+                s = (a = n(484)) && a.__esModule ? a : {
                     default: a
                 };
-            n(486);
+            n(485);
             const i = "/lol-client-config/v3/client-config/lol.client_settings.team_voice.korea_compliance_enabled",
                 o = r.dataBinding.bindTo(r.socket);
             var l = r.Ember.Component.extend({
@@ -19391,10 +19279,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(488)) && a.__esModule ? a : {
+                s = (a = n(487)) && a.__esModule ? a : {
                     default: a
                 };
-            n(489);
+            n(488);
             var i = r.Ember.Component.extend({
                 classNames: ["player-block-selector-component"],
                 layout: s.default,
@@ -19419,11 +19307,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(491)) && a.__esModule ? a : {
+                s = (a = n(490)) && a.__esModule ? a : {
                     default: a
                 };
-            n(492);
-            var i = n(476);
+            n(491);
+            var i = n(475);
             var o = r.Ember.Component.extend({
                 classNames: ["player-block-selection-component"],
                 layout: s.default,
@@ -19462,13 +19350,13 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(494)) && a.__esModule ? a : {
+                s = (a = n(493)) && a.__esModule ? a : {
                     default: a
                 };
-            n(495);
-            const i = n(496),
-                o = n(497),
-                l = n(498);
+            n(494);
+            const i = n(495),
+                o = n(496),
+                l = n(497);
             var c = r.Ember.Component.extend({
                 classNames: ["honor-v3-explainer-modal-component"],
                 layout: s.default,
@@ -19506,22 +19394,22 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(500)) && a.__esModule ? a : {
+                s = (a = n(499)) && a.__esModule ? a : {
                     default: a
                 };
-            n(501);
-            const i = n(502),
-                o = n(503),
-                l = n(504),
-                c = n(505),
-                d = n(506),
-                u = n(507),
-                m = n(508),
-                p = n(509),
-                h = n(510),
-                g = n(511),
-                f = n(512),
-                _ = n(513);
+            n(500);
+            const i = n(501),
+                o = n(502),
+                l = n(503),
+                c = n(504),
+                d = n(505),
+                u = n(506),
+                m = n(507),
+                p = n(508),
+                h = n(509),
+                g = n(510),
+                f = n(511),
+                _ = n(512);
             var b = r.Ember.Component.extend({
                 classNames: ["honor-v3-level-explainer-carousel-component"],
                 layout: s.default,
@@ -19624,10 +19512,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(515)) && a.__esModule ? a : {
+                s = (a = n(514)) && a.__esModule ? a : {
                     default: a
                 };
-            n(516);
+            n(515);
             var i = r.Ember.Component.extend({
                 classNames: ["player-ready-state-block-component"],
                 layout: s.default,
@@ -19649,12 +19537,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(518);
+            n(517);
             const r = a.UIKit.getFlyoutManager(),
                 s = "/fe/lol-champ-select/sounds",
                 i = "sfx-ui";
             e.exports = a.Ember.Component.extend({
-                layout: n(519),
+                layout: n(518),
                 classNames: ["ward-skin-select-component"],
                 accountLoadout: {},
                 wardSkins: [],
@@ -19713,9 +19601,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(521);
+            n(520);
             const r = a.Ember.Component.extend({
-                layout: n(522),
+                layout: n(521),
                 classNames: ["ward-skin-popup-component"],
                 selectedWardSkin: {},
                 hoveredWardSkin: null,
@@ -19745,13 +19633,13 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(524);
+            n(523);
             const {
                 RunMixin: r
             } = a.EmberAddons.EmberLifeline;
             let s;
             e.exports = a.Ember.Component.extend(r, {
-                layout: n(525),
+                layout: n(524),
                 classNames: ["ward-skin-popup-button-component"],
                 classNameBindings: ["item.locked:disabled", "isSelectedItem:selected-item"],
                 attributeBindings: ["data-id"],
@@ -19797,13 +19685,13 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(527);
+            n(526);
             const {
                 RunMixin: r,
                 DomMixin: s
             } = a.EmberAddons.EmberLifeline, i = "/fe/lol-parties/sfx-uikit-grid-hover.ogg";
             e.exports = a.Ember.Component.extend(r, s, {
-                layout: n(528),
+                layout: n(527),
                 classNames: ["ward-skin-renderer-component"],
                 classNameBindings: ["disabled:disabled:enabled", "animateButton"],
                 disabled: !1,
@@ -19924,16 +19812,16 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = p(n(311)),
-                r = p(n(532)),
-                s = p(n(534)),
-                i = p(n(536)),
-                o = p(n(539)),
-                l = p(n(541)),
-                c = p(n(544)),
-                d = p(n(546)),
-                u = p(n(549)),
-                m = p(n(551));
+            var a = p(n(309)),
+                r = p(n(531)),
+                s = p(n(533)),
+                i = p(n(535)),
+                o = p(n(538)),
+                l = p(n(540)),
+                c = p(n(543)),
+                d = p(n(545)),
+                u = p(n(548)),
+                m = p(n(550));
 
             function p(e) {
                 return e && e.__esModule ? e : {
@@ -19959,7 +19847,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(533)) && a.__esModule ? a : {
+                s = (a = n(532)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -20019,7 +19907,7 @@
             }), t.default = void 0;
             var a, r = n(1),
                 s = n(31),
-                i = (a = n(535)) && a.__esModule ? a : {
+                i = (a = n(534)) && a.__esModule ? a : {
                     default: a
                 };
             const {
@@ -20188,8 +20076,8 @@
             }), t.default = void 0;
             var a = n(1),
                 r = n(31),
-                s = o(n(537)),
-                i = o(n(538));
+                s = o(n(536)),
+                i = o(n(537));
 
             function o(e) {
                 return e && e.__esModule ? e : {
@@ -20343,7 +20231,7 @@
             }), t.default = void 0;
             var a, r = n(1),
                 s = n(31),
-                i = (a = n(540)) && a.__esModule ? a : {
+                i = (a = n(539)) && a.__esModule ? a : {
                     default: a
                 };
             const {
@@ -20379,9 +20267,9 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = n(542),
+                s = n(541),
                 i = n(31),
-                o = (a = n(543)) && a.__esModule ? a : {
+                o = (a = n(542)) && a.__esModule ? a : {
                     default: a
                 };
             const {
@@ -20510,7 +20398,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(545)) && a.__esModule ? a : {
+                s = (a = n(544)) && a.__esModule ? a : {
                     default: a
                 },
                 i = n(31);
@@ -20542,7 +20430,7 @@
             "use strict";
             Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), t.default = void 0, n(547);
+            }), t.default = void 0, n(546);
             var a, r = function(e, t) {
                     if (!t && e && e.__esModule) return e;
                     if (null === e || "object" != typeof e && "function" != typeof e) return {
@@ -20560,7 +20448,7 @@
                     return a
                 }(n(1)),
                 s = n(31),
-                i = (a = n(548)) && a.__esModule ? a : {
+                i = (a = n(547)) && a.__esModule ? a : {
                     default: a
                 };
 
@@ -20859,7 +20747,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(550)) && a.__esModule ? a : {
+                s = (a = n(549)) && a.__esModule ? a : {
                     default: a
                 },
                 i = n(31);
@@ -20891,7 +20779,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(552)) && a.__esModule ? a : {
+                s = (a = n(551)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -20913,9 +20801,9 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = i(n(554)),
-                r = i(n(557)),
-                s = i(n(559));
+            var a = i(n(553)),
+                r = i(n(556)),
+                s = i(n(558));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -20934,10 +20822,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(555)) && a.__esModule ? a : {
+                s = (a = n(554)) && a.__esModule ? a : {
                     default: a
                 };
-            n(556);
+            n(555);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["pass-progression-widget"],
@@ -21011,7 +20899,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(558)) && a.__esModule ? a : {
+                s = (a = n(557)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -21052,10 +20940,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(560)) && a.__esModule ? a : {
+                s = (a = n(559)) && a.__esModule ? a : {
                     default: a
                 };
-            n(561);
+            n(560);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["single-mission-widget"],
@@ -21092,7 +20980,7 @@
                 value: !0
             }), t.default = void 0;
             var r = {
-                MultiPurchaseSliderComponent: ((a = n(563)) && a.__esModule ? a : {
+                MultiPurchaseSliderComponent: ((a = n(562)) && a.__esModule ? a : {
                     default: a
                 }).default
             };
@@ -21103,11 +20991,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(564)) && a.__esModule ? a : {
+                s = (a = n(563)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(565);
-            n(566);
+                i = n(564);
+            n(565);
             var o = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["multi-purchase-slider"],
@@ -21240,7 +21128,7 @@
             }), t.default = void 0;
             t.default = class {
                 constructor() {
-                    this._privateApi = n(568).default
+                    this._privateApi = n(567).default
                 }
                 showIdentityCustomizer() {
                     this._privateApi.showIdentityCustomizer()
@@ -21258,22 +21146,22 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = v(n(569)),
-                s = v(n(573)),
-                i = v(n(576)),
-                o = v(n(579)),
-                l = v(n(582)),
-                c = v(n(586)),
-                d = v(n(589)),
-                u = v(n(592)),
-                m = v(n(595)),
-                p = v(n(598)),
-                h = v(n(599)),
-                g = v(n(602)),
-                f = v(n(603)),
-                _ = v(n(604)),
-                b = v(n(605)),
-                y = v(n(606));
+                r = v(n(568)),
+                s = v(n(572)),
+                i = v(n(575)),
+                o = v(n(578)),
+                l = v(n(581)),
+                c = v(n(585)),
+                d = v(n(588)),
+                u = v(n(591)),
+                m = v(n(594)),
+                p = v(n(597)),
+                h = v(n(598)),
+                g = v(n(601)),
+                f = v(n(602)),
+                _ = v(n(603)),
+                b = v(n(604)),
+                y = v(n(605));
 
             function v(e) {
                 return e && e.__esModule ? e : {
@@ -21292,19 +21180,19 @@
                         PlayerNameComponent: t
                     } = a.SharedComponentsApi.getSharedEmberComponents(), u = {
                         tra: a.traService,
-                        IdentityCustomizerComponent: n(607).extend({
+                        IdentityCustomizerComponent: n(606).extend({
                             privateApi: this
                         }),
-                        IdentityCustomizerEmptySearchComponent: n(612),
-                        IdentityCustomizerTabIconsComponent: n(615),
-                        IdentityCustomizerTabBordersComponent: n(618),
-                        IdentityCustomizerTabBannersComponent: n(621),
-                        IdentityCustomizerTabTokensComponent: n(625),
-                        IdentityCustomizerTabTitlesComponent: n(630),
-                        IdentityCustomizerTitleComponent: n(633),
-                        IdentityCustomizerTokenComponent: n(636),
-                        IdentityCustomizerIconComponent: n(639),
-                        IdentityIconTooltipComponent: n(642),
+                        IdentityCustomizerEmptySearchComponent: n(611),
+                        IdentityCustomizerTabIconsComponent: n(614),
+                        IdentityCustomizerTabBordersComponent: n(617),
+                        IdentityCustomizerTabBannersComponent: n(620),
+                        IdentityCustomizerTabTokensComponent: n(624),
+                        IdentityCustomizerTabTitlesComponent: n(629),
+                        IdentityCustomizerTitleComponent: n(632),
+                        IdentityCustomizerTokenComponent: n(635),
+                        IdentityCustomizerIconComponent: n(638),
+                        IdentityIconTooltipComponent: n(641),
                         ChallengeBannerTitleComponent: r.default,
                         ChallengeBannerTokenComponent: s.default,
                         ChallengeBannerTokenContainerComponent: i.default,
@@ -21332,20 +21220,20 @@
                         HextechLoadingAnimationComponent: t
                     } = a.SharedComponentsApi.getSharedEmberComponents(), r = {
                         tra: a.traService,
-                        CollectionRootComponent: n(645).extend({
+                        CollectionRootComponent: n(644).extend({
                             privateApi: this
                         }),
-                        CollectionCategoryTabsComponent: n(648),
-                        CollectionCategoryTooltipComponent: n(651),
-                        CollectionChallengesBreakdownComponent: n(654),
-                        CollectionCrystalComponent: n(657),
-                        CollectionGridStandardComponent: n(660),
-                        CollectionGridCapstoneComponent: n(663),
-                        CollectionGridRowCapstoneComponent: n(666),
-                        CollectionGridRowGroupComponent: n(669),
-                        CollectionGridRowGroupNoCapstoneComponent: n(672),
-                        CollectionGridRowCapstoneTokenComponent: n(675),
-                        CollectionIntroModalComponent: n(678),
+                        CollectionCategoryTabsComponent: n(647),
+                        CollectionCategoryTooltipComponent: n(650),
+                        CollectionChallengesBreakdownComponent: n(653),
+                        CollectionCrystalComponent: n(656),
+                        CollectionGridStandardComponent: n(659),
+                        CollectionGridCapstoneComponent: n(662),
+                        CollectionGridRowCapstoneComponent: n(665),
+                        CollectionGridRowGroupComponent: n(668),
+                        CollectionGridRowGroupNoCapstoneComponent: n(671),
+                        CollectionGridRowCapstoneTokenComponent: n(674),
+                        CollectionIntroModalComponent: n(677),
                         ChallengeCardHeaderComponent: o.default,
                         ChallengeCardComponent: l.default,
                         ChallengeItemFooterComponent: c.default,
@@ -21390,11 +21278,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(570)) && a.__esModule ? a : {
+                s = (a = n(569)) && a.__esModule ? a : {
                     default: a
                 };
-            n(571);
-            var i = n(572),
+            n(570);
+            var i = n(571),
                 o = n(124);
             var l = r.Ember.Component.extend({
                 layout: s.default,
@@ -21511,10 +21399,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(574)) && a.__esModule ? a : {
+                s = (a = n(573)) && a.__esModule ? a : {
                     default: a
                 };
-            n(575);
+            n(574);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["challenge-banner-token-component"],
@@ -21549,10 +21437,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(577)) && a.__esModule ? a : {
+                s = (a = n(576)) && a.__esModule ? a : {
                     default: a
                 };
-            n(578);
+            n(577);
             var i = n(124);
             const o = "/v1/challenges/local-player",
                 l = "/v1/namespaces/Challenges/ClientState";
@@ -21644,10 +21532,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(580)) && a.__esModule ? a : {
+                s = (a = n(579)) && a.__esModule ? a : {
                     default: a
                 };
-            n(581);
+            n(580);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["challenge-card-header-component"]
@@ -21669,11 +21557,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = n(583),
-                i = (a = n(584)) && a.__esModule ? a : {
+                s = n(582),
+                i = (a = n(583)) && a.__esModule ? a : {
                     default: a
                 };
-            n(585);
+            n(584);
             var o = n(124);
             var l = r.Ember.Component.extend({
                 layout: i.default,
@@ -21762,10 +21650,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(587)) && a.__esModule ? a : {
+                s = (a = n(586)) && a.__esModule ? a : {
                     default: a
                 };
-            n(588);
+            n(587);
             var i = n(124);
             var o = r.Ember.Component.extend({
                 layout: s.default,
@@ -21800,12 +21688,12 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(590)) && a.__esModule ? a : {
+                s = (a = n(589)) && a.__esModule ? a : {
                     default: a
                 };
-            n(591);
+            n(590);
             var i = n(124),
-                o = n(572);
+                o = n(571);
             const l = "ABOVE",
                 c = "BELOW",
                 d = "EQUAL";
@@ -22295,10 +22183,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(593)) && a.__esModule ? a : {
+                s = (a = n(592)) && a.__esModule ? a : {
                     default: a
                 };
-            n(594);
+            n(593);
             var i = n(124);
             const o = {
                 [i.ID_LIST_MAPPING_TYPES.champion]: {
@@ -22369,12 +22257,12 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(596)) && a.__esModule ? a : {
+                s = (a = n(595)) && a.__esModule ? a : {
                     default: a
                 };
-            n(597);
+            n(596);
             var i = n(124),
-                o = n(572);
+                o = n(571);
             var l = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["challenge-item-component"],
@@ -22677,10 +22565,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(600)) && a.__esModule ? a : {
+                s = (a = n(599)) && a.__esModule ? a : {
                     default: a
                 };
-            n(601);
+            n(600);
             var i = n(125);
             var o = r.Ember.Component.extend({
                 layout: s.default,
@@ -22942,12 +22830,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(608);
+            n(607);
             var r = n(124),
-                s = n(572),
+                s = n(571),
                 i = n(105),
-                o = n(609),
-                l = n(610);
+                o = n(608),
+                l = n(609);
             const c = "riot",
                 d = "ICONS",
                 u = "BORDERS",
@@ -22986,7 +22874,7 @@
                     }
                 });
             e.exports = a.Ember.Component.extend(f, {
-                layout: n(611),
+                layout: n(610),
                 classNames: ["challenges-identity-customizer-root-component"],
                 selectedIconId: null,
                 challenges: {},
@@ -23563,10 +23451,10 @@
         }, (e, t, n) => {
             "use strict";
             var a, r = n(1),
-                s = (a = n(613)) && a.__esModule ? a : {
+                s = (a = n(612)) && a.__esModule ? a : {
                     default: a
                 };
-            n(614), e.exports = r.Ember.Component.extend({
+            n(613), e.exports = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["identity-customizer-empty-search-component"],
                 actions: {
@@ -23588,7 +23476,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(616);
+            n(615);
             const r = "all",
                 s = "set",
                 i = "esports",
@@ -23596,7 +23484,7 @@
                 l = "acquisitionDate",
                 c = "mostRare";
             e.exports = a.Ember.Component.extend({
-                layout: n(617),
+                layout: n(616),
                 classNames: ["identity-customizer-tab-icons-component"],
                 icons: a.Ember.A(),
                 selectedIconId: null,
@@ -23779,14 +23667,14 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                r = n(609);
-            n(619);
+                r = n(608);
+            n(618);
             var s = n(124);
             const i = "ranked",
                 o = "prestige",
                 l = ["JADE_RANKED_SOLO_5x5"];
             e.exports = a.Ember.Component.extend({
-                layout: n(620),
+                layout: n(619),
                 classNames: ["identity-customizer-tab-borders-component"],
                 summonerLevel: null,
                 highestRankedEntry: null,
@@ -23947,11 +23835,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(622);
+            n(621);
             var r = n(124),
-                s = n(623);
+                s = n(622);
             e.exports = a.Ember.Component.extend({
-                layout: n(624),
+                layout: n(623),
                 classNames: ["identity-customizer-tab-banners-component"],
                 allBanners: {},
                 summonerLevel: null,
@@ -24101,12 +23989,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(626);
+            n(625);
             var r = n(124),
-                s = n(627),
-                i = n(628);
+                s = n(626),
+                i = n(627);
             e.exports = a.Ember.Component.extend({
-                layout: n(629),
+                layout: n(628),
                 classNames: ["challenges-identity-customizer-tab-tokens-component"],
                 summary: {},
                 challenges: {},
@@ -24300,7 +24188,7 @@
                 return e
             };
             var a = n(124),
-                r = n(610),
+                r = n(609),
                 s = n(125);
 
             function i(e, t) {
@@ -24472,10 +24360,10 @@
             var a = n(1),
                 r = n(124),
                 s = n(125),
-                i = n(628),
-                o = n(627);
-            n(631), e.exports = a.Ember.Component.extend({
-                layout: n(632),
+                i = n(627),
+                o = n(626);
+            n(630), e.exports = a.Ember.Component.extend({
+                layout: n(631),
                 classNames: ["challenges-identity-customizer-tab-titles-component"],
                 ownedTitles: [],
                 allTitles: {},
@@ -24674,10 +24562,10 @@
         }, (e, t, n) => {
             "use strict";
             var a, r = n(1),
-                s = (a = n(634)) && a.__esModule ? a : {
+                s = (a = n(633)) && a.__esModule ? a : {
                     default: a
                 };
-            n(635);
+            n(634);
             var i = n(124),
                 o = n(125);
             e.exports = r.Ember.Component.extend({
@@ -24748,10 +24636,10 @@
         }, (e, t, n) => {
             "use strict";
             var a, r = n(1),
-                s = (a = n(637)) && a.__esModule ? a : {
+                s = (a = n(636)) && a.__esModule ? a : {
                     default: a
                 };
-            n(638);
+            n(637);
             var i = n(124);
             e.exports = r.Ember.Component.extend({
                 layout: s.default,
@@ -24828,8 +24716,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(640);
-            var r, s = (r = n(641)) && r.__esModule ? r : {
+            n(639);
+            var r, s = (r = n(640)) && r.__esModule ? r : {
                 default: r
             };
             e.exports = a.Ember.Component.extend({
@@ -24878,8 +24766,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(643), e.exports = a.Ember.Component.extend({
-                layout: n(644),
+            n(642), e.exports = a.Ember.Component.extend({
+                layout: n(643),
                 classNames: ["identity-icon-tooltip-component"],
                 icon: null,
                 hasDateOrDesc: a.Ember.computed.or("icon.purchaseDate", "icon.desc"),
@@ -24912,10 +24800,10 @@
             "use strict";
             var a = n(1),
                 r = n(124);
-            n(646);
-            var s = n(610);
+            n(645);
+            var s = n(609);
             e.exports = a.Ember.Component.extend({
-                layout: n(647),
+                layout: n(646),
                 classNames: ["challenges-collection-component"],
                 challenges: {},
                 summary: {},
@@ -25045,9 +24933,9 @@
             "use strict";
             var a = n(1),
                 r = n(124),
-                s = n(583);
-            n(649), e.exports = a.Ember.Component.extend({
-                layout: n(650),
+                s = n(582);
+            n(648), e.exports = a.Ember.Component.extend({
+                layout: n(649),
                 classNames: ["challenges-collection-category-tabs-component"],
                 challenges: [],
                 categories: [],
@@ -25140,11 +25028,11 @@
             "use strict";
             var a = n(1),
                 r = n(124);
-            n(652);
+            n(651);
             const s = "CRYSTAL",
                 i = "CATEGORY";
             e.exports = a.Ember.Component.extend({
-                layout: n(653),
+                layout: n(652),
                 classNames: ["challenges-collection-category-tooltip-component"],
                 tooltipType: i,
                 tier: null,
@@ -25232,8 +25120,8 @@
             "use strict";
             var a = n(1),
                 r = n(124);
-            n(655), e.exports = a.Ember.Component.extend({
-                layout: n(656),
+            n(654), e.exports = a.Ember.Component.extend({
+                layout: n(655),
                 classNames: ["career-challenges-breakdown-component"],
                 challenges: [],
                 levelList: r.SORTED_CHALLENGE_LEVELS,
@@ -25287,10 +25175,10 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                r = n(583),
+                r = n(582),
                 s = n(124);
-            n(658), e.exports = a.Ember.Component.extend({
-                layout: n(659),
+            n(657), e.exports = a.Ember.Component.extend({
+                layout: n(658),
                 classNames: ["challenges-collection-crystal-component"],
                 currentPoints: 0,
                 nextPointsThreshold: 0,
@@ -25335,14 +25223,14 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(661);
-            var r = n(627),
+            n(660);
+            var r = n(626),
                 s = n(124),
-                i = n(628),
-                o = n(572),
-                l = n(610);
+                i = n(627),
+                o = n(571),
+                l = n(609);
             e.exports = a.Ember.Component.extend({
-                layout: n(662),
+                layout: n(661),
                 classNames: ["challenges-collection-grid-standard-component"],
                 challenges: {},
                 summary: {},
@@ -25497,12 +25385,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(664);
-            var r = n(627),
-                s = n(610);
+            n(663);
+            var r = n(626),
+                s = n(609);
             const i = 777;
             e.exports = a.Ember.Component.extend({
-                layout: n(665),
+                layout: n(664),
                 classNames: ["challenges-collection-grid-capstone-component"],
                 challenges: {},
                 summary: {},
@@ -25621,11 +25509,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(667);
-            var r = n(610),
+            n(666);
+            var r = n(609),
                 s = n(124);
             e.exports = a.Ember.Component.extend({
-                layout: n(668),
+                layout: n(667),
                 classNames: ["challenges-collection-grid-row-capstone-component"],
                 challenges: {},
                 challenge: {},
@@ -25688,12 +25576,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(670);
-            var r = n(610),
+            n(669);
+            var r = n(609),
                 s = n(124),
-                i = n(627);
+                i = n(626);
             e.exports = a.Ember.Component.extend({
-                layout: n(671),
+                layout: n(670),
                 classNames: ["challenges-collection-grid-row-group-component"],
                 challenges: {},
                 challenge: {},
@@ -25749,8 +25637,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(673), e.exports = a.Ember.Component.extend({
-                layout: n(674),
+            n(672), e.exports = a.Ember.Component.extend({
+                layout: n(673),
                 classNames: ["challenges-collection-grid-row-group-no-capstone-component"],
                 challenges: {},
                 challengesIdList: [],
@@ -25780,10 +25668,10 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(676);
-            var r = n(610);
+            n(675);
+            var r = n(609);
             e.exports = a.Ember.Component.extend({
-                layout: n(677),
+                layout: n(676),
                 classNames: ["challenges-collection-grid-row-capstone-token-component"],
                 challenges: {},
                 challenge: null,
@@ -25841,12 +25729,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(679);
+            n(678);
             const r = "/v2/account/LCUPreferences/lol-challenges",
                 s = "/v1/namespaces/Challenges/FeatureIntroEnabled",
                 i = "introCollectionModalShown";
             e.exports = a.Ember.Component.extend({
-                layout: n(680),
+                layout: n(679),
                 classNames: ["challenges-collection-intro-modal-component"],
                 showIntroModal: !1,
                 introEnabledState: !1,
@@ -25889,9 +25777,9 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(583),
+            var a = n(582),
                 r = n(124),
-                s = n(609),
+                s = n(608),
                 i = {
                     AUDIO_CHANNEL: a.AUDIO_CHANNEL,
                     AUDIO_TYPE: a.AUDIO_TYPE,
@@ -25917,23 +25805,23 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = v(n(569)),
-                r = v(n(573)),
-                s = v(n(576)),
-                i = v(n(579)),
-                o = v(n(582)),
-                l = v(n(586)),
-                c = v(n(589)),
-                d = v(n(595)),
-                u = v(n(592)),
-                m = v(n(683)),
-                p = v(n(686)),
-                h = v(n(598)),
-                g = v(n(599)),
-                f = v(n(602)),
-                _ = v(n(603)),
-                b = v(n(605)),
-                y = v(n(636));
+            var a = v(n(568)),
+                r = v(n(572)),
+                s = v(n(575)),
+                i = v(n(578)),
+                o = v(n(581)),
+                l = v(n(585)),
+                c = v(n(588)),
+                d = v(n(594)),
+                u = v(n(591)),
+                m = v(n(682)),
+                p = v(n(685)),
+                h = v(n(597)),
+                g = v(n(598)),
+                f = v(n(601)),
+                _ = v(n(602)),
+                b = v(n(604)),
+                y = v(n(635));
 
             function v(e) {
                 return e && e.__esModule ? e : {
@@ -25966,10 +25854,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(684)) && a.__esModule ? a : {
+                s = (a = n(683)) && a.__esModule ? a : {
                     default: a
                 };
-            n(685);
+            n(684);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["eternals-item-tooltip-component"],
@@ -26006,10 +25894,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(687)) && a.__esModule ? a : {
+                s = (a = n(686)) && a.__esModule ? a : {
                     default: a
                 };
-            n(688);
+            n(687);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["eternals-item-component"],
@@ -26089,10 +25977,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.getDiscordComponents = void 0;
-            var a = n(338),
-                r = o(n(344)),
-                s = o(n(347)),
-                i = o(n(341));
+            var a = n(336),
+                r = o(n(342)),
+                s = o(n(345)),
+                i = o(n(339));
 
             function o(e) {
                 return e && e.__esModule ? e : {
@@ -26115,12 +26003,12 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            const r = a(n(691)),
-                s = a(n(692)),
-                i = a(n(693)),
-                o = a(n(697)),
-                l = a(n(700)),
-                c = a(n(703));
+            const r = a(n(690)),
+                s = a(n(691)),
+                i = a(n(692)),
+                o = a(n(696)),
+                l = a(n(699)),
+                c = a(n(702));
             t.default = {
                 RankedAssetsService: r.default,
                 LolMissionsService: s.default,
@@ -26246,11 +26134,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(694)) && a.__esModule ? a : {
+                s = (a = n(693)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(695);
-            n(696);
+                i = n(694);
+            n(695);
             var o = r.Ember.Component.extend({
                 classNames: ["autofill-modal-component"],
                 layout: s.default,
@@ -26308,10 +26196,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(698)) && a.__esModule ? a : {
+                s = (a = n(697)) && a.__esModule ? a : {
                     default: a
                 };
-            n(699);
+            n(698);
             var i = r.Ember.Component.extend({
                 classNames: ["autofill-lp-desc-component"],
                 layout: s.default,
@@ -26334,15 +26222,15 @@
                 value: !0
             }), t.default = t.TELEMETRY = void 0;
             var a = n(1);
-            n(701);
-            var r = n(695);
+            n(700);
+            var r = n(694);
             const s = {
                 TABLE: "parties_lobby",
                 MISSION_CLICK_EVENT: "mission_click"
             };
             t.TELEMETRY = s;
             var i = a.Ember.Component.extend({
-                layout: n(702),
+                layout: n(701),
                 classNames: ["ranked-progression-panel-component"],
                 classNameBindings: ["isACLayout:layout-ac, isLobbyLayout:layout-lobby"],
                 clickCallback: null,
@@ -26389,11 +26277,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(704)) && a.__esModule ? a : {
+                s = (a = n(703)) && a.__esModule ? a : {
                     default: a
                 };
-            n(705);
-            var i = n(695);
+            n(704);
+            var i = n(694);
             const o = [10, 25, 50, 75, 100];
             var l = r.Ember.Component.extend({
                 classNames: ["ranked-progression-widget-component"],
@@ -26473,7 +26361,7 @@
             }), t.default = void 0;
             t.default = class {
                 constructor() {
-                    this._privateApi = n(707).default
+                    this._privateApi = n(706).default
                 }
                 showReportModal(e, t, n, a) {
                     this._privateApi.showReportModal(e, t, n, a)
@@ -26485,10 +26373,10 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = l(n(445)),
-                s = l(n(708)),
-                i = l(n(711)),
-                o = l(n(714));
+                r = l(n(444)),
+                s = l(n(707)),
+                i = l(n(710)),
+                o = l(n(713));
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -26556,10 +26444,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(709)) && a.__esModule ? a : {
+                s = (a = n(708)) && a.__esModule ? a : {
                     default: a
                 };
-            n(710);
+            n(709);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["report-header"],
@@ -26582,10 +26470,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(712)) && a.__esModule ? a : {
+                s = (a = n(711)) && a.__esModule ? a : {
                     default: a
                 };
-            n(713);
+            n(712);
             var i = r.Ember.Component.extend({
                 layout: s.default,
                 classNames: ["report-category"],
@@ -26618,7 +26506,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                r = n(446);
+                r = n(445);
             e.exports = a.Ember.Service.extend({
                 inGameReportData: [],
                 endOfGameReportPath: "/v1/end-of-game-reports",
@@ -26657,10 +26545,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(433);
+            var a = n(431);
             t.default = class {
                 constructor() {
-                    this._privateApi = n(716).default
+                    this._privateApi = n(715).default
                 }
                 formatDuration(e, t, n) {
                     return (0, a.formatDuration)(e, t, n)
@@ -26690,14 +26578,14 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = m(n(717)),
-                s = m(n(718)),
-                i = m(n(721)),
-                o = m(n(735)),
-                l = m(n(765)),
-                c = m(n(768)),
-                d = m(n(769)),
-                u = m(n(772));
+                r = m(n(716)),
+                s = m(n(717)),
+                i = m(n(720)),
+                o = m(n(734)),
+                l = m(n(764)),
+                c = m(n(767)),
+                d = m(n(768)),
+                u = m(n(771));
 
             function m(e) {
                 return e && e.__esModule ? e : {
@@ -26929,10 +26817,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(719)) && a.__esModule ? a : {
+                s = (a = n(718)) && a.__esModule ? a : {
                     default: a
                 };
-            n(720);
+            n(719);
             var i = r.Ember.Component.extend({
                 classNames: ["honor-panel-component"],
                 layout: s.default,
@@ -26963,13 +26851,13 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(722)) && a.__esModule ? a : {
+                s = (a = n(721)) && a.__esModule ? a : {
                     default: a
                 };
-            n(723);
-            const i = [n(724), n(725), n(726), n(727), n(728)],
-                o = [n(729), n(730), n(731), n(732), n(733)],
-                l = n(734);
+            n(722);
+            const i = [n(723), n(724), n(725), n(726), n(727)],
+                o = [n(728), n(729), n(730), n(731), n(732)],
+                l = n(733);
             var c = r.Ember.Component.extend({
                 classNames: ["honor-panel-header-component"],
                 layout: s.default,
@@ -27049,12 +26937,12 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(736)) && a.__esModule ? a : {
+                s = (a = n(735)) && a.__esModule ? a : {
                     default: a
                 };
-            n(737);
-            var i = n(738),
-                o = n(433);
+            n(736);
+            var i = n(737),
+                o = n(431);
             var l = r.Ember.Component.extend({
                 classNames: ["honor-panel-restriction-component"],
                 layout: s.default,
@@ -27166,7 +27054,7 @@
                 const t = Math.max(1, Math.min(5, e || 3));
                 return l[t]
             };
-            const a = e => n(739)(`./${e}-icon.svg`),
+            const a = e => n(738)(`./${e}-icon.svg`),
                 r = {
                     honor_downgrade: {
                         icon: a("honor-downgrade"),
@@ -27242,7 +27130,7 @@
             }), {});
             t.RESTRICTION_TYPE_TO_KEY = s;
             t.RESTRICTION_KEYS = ["honor_downgrade", "ranked_suspension", "queue_lock", "queue_delay", "chat_restriction", "ping_restriction", "gameflow_chat_locked", "gameflow_voice_locked", "voice_chat_muted"];
-            const i = e => n(739)(`./${e}-icon.svg`),
+            const i = e => n(738)(`./${e}-icon.svg`),
                 o = {
                     ultra_pass_xp_drops: {
                         icon: i("pass-xp-drops"),
@@ -27279,38 +27167,38 @@
             t.REWARD_DEFINITIONS = o;
             t.REWARD_KEYS = ["ultra_pass_xp_drops", "honor_skins_unlocked", "honor_recall", "mega_pass_xp_drops", "pass_xp_drops", "ranked_rewards"];
             const l = {
-                    1: n(758),
-                    2: n(759),
-                    3: n(760),
-                    4: n(761),
-                    5: n(762)
+                    1: n(757),
+                    2: n(758),
+                    3: n(759),
+                    4: n(760),
+                    5: n(761)
                 },
-                c = n(763);
+                c = n(762);
             t.BADGE_GAMES_FLAG_ICON = c;
-            const d = n(764);
+            const d = n(763);
             t.BADGE_CLOCK_ICON = d
         }, (e, t, n) => {
             var a = {
-                "./all-chat-icon.svg": 740,
-                "./allied-chat-icon.svg": 741,
-                "./block-all-icon.svg": 742,
-                "./chat-restriction-icon.svg": 743,
-                "./communications-agreement-close-icon.svg": 744,
-                "./communications-agreement-info-icon.svg": 745,
-                "./honor-downgrade-icon.svg": 746,
-                "./honor-recall-icon.svg": 747,
-                "./honor-skins-icon.svg": 748,
-                "./honor-temporarily-reduced-icon.svg": 734,
-                "./party-chat-icon.svg": 749,
-                "./pass-xp-drops-icon.svg": 750,
-                "./ping-restriction-icon.svg": 751,
-                "./player-blocked-icon.svg": 479,
-                "./player-restriction-warning-icon.svg": 752,
-                "./queue-delay-icon.svg": 753,
-                "./queue-lock-icon.svg": 754,
-                "./ranked-rewards-icon.svg": 755,
-                "./ranked-suspension-icon.svg": 756,
-                "./voice-restriction-icon.svg": 757
+                "./all-chat-icon.svg": 739,
+                "./allied-chat-icon.svg": 740,
+                "./block-all-icon.svg": 741,
+                "./chat-restriction-icon.svg": 742,
+                "./communications-agreement-close-icon.svg": 743,
+                "./communications-agreement-info-icon.svg": 744,
+                "./honor-downgrade-icon.svg": 745,
+                "./honor-recall-icon.svg": 746,
+                "./honor-skins-icon.svg": 747,
+                "./honor-temporarily-reduced-icon.svg": 733,
+                "./party-chat-icon.svg": 748,
+                "./pass-xp-drops-icon.svg": 749,
+                "./ping-restriction-icon.svg": 750,
+                "./player-blocked-icon.svg": 478,
+                "./player-restriction-warning-icon.svg": 751,
+                "./queue-delay-icon.svg": 752,
+                "./queue-lock-icon.svg": 753,
+                "./ranked-rewards-icon.svg": 754,
+                "./ranked-suspension-icon.svg": 755,
+                "./voice-restriction-icon.svg": 756
             };
 
             function r(e) {
@@ -27327,7 +27215,7 @@
             }
             r.keys = function() {
                 return Object.keys(a)
-            }, r.resolve = s, e.exports = r, r.id = 739
+            }, r.resolve = s, e.exports = r, r.id = 738
         }, (e, t, n) => {
             "use strict";
             e.exports = n.p + "all-chat-icon.svg"
@@ -27409,11 +27297,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(766)) && a.__esModule ? a : {
+                s = (a = n(765)) && a.__esModule ? a : {
                     default: a
                 };
-            n(767);
-            var i = n(738);
+            n(766);
+            var i = n(737);
             var o = r.Ember.Component.extend({
                 classNames: ["honor-panel-reward-component"],
                 layout: s.default,
@@ -27461,8 +27349,8 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = n(738),
-                s = n(433);
+                r = n(737),
+                s = n(431);
             const i = "/lol-summoner-profiles/v1/get-honor-view",
                 o = "/lol-summoner-profiles/v1/get-restriction-view";
 
@@ -27589,10 +27477,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(770)) && a.__esModule ? a : {
+                s = (a = n(769)) && a.__esModule ? a : {
                     default: a
                 };
-            n(771);
+            n(770);
             var i = r.Ember.Component.extend({
                 classNames: ["honor-panel-signal-category-component"],
                 classNameBindings: ["isExpanded:expanded"],
@@ -27697,39 +27585,39 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = I(n(774)),
-                r = I(n(778)),
-                s = I(n(780)),
-                i = I(n(782)),
-                o = I(n(785)),
-                l = I(n(787)),
-                c = I(n(789)),
-                d = I(n(791)),
-                u = I(n(794)),
-                m = I(n(796)),
-                p = I(n(798)),
-                h = I(n(800)),
-                g = I(n(802)),
-                f = I(n(804)),
-                _ = I(n(805)),
-                b = I(n(807)),
-                y = I(n(809)),
-                v = I(n(813)),
-                E = I(n(814)),
-                A = I(n(816)),
-                x = I(n(817)),
-                k = I(n(818)),
-                C = I(n(819)),
-                T = I(n(820)),
-                w = n(776),
-                S = n(777);
+            var a = I(n(773)),
+                r = I(n(777)),
+                s = I(n(779)),
+                i = I(n(781)),
+                o = I(n(784)),
+                l = I(n(786)),
+                c = I(n(788)),
+                d = I(n(790)),
+                u = I(n(793)),
+                m = I(n(795)),
+                p = I(n(797)),
+                h = I(n(799)),
+                g = I(n(801)),
+                f = I(n(803)),
+                _ = I(n(804)),
+                b = I(n(806)),
+                y = I(n(808)),
+                v = I(n(812)),
+                E = I(n(813)),
+                A = I(n(815)),
+                x = I(n(816)),
+                k = I(n(817)),
+                C = I(n(818)),
+                T = I(n(819)),
+                w = n(775),
+                S = n(776);
 
             function I(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(822);
+            n(821);
             var R = {
                 INVENTORY_TYPE_IDS: w.INVENTORY_TYPE_IDS,
                 CATEGORIES: S.CATEGORIES,
@@ -27766,11 +27654,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(775)) && a.__esModule ? a : {
+                s = (a = n(774)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(776),
-                o = n(777);
+                i = n(775),
+                o = n(776);
             const {
                 RunMixin: l
             } = r.EmberAddons.EmberLifeline;
@@ -28184,7 +28072,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(779)) && a.__esModule ? a : {
+                s = (a = n(778)) && a.__esModule ? a : {
                     default: a
                 };
             const {
@@ -28248,7 +28136,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(781)) && a.__esModule ? a : {
+                s = (a = n(780)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -28274,11 +28162,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = n(783),
-                i = (a = n(784)) && a.__esModule ? a : {
+                s = n(782),
+                i = (a = n(783)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(776);
+                o = n(775);
             var l = r.Ember.Component.extend({
                 layout: i.default,
                 tagName: "",
@@ -28588,7 +28476,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(786)) && a.__esModule ? a : {
+                s = (a = n(785)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -28610,10 +28498,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(788)) && a.__esModule ? a : {
+                s = (a = n(787)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(776);
+                i = n(775);
             var o = r.Ember.Component.extend({
                 classNames: ["shoppefront-categories-sidebar"],
                 layout: s.default,
@@ -28654,7 +28542,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(790)) && a.__esModule ? a : {
+                s = (a = n(789)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -28685,10 +28573,10 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(792)) && a.__esModule ? a : {
+                s = (a = n(791)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(793);
+                i = n(792);
             var o = r.Ember.Component.extend({
                 classNames: ["shoppefront-currency-counter-root"],
                 layout: s.default,
@@ -28753,7 +28641,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(795)) && a.__esModule ? a : {
+                s = (a = n(794)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -28792,7 +28680,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(797)) && a.__esModule ? a : {
+                s = (a = n(796)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -28829,7 +28717,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(799)) && a.__esModule ? a : {
+                s = (a = n(798)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -28861,11 +28749,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(801)) && a.__esModule ? a : {
+                s = (a = n(800)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(776),
-                o = n(783);
+                i = n(775),
+                o = n(782);
             const l = r.dataBinding.bindTo(r.socket),
                 c = [i.INVENTORY_TYPE_IDS.SUMMONER_ICON, i.INVENTORY_TYPE_IDS.WARD_SKIN, i.INVENTORY_TYPE_IDS.EMOTE, i.INVENTORY_TYPE_IDS.EVENT_PASS, i.INVENTORY_TYPE_IDS.REGALIA_BANNER];
             var d = r.Ember.Component.extend({
@@ -29111,7 +28999,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(803)) && a.__esModule ? a : {
+                s = (a = n(802)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -29169,7 +29057,7 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = (a = n(803)) && a.__esModule ? a : {
+                s = (a = n(802)) && a.__esModule ? a : {
                     default: a
                 };
             var i = r.Ember.Component.extend({
@@ -29221,8 +29109,8 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = n(776),
-                i = (a = n(806)) && a.__esModule ? a : {
+                s = n(775),
+                i = (a = n(805)) && a.__esModule ? a : {
                     default: a
                 };
             var o = r.Ember.Component.extend({
@@ -29255,11 +29143,11 @@
                 value: !0
             }), t.default = void 0;
             var a, r = n(1),
-                s = n(777),
-                i = (a = n(808)) && a.__esModule ? a : {
+                s = n(776),
+                i = (a = n(807)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(776);
+                o = n(775);
             var l = r.Ember.Component.extend({
                 layout: i.default,
                 shoppefrontService: r.Ember.inject.service("shoppefront"),
@@ -29334,9 +29222,9 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = o(n(810)),
-                s = o(n(811)),
-                i = o(n(812));
+                r = o(n(809)),
+                s = o(n(810)),
+                i = o(n(811));
 
             function o(e) {
                 return e && e.__esModule ? e : {
@@ -29396,9 +29284,9 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = n(776),
-                s = n(815),
-                i = n(777),
+                r = n(775),
+                s = n(814),
+                i = n(776),
                 o = a.Ember.Service.extend({
                     lootService: a.Ember.inject.service("shoppefront-loot"),
                     shoppefrontService: a.Ember.inject.service("shoppefront"),
@@ -29620,7 +29508,7 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = n(776),
+                r = n(775),
                 s = a.Ember.Service.extend({
                     shoppefrontService: a.Ember.inject.service("shoppefront"),
                     shoppefrontId: a.Ember.computed.alias("shoppefrontService.shoppefrontId"),
@@ -29689,9 +29577,9 @@
                 value: !0
             }), t.loadMeasuredShoppefrontIds = t.default = void 0;
             var a = n(1),
-                r = n(776),
-                s = n(777),
-                i = n(783);
+                r = n(775),
+                s = n(776),
+                i = n(782);
             const {
                 RunMixin: o
             } = a.EmberAddons.EmberLifeline, l = new Set;
@@ -29943,7 +29831,7 @@
                     ContextualNotificationManager: a.UIKit.getContextualNotificationManager(),
                     displayConfirmationToast: function(e, t) {
                         if (!e || !t) return;
-                        const r = n(821)({
+                        const r = n(820)({
                                 titleLoc: e,
                                 bodyLoc: this.get("tra").get("shoppefront_confirm_toast_body"),
                                 borderType: "permanent",
@@ -29980,7 +29868,7 @@
                 });
             t.default = r
         }, (e, t, n) => {
-            var a = n(254);
+            var a = n(253);
             e.exports = (a.default || a).template({
                 compiler: [7, ">= 4.0.0"],
                 main: function(e, t, n, a, r) {
@@ -30021,10 +29909,10 @@
                 return new r.default(t, e)
             };
             var a = n(1);
-            n(824);
-            var r = o(n(825)),
-                s = o(n(826)),
-                i = o(n(832));
+            n(823);
+            var r = o(n(824)),
+                s = o(n(825)),
+                i = o(n(831));
 
             function o(e) {
                 return e && e.__esModule ? e : {
@@ -30091,11 +29979,11 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                r = c(n(827)),
-                s = c(n(828)),
-                i = c(n(829)),
-                o = n(830),
-                l = c(n(831));
+                r = c(n(826)),
+                s = c(n(827)),
+                i = c(n(828)),
+                o = n(829),
+                l = c(n(830));
 
             function c(e) {
                 return e && e.__esModule ? e : {
@@ -30470,12 +30358,12 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = c(n(834)),
-                r = c(n(849)),
-                s = c(n(852)),
-                i = c(n(856)),
-                o = c(n(859)),
-                l = c(n(863));
+            var a = c(n(833)),
+                r = c(n(848)),
+                s = c(n(851)),
+                i = c(n(855)),
+                o = c(n(858)),
+                l = c(n(862));
 
             function c(e) {
                 return e && e.__esModule ? e : {
@@ -30494,11 +30382,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(835);
-            var r = n(836);
+            n(834);
+            var r = n(835);
             e.exports = a.Ember.Component.extend({
                 classNames: ["mastery-grade-display"],
-                layout: n(848),
+                layout: n(847),
                 milestoneProgressMap: {},
                 gradeDisplaySize: r.GRADE_BOX_SIZE.LARGE,
                 isGradeListCentered: !1,
@@ -30613,19 +30501,19 @@
             };
             t.MASTERY_REWARD_TYPES = c;
             const d = {
-                [c.HEXTECH_CHEST]: n(837),
-                [c.MARK]: n(838),
-                [c.AURORA]: n(839),
-                [c.MASTERY_LEVEL]: n(840),
-                [c.TITLE]: n(841)
+                [c.HEXTECH_CHEST]: n(836),
+                [c.MARK]: n(837),
+                [c.AURORA]: n(838),
+                [c.MASTERY_LEVEL]: n(839),
+                [c.TITLE]: n(840)
             };
             t.REWARD_TO_ASSET_PATH = d;
             const u = {
-                [c.HEXTECH_CHEST]: n(842),
-                [c.MARK]: n(843),
-                [c.AURORA]: n(839),
-                [c.MASTERY_LEVEL]: n(840),
-                [c.TITLE]: n(841)
+                [c.HEXTECH_CHEST]: n(841),
+                [c.MARK]: n(842),
+                [c.AURORA]: n(838),
+                [c.MASTERY_LEVEL]: n(839),
+                [c.TITLE]: n(840)
             };
             t.TOOLTIP_REWARD_TO_ASSET_PATH = u;
             const m = 3,
@@ -30690,10 +30578,10 @@
                     10: 3
                 },
                 b = {
-                    0: n(844),
-                    1: n(845),
-                    2: n(846),
-                    3: n(847)
+                    0: n(843),
+                    1: n(844),
+                    2: n(845),
+                    3: n(846)
                 };
             t.MASTERY_SEASON_NAME = "ACTS"
         }, (e, t, n) => {
@@ -30739,11 +30627,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(850);
-            var r = n(836);
+            n(849);
+            var r = n(835);
             e.exports = a.Ember.Component.extend({
                 classNames: ["mastery-tooltip-component"],
-                layout: n(851),
+                layout: n(850),
                 championMasteryUpdateNotification: {},
                 customRewards: [],
                 hideTitle: !1,
@@ -30833,14 +30721,14 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(853);
-            var r, s = n(836),
-                i = (r = n(854)) && r.__esModule ? r : {
+            n(852);
+            var r, s = n(835),
+                i = (r = n(853)) && r.__esModule ? r : {
                     default: r
                 };
             e.exports = a.Ember.Component.extend({
                 classNames: ["milestone-tooltip-component"],
-                layout: n(855),
+                layout: n(854),
                 masteryRewardData: {},
                 milestoneProgressMap: {},
                 seasonMilestone: 0,
@@ -30939,7 +30827,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(836),
+            var a = n(835),
                 r = {
                     NUMBER_TO_ROMAN_NUMERAL: a.NUMBER_TO_ROMAN_NUMERAL,
                     MINIMUM_MASTERY_LEVEL: a.MINIMUM_MASTERY_LEVEL,
@@ -30967,11 +30855,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(857);
-            var r = n(836);
+            n(856);
+            var r = n(835);
             e.exports = a.Ember.Component.extend({
                 classNames: ["mastery-crest-component"],
-                layout: n(858),
+                layout: n(857),
                 masteryLevel: 0,
                 isAuroraEnabled: !1,
                 isAnimationsEnabled: !1,
@@ -30996,9 +30884,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(860);
-            var r, s = n(836),
-                i = (r = n(861)) && r.__esModule ? r : {
+            n(859);
+            var r, s = n(835),
+                i = (r = n(860)) && r.__esModule ? r : {
                     default: r
                 };
             const o = {
@@ -31019,7 +30907,7 @@
                 };
             e.exports = a.Ember.Component.extend({
                 classNames: ["lcm-celebration-vignette-component"],
-                layout: n(862),
+                layout: n(861),
                 animationsEnabled: !0,
                 animationStarted: !1,
                 audioObject: null,
@@ -31159,8 +31047,8 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1);
-            n(864);
-            var r, s = (r = n(854)) && r.__esModule ? r : {
+            n(863);
+            var r, s = (r = n(853)) && r.__esModule ? r : {
                 default: r
             };
             const i = a.Audio.getChannel("sfx-ui"),
@@ -31171,7 +31059,7 @@
             var u = a.Ember.Component.extend({
                 classNames: ["champion-sets-carousel"],
                 classNameBindings: ["isObjectivesView"],
-                layout: n(865),
+                layout: n(864),
                 isObjectivesView: !1,
                 isLeftArrowDisabled: !0,
                 isRightArrowDisabled: !0,
