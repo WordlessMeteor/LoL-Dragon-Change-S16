@@ -7919,7 +7919,7 @@
                 reportMenuItems: s.Ember.computed("displayName", "puuid", "obfuscatedPuuid", "queueId", "teamVoiceEnabled", (function() {
                     const e = [],
                         t = [...c];
-                    this.get("teamVoiceEnabled") && t.push("COMMS_ABUSE_VOICE");
+                    this.get("teamVoiceEnabled") && t.unshift("COMMS_ABUSE_VOICE");
                     const n = this.get("queueId"),
                         s = this.get("puuid"),
                         a = this.get("obfuscatedPuuid");
