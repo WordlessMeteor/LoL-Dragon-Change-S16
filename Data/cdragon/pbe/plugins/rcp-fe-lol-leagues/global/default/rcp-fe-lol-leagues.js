@@ -102,7 +102,7 @@
                     ProfilesAPI: o,
                     RewardTrackerEmberComponents: l
                 } = a.default, r = o.getRankedReferenceButton(), {
-                    PlayerNameComponent: c
+                    PlayerNameComponent: u
                 } = i;
                 t.setFactoryDefinition({
                     name: "LeaguesRootComponent",
@@ -111,7 +111,7 @@
                     LeaguesRootComponent: n(4),
                     LeaguesCountdownsComponent: n(34),
                     MiniseriesResultsComponent: n(37),
-                    PlayerNameComponent: c,
+                    PlayerNameComponent: u,
                     RankedBannerComponent: n(40),
                     RankedIntroComponent: n(43),
                     RankStandingComponent: n(46),
@@ -127,42 +127,36 @@
                     ...i.EmberCollectionApi.registerToFactoryDefinition({}),
                     RankedReferenceModalButtonComponent: r.RankedReferenceModalButtonComponent
                 }), t.setFactoryDefinition({
-                    name: "DemaciaPromotionVignetteComponent",
-                    tra: s,
-                    ComponentFactory: e,
-                    DemaciaPromotionVignetteComponent: n(90).default,
-                    PlayerNameComponent: c
-                }), t.setFactoryDefinition({
                     name: "LeaguesPromotionVignetteV2Component",
                     tra: s,
                     ComponentFactory: e,
-                    LeaguesPromotionVignetteV2Component: n(94),
-                    PlayerNameComponent: c
+                    LeaguesPromotionVignetteV2Component: n(90),
+                    PlayerNameComponent: u
                 }), t.setFactoryDefinition({
                     name: "LeaguesRewardVignetteComponent",
                     tra: s,
                     ComponentFactory: e,
-                    LeaguesRewardVignetteComponent: n(97)
+                    LeaguesRewardVignetteComponent: n(94)
                 }), t.setFactoryDefinition({
                     name: "RatedPromotionVignetteComponent",
                     tra: s,
                     ComponentFactory: e,
-                    LeaguesPromotionVignetteComponent: n(100)
+                    LeaguesPromotionVignetteComponent: n(97)
                 }), t.setFactoryDefinition({
                     name: "CherryRatedPromotionVignetteComponent",
                     tra: s,
                     ComponentFactory: e,
-                    LeaguesPromotionVignetteComponent: n(103)
+                    LeaguesPromotionVignetteComponent: n(100)
                 }), t.setFactoryDefinition({
                     name: "LeaguesNotificationsApp",
                     tra: s,
                     ComponentFactory: e,
-                    NotificationsRootComponent: n(115),
-                    SeasonStartModalComponent: n(118),
-                    SplitNotificationsComponent: n(120),
-                    EosNotificationsComponent: n(123),
-                    SeasonMemorialModalComponent: n(126).default,
-                    LeaguesDialogsComponent: n(129)
+                    NotificationsRootComponent: n(112),
+                    SeasonStartModalComponent: n(115),
+                    SplitNotificationsComponent: n(117),
+                    EosNotificationsComponent: n(120),
+                    SeasonMemorialModalComponent: n(123).default,
+                    LeaguesDialogsComponent: n(126)
                 })
             };
             var s, a = (s = n(1)) && s.__esModule ? s : {
@@ -200,8 +194,8 @@
                     return e ? n : t
                 })(e)
             }
-            const c = 864e5,
-                u = 36e5,
+            const u = 864e5,
+                c = 36e5,
                 d = "DIAMOND",
                 m = (0, s.emberDataBinding)({
                     Ember: s.Ember,
@@ -268,7 +262,7 @@
                     const e = this.get("chatService");
                     this.set("leagues", s.Ember.Object.create({
                         apexQueueInfoByQueueAndTier: {}
-                    })), this.set("ratedLadderByQueueType", s.Ember.Object.create({})), this.set("selectedState", s.Ember.Object.create()), e.observe("/v1/friends", this, this._handleFriendsData), s.db.observe("/lol-seasons/v1/season/product/LOL", this, this._handleCurrentLoLSeason), s.db.observe("/lol-seasons/v1/season/name/JADE", this, this._handleCurrentJadeSeason), s.TelemetryService.startTelemetryTimerEvent("profile_ranked")
+                    })), this.set("ratedLadderByQueueType", s.Ember.Object.create({})), this.set("selectedState", s.Ember.Object.create()), e.observe("/v1/friends", this, this._handleFriendsData), s.db.observe("/lol-seasons/v1/season/product/LOL", this, this._handleCurrentLoLSeason), s.TelemetryService.startTelemetryTimerEvent("profile_ranked")
                 },
                 didInsertElement: function() {
                     this._super(...arguments), this.set("animationClass", "popup");
@@ -306,10 +300,6 @@
                 _handleCurrentLoLSeason(e) {
                     const t = Date.now();
                     e && t > e.seasonStart && t < e.seasonEnd && this.set("activeLoLSeason", e)
-                },
-                _handleCurrentJadeSeason(e) {
-                    const t = Date.now();
-                    e && t > e.seasonStart && t < e.seasonEnd && this.set("activeJadeSeason", e)
                 },
                 _getHighestRankedLadder(e) {
                     const t = e.filter((e => e.requestedRankedEntry));
@@ -384,7 +374,7 @@
                 },
                 _fillInApexDivisions: function(e) {
                     const t = [],
-                        n = e.queueType === a.QUEUES.JADE_RANKED_SOLO_5x5 ? a.RANKED.JADE_APEX_TIERS : s.LeaguesConsts.APEX_TIERS.slice(),
+                        n = s.LeaguesConsts.APEX_TIERS.slice(),
                         i = Object.fromEntries(e.divisions.filter((e => e)).map((e => [e.tier, e])));
                     let o = 0;
                     return n.forEach((e => {
@@ -466,13 +456,11 @@
                         t = this.get("selectedState.isViewingTopPlayers");
                     return !e || !this.get("selectedState.league.requestedRankedEntry") && !t
                 })),
-                activeDisplayedSeason: s.Ember.computed("isShowingLol", "isViewingClassic", "activeLoLSeason", "activeJadeSeason", (function() {
-                    const e = this.get("activeLoLSeason"),
-                        t = this.get("activeJadeSeason");
-                    return this.get("isViewingClassic") && t ? t : this.get("isShowingLol") && e ? e : null
+                activeDisplayedSeason: s.Ember.computed("isShowingLol", "activeLoLSeason", (function() {
+                    return this.get("isShowingLol") ? this.get("activeLoLSeason") : null
                 })),
-                isShowingLol: s.Ember.computed("isViewingTft", "isViewingCherry", "isViewingRankedPremade", "isViewingClassic", (function() {
-                    return !(this.get("isViewingTft") || this.get("isViewingCherry") || this.get("isViewingRankedPremade") || this.get("isViewingClassic"))
+                isShowingLol: s.Ember.computed("isViewingTft", "isViewingCherry", "isViewingRankedPremade", (function() {
+                    return !this.get("isViewingTft") && !this.get("isViewingCherry") && !this.get("isViewingRankedPremade")
                 })),
                 isShowingSplitEndCountdown: s.Ember.computed("isViewingLocalSummoner", "activeDisplayedSeason", (function() {
                     const e = this.get("activeDisplayedSeason");
@@ -482,9 +470,9 @@
                     const e = this.get("activeDisplayedSeason.seasonEnd") - Date.now(),
                         t = this.get("tra");
                     if (!t) return "";
-                    const n = Math.floor(e / c),
-                        s = Math.floor(e % c / u),
-                        a = Math.floor(e % u / 6e4);
+                    const n = Math.floor(e / u),
+                        s = Math.floor(e % u / c),
+                        a = Math.floor(e % c / 6e4);
                     return t.formatString("RANK_REWARDS_SPLIT_COUNTDOWN", {
                         daysRemaining: n,
                         hoursRemaining: s,
@@ -499,9 +487,6 @@
                 })),
                 isViewingRankedPremade: s.Ember.computed("selectedState.league", (function() {
                     return "RANKED_PREMADE_5x5" === this.get("selectedState.league.queueType")
-                })),
-                isViewingClassic: s.Ember.computed("selectedState.league", (function() {
-                    return this.get("selectedState.league.queueType") === a.QUEUES.JADE_RANKED_SOLO_5x5
                 })),
                 nextUpdateMillis: s.Ember.computed("selectedState.league.nextApexUpdateMillis", "selectedState.league.nextRatedUpdateMillis", (function() {
                     const e = this.get("selectedState.league") || {};
@@ -518,7 +503,6 @@
                     if (this.get("isViewingCherry")) return this.get("tra.QUEUE_NAME_CHERRY");
                     if (this.get("isViewingTft")) return this.get("tftSets").LCTFTModeData.mDefaultSet.SetDisplayName;
                     if (this.get("isViewingRankedPremade")) return this.get("tra.QUEUE_NAME_RANKED_PREMADE_5x5");
-                    if (this.get("isViewingClassic")) return this.get("tra.SEASON_NAME_JADE_RANKED_SOLO_5x5");
                     {
                         const t = this.get("currentSeasonYear"),
                             n = this.get("activeLoLSeason.metadata.currentSplit");
@@ -562,11 +546,8 @@
                             this._selectLeague(e);
                             break
                         }
-                        default: {
-                            const e = t === a.QUEUES.JADE_RANKED_SOLO_5x5 ? a.RANKED.TIER_NAME_LEGEND : "CHALLENGER";
-                            this._requestAndSelectApexLeague(t, e, n);
-                            break
-                        }
+                        default:
+                            this._requestAndSelectApexLeague(t, "CHALLENGER", n)
                     }
                 },
                 _selectUnranked: function() {
@@ -582,8 +563,7 @@
                     }).then((e => this._handleApexQueueInfoData(e)))
                 },
                 _requestAndSelectApexLeague: function(e = "RANKED_SOLO_5x5", t = "CHALLENGER", n) {
-                    const s = e === a.QUEUES.JADE_RANKED_SOLO_5x5 ? a.RANKED.TIER_NAME_LEGEND : t;
-                    return this._requestApexData(e, s, n).then((t => {
+                    return this._requestApexData(e, t, n).then((t => {
                         const n = t.find((t => t.queueType === e));
                         this._selectLeague(n, !0)
                     }))
@@ -682,12 +662,12 @@
             }), Object.defineProperty(t, "PROFILE_PRIVACY", {
                 enumerable: !0,
                 get: function() {
-                    return c.default
+                    return u.default
                 }
             }), Object.defineProperty(t, "QUEUES", {
                 enumerable: !0,
                 get: function() {
-                    return u.default
+                    return c.default
                 }
             }), Object.defineProperty(t, "RANKED", {
                 enumerable: !0,
@@ -726,8 +706,8 @@
                 o = f(n(9)),
                 l = f(n(10)),
                 r = f(n(21)),
-                c = f(n(22)),
-                u = f(n(23)),
+                u = f(n(22)),
+                c = f(n(23)),
                 d = f(n(24)),
                 m = f(n(25)),
                 p = f(n(26)),
@@ -797,9 +777,7 @@
             var n = {
                 CHERRY: "CHERRY",
                 CLASSIC: "CLASSIC",
-                CRAB: "CRAB",
                 CUSTOM: "CUSTOM",
-                JADE: "JADE",
                 KIWI: "KIWI",
                 KIWI_JADE: "KIWI_JADE",
                 PRACTICETOOL: "PRACTICETOOL",
@@ -819,8 +797,8 @@
                 o = p(n(14)),
                 l = p(n(15)),
                 r = p(n(16)),
-                c = p(n(17)),
-                u = p(n(18)),
+                u = p(n(17)),
+                c = p(n(18)),
                 d = p(n(19)),
                 m = p(n(20));
 
@@ -836,8 +814,8 @@
                 MEDIA_TYPES: o.default,
                 MEDIA_LOAD_TYPES: l.default,
                 MODAL_TYPES: r.default,
-                OFFER_PURCHASE_STATES: c.default,
-                OFFER_VALIDATION_STATES: u.default,
+                OFFER_PURCHASE_STATES: u.default,
+                OFFER_VALIDATION_STATES: c.default,
                 SCROLL_LIST_DISPLAY_TYPES: d.default,
                 TEMPLATE_TYPES: m.default
             };
@@ -1016,13 +994,13 @@
                 o = "CHERRY",
                 l = "RANKED_TFT",
                 r = "RANKED_TFT_DOUBLE_UP",
-                c = "RANKED_TFT_TURBO",
-                u = "RANKED_TFT_PAIRS",
+                u = "RANKED_TFT_TURBO",
+                c = "RANKED_TFT_PAIRS",
                 d = [n, s, a, i],
                 m = [...d],
                 p = [o],
                 g = [l, r],
-                E = [c, u],
+                E = [u, c],
                 f = [...g, ...E],
                 h = [...m, ...g],
                 _ = [...E, ...p];
@@ -1035,8 +1013,8 @@
                 RANKED_CHERRY_QUEUE_TYPE: o,
                 RANKED_TFT_QUEUE_TYPE: l,
                 RANKED_TFT_DOUBLE_UP_QUEUE_TYPE: r,
-                RANKED_TFT_TURBO_QUEUE_TYPE: c,
-                RANKED_TFT_PAIRS_QUEUE_TYPE: u,
+                RANKED_TFT_TURBO_QUEUE_TYPE: u,
+                RANKED_TFT_PAIRS_QUEUE_TYPE: c,
                 RANKED_LOL_QUEUE_TYPES: m,
                 RANKED_SR_QUEUE_TYPES: d,
                 RANKED_TFT_QUEUE_TYPES: g,
@@ -1055,11 +1033,10 @@
             const n = "UNRANKED",
                 s = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND"],
                 a = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER"],
-                i = "LEGEND",
-                o = s[s.length - 1],
-                l = [o, "MASTER", "GRANDMASTER", "CHALLENGER"],
-                r = ["IV", "III", "II", "I"],
-                c = ["GRAY", "GREEN", "BLUE", "PURPLE", "ORANGE"];
+                i = s[s.length - 1],
+                o = [i, "MASTER", "GRANDMASTER", "CHALLENGER"],
+                l = ["IV", "III", "II", "I"],
+                r = ["GRAY", "GREEN", "BLUE", "PURPLE", "ORANGE"];
 
             function u(e) {
                 const t = {};
@@ -1068,26 +1045,25 @@
                 }
                 return t
             }
-            var d = {
+            var c = {
                 TIER_NAME_UNRANKED: n,
                 TIER_NAME_NONE: "NONE",
                 TIER_NAME_PROVISIONAL: "PROVISIONAL",
-                TIER_NAME_LEGEND: i,
+                TIER_NAME_LEGEND: "LEGEND",
                 DIVISION_NAME_NONE: "NA",
-                JADE_APEX_TIERS: [i],
                 APEX_TIERS: ["MASTER", "GRANDMASTER", "CHALLENGER"],
                 REGULAR_TIERS: s,
                 TIERS: a,
                 ALL_TIERS: [n, "IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER", "SALT", "WOOD", "LEGEND"],
                 TIERS_WITH_NO_DIVISIONS: [n, "MASTER", "GRANDMASTER", "CHALLENGER"],
-                HIGHEST_TIER: o,
+                HIGHEST_TIER: i,
                 LOWEST_TIER: s[0],
-                DIVISIONS: r,
-                HIGHEST_DIVISION: r[r.length - 1],
-                LOWEST_DIVISION: r[0],
+                DIVISIONS: l,
+                HIGHEST_DIVISION: l[l.length - 1],
+                LOWEST_DIVISION: l[0],
                 LP_PER_DIVISION: 100,
                 TIER_NAME_TO_ORDINAL: u(a),
-                DIVISION_TO_ORDINAL: u(r),
+                DIVISION_TO_ORDINAL: u(l),
                 DIVISION_TO_NUMERAL: Object.freeze({
                     NA: 0,
                     I: 1,
@@ -1095,9 +1071,9 @@
                     III: 3,
                     IV: 4
                 }),
-                TFT_RATED_TIERS: c,
+                TFT_RATED_TIERS: r,
                 RATED_TIER_NAME_NONE: "NONE",
-                LOWEST_TFT_RATED_TIER: c[0],
+                LOWEST_TFT_RATED_TIER: r[0],
                 REWARD_TYPES: {
                     ETERNALS_CAPSULE: "ETERNALS_CAPSULE",
                     CHAMPION_TOKEN: "CHAMPION_TOKEN",
@@ -1115,9 +1091,9 @@
                     HEXTECH_KEY_FRAGMENT: "HEXTECH_KEY_FRAGMENT"
                 },
                 DEFAULT_ORANGE_ESSENCE_QUANTITY: 500,
-                TIERS_WITH_DECAY: l
+                TIERS_WITH_DECAY: o
             };
-            t.default = d
+            t.default = c
         }, (e, t) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -1292,8 +1268,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "L/T+pgfX",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-root-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["loading-spinner ",["helper",["unless"],[["get",["isLoading"]],"loading-fade-out"],null]]]],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["smoke-background-container ",["helper",["if"],[["get",["showingPlayerNotRanked"]],"removed"],null]]]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-parallax-background",[]],["dynamic-attr","animated",["concat",[["unknown",["isAnimationEnabled"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["ranked-intro-background ",["helper",["unless"],[["get",["showingPlayerNotRanked"]],"removed"],null]]]],["flush-element"],["close-element"],["text","\\n"],["block",["render-telemetry-sender"],null,[["renderEventName"],["profile-ranked-rendered"]],7]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["rank-queue-dropdown"],null,[["overlayMode","selectedState","leagues","leagueTypeSelected","challengerLaddersEnabled","topRatedLaddersEnabled","tooltipMessages","onSelectLeagueType"],[["get",["overlayMode"]],["get",["selectedState"]],["get",["leagues"]],["get",["leagueTypeSelected"]],["get",["challengerLaddersEnabled"]],["get",["topRatedLaddersEnabled"]],["get",["tooltipMessages"]],"selectLeagueType"]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["append",["helper",["ranked-banner"],null,[["puuid","queueType","tier","division","ladderRank","leaguePoints","miniseries","games","isAnimationEnabled","provisionalGameThreshold","provisionalGamesRemaining","isProvisional"],[["get",["bannerProperties","puuid"]],["get",["bannerProperties","queueType"]],["get",["bannerProperties","tier"]],["get",["bannerProperties","division"]],["get",["bannerProperties","ladderRank"]],["get",["bannerProperties","leaguePoints"]],["get",["bannerProperties","miniseries"]],["get",["bannerProperties","games"]],["get",["isAnimationEnabled"]],["get",["bannerProperties","provisionalGameThreshold"]],["get",["bannerProperties","provisionalGamesRemaining"]],["get",["bannerProperties","isProvisional"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["append",["helper",["rated-badge"],null,[["puuid","summoner","queueType"],[["get",["puuid"]],["get",["currentSummoner"]],["get",["selectedState","league","queueType"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-wrapper"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","lol-leagues-left-container"],["flush-element"],["text","\\n            "],["append",["helper",["rank-standing"],null,[["selectedState","selectDivision","selectStanding","onSelectApexLeague"],[["get",["selectedState"]],"selectDivision",["helper",["action"],[["get",[null]],"selectStanding"],null],["helper",["action"],[["get",[null]],"selectApexLeague"],null]]]],false],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","lol-leagues-right-container"],["flush-element"],["text","\\n"],["block",["if"],[["get",["selectedState","isViewingRatedLadder"]]],null,2,1],["text","          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["append",["helper",["ranked-intro"],null,[["league"],[["get",["selectedState","league"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","lol-leagues-header-split-info-remaining-time-container"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","lol-leagues-header-split-info-remaining-time-icon"],["flush-element"],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","lol-leagues-header-split-info-remaining-time"],["flush-element"],["append",["unknown",["splitTimeRemainingText"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","div",[]],["static-attr","class","ranked-reference-modal-button-container"],["flush-element"],["text","\\n                "],["append",["helper",["ranked-reference-modal-button"],null,[["queueType"],[["get",["selectedState","league","queueType"]]]]],false],["text","\\n              "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-container ",["helper",["if"],[["get",["isLoading"]],"loading-hidden","loading-fade-in"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-display-area ",["unknown",["animationClass"]]]]],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","lol-leagues-info-header-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-info-season-header"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","lol-leagues-season-info-container"],["flush-element"],["text","\\n            "],["append",["unknown",["seasonNameText"]],false],["text","\\n"],["block",["if"],[["get",["isShowingLol"]]],null,6],["text","          "],["close-element"],["text","\\n"],["block",["if"],[["get",["isShowingSplitEndCountdown"]]],null,5],["text","        "],["close-element"],["text","\\n        "],["append",["helper",["leagues-countdowns"],null,[["league","myRankedStats","nextUpdateMillis","isViewingApexTier","isViewingRatedLadder","onRefresh"],[["get",["selectedState","league"]],["get",["myRankedStats"]],["get",["nextUpdateMillis"]],["get",["selectedState","isViewingApexTier"]],["get",["selectedState","isViewingRatedLadder"]],["helper",["action"],[["get",[null]],"refreshRankings"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n"],["block",["if"],[["get",["showingPlayerNotRanked"]]],null,4,3],["text","    "],["close-element"],["text","\\n"],["block",["unless"],[["get",["isLoading"]]],null,0],["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-faq-right"],["flush-element"],["text","\\n      "],["open-element","a",[]],["dynamic-attr","href",["concat",[["unknown",["faqUrl"]]]]],["static-attr","target","_new"],["static-attr","class","lol-leagues-faq-btn"],["flush-element"],["append",["unknown",["faqText"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "JcGoJNYb",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-root-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["loading-spinner ",["helper",["unless"],[["get",["isLoading"]],"loading-fade-out"],null]]]],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["smoke-background-container ",["helper",["if"],[["get",["showingPlayerNotRanked"]],"removed"],null]]]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-parallax-background",[]],["dynamic-attr","animated",["concat",[["unknown",["isAnimationEnabled"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["ranked-intro-background ",["helper",["unless"],[["get",["showingPlayerNotRanked"]],"removed"],null]]]],["flush-element"],["close-element"],["text","\\n"],["block",["render-telemetry-sender"],null,[["renderEventName"],["profile-ranked-rendered"]],7]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["rank-queue-dropdown"],null,[["overlayMode","selectedState","leagues","leagueTypeSelected","challengerLaddersEnabled","topRatedLaddersEnabled","tooltipMessages","onSelectLeagueType"],[["get",["overlayMode"]],["get",["selectedState"]],["get",["leagues"]],["get",["leagueTypeSelected"]],["get",["challengerLaddersEnabled"]],["get",["topRatedLaddersEnabled"]],["get",["tooltipMessages"]],"selectLeagueType"]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["append",["helper",["ranked-banner"],null,[["puuid","queueType","tier","division","ladderRank","leaguePoints","miniseries","games","isAnimationEnabled","provisionalGameThreshold","provisionalGamesRemaining","isProvisional"],[["get",["bannerProperties","puuid"]],["get",["bannerProperties","queueType"]],["get",["bannerProperties","tier"]],["get",["bannerProperties","division"]],["get",["bannerProperties","ladderRank"]],["get",["bannerProperties","leaguePoints"]],["get",["bannerProperties","miniseries"]],["get",["bannerProperties","games"]],["get",["isAnimationEnabled"]],["get",["bannerProperties","provisionalGameThreshold"]],["get",["bannerProperties","provisionalGamesRemaining"]],["get",["bannerProperties","isProvisional"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["append",["helper",["rated-badge"],null,[["puuid","summoner","queueType"],[["get",["puuid"]],["get",["currentSummoner"]],["get",["selectedState","league","queueType"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-wrapper"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","lol-leagues-left-container"],["flush-element"],["text","\\n            "],["append",["helper",["rank-standing"],null,[["selectedState","selectDivision","selectStanding","onSelectApexLeague"],[["get",["selectedState"]],"selectDivision",["helper",["action"],[["get",[null]],"selectStanding"],null],["helper",["action"],[["get",[null]],"selectApexLeague"],null]]]],false],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","lol-leagues-right-container"],["flush-element"],["text","\\n"],["block",["if"],[["get",["selectedState","isViewingRatedLadder"]]],null,2,1],["text","          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["append",["helper",["ranked-intro"],null,[["league"],[["get",["selectedState","league"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","lol-leagues-header-split-info-remaining-time-container"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","lol-leagues-header-split-info-remaining-time-icon"],["flush-element"],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","lol-leagues-header-split-info-remaining-time"],["flush-element"],["append",["unknown",["splitTimeRemainingText"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","div",[]],["static-attr","class","ranked-reference-modal-button-container"],["flush-element"],["text","\\n                "],["append",["helper",["ranked-reference-modal-button"],null,[["queueType"],[["get",["selectedState","league","queueType"]]]]],false],["text","\\n              "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-container ",["helper",["if"],[["get",["isLoading"]],"loading-hidden","loading-fade-in"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-display-area ",["unknown",["animationClass"]]]]],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","lol-leagues-info-header-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-info-season-header"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","lol-leagues-season-info-container"],["flush-element"],["text","\\n            "],["append",["unknown",["seasonNameText"]],false],["text","\\n"],["block",["if"],[["get",["isShowingLol"]]],null,6],["text","          "],["close-element"],["text","\\n"],["block",["if"],[["get",["isShowingSplitEndCountdown"]]],null,5],["text","        "],["close-element"],["text","\\n        "],["append",["helper",["leagues-countdowns"],null,[["league","myRankedStats","nextUpdateMillis","isViewingApexTier","isViewingRatedLadder","onRefresh"],[["get",["selectedState","league"]],["get",["myRankedStats"]],["get",["nextUpdateMillis"]],["get",["selectedState","isViewingApexTier"]],["get",["selectedState","isViewingRatedLadder"]],["helper",["action"],[["get",[null]],"refreshRankings"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n"],["block",["if"],[["get",["showingPlayerNotRanked"]]],null,4,3],["text","    "],["close-element"],["text","\\n"],["block",["unless"],[["get",["isLoading"]]],null,0],["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-faq-right"],["flush-element"],["text","\\n      "],["open-element","a",[]],["dynamic-attr","href",["concat",[["unknown",["faqUrl"]]]]],["static-attr","target","_new"],["static-attr","class","lol-leagues-faq-btn"],["flush-element"],["append",["unknown",["faqText"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1366,8 +1342,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "BGLoSf8R",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-countdowns\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-countdowns\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-countdowns\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","lol-leagues-info-leagues-countdowns-wrapper"],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldDisplayDecayWarningInDays"]]],null,5],["block",["if"],[["get",["shouldDisplayCountdownTimer"]]],null,2],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-large"],["flush-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["text","\\n              "],["append",["helper",["sanitize"],[["get",["tra","RANKED_DECAY_TOOLTIP"]]],null],false],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","ranked-reference-modal-question-mark"],["flush-element"],["text","\\n        "],["close-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition"],["right"]],0]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-countdown-timer-wrapper"],["flush-element"],["text","\\n      "],["append",["helper",["countdown-timer"],null,[["countdownLabel","countdownToTime","isUrgent","onRefresh"],[["get",["countdownLabel"]],["get",["nextUpdateMillis"]],["get",["shouldCountdownTimerBeUrgent"]],["helper",["action"],[["get",[null]],["get",["onRefresh"]]],null]]]],false],["text","\\n"],["block",["if"],[["get",["shouldDisplayDecayWarningInCountdownTimer"]]],null,1],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-large"],["flush-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["text","\\n            "],["append",["helper",["sanitize"],[["get",["tra","RANKED_DECAY_TOOLTIP"]]],null],false],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","         \\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-decay-warning-countdown ",["helper",["if"],[["get",["isDecayUrgent"]],"decay-urgent"],null]]]],["flush-element"],["text","\\n          "],["append",["unknown",["decayWarningDaysRemaining"]],false],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-decay-warning ",["helper",["if"],[["get",["isDecayUrgent"]],"decay-urgent"],null]]]],["flush-element"],["text","\\n      "],["append",["unknown",["decayWarningText"]],false],["text","\\n"],["block",["if"],[["get",["decayWarningDaysRemaining"]]],null,4],["text","      "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","ranked-reference-modal-question-mark"],["flush-element"],["text","\\n      "],["close-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition"],["right"]],3],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "TVRYIuPo",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-countdowns\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-countdowns\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-countdowns\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","lol-leagues-info-leagues-countdowns-wrapper"],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldDisplayDecayWarningInDays"]]],null,5],["block",["if"],[["get",["shouldDisplayCountdownTimer"]]],null,2],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-large"],["flush-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["text","\\n              "],["append",["helper",["sanitize"],[["get",["tra","RANKED_DECAY_TOOLTIP"]]],null],false],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","ranked-reference-modal-question-mark"],["flush-element"],["text","\\n        "],["close-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition"],["right"]],0]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-countdown-timer-wrapper"],["flush-element"],["text","\\n      "],["append",["helper",["countdown-timer"],null,[["countdownLabel","countdownToTime","isUrgent","onRefresh"],[["get",["countdownLabel"]],["get",["nextUpdateMillis"]],["get",["shouldCountdownTimerBeUrgent"]],["helper",["action"],[["get",[null]],["get",["onRefresh"]]],null]]]],false],["text","\\n"],["block",["if"],[["get",["shouldDisplayDecayWarningInCountdownTimer"]]],null,1],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-large"],["flush-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["text","\\n            "],["append",["helper",["sanitize"],[["get",["tra","RANKED_DECAY_TOOLTIP"]]],null],false],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","         \\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-decay-warning-countdown ",["helper",["if"],[["get",["isDecayUrgent"]],"decay-urgent"],null]]]],["flush-element"],["text","\\n          "],["append",["unknown",["decayWarningDaysRemaining"]],false],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-decay-warning ",["helper",["if"],[["get",["isDecayUrgent"]],"decay-urgent"],null]]]],["flush-element"],["text","\\n      "],["append",["unknown",["decayWarningText"]],false],["text","\\n"],["block",["if"],[["get",["decayWarningDaysRemaining"]]],null,4],["text","      "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","ranked-reference-modal-question-mark"],["flush-element"],["text","\\n      "],["close-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition"],["right"]],3],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1383,14 +1359,13 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "HZRcPLow",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\miniseries-results\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\miniseries-results\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\miniseries-results\\\\index.js\\" "],["text","\\n"],["open-element","ul",[]],["static-attr","class","lol-leagues-miniseries-status-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["results"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","li",[]],["dynamic-attr","class",["concat",["lol-leagues-miniseries-status-item ",["get",["result"]]," ",["unknown",["showingAsSelf"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["result"]}],"hasPartials":false}',
+                id: "F7xG3853",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\miniseries-results\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\miniseries-results\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\miniseries-results\\\\index.js\\" "],["text","\\n"],["open-element","ul",[]],["static-attr","class","lol-leagues-miniseries-status-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["results"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","li",[]],["dynamic-attr","class",["concat",["lol-leagues-miniseries-status-item ",["get",["result"]]," ",["unknown",["showingAsSelf"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["result"]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
-            var s = n(1),
-                a = n(5);
+            var s = n(1);
             n(41), e.exports = s.Ember.Component.extend({
                 classNames: ["ranked-banner-component"],
                 classNameBindings: ["isProvisional:provisional", "isAnimationEnabled::low-spec"],
@@ -1459,14 +1434,7 @@
                 showLeaguePoints: s.Ember.computed("unranked", "leaguePoints", (function() {
                     return "number" == typeof this.get("leaguePoints") && !this.get("unranked")
                 })),
-                rankedPointsLoc: s.Ember.computed("queueType", "summonersJourneyPointsString", "leaguePointsString", (function() {
-                    return this.get("queueType") === a.QUEUES.JADE_RANKED_SOLO_5x5 ? this.get("summonersJourneyPointsString") : this.get("leaguePointsString")
-                })),
-                summonersJourneyPointsString: s.Ember.computed("leaguePoints", "tier", (function() {
-                    const e = this.get("tier"),
-                        t = a.RANKED.JADE_APEX_TIERS.includes(e) ? this.get("leaguePoints") : Math.min(100, this.get("leaguePoints"));
-                    return this.leagueTierNames.getSpLoc(t)
-                })),
+                rankedPointsLoc: s.Ember.computed.alias("leaguePointsString"),
                 leaguePointsString: s.Ember.computed("leaguePoints", "tier", (function() {
                     const e = s.LeaguesConsts.APEX_TIERS.includes(this.get("tier")) ? this.get("leaguePoints") : Math.min(100, this.get("leaguePoints"));
                     return this.leagueTierNames.getLpLoc(e)
@@ -1483,8 +1451,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "KnJFUyai",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-banner\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-banner\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-banner\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["isProvisional"]]],null,7],["text","\\n"],["open-element","lol-regalia-ranked-banner-v2-element",[]],["static-attr","animations","false"],["static-attr","banner-type","lastSeasonHighestRank"],["dynamic-attr","banner-rank",["concat",[["unknown",["displayedPreviousTier"]]]]],["static-attr","animation-config","{\\"topFadeEnd\\": 1, \\"topFadeStart\\": 0.15}"],["flush-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","ranked-banner-contents-container"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","banner-spacer"],["flush-element"],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","banner-ranked-emblem-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","banner-regalia-crest-sizer"],["flush-element"],["text","\\n        "],["open-element","lol-regalia-emblem-element",[]],["dynamic-attr","ranked-division",["unknown",["displayedDivision"]],null],["dynamic-attr","queue-type",["unknown",["queueType"]],null],["dynamic-attr","ranked-tier",["helper",["if"],[["get",["unranked"]],"unranked",["get",["displayedTier"]]],null],null],["flush-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["isProvisional"]]],null,4,3],["text","\\n    "],["open-element","div",[]],["static-attr","class","banner-tier-division-label"],["flush-element"],["text","\\n      "],["append",["unknown",["tierDivisionLabel"]],false],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["banner-league-points-display ",["helper",["unless"],[["get",["showLeaguePoints"]],"hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["unknown",["rankedPointsLoc"]],false],["text","\\n    "],["close-element"],["text","\\n\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","banner-apex-ladder-rank"],["flush-element"],["text","\\n        "],["append",["unknown",["apexLadderRank"]],false],["text","\\n      "],["close-element"],["text","\\n    "]],"locals":[]},{"statements":[["block",["if"],[["get",["hasApexLadderRank"]]],null,0]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","banner-miniseries-progress"],["flush-element"],["text","\\n        "],["append",["helper",["miniseries-results"],null,[["results","showingAsSelf"],[["get",["miniseries"]],true]]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["miniseries"]]],null,2,1]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","banner-provisional-text-container"],["flush-element"],["text","\\n        "],["append",["unknown",["provisionalGamesProgressText"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","provisional-banner-static"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","uikit-video",[]],["static-attr","id","provisional-banner-loop"],["static-attr","src","/fe/lol-static-assets/videos/provisional-banner-loop.webm"],["static-attr","autoplay",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isAnimationEnabled"]]],null,6,5]],"locals":[]}],"hasPartials":false}',
+                id: "PZ44rmrB",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-banner\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-banner\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-banner\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["isProvisional"]]],null,7],["text","\\n"],["open-element","lol-regalia-ranked-banner-v2-element",[]],["static-attr","animations","false"],["static-attr","banner-type","lastSeasonHighestRank"],["dynamic-attr","banner-rank",["concat",[["unknown",["displayedPreviousTier"]]]]],["static-attr","animation-config","{\\"topFadeEnd\\": 1, \\"topFadeStart\\": 0.15}"],["flush-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","ranked-banner-contents-container"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","banner-spacer"],["flush-element"],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","banner-ranked-emblem-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","banner-regalia-crest-sizer"],["flush-element"],["text","\\n        "],["open-element","lol-regalia-emblem-element",[]],["dynamic-attr","ranked-division",["unknown",["displayedDivision"]],null],["dynamic-attr","queue-type",["unknown",["queueType"]],null],["dynamic-attr","ranked-tier",["helper",["if"],[["get",["unranked"]],"unranked",["get",["displayedTier"]]],null],null],["flush-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["isProvisional"]]],null,4,3],["text","\\n    "],["open-element","div",[]],["static-attr","class","banner-tier-division-label"],["flush-element"],["text","\\n      "],["append",["unknown",["tierDivisionLabel"]],false],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["banner-league-points-display ",["helper",["unless"],[["get",["showLeaguePoints"]],"hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["unknown",["rankedPointsLoc"]],false],["text","\\n    "],["close-element"],["text","\\n\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","banner-apex-ladder-rank"],["flush-element"],["text","\\n        "],["append",["unknown",["apexLadderRank"]],false],["text","\\n      "],["close-element"],["text","\\n    "]],"locals":[]},{"statements":[["block",["if"],[["get",["hasApexLadderRank"]]],null,0]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","banner-miniseries-progress"],["flush-element"],["text","\\n        "],["append",["helper",["miniseries-results"],null,[["results","showingAsSelf"],[["get",["miniseries"]],true]]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["miniseries"]]],null,2,1]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","banner-provisional-text-container"],["flush-element"],["text","\\n        "],["append",["unknown",["provisionalGamesProgressText"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","provisional-banner-static"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","uikit-video",[]],["static-attr","id","provisional-banner-loop"],["static-attr","src","/fe/lol-static-assets/videos/provisional-banner-loop.webm"],["static-attr","autoplay",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isAnimationEnabled"]]],null,6,5]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1542,8 +1510,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "i2I1Mq1q",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-intro\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-intro\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-intro\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","ranked-intro-page-container"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","ranked-intro-section-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["rankedIntroSections"]]],null,0],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["ranked-intro-footer-container ",["helper",["if"],[["get",["hideQueueUpButton"]],"hidden"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","queue-up-hype left"],["flush-element"],["close-element"],["text","\\n    "],["open-element","lol-uikit-flat-button-group",[]],["static-attr","class","queue-up-button-container"],["flush-element"],["text","\\n      "],["open-element","lol-uikit-flat-button",[]],["static-attr","type","next"],["static-attr","class","queue-up-button"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"createPartyLobby"],null],null],["flush-element"],["append",["unknown",["queueUpButtonText"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","queue-up-hype right"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","ranked-intro-section"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-intro-section-image-frame"],["flush-element"],["text","\\n          "],["open-element","img",[]],["static-attr","class","ranked-intro-section-image"],["dynamic-attr","src",["unknown",["section","imageSource"]],null],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-intro-section-title"],["flush-element"],["append",["unknown",["section","titleString"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-intro-section-body"],["flush-element"],["append",["unknown",["section","bodyString"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":["section"]}],"hasPartials":false}',
+                id: "KyLwzJm8",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-intro\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-intro\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-intro\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","ranked-intro-page-container"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","ranked-intro-section-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["rankedIntroSections"]]],null,0],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["ranked-intro-footer-container ",["helper",["if"],[["get",["hideQueueUpButton"]],"hidden"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","queue-up-hype left"],["flush-element"],["close-element"],["text","\\n    "],["open-element","lol-uikit-flat-button-group",[]],["static-attr","class","queue-up-button-container"],["flush-element"],["text","\\n      "],["open-element","lol-uikit-flat-button",[]],["static-attr","type","next"],["static-attr","class","queue-up-button"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"createPartyLobby"],null],null],["flush-element"],["append",["unknown",["queueUpButtonText"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","queue-up-hype right"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","ranked-intro-section"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-intro-section-image-frame"],["flush-element"],["text","\\n          "],["open-element","img",[]],["static-attr","class","ranked-intro-section-image"],["dynamic-attr","src",["unknown",["section","imageSource"]],null],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-intro-section-title"],["flush-element"],["append",["unknown",["section","titleString"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-intro-section-body"],["flush-element"],["append",["unknown",["section","bodyString"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":["section"]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1596,30 +1564,28 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "DCbBeYYD",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\index.js\\" "],["text","\\n"],["append",["helper",["rank-standing-header"],null,[["league","activateTab","selectedState","onSelectApexLeague"],[["get",["league"]],["helper",["action"],[["get",[null]],"activateTab"],null],["get",["selectedState"]],["get",["onSelectApexLeague"]]]]],false],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["rank-standing-list-container ",["unknown",["animationClass"]]]]],["flush-element"],["text","\\n  "],["append",["helper",["rank-standing-list"],null,[["leagueContext","selectedState","standings","selectStanding"],[["get",["selectedState","league"]],["get",["selectedState"]],["get",["displayedStandings"]],["get",["selectStanding"]]]]],false],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "7aoa3eIQ",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\index.js\\" "],["text","\\n"],["append",["helper",["rank-standing-header"],null,[["league","activateTab","selectedState","onSelectApexLeague"],[["get",["league"]],["helper",["action"],[["get",[null]],"activateTab"],null],["get",["selectedState"]],["get",["onSelectApexLeague"]]]]],false],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["rank-standing-list-container ",["unknown",["animationClass"]]]]],["flush-element"],["text","\\n  "],["append",["helper",["rank-standing-list"],null,[["leagueContext","selectedState","standings","selectStanding"],[["get",["selectedState","league"]],["get",["selectedState"]],["get",["displayedStandings"]],["get",["selectStanding"]]]]],false],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var s = n(1),
-                a = n(5),
-                i = n(29);
+                a = n(29);
             n(50), e.exports = s.Ember.Component.extend({
                 tagName: "li",
                 classNames: ["lol-leagues-division-item"],
                 layout: n(51),
                 containsPlayer: s.Ember.computed("leagueDivisionInfo.standings", (function() {
                     return !s.Lodash.isEmpty(s.Lodash.find(this.get("leagueDivisionInfo.standings"), {
-                        relationship: i.StandingRelationship.SELF
+                        relationship: a.StandingRelationship.SELF
                     }))
                 })),
                 activeIndex: null,
                 selectedDivision: null,
                 text: s.Ember.computed("leagueDivisionInfo.tier", "leagueDivisionInfo.division", (function() {
-                    const e = this.get("queueType") === a.QUEUES.JADE_RANKED_SOLO_5x5,
-                        t = this.get("leagueDivisionInfo.tier");
-                    return s.LeaguesConsts.APEX_TIERS.includes(t) || e && a.RANKED.JADE_APEX_TIERS.includes(t) ? s.LeagueTierNames.getTierName(t) : s.LeagueTierNames.getDivisionName(this.get("leagueDivisionInfo.division"))
+                    const e = this.get("leagueDivisionInfo.tier");
+                    return s.LeaguesConsts.APEX_TIERS.includes(e) ? s.LeagueTierNames.getTierName(e) : s.LeagueTierNames.getDivisionName(this.get("leagueDivisionInfo.division"))
                 })),
                 isActive: s.Ember.computed("activeIndex", "btnIndex", (function() {
                     return this.get("activeIndex") === this.get("btnIndex")
@@ -1643,8 +1609,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "DlZS7SrC",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\rank-standing-header-button\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\rank-standing-header-button\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\rank-standing-header-button\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-division-btn division-",["unknown",["leagueDivisionInfo","division"]]," ",["unknown",["activeStyle"]]," ",["unknown",["playerDivisionStyle"]]]]],["flush-element"],["append",["unknown",["text"]],false],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "Sstkn6eV",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\rank-standing-header-button\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\rank-standing-header-button\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\rank-standing-header-button\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-division-btn division-",["unknown",["leagueDivisionInfo","division"]]," ",["unknown",["activeStyle"]]," ",["unknown",["playerDivisionStyle"]]]]],["flush-element"],["append",["unknown",["text"]],false],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1692,8 +1658,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "OREv0WPa",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-division-tier ",["helper",["if"],[["get",["selectedState","isViewingApexTier"]],"removed"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["selectedState","isViewingRatedLadder"]]],null,2,1],["close-element"],["text","\\n"],["open-element","ul",[]],["dynamic-attr","class",["concat",["lol-leagues-division-list ",["helper",["if"],[["get",["selectedState","isViewingRatedLadder"]],"removed"],null]]]],["flush-element"],["text","\\n"],["block",["each"],[["get",["league","divisions"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["append",["helper",["rank-standing-header-button"],null,[["leagueDivisionInfo","btnIndex","activeIndex","onBtnClick","selectedDivision","contentSize","isViewingTopPlayers","queueType","onSelectApexLeague","playClickAudio"],[["get",["l"]],["get",["l","position"]],["get",["activeIndex"]],"activateButton",["get",["selectedState","division"]],["get",["league","divisions","length"]],["get",["selectedState","isViewingTopPlayers"]],["get",["league","queueType"]],["get",["onSelectApexLeague"]],"playClickAudio"]]],false],["text","\\n"]],"locals":["l","index"]},{"statements":[["text","    "],["append",["unknown",["localizedTier"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["unknown",["topRatedTier"]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "+/6qzdCx",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-header\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-division-tier ",["helper",["if"],[["get",["selectedState","isViewingApexTier"]],"removed"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["selectedState","isViewingRatedLadder"]]],null,2,1],["close-element"],["text","\\n"],["open-element","ul",[]],["dynamic-attr","class",["concat",["lol-leagues-division-list ",["helper",["if"],[["get",["selectedState","isViewingRatedLadder"]],"removed"],null]]]],["flush-element"],["text","\\n"],["block",["each"],[["get",["league","divisions"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["append",["helper",["rank-standing-header-button"],null,[["leagueDivisionInfo","btnIndex","activeIndex","onBtnClick","selectedDivision","contentSize","isViewingTopPlayers","queueType","onSelectApexLeague","playClickAudio"],[["get",["l"]],["get",["l","position"]],["get",["activeIndex"]],"activateButton",["get",["selectedState","division"]],["get",["league","divisions","length"]],["get",["selectedState","isViewingTopPlayers"]],["get",["league","queueType"]],["get",["onSelectApexLeague"]],"playClickAudio"]]],false],["text","\\n"]],"locals":["l","index"]},{"statements":[["text","    "],["append",["unknown",["localizedTier"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["unknown",["topRatedTier"]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1864,8 +1830,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "m3t4Ms+Y",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-list\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-list\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-list\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","lol-leagues-headers-wrapper"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasFirstHeader"]]],null,22],["text","\\n"],["block",["if"],[["get",["hasSecondHeader"]]],null,15],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-list-container ",["helper",["if"],[["get",["isEmptyDivisionOrNotFullApexTier"]],"show-division-or-tier-message"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasRowsToDisplay"]]],null,6],["block",["if"],[["get",["isEmptyDivisionOrNotFullApexTier"]]],null,4],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","LEAGUES_APEX_TIER_UNLOCKED_NOT_FULL"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","shocked-poro-icon"],["flush-element"],["close-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","LEAGUES_APEX_TIER_UNLOCKED_EMPTY_CHECK_BACK_LATER"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-empty-content"],["flush-element"],["text","\\n"],["block",["if"],[["get",["divisionIsEmpty"]]],null,1,0],["text","          "],["open-element","p",[]],["flush-element"],["append",["helper",["if"],[["get",["selectedState","division","topNumberOfPlayers"]],["get",["divisionOrTierEmptyText"]]],null],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-empty-content locked"],["flush-element"],["text","\\n          "],["append",["unknown",["divisionOrTierEmptyText"]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","lol-leagues-list-apex-locked-check-back"],["flush-element"],["append",["unknown",["tra","LEAGUE_APEX_TIER_LOCKED_CHECK_BACK"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-empty"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasApexUnlockTimeInTheFuture"]]],null,3,2],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["rank-standing-row"],null,[["data","leagueContext","leagueDivisionInfo","rowIndex","onRowClick","summonerId","selectedStanding"],[["get",["row"]],["get",["leagueContext"]],["get",["selectedState","division"]],["get",["index"]],["helper",["action"],[["get",[null]],"onRowClick"],null],["get",["selectedState","summonerId"]],["get",["selectedState","standing"]]]]],false],["text","\\n"]],"locals":["row","index"]},{"statements":[["block",["ember-collection"],null,[["class","items","cell-layout","scroll-top"],["lol-leagues-list",["get",["displayedRows"]],["helper",["fixed-grid-layout"],[["get",["ROW_WIDTH"]],["get",["ROW_HEIGHT"]]],null],["get",["scrollTop"]]]],5]],"locals":[]},{"statements":[["text","            "],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_RATING"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["playerHeaderText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,10,9],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isRatedQueue"]]],null,8,7],["text","        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WIN_LOSE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["secondaryHeaderData","headerText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,13,12],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-header second-header"],["flush-element"],["text","\\n"],["block",["if"],[["get",["secondaryHeaderData","isApexTier"]]],null,14,11],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_UP_FOR_PROMO"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,17,16],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["miniseriesLengthDisplay"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WIN_LOSE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["playerHeaderText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,20,19],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-header"],["flush-element"],["text","\\n"],["block",["if"],[["get",["selectedState","isViewingApexTier"]]],null,21,18],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "EN9jegEp",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-list\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-list\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-list\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","lol-leagues-headers-wrapper"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasFirstHeader"]]],null,22],["text","\\n"],["block",["if"],[["get",["hasSecondHeader"]]],null,15],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["lol-leagues-list-container ",["helper",["if"],[["get",["isEmptyDivisionOrNotFullApexTier"]],"show-division-or-tier-message"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasRowsToDisplay"]]],null,6],["block",["if"],[["get",["isEmptyDivisionOrNotFullApexTier"]]],null,4],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","LEAGUES_APEX_TIER_UNLOCKED_NOT_FULL"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","shocked-poro-icon"],["flush-element"],["close-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","LEAGUES_APEX_TIER_UNLOCKED_EMPTY_CHECK_BACK_LATER"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-empty-content"],["flush-element"],["text","\\n"],["block",["if"],[["get",["divisionIsEmpty"]]],null,1,0],["text","          "],["open-element","p",[]],["flush-element"],["append",["helper",["if"],[["get",["selectedState","division","topNumberOfPlayers"]],["get",["divisionOrTierEmptyText"]]],null],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-empty-content locked"],["flush-element"],["text","\\n          "],["append",["unknown",["divisionOrTierEmptyText"]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","lol-leagues-list-apex-locked-check-back"],["flush-element"],["append",["unknown",["tra","LEAGUE_APEX_TIER_LOCKED_CHECK_BACK"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-empty"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasApexUnlockTimeInTheFuture"]]],null,3,2],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["rank-standing-row"],null,[["data","leagueContext","leagueDivisionInfo","rowIndex","onRowClick","summonerId","selectedStanding"],[["get",["row"]],["get",["leagueContext"]],["get",["selectedState","division"]],["get",["index"]],["helper",["action"],[["get",[null]],"onRowClick"],null],["get",["selectedState","summonerId"]],["get",["selectedState","standing"]]]]],false],["text","\\n"]],"locals":["row","index"]},{"statements":[["block",["ember-collection"],null,[["class","items","cell-layout","scroll-top"],["lol-leagues-list",["get",["displayedRows"]],["helper",["fixed-grid-layout"],[["get",["ROW_WIDTH"]],["get",["ROW_HEIGHT"]]],null],["get",["scrollTop"]]]],5]],"locals":[]},{"statements":[["text","            "],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_RATING"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["playerHeaderText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,10,9],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isRatedQueue"]]],null,8,7],["text","        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WIN_LOSE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["secondaryHeaderData","headerText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,13,12],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-header second-header"],["flush-element"],["text","\\n"],["block",["if"],[["get",["secondaryHeaderData","isApexTier"]]],null,14,11],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_UP_FOR_PROMO"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,17,16],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["miniseriesLengthDisplay"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WIN_LOSE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["playerHeaderText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,20,19],["text","        "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-header"],["flush-element"],["text","\\n"],["block",["if"],[["get",["selectedState","isViewingApexTier"]]],null,21,18],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -2009,12 +1975,12 @@
                     var i, o = null != t ? t : e.nullContext || {},
                         l = n.helperMissing,
                         r = "function",
-                        c = e.escapeExpression;
-                    return "<div>\r\n  <h4>" + c(typeof(i = null != (i = n.title || (null != t ? t.title : t)) ? i : l) === r ? i.call(o, {
+                        u = e.escapeExpression;
+                    return "<div>\r\n  <h4>" + u(typeof(i = null != (i = n.title || (null != t ? t.title : t)) ? i : l) === r ? i.call(o, {
                         name: "title",
                         hash: {},
                         data: a
-                    }) : i) + '</h4>\r\n  <hr class="heading-spacer" />\r\n  <p>' + c(typeof(i = null != (i = n.message || (null != t ? t.message : t)) ? i : l) === r ? i.call(o, {
+                    }) : i) + '</h4>\r\n  <hr class="heading-spacer" />\r\n  <p>' + u(typeof(i = null != (i = n.message || (null != t ? t.message : t)) ? i : l) === r ? i.call(o, {
                         name: "message",
                         hash: {},
                         data: a
@@ -2045,17 +2011,17 @@
                 o = s(n(77)),
                 l = s(n(65)),
                 r = a(n(64)),
-                c = a(n(78)),
-                u = s(n(79));
+                u = a(n(78)),
+                c = s(n(79));
 
             function d() {
                 var e = new i.HandlebarsEnvironment;
-                return r.extend(e, i), e.SafeString = o.default, e.Exception = l.default, e.Utils = r, e.escapeExpression = r.escapeExpression, e.VM = c, e.template = function(t) {
-                    return c.template(t, e)
+                return r.extend(e, i), e.SafeString = o.default, e.Exception = l.default, e.Utils = r, e.escapeExpression = r.escapeExpression, e.VM = u, e.template = function(t) {
+                    return u.template(t, e)
                 }, e
             }
             var m = d();
-            m.create = d, u.default(m), m.default = m, t.default = m, e.exports = t.default
+            m.create = d, c.default(m), m.default = m, t.default = m, e.exports = t.default
         }, (e, t, n) => {
             "use strict";
 
@@ -2064,7 +2030,7 @@
                     default: e
                 }
             }
-            t.__esModule = !0, t.HandlebarsEnvironment = u;
+            t.__esModule = !0, t.HandlebarsEnvironment = c;
             var a = n(64),
                 i = s(n(65)),
                 o = n(66),
@@ -2081,17 +2047,17 @@
                 6: ">= 2.0.0-beta.1",
                 7: ">= 4.0.0"
             };
-            var c = "[object Object]";
+            var u = "[object Object]";
 
-            function u(e, t, n) {
+            function c(e, t, n) {
                 this.helpers = e || {}, this.partials = t || {}, this.decorators = n || {}, o.registerDefaultHelpers(this), l.registerDefaultDecorators(this)
             }
-            u.prototype = {
-                constructor: u,
+            c.prototype = {
+                constructor: c,
                 logger: r.default,
                 log: r.default.log,
                 registerHelper: function(e, t) {
-                    if (a.toString.call(e) === c) {
+                    if (a.toString.call(e) === u) {
                         if (t) throw new i.default("Arg not supported with multiple helpers");
                         a.extend(this.helpers, e)
                     } else this.helpers[e] = t
@@ -2100,7 +2066,7 @@
                     delete this.helpers[e]
                 },
                 registerPartial: function(e, t) {
-                    if (a.toString.call(e) === c) a.extend(this.partials, e);
+                    if (a.toString.call(e) === u) a.extend(this.partials, e);
                     else {
                         if (void 0 === t) throw new i.default('Attempting to register a partial called "' + e + '" as undefined');
                         this.partials[e] = t
@@ -2110,7 +2076,7 @@
                     delete this.partials[e]
                 },
                 registerDecorator: function(e, t) {
-                    if (a.toString.call(e) === c) {
+                    if (a.toString.call(e) === u) {
                         if (t) throw new i.default("Arg not supported with multiple decorators");
                         a.extend(this.decorators, e)
                     } else this.decorators[e] = t
@@ -2137,7 +2103,7 @@
                 if (!a.test(e)) return e;
                 return e.replace(s, i)
             }, t.isEmpty = function(e) {
-                return !e && 0 !== e || !(!c(e) || 0 !== e.length)
+                return !e && 0 !== e || !(!u(e) || 0 !== e.length)
             }, t.createFrame = function(e) {
                 var t = o({}, e);
                 return t._parent = e, t
@@ -2175,10 +2141,10 @@
             r(/x/) && (t.isFunction = r = function(e) {
                 return "function" == typeof e && "[object Function]" === l.call(e)
             }), t.isFunction = r;
-            var c = Array.isArray || function(e) {
+            var u = Array.isArray || function(e) {
                 return !(!e || "object" != typeof e) && "[object Array]" === l.call(e)
             };
-            t.isArray = c
+            t.isArray = u
         }, (e, t) => {
             "use strict";
             t.__esModule = !0;
@@ -2208,15 +2174,15 @@
                 }
             }
             t.__esModule = !0, t.registerDefaultHelpers = function(e) {
-                a.default(e), i.default(e), o.default(e), l.default(e), r.default(e), c.default(e), u.default(e)
+                a.default(e), i.default(e), o.default(e), l.default(e), r.default(e), u.default(e), c.default(e)
             };
             var a = s(n(67)),
                 i = s(n(68)),
                 o = s(n(69)),
                 l = s(n(70)),
                 r = s(n(71)),
-                c = s(n(72)),
-                u = s(n(73))
+                u = s(n(72)),
+                c = s(n(73))
         }, (e, t, n) => {
             "use strict";
             t.__esModule = !0;
@@ -2253,21 +2219,21 @@
                         i = 0,
                         l = "",
                         r = void 0,
-                        c = void 0;
+                        u = void 0;
 
-                    function u(t, s, i) {
-                        r && (r.key = t, r.index = s, r.first = 0 === s, r.last = !!i, c && (r.contextPath = c + t)), l += n(e[t], {
+                    function c(t, s, i) {
+                        r && (r.key = t, r.index = s, r.first = 0 === s, r.last = !!i, u && (r.contextPath = u + t)), l += n(e[t], {
                             data: r,
-                            blockParams: a.blockParams([e[t], t], [c + t, null])
+                            blockParams: a.blockParams([e[t], t], [u + t, null])
                         })
                     }
-                    if (t.data && t.ids && (c = a.appendContextPath(t.data.contextPath, t.ids[0]) + "."), a.isFunction(e) && (e = e.call(this)), t.data && (r = a.createFrame(t.data)), e && "object" == typeof e)
+                    if (t.data && t.ids && (u = a.appendContextPath(t.data.contextPath, t.ids[0]) + "."), a.isFunction(e) && (e = e.call(this)), t.data && (r = a.createFrame(t.data)), e && "object" == typeof e)
                         if (a.isArray(e))
-                            for (var d = e.length; i < d; i++) i in e && u(i, i, i === e.length - 1);
+                            for (var d = e.length; i < d; i++) i in e && c(i, i, i === e.length - 1);
                         else {
                             var m = void 0;
-                            for (var p in e) e.hasOwnProperty(p) && (void 0 !== m && u(m, i - 1), m = p, i++);
-                            void 0 !== m && u(m, i - 1, !0)
+                            for (var p in e) e.hasOwnProperty(p) && (void 0 !== m && c(m, i - 1), m = p, i++);
+                            void 0 !== m && c(m, i - 1, !0)
                         } return 0 === i && (l = s(this)), l
                 }))
             }, e.exports = t.default
@@ -2422,7 +2388,7 @@
                         var l = t.VM.invokePartial.call(this, n, s, i);
                         if (null == l && t.compile && (i.partials[i.name] = t.compile(n, e.compilerOptions, t), l = i.partials[i.name](s, i)), null != l) {
                             if (i.indent) {
-                                for (var r = l.split("\n"), c = 0, u = r.length; c < u && (r[c] || c + 1 !== u); c++) r[c] = i.indent + r[c];
+                                for (var r = l.split("\n"), u = 0, c = r.length; u < c && (r[u] || u + 1 !== c); u++) r[u] = i.indent + r[u];
                                 l = r.join("\n")
                             }
                             return l
@@ -2462,10 +2428,10 @@
                     var o = void 0,
                         r = e.useBlockParams ? [] : void 0;
 
-                    function c(t) {
+                    function u(t) {
                         return "" + e.main(n, t, n.helpers, n.partials, i, r, o)
                     }
-                    return e.useDepths && (o = a.depths ? t != a.depths[0] ? [t].concat(a.depths) : a.depths : [t]), (c = u(e.main, c, n, a.depths || [], i, r))(t, a)
+                    return e.useDepths && (o = a.depths ? t != a.depths[0] ? [t].concat(a.depths) : a.depths : [t]), (u = c(e.main, u, n, a.depths || [], i, r))(t, a)
                 }
                 return s.isTop = !0, s._setup = function(s) {
                     s.partial ? (n.helpers = s.helpers, n.partials = s.partials, n.decorators = s.decorators) : (n.helpers = n.merge(s.helpers, t.helpers), e.usePartial && (n.partials = n.merge(s.partials, t.partials)), (e.usePartial || e.useDecorators) && (n.decorators = n.merge(s.decorators, t.decorators)))
@@ -2481,7 +2447,7 @@
                 var s = n.data && n.data["partial-block"];
                 n.partial = !0, n.ids && (n.data.contextPath = n.ids[0] || n.data.contextPath);
                 var i = void 0;
-                n.fn && n.fn !== c && function() {
+                n.fn && n.fn !== u && function() {
                     n.data = l.createFrame(n.data);
                     var e = n.fn;
                     i = n.data["partial-block"] = function(t) {
@@ -2492,7 +2458,7 @@
                 void 0 === e && i && (e = i);
                 if (void 0 === e) throw new o.default("The partial " + n.name + " could not be found");
                 if (e instanceof Function) return e(t, n)
-            }, t.noop = c;
+            }, t.noop = u;
             var s, a = function(e) {
                     if (e && e.__esModule) return e;
                     var t = {};
@@ -2512,14 +2478,14 @@
                         l = o;
                     return !o || t == o[0] || t === e.nullContext && null === o[0] || (l = [t].concat(o)), n(e, t, e.helpers, e.partials, a.data || s, i && [a.blockParams].concat(i), l)
                 }
-                return (l = u(n, l, e, o, s, i)).program = t, l.depth = o ? o.length : 0, l.blockParams = a || 0, l
+                return (l = c(n, l, e, o, s, i)).program = t, l.depth = o ? o.length : 0, l.blockParams = a || 0, l
             }
 
-            function c() {
+            function u() {
                 return ""
             }
 
-            function u(e, t, n, s, i, o) {
+            function c(e, t, n, s, i, o) {
                 if (e.decorator) {
                     var l = {};
                     t = e.decorator(t, l, n, s && s[0], i, o, s), a.extend(t, l)
@@ -2538,16 +2504,17 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "JtK1a64X",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-row\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-row\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-row\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["shouldShowMiniseries"]]],null,16],["text","\\n"],["block",["if"],[["get",["isSecondaryHeader"]]],null,13],["text","\\n"],["block",["if"],[["get",["data","isApexTierCutoff"]]],null,6],["text","\\n"],["block",["if"],[["get",["isNonTopTierStandingRow"]]],null,5],["text","\\n"],["block",["if"],[["get",["isTopTierStandingRow"]]],null,3]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["text","/"],["append",["unknown",["data","losses"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",[["unknown",["positionDeltaStyle"]]]]],["flush-element"],["append",["unknown",["positionDeltaAbs"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","position"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasPositionDelta"]]],null,2],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-summoner-name"],["flush-element"],["text","\\n      "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","batch"],["tooltip",["get",["data","puuid"]],["get",["data","summonerName"]],true]]],false],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-friend"],["dynamic-attr","visible",["concat",[["unknown",["isFriend"]]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,1,0],["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-league-points"],["flush-element"],["text","\\n      "],["append",["unknown",["data","leaguePoints"]],false],["open-element","div",[]],["dynamic-attr","class",["concat",[["unknown",["divisionChangeStyle"]]]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",[["unknown",["positionDeltaStyle"]]]]],["flush-element"],["append",["unknown",["positionDeltaAbs"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","position"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasPositionDelta"]]],null,4],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","batch"],["tooltip",["get",["data","puuid"]],["get",["data","summonerName"]],true]]],false],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-friend"],["dynamic-attr","visible",["concat",[["unknown",["isFriend"]]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["append",["unknown",["data","leaguePoints"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-apex-cutoff-container"],["flush-element"],["text","\\n    "],["open-element","hr",[]],["static-attr","class","lol-leagues-apex-cutoff-hr"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-apex-cutoff-title"],["flush-element"],["append",["unknown",["data","apexCutoffText"]],false],["close-element"],["text","\\n    "],["open-element","hr",[]],["static-attr","class","lol-leagues-apex-cutoff-hr"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_PLAYERS"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,8,7],["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WIN_LOSE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","headerText"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,11,10],["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["data","isApexTier"]]],null,12,9]],"locals":[]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",["lol-leagues-list-best-status ",["get",["msStyle"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["msStyle","index"]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",[["unknown",["positionDeltaStyle"]]]]],["flush-element"],["append",["unknown",["positionDeltaAbs"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","position"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasPositionDelta"]]],null,15],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","batch"],["tooltip",["get",["data","puuid"]],["get",["data","summonerName"]],true]]],false],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-friend"],["dynamic-attr","visible",["concat",[["unknown",["isFriend"]]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["each"],[["get",["miniseriesStyles"]]],null,14],["text","  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "pIpUSwzM",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-row\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-row\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-standing\\\\rank-standing-row\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["shouldShowMiniseries"]]],null,16],["text","\\n"],["block",["if"],[["get",["isSecondaryHeader"]]],null,13],["text","\\n"],["block",["if"],[["get",["data","isApexTierCutoff"]]],null,6],["text","\\n"],["block",["if"],[["get",["isNonTopTierStandingRow"]]],null,5],["text","\\n"],["block",["if"],[["get",["isTopTierStandingRow"]]],null,3]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["text","/"],["append",["unknown",["data","losses"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",[["unknown",["positionDeltaStyle"]]]]],["flush-element"],["append",["unknown",["positionDeltaAbs"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","position"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasPositionDelta"]]],null,2],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-summoner-name"],["flush-element"],["text","\\n      "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","batch"],["tooltip",["get",["data","puuid"]],["get",["data","summonerName"]],true]]],false],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-friend"],["dynamic-attr","visible",["concat",[["unknown",["isFriend"]]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,1,0],["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-league-points"],["flush-element"],["text","\\n      "],["append",["unknown",["data","leaguePoints"]],false],["open-element","div",[]],["dynamic-attr","class",["concat",[["unknown",["divisionChangeStyle"]]]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",[["unknown",["positionDeltaStyle"]]]]],["flush-element"],["append",["unknown",["positionDeltaAbs"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","position"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasPositionDelta"]]],null,4],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","batch"],["tooltip",["get",["data","puuid"]],["get",["data","summonerName"]],true]]],false],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-friend"],["dynamic-attr","visible",["concat",[["unknown",["isFriend"]]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["append",["unknown",["data","leaguePoints"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-apex-cutoff-container"],["flush-element"],["text","\\n    "],["open-element","hr",[]],["static-attr","class","lol-leagues-apex-cutoff-hr"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-apex-cutoff-title"],["flush-element"],["append",["unknown",["data","apexCutoffText"]],false],["close-element"],["text","\\n    "],["open-element","hr",[]],["static-attr","class","lol-leagues-apex-cutoff-hr"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_PLAYERS"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,8,7],["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_WIN_LOSE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_TFT_WINS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["text","#"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","headerText"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,11,10],["text","    "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["append",["unknown",["tra","LEAGUES_PROFILE_TABLE_HEADER_POINTS"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["data","isApexTier"]]],null,12,9]],"locals":[]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",["lol-leagues-list-best-status ",["get",["msStyle"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["msStyle","index"]},{"statements":[["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",[["unknown",["positionDeltaStyle"]]]]],["flush-element"],["append",["unknown",["positionDeltaAbs"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-1 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","position"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-2 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasPositionDelta"]]],null,15],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-3 lol-leagues-list-col"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","batch"],["tooltip",["get",["data","puuid"]],["get",["data","summonerName"]],true]]],false],["text","\\n    "],["open-element","span",[]],["static-attr","class","lol-leagues-list-friend"],["dynamic-attr","visible",["concat",[["unknown",["isFriend"]]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-4 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-5 lol-leagues-list-col"],["flush-element"],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-6 lol-leagues-list-col"],["flush-element"],["append",["unknown",["data","wins"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","lol-leagues-list-col-7 lol-leagues-list-col"],["flush-element"],["text","\\n"],["block",["each"],[["get",["miniseriesStyles"]]],null,14],["text","  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var s = n(1),
-                a = n(30);
+                a = n(5),
+                i = n(30);
             n(82);
-            const i = "summoner";
+            const o = "summoner";
             e.exports = s.Ember.Component.extend({
                 classNames: ["rank-queue-dropdown-component"],
                 classNameBindings: ["wrapperStyle"],
@@ -2568,25 +2535,26 @@
                         t = e.get("challengerLaddersEnabled");
                     if (!t) return s.Ember.A([]);
                     const n = this.get("selectedState"),
-                        a = this.get("leagues.summonerLeagues"),
-                        o = [];
+                        i = this.get("leagues.summonerLeagues"),
+                        l = [];
                     return t.forEach((t => {
-                        const l = a.find((e => {
+                        if (t === a.QUEUES.JADE_RANKED_SOLO_5x5) return;
+                        const r = i.find((e => {
                             const n = e?.queueType === t && s.LeaguesConsts.APEX_TIERS.includes(e.tier),
                                 a = null != e.nextApexUpdateMillis && e.nextApexUpdateMillis < Date.now();
                             return n && (e.requestedRankedEntry || a)
                         }));
-                        if (this.get("overlayMode") && !l) return;
-                        const r = {
+                        if (this.get("overlayMode") && !r) return;
+                        const u = {
                             queueType: t,
-                            leagueType: l ? i : "apex",
+                            leagueType: r ? o : "apex",
                             isSelected: (n?.isViewingApexTier || n?.isViewingTopPlayers) && n.league?.queueType === t,
                             queueTypeDisplay: e.get("tra").formatString("LEAGUES_DROPDOWN_APEX", {
                                 queueType: s.LeagueTierNames.getRankedQueueName(t)
                             })
                         };
-                        o.push(r)
-                    })), o
+                        l.push(u)
+                    })), l
                 })),
                 summonerLeagues: s.Ember.computed("selectedLeague.queueType", "leagues", (function() {
                     const e = this.get("leagues.summonerLeagues"),
@@ -2597,7 +2565,7 @@
                         isSelected: "summoner" === this.get("leagueTypeSelected") && t === e.queueType
                     }))).filter((function(e) {
                         const t = e.queue?.tier !== s.LeaguesConsts.TIER_NAME_NONE;
-                        return !(0, a.isTftQueueType)(e.queue.queueType) && !t
+                        return !(0, i.isTftQueueType)(e.queue.queueType) && !t
                     }))
                 })),
                 topRatedLadderQueues: s.Ember.computed("topRatedLaddersEnabled", "selectedState", "leagues", "overlayMode", (function() {
@@ -2605,21 +2573,22 @@
                         t = e.get("topRatedLaddersEnabled");
                     if (!t) return s.Ember.A([]);
                     const n = this.get("selectedState"),
-                        a = this.get("leagues.summonerLeagues"),
-                        o = [];
+                        i = this.get("leagues.summonerLeagues"),
+                        l = [];
                     return t.forEach((t => {
-                        const l = a.find((e => e?.queueType === t && s.LeaguesConsts.RATED_TIER_NAME_NONE !== e.tier));
-                        if (this.get("overlayMode") && !l) return;
-                        const r = {
+                        if (t === a.QUEUES.JADE_RANKED_SOLO_5x5) return;
+                        const r = i.find((e => e?.queueType === t && s.LeaguesConsts.RATED_TIER_NAME_NONE !== e.tier));
+                        if (this.get("overlayMode") && !r) return;
+                        const u = {
                             queueType: t,
-                            leagueType: l ? i : "rated",
+                            leagueType: r ? o : "rated",
                             isSelected: n?.isViewingRatedLadder && n.league?.queueType === t,
                             queueTypeDisplay: e.get("tra").formatString("LEAGUES_DROPDOWN_APEX", {
                                 queueType: s.LeagueTierNames.getRankedQueueName(t)
                             })
                         };
-                        o.push(r)
-                    })), o
+                        l.push(u)
+                    })), l
                 })),
                 _onSelected: function(e) {
                     const t = e.selected.dataset.leaguetype,
@@ -2633,8 +2602,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "3KjOkmyb",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-queue-dropdown\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-queue-dropdown\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-queue-dropdown\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-flat-dropdown",[]],["static-attr","class","rank-queue-dropdown-container"],["static-attr","direction","downwards"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isPlayerUnranked"]]],null,4],["text","  "],["open-element","lol-uikit-dropdown-optgroup",[]],["static-attr","slot","lol-uikit-dropdown-optgroup"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-uikit-dropdown-optgroup-header"],["static-attr","slot","lol-uikit-dropdown-optgroup-header"],["flush-element"],["append",["unknown",["tra","LEAGUES_DROPDOWN_GROUP_CHALLENGER_TIER"]],false],["close-element"],["text","\\n"],["block",["each"],[["get",["challengerQueues"]]],null,1],["block",["each"],[["get",["topRatedLadderQueues"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["dynamic-attr","selected",["unknown",["l","isSelected"]],null],["dynamic-attr","data-leaguetype",["unknown",["l","leagueType"]],null],["dynamic-attr","data-queuetype",["unknown",["l","queueType"]],null],["flush-element"],["append",["unknown",["l","queueTypeDisplay"]],false],["close-element"],["text","\\n"]],"locals":["l","index"]},{"statements":[["text","      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["dynamic-attr","selected",["unknown",["l","isSelected"]],null],["dynamic-attr","data-leaguetype",["unknown",["l","leagueType"]],null],["dynamic-attr","data-queuetype",["unknown",["l","queueType"]],null],["flush-element"],["append",["unknown",["l","queueTypeDisplay"]],false],["close-element"],["text","\\n"]],"locals":["l","index"]},{"statements":[["text","          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["dynamic-attr","selected",["unknown",["l","isSelected"]],null],["static-attr","data-leaguetype","summoner"],["dynamic-attr","data-queuetype",["concat",[["unknown",["l","queue","queueType"]]]]],["flush-element"],["text","\\n            "],["append",["unknown",["l","queue","queueTypeDisplay"]],false],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["l","index"]},{"statements":[["block",["each"],[["get",["summonerLeagues"]]],null,2]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-dropdown-optgroup",[]],["static-attr","slot","lol-uikit-dropdown-optgroup"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","lol-uikit-dropdown-optgroup-header"],["static-attr","slot","lol-uikit-dropdown-optgroup-header"],["flush-element"],["append",["unknown",["tra","LEAGUES_QUEUE_NAME_UNRANKED"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["leagues","summonerLeagues"]]],null,3],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "25EaXK0P",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-queue-dropdown\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-queue-dropdown\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rank-queue-dropdown\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-flat-dropdown",[]],["static-attr","class","rank-queue-dropdown-container"],["static-attr","direction","downwards"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isPlayerUnranked"]]],null,4],["text","  "],["open-element","lol-uikit-dropdown-optgroup",[]],["static-attr","slot","lol-uikit-dropdown-optgroup"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","lol-uikit-dropdown-optgroup-header"],["static-attr","slot","lol-uikit-dropdown-optgroup-header"],["flush-element"],["append",["unknown",["tra","LEAGUES_DROPDOWN_GROUP_CHALLENGER_TIER"]],false],["close-element"],["text","\\n"],["block",["each"],[["get",["challengerQueues"]]],null,1],["block",["each"],[["get",["topRatedLadderQueues"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["dynamic-attr","selected",["unknown",["l","isSelected"]],null],["dynamic-attr","data-leaguetype",["unknown",["l","leagueType"]],null],["dynamic-attr","data-queuetype",["unknown",["l","queueType"]],null],["flush-element"],["append",["unknown",["l","queueTypeDisplay"]],false],["close-element"],["text","\\n"]],"locals":["l","index"]},{"statements":[["text","      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["dynamic-attr","selected",["unknown",["l","isSelected"]],null],["dynamic-attr","data-leaguetype",["unknown",["l","leagueType"]],null],["dynamic-attr","data-queuetype",["unknown",["l","queueType"]],null],["flush-element"],["append",["unknown",["l","queueTypeDisplay"]],false],["close-element"],["text","\\n"]],"locals":["l","index"]},{"statements":[["text","          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["dynamic-attr","selected",["unknown",["l","isSelected"]],null],["static-attr","data-leaguetype","summoner"],["dynamic-attr","data-queuetype",["concat",[["unknown",["l","queue","queueType"]]]]],["flush-element"],["text","\\n            "],["append",["unknown",["l","queue","queueTypeDisplay"]],false],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["l","index"]},{"statements":[["block",["each"],[["get",["summonerLeagues"]]],null,2]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-dropdown-optgroup",[]],["static-attr","slot","lol-uikit-dropdown-optgroup"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","lol-uikit-dropdown-optgroup-header"],["static-attr","slot","lol-uikit-dropdown-optgroup-header"],["flush-element"],["append",["unknown",["tra","LEAGUES_QUEUE_NAME_UNRANKED"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["leagues","summonerLeagues"]]],null,3],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -2700,8 +2669,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "TOCeUF4n",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-badge\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-badge\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-badge\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","rated-badge-container"],["flush-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","rated-badge-icon"],["dynamic-attr","src",["concat",[["unknown",["ratedTierImagePath"]]]]],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,0],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-badge-rating-text"],["flush-element"],["text","\\n    "],["append",["unknown",["displayedRatedRating"]],false],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-badge-divider"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-badge-player-container"],["flush-element"],["text","\\n    "],["open-element","lol-social-avatar-icon",[]],["dynamic-attr","icon-id",["unknown",["summoner","profileIconId"]],null],["static-attr","availability","online"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","rated-badge-player-name"],["flush-element"],["text","\\n      "],["append",["helper",["player-name"],null,[["format","puuid"],["short",["get",["summoner","puuid"]]]]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","lol-uikit-lottie",[]],["static-attr","class","rated-badge-highlight"],["static-attr","image-path","/fe/lol-static-assets/lottie/tft-rated/images/"],["static-attr","src","/fe/lol-static-assets/lottie/tft-rated/Badge_Highlight_EOG.json"],["static-attr","resize-to-fit","true"],["static-attr","loop","true"],["static-attr","autoplay","true"],["flush-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "1DCZPP2y",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-badge\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-badge\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-badge\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","rated-badge-container"],["flush-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","rated-badge-icon"],["dynamic-attr","src",["concat",[["unknown",["ratedTierImagePath"]]]]],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isTft"]]],null,0],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-badge-rating-text"],["flush-element"],["text","\\n    "],["append",["unknown",["displayedRatedRating"]],false],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-badge-divider"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-badge-player-container"],["flush-element"],["text","\\n    "],["open-element","lol-social-avatar-icon",[]],["dynamic-attr","icon-id",["unknown",["summoner","profileIconId"]],null],["static-attr","availability","online"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","rated-badge-player-name"],["flush-element"],["text","\\n      "],["append",["helper",["player-name"],null,[["format","puuid"],["short",["get",["summoner","puuid"]]]]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","lol-uikit-lottie",[]],["static-attr","class","rated-badge-highlight"],["static-attr","image-path","/fe/lol-static-assets/lottie/tft-rated/images/"],["static-attr","src","/fe/lol-static-assets/lottie/tft-rated/Badge_Highlight_EOG.json"],["static-attr","resize-to-fit","true"],["static-attr","loop","true"],["static-attr","autoplay","true"],["flush-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -2748,132 +2717,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "STNhxNi0",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\countdown-timer-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\countdown-timer-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\countdown-timer-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["countdown-label ",["helper",["if"],[["get",["isUrgent"]],"urgent"],null]]]],["flush-element"],["text","\\n  "],["append",["unknown",["countdownLabel"]],false],["text"," \\n"],["close-element"],["text","\\n \\n"],["block",["if"],[["get",["hasTimeLeft"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","lol-uikit-flat-button",[]],["dynamic-attr","onclick",["unknown",["onRefresh"]],null],["static-attr","class","countdown-refresh-button"],["flush-element"],["text","\\n    "],["append",["unknown",["tra","RANKED_REFRESH_LABEL"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["countdown-time-left ",["helper",["if"],[["get",["isUrgent"]],"urgent"],null]]]],["flush-element"],["text","\\n    "],["append",["unknown",["countdownTimeLeft"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
-                meta: {}
-            })
-        }, (e, t, n) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.default = void 0;
-            var s, a = n(1),
-                i = (s = n(91)) && s.__esModule ? s : {
-                    default: s
-                };
-            n(92);
-            const {
-                RunMixin: o
-            } = a.EmberAddons.EmberLifeline, l = {
-                salt: 550,
-                wood: 550,
-                silver: 550,
-                gold: 450,
-                platinum: 550,
-                diamond: 450,
-                legend: 750
-            };
-            var r = a.Ember.Component.extend(o, i.default, {
-                classNames: ["demacia-promotion-vignette-component"],
-                layout: n(93),
-                init() {
-                    this._super(...arguments), this.initCurrentSummoner()
-                },
-                didInsertElement() {
-                    this._super(...arguments);
-                    const e = (this.get("notification.tier") || "").toLowerCase();
-                    this.loadVideoAndSyncAudio(e)
-                },
-                willDestroyElement: function() {
-                    this._super(...arguments);
-                    const e = this.get("playingSound");
-                    e && e.isPlaying && e.isPlaying() && e.fadeOut(void 0, {
-                        stop: !0
-                    })
-                },
-                initCurrentSummoner() {
-                    return a.db.get("/lol-summoner/v1/current-summoner").then((e => {
-                        this.set("currentSummoner", e)
-                    }))
-                },
-                loadRankUpSound(e) {
-                    const t = `/fe/lol-jade/audio/sfx-ui-jade-ranked-${e}.ogg`;
-                    return this.createSound(t)
-                },
-                loadVideoAndSyncAudio(e) {
-                    const t = this.loadRankUpSound(e);
-                    return this.getRankUpVideoLoadedPromise().then((n => {
-                        this.playAudio(t);
-                        const s = l[e] || 0;
-                        this.runTask((() => {
-                            n && n.play(), this.set("animationStarted", !0)
-                        }), s)
-                    }))
-                },
-                getRankUpVideoLoadedPromise() {
-                    return new Promise((e => {
-                        const t = this.element.querySelector(".demacia-promotion-vignette-rank-video");
-                        t && this.get("isAnimationEnabled") ? t.addEventListener("canplay", (() => {
-                            e(t)
-                        })) : (this.get("isAnimationEnabled"), e(null))
-                    }))
-                },
-                isAnimationEnabled: a.Ember.computed("isLowSpec", (function() {
-                    return !this.get("isLowSpec")
-                })),
-                playAudio: function(e) {
-                    e.play(), this.set("playingSound", e)
-                },
-                subheaderText: a.Ember.computed("notification.tier", "notification.division", (function() {
-                    const e = this.get("notification.tier"),
-                        t = this.get("notification.division");
-                    return a.LeagueTierNames.getFullTierDivisionName(e, t)
-                })),
-                shouldShowProfileIcon: a.Ember.computed("profileIconPath", (function() {
-                    return !!this.get("profileIconPath")
-                })),
-                profileIconPath: a.Ember.computed("currentSummoner.profileIconId", (function() {
-                    const e = this.get("currentSummoner.profileIconId");
-                    return e ? `/lol-game-data/assets/v1/profile-icons/${e}.jpg` : null
-                })),
-                actions: {
-                    onNextButtonClicked() {
-                        const e = this.get("notification");
-                        a.VignetteCelebrationManager.remove({
-                            id: `leagues-notification-${e?.id}`
-                        });
-                        const t = this.get("acknowledgeNotification");
-                        t && t(e)
-                    }
-                }
-            });
-            t.default = r
-        }, (e, t, n) => {
-            "use strict";
-            var s = n(1);
-            const a = "sfx-ui",
-                i = "music-ambience";
-            e.exports = s.Ember.Mixin.create({
-                createSound: function(e) {
-                    if (!1 === e) return;
-                    return s.AudioPlugin.getChannel(a).createSound(e)
-                },
-                createAmbience: function(e) {
-                    if (!1 === e) return;
-                    return s.AudioPlugin.getChannel(i).createSound(e, {
-                        isLoop: !0,
-                        fadeIn: !0
-                    })
-                }
-            })
-        }, (e, t, n) => {
-            "use strict";
-            n.r(t)
-        }, (e, t, n) => {
-            const s = n(1).Ember;
-            e.exports = s.HTMLBars.template({
-                id: "AQfvCMJH",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\demacia-promotion-vignette\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\demacia-promotion-vignette\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\demacia-promotion-vignette\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","demacia-promotion-vignette-title-container"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","demacia-promotion-vignette-title"],["flush-element"],["append",["unknown",["tra","DEMACIA_PROMOTION_VIGNETTE_HEADER"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","demacia-promotion-vignette-subtitle"],["flush-element"],["append",["unknown",["subheaderText"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","demacia-promotion-vignette-background"],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","demacia-promotion-vignette-body-container"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","demacia-promotion-vignette-rank-container"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isAnimationEnabled"]]],null,1],["text","    "],["open-element","lol-regalia-emblem-element",[]],["static-attr","animations","false"],["dynamic-attr","ranked-tier",["concat",[["unknown",["notification","tier"]]]]],["dynamic-attr","ranked-division",["concat",[["unknown",["notification","division"]]]]],["dynamic-attr","queue-type",["concat",[["unknown",["notification","queueType"]]]]],["dynamic-attr","class",["concat",["demacia-promotion-vignette-rank-emblem ",["helper",["if"],[["get",["animationStarted"]],"animated"],null]]]],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  \\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-promotion-vignette-label\\n      ",["helper",["unless"],[["get",["isLowSpec"]],"animated"],null],"\\n      ",["helper",["if"],[["get",["animationStarted"]],"fadeIn"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldShowProfileIcon"]]],null,0],["text","    "],["append",["helper",["player-name"],null,[["format"],["full"]]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","demacia-promo-next-button"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"onNextButtonClicked"],null],null],["flush-element"],["append",["unknown",["tra","LEAGUES_PROMOTION_VIGNETTE_NEXT_BUTTON_TEXT"]],false],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","span",[]],["static-attr","class","leagues-promotion-vignette-profile-icon-border"],["flush-element"],["text","\\n        "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["profileIconPath"]]]]],["static-attr","class","leagues-promotion-vignette-profile-icon"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","video",[]],["static-attr","class","demacia-promotion-vignette-rank-video"],["static-attr","src","/fe/lol-jade/videos/summoners-journey-rank-up-glow.webm"],["static-attr","muted",""],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "98zycbrt",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\countdown-timer-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\countdown-timer-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\countdown-timer-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["countdown-label ",["helper",["if"],[["get",["isUrgent"]],"urgent"],null]]]],["flush-element"],["text","\\n  "],["append",["unknown",["countdownLabel"]],false],["text"," \\n"],["close-element"],["text","\\n \\n"],["block",["if"],[["get",["hasTimeLeft"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","lol-uikit-flat-button",[]],["dynamic-attr","onclick",["unknown",["onRefresh"]],null],["static-attr","class","countdown-refresh-button"],["flush-element"],["text","\\n    "],["append",["unknown",["tra","RANKED_REFRESH_LABEL"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["countdown-time-left ",["helper",["if"],[["get",["isUrgent"]],"urgent"],null]]]],["flush-element"],["text","\\n    "],["append",["unknown",["countdownTimeLeft"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -2883,7 +2728,7 @@
                 o = (s = n(91)) && s.__esModule ? s : {
                     default: s
                 };
-            n(95);
+            n(92);
             const l = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -2893,7 +2738,7 @@
             });
             e.exports = a.Ember.Component.extend(l, o.default, {
                 classNames: ["leagues-promotion-vignette-v2-component"],
-                layout: n(96),
+                layout: n(93),
                 animationStarted: !1,
                 audioObject: null,
                 queueType: a.Ember.computed.alias("notification.queueType"),
@@ -3009,20 +2854,38 @@
             })
         }, (e, t, n) => {
             "use strict";
+            var s = n(1);
+            const a = "sfx-ui",
+                i = "music-ambience";
+            e.exports = s.Ember.Mixin.create({
+                createSound: function(e) {
+                    if (!1 === e) return;
+                    return s.AudioPlugin.getChannel(a).createSound(e)
+                },
+                createAmbience: function(e) {
+                    if (!1 === e) return;
+                    return s.AudioPlugin.getChannel(i).createSound(e, {
+                        isLoop: !0,
+                        fadeIn: !0
+                    })
+                }
+            })
+        }, (e, t, n) => {
+            "use strict";
             n.r(t)
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "KYF3M14E",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-promotion-vignette-v2-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-promotion-vignette-v2-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-promotion-vignette-v2-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-vignette-parallax-background ",["unknown",["vignetteSize"]]]]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-parallax-background",[]],["dynamic-attr","animated",["concat",[["unknown",["isAnimationEnabled"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-promotion-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["headerText"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-promotion-vignette-subheader"],["flush-element"],["text","\\n  "],["append",["helper",["sanitize"],[["get",["subheaderText"]]],null],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-promotion-vignette-label\\n    ",["helper",["unless"],[["get",["isLowSpec"]],"animated"],null],"\\n    ",["helper",["if"],[["get",["isCompletedProvisionals"]],"provisional"],null],"\\n    ",["helper",["if"],[["get",["isTierPromotion"]],"tier"],null],"\\n    ",["unknown",["tierLowerCase"]],"\\n    ",["helper",["if"],[["get",["animationStarted"]],"fadeIn"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldShowProfileIcon"]]],null,2],["text","  "],["append",["helper",["player-name"],null,[["format"],["full"]]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["isLowSpec"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","\\n  "],["open-element","img",[]],["static-attr","class","leagues-promotion-emblem hidden"],["dynamic-attr","src",["unknown",["outroImagePath"]],null],["flush-element"],["close-element"],["text","\\n  "],["open-element","lol-uikit-video",[]],["static-attr","class","ceremony-video"],["static-attr","id","ceremony-intro"],["static-attr","fade-in","250"],["static-attr","fade-out","0"],["static-attr","signal-before-end","0.1"],["dynamic-attr","src",["unknown",["introVideoPath"]],null],["flush-element"],["close-element"],["text","\\n  "],["open-element","lol-uikit-video",[]],["static-attr","class","ceremony-video"],["static-attr","id","ceremony-outro"],["static-attr","fade-in","0"],["static-attr","fade-out","0"],["static-attr","signal-before-end","0.15"],["dynamic-attr","src",["unknown",["outroVideoPath"]],null],["flush-element"],["close-element"],["text","\\n\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","img",[]],["static-attr","class","leagues-promotion-emblem"],["dynamic-attr","src",["unknown",["outroImagePath"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","span",[]],["static-attr","class","leagues-promotion-vignette-profile-icon-border"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["profileIconPath"]]]]],["static-attr","class","leagues-promotion-vignette-profile-icon"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "OphosuaL",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-promotion-vignette-v2-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-promotion-vignette-v2-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-promotion-vignette-v2-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-vignette-parallax-background ",["unknown",["vignetteSize"]]]]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-parallax-background",[]],["dynamic-attr","animated",["concat",[["unknown",["isAnimationEnabled"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-promotion-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["headerText"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-promotion-vignette-subheader"],["flush-element"],["text","\\n  "],["append",["helper",["sanitize"],[["get",["subheaderText"]]],null],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-promotion-vignette-label\\n    ",["helper",["unless"],[["get",["isLowSpec"]],"animated"],null],"\\n    ",["helper",["if"],[["get",["isCompletedProvisionals"]],"provisional"],null],"\\n    ",["helper",["if"],[["get",["isTierPromotion"]],"tier"],null],"\\n    ",["unknown",["tierLowerCase"]],"\\n    ",["helper",["if"],[["get",["animationStarted"]],"fadeIn"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldShowProfileIcon"]]],null,2],["text","  "],["append",["helper",["player-name"],null,[["format"],["full"]]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["isLowSpec"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","\\n  "],["open-element","img",[]],["static-attr","class","leagues-promotion-emblem hidden"],["dynamic-attr","src",["unknown",["outroImagePath"]],null],["flush-element"],["close-element"],["text","\\n  "],["open-element","lol-uikit-video",[]],["static-attr","class","ceremony-video"],["static-attr","id","ceremony-intro"],["static-attr","fade-in","250"],["static-attr","fade-out","0"],["static-attr","signal-before-end","0.1"],["dynamic-attr","src",["unknown",["introVideoPath"]],null],["flush-element"],["close-element"],["text","\\n  "],["open-element","lol-uikit-video",[]],["static-attr","class","ceremony-video"],["static-attr","id","ceremony-outro"],["static-attr","fade-in","0"],["static-attr","fade-out","0"],["static-attr","signal-before-end","0.15"],["dynamic-attr","src",["unknown",["outroVideoPath"]],null],["flush-element"],["close-element"],["text","\\n\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","img",[]],["static-attr","class","leagues-promotion-emblem"],["dynamic-attr","src",["unknown",["outroImagePath"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","span",[]],["static-attr","class","leagues-promotion-vignette-profile-icon-border"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["profileIconPath"]]]]],["static-attr","class","leagues-promotion-vignette-profile-icon"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var s = n(1);
-            n(98), e.exports = s.Ember.Component.extend({
+            n(95), e.exports = s.Ember.Component.extend({
                 classNames: ["leagues-reward-vignette-component"],
-                layout: n(99),
+                layout: n(96),
                 isAnimationEnabled: s.Ember.computed("isLowSpec", (function() {
                     return !this.get("isLowSpec")
                 })),
@@ -3041,8 +2904,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "3OIketGe",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-reward-vignette-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-reward-vignette-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-reward-vignette-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-vignette-parallax-background ",["unknown",["vignetteSize"]]]]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-parallax-background",[]],["dynamic-attr","animated",["concat",[["unknown",["isAnimationEnabled"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-reward-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["tra","LEAGUES_REWARD_VIGNETTE_HEADER"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-reward-vignette-subheader"],["flush-element"],["text","\\n  "],["append",["helper",["sanitize"],[["get",["notification","rewardEarnedTitle"]]],null],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-reward-vignette-container\\n    ",["unknown",["notification","rewardEarnedType"]],"\\n    ",["helper",["if"],[["get",["showChromaBackground"]],"chromabackground"],null],"\\n    ",["helper",["if"],[["get",["showGoldBackgroundGlow"]],"glow"],null]]]],["flush-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","leagues-reward-vignette-image"],["dynamic-attr","src",["concat",[["unknown",["rewardImagePath"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "4SizUQzj",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-reward-vignette-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-reward-vignette-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\leagues-reward-vignette-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-vignette-parallax-background ",["unknown",["vignetteSize"]]]]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-parallax-background",[]],["dynamic-attr","animated",["concat",[["unknown",["isAnimationEnabled"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-reward-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["tra","LEAGUES_REWARD_VIGNETTE_HEADER"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","leagues-reward-vignette-subheader"],["flush-element"],["text","\\n  "],["append",["helper",["sanitize"],[["get",["notification","rewardEarnedTitle"]]],null],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["leagues-reward-vignette-container\\n    ",["unknown",["notification","rewardEarnedType"]],"\\n    ",["helper",["if"],[["get",["showChromaBackground"]],"chromabackground"],null],"\\n    ",["helper",["if"],[["get",["showGoldBackgroundGlow"]],"glow"],null]]]],["flush-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","leagues-reward-vignette-image"],["dynamic-attr","src",["concat",[["unknown",["rewardImagePath"]]]]],["flush-element"],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3052,7 +2915,7 @@
                 o = (s = n(91)) && s.__esModule ? s : {
                     default: s
                 };
-            n(101);
+            n(98);
             const l = {
                 GRAY: "01-Gray",
                 GREEN: "02-GrayToGreen",
@@ -3062,7 +2925,7 @@
             };
             e.exports = a.Ember.Component.extend(o.default, {
                 classNames: ["rated-promotion-vignette-component"],
-                layout: n(102),
+                layout: n(99),
                 animationStarted: !1,
                 didUpdateAttrs: function() {
                     if (this._super(...arguments), this.get("isShowing") && !this.get("animationStarted")) {
@@ -3092,8 +2955,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "qtdyaL5N",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-promotion-vignette-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-promotion-vignette-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-promotion-vignette-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","rated-promotion-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["tra","rated_promotion_vignette_header"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","rated-vignette-lottie-frame"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-vignette-lottie-container"],["flush-element"],["text","\\n    "],["open-element","lol-uikit-lottie",[]],["dynamic-attr","src",["concat",[["unknown",["lottiePath"]]]]],["dynamic-attr","image-path",["concat",[["unknown",["lottieImagePath"]]]]],["dynamic-attr","text-tierlabel",["concat",[["unknown",["tierText"]]]]],["static-attr","autoplay","true"],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "RGt1IcbO",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-promotion-vignette-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-promotion-vignette-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\rated-promotion-vignette-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","rated-promotion-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["tra","rated_promotion_vignette_header"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","rated-vignette-lottie-frame"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","rated-vignette-lottie-container"],["flush-element"],["text","\\n    "],["open-element","lol-uikit-lottie",[]],["dynamic-attr","src",["concat",[["unknown",["lottiePath"]]]]],["dynamic-attr","image-path",["concat",[["unknown",["lottieImagePath"]]]]],["dynamic-attr","text-tierlabel",["concat",[["unknown",["tierText"]]]]],["static-attr","autoplay","true"],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3102,26 +2965,26 @@
                 i = (s = n(91)) && s.__esModule ? s : {
                     default: s
                 };
-            n(104);
+            n(101);
             const o = {
                     GRAY: void 0,
-                    GREEN: n(105),
-                    BLUE: n(106),
-                    PURPLE: n(107),
-                    ORANGE: n(108)
+                    GREEN: n(102),
+                    BLUE: n(103),
+                    PURPLE: n(104),
+                    ORANGE: n(105)
                 },
                 l = {
                     GRAY: void 0,
-                    GREEN: n(109),
-                    BLUE: n(110),
-                    PURPLE: n(111),
-                    ORANGE: n(112)
+                    GREEN: n(106),
+                    BLUE: n(107),
+                    PURPLE: n(108),
+                    ORANGE: n(109)
                 };
             e.exports = a.Ember.Component.extend(i.default, {
                 classNames: ["cherry-rated-promotion-vignette-component"],
-                layout: n(113),
+                layout: n(110),
                 videoStarted: !1,
-                backgroundSrc: n(114),
+                backgroundSrc: n(111),
                 didInsertElement() {
                     this._super(...arguments);
                     this.element.querySelector("uikit-video").addStateChangedHandler(this.playAudioOnVideoPlay.bind(this), "Playing")
@@ -3179,8 +3042,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "5a2vioBn",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\cherry-rated-promotion-vignette-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\cherry-rated-promotion-vignette-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\cherry-rated-promotion-vignette-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","cherry-rated-promotion-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["tra","rated_promotion_vignette_header"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","cherry-promotion-vignette-body"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","cherry-promotion-vignette-video-container"],["flush-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","preload",""],["dynamic-attr","src",["unknown",["cherryRatingVideoSrc"]],null],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","cherry-promotion-vignette-background"],["dynamic-attr","src",["concat",[["unknown",["backgroundSrc"]]]]],["static-attr","alt",""],["static-attr","role","presentation"],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","cherry-rated-promotion-tier-text"],["flush-element"],["text","\\n  "],["append",["unknown",["tierText"]],false],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "7WYp5k0x",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\cherry-rated-promotion-vignette-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\cherry-rated-promotion-vignette-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\cherry-rated-promotion-vignette-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","cherry-rated-promotion-vignette-header"],["flush-element"],["text","\\n  "],["append",["unknown",["tra","rated_promotion_vignette_header"]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","cherry-promotion-vignette-body"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","cherry-promotion-vignette-video-container"],["flush-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","preload",""],["dynamic-attr","src",["unknown",["cherryRatingVideoSrc"]],null],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","cherry-promotion-vignette-background"],["dynamic-attr","src",["concat",[["unknown",["backgroundSrc"]]]]],["static-attr","alt",""],["static-attr","role","presentation"],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","cherry-rated-promotion-tier-text"],["flush-element"],["text","\\n  "],["append",["unknown",["tierText"]],false],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3189,14 +3052,14 @@
         }, (e, t, n) => {
             "use strict";
             var s, a = n(1),
-                i = (n(5), (s = n(116)) && s.__esModule ? s : {
+                i = (n(5), (s = n(113)) && s.__esModule ? s : {
                     default: s
                 });
             const o = "ranked-5s-ftux-seen",
                 l = ["Matchmaking", "ReadyCheck", "ChampSelect", "GameStart", "FailedToLaunch", "InProgress", "Reconnect", "WaitingForStats", "PreEndOfGame", "EndOfGame", "TerminatedInError"];
             e.exports = a.Ember.Component.extend({
                 classNames: ["notifications-root"],
-                layout: n(117),
+                layout: n(114),
                 init() {
                     this._super(...arguments), this.seasonMemorialEnabledDefault = true, a.db.observe("/lol-login/v1/session", this, this.handleLoginSession), a.db.observe("/lol-settings/v2/ready", this, this.handleSettingsReady), a.db.observe("/lol-ranked/v1/current-ranked-stats", this, this.handleRankedStats), a.db.observe("/riotclient/region-locale", this, this.handleRegionLocale), a.db.observe("/lol-summoner/v1/current-summoner", this, this.handleCurrentSummoner), a.db.observe("/lol-gameflow/v1/session", this, this.handleGameflowSession), a.db.observe("/lol-client-config/v3/client-config/lol.client_settings.season_rewards.season_memorial_modal_enabled", this, this.handleSeasonMemorialEnabled), a.db.observe("/lol-ranked/v1/eos-memorial", this, this.handleSeasonMemorialDebugModel)
                 },
@@ -3311,17 +3174,17 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "a/BuRY/0",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["isDependenciesInitialized"]]],null,2],["text","\\n"],["block",["if"],[["get",["previousSeason"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["leagues-dialogs"],null,[["previousSeason","activeSeason"],[["get",["previousSeason"]],["get",["activeSeason"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["helper",["season-memorial-modal"],null,[["accountLeaguesSettings","activeSeason","previousSeason","regionLocale"],[["get",["accountLeaguesSettings"]],["get",["activeSeason"]],["get",["previousSeason"]],["get",["regionLocale"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["append",["helper",["split-notifications"],null,[["accountLeaguesSettings","currentSummoner","currentRankedStats","activeSeason","regionLocale"],[["get",["accountLeaguesSettings"]],["get",["currentSummoner"]],["get",["currentRankedStats"]],["get",["activeSeason"]],["get",["regionLocale"]]]]],false],["text","\\n  "],["append",["helper",["eos-notifications"],null,[["regionLocale","previousSeason","activeSeason"],[["get",["regionLocale"]],["get",["previousSeason"]],["get",["activeSeason"]]]]],false],["text","\\n\\n"],["block",["if"],[["get",["shouldShowSeasonMemorialModal"]]],null,1],["text","\\n  "],["append",["helper",["season-start-modal"],null,[["activeSeason","accountLeaguesSettings"],[["get",["activeSeason"]],["get",["accountLeaguesSettings"]]]]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "88wWedUf",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["isDependenciesInitialized"]]],null,2],["text","\\n"],["block",["if"],[["get",["previousSeason"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["leagues-dialogs"],null,[["previousSeason","activeSeason"],[["get",["previousSeason"]],["get",["activeSeason"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["helper",["season-memorial-modal"],null,[["accountLeaguesSettings","activeSeason","previousSeason","regionLocale"],[["get",["accountLeaguesSettings"]],["get",["activeSeason"]],["get",["previousSeason"]],["get",["regionLocale"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["append",["helper",["split-notifications"],null,[["accountLeaguesSettings","currentSummoner","currentRankedStats","activeSeason","regionLocale"],[["get",["accountLeaguesSettings"]],["get",["currentSummoner"]],["get",["currentRankedStats"]],["get",["activeSeason"]],["get",["regionLocale"]]]]],false],["text","\\n  "],["append",["helper",["eos-notifications"],null,[["regionLocale","previousSeason","activeSeason"],[["get",["regionLocale"]],["get",["previousSeason"]],["get",["activeSeason"]]]]],false],["text","\\n\\n"],["block",["if"],[["get",["shouldShowSeasonMemorialModal"]]],null,1],["text","\\n  "],["append",["helper",["season-start-modal"],null,[["activeSeason","accountLeaguesSettings"],[["get",["activeSeason"]],["get",["accountLeaguesSettings"]]]]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var s, a = n(1),
-                i = (s = n(116)) && s.__esModule ? s : {
+                i = (s = n(113)) && s.__esModule ? s : {
                     default: s
                 };
-            n(119);
+            n(116);
             var o = n(32);
             const l = "season-start-takeover";
             e.exports = a.Ember.Component.extend({
@@ -3370,12 +3233,12 @@
             var s, a = n(1),
                 i = n(29),
                 o = n(32),
-                l = (s = n(116)) && s.__esModule ? s : {
+                l = (s = n(113)) && s.__esModule ? s : {
                     default: s
                 };
-            n(121);
-            const r = n(122),
-                c = (0, a.emberDataBinding)({
+            n(118);
+            const r = n(119),
+                u = (0, a.emberDataBinding)({
                     Ember: a.Ember,
                     websocket: (0, a.getProvider)().getSocket(),
                     basePaths: {
@@ -3392,12 +3255,12 @@
                         }
                     }
                 }),
-                u = "ranked",
+                c = "ranked",
                 d = "split_end",
                 m = "ranked_notification_splits_split_end_title",
                 p = "ranked_notification_splits_split_end_detail",
                 g = "last-split-end-notification";
-            e.exports = a.Ember.Component.extend(c, {
+            e.exports = a.Ember.Component.extend(u, {
                 classNames: ["split-notifications"],
                 accountLeaguesSettings: null,
                 currentSummoner: {},
@@ -3433,7 +3296,7 @@
                             year: "numeric"
                         }) : (new Date).getFullYear(),
                         s = {
-                            source: u,
+                            source: c,
                             type: d,
                             titleKey: m,
                             detailKey: p,
@@ -3469,7 +3332,7 @@
                     return t.innerHTML = a, t.classList.add("split-end-notification"), t
                 },
                 _initPlayerNotifications() {
-                    a.Social.playerNotifications().registerToastRenderer(u, d, this._renderSplitEndNotification.bind(this)), a.Social.playerNotifications().on(u, d, "click", this._navigateToProfileSubsection.bind(this, i.PROFILE_RANKED_SUBSECTION_ID)), this.set("isPlayerNotificationsInitialized", !0)
+                    a.Social.playerNotifications().registerToastRenderer(c, d, this._renderSplitEndNotification.bind(this)), a.Social.playerNotifications().on(c, d, "click", this._navigateToProfileSubsection.bind(this, i.PROFILE_RANKED_SUBSECTION_ID)), this.set("isPlayerNotificationsInitialized", !0)
                 },
                 _navigateToProfileSubsection: function(e) {
                     return a.ProfilesAPI.setActive(!0), a.ProfilesAPI.mainSection().show(e), !0
@@ -3486,12 +3349,12 @@
                     var i, o = null != t ? t : e.nullContext || {},
                         l = n.helperMissing,
                         r = "function",
-                        c = e.escapeExpression;
-                    return '<div class="title">' + c(typeof(i = null != (i = n.title || (null != t ? t.title : t)) ? i : l) === r ? i.call(o, {
+                        u = e.escapeExpression;
+                    return '<div class="title">' + u(typeof(i = null != (i = n.title || (null != t ? t.title : t)) ? i : l) === r ? i.call(o, {
                         name: "title",
                         hash: {},
                         data: a
-                    }) : i) + '</div>\r\n<div class="detail">' + c(typeof(i = null != (i = n.detail || (null != t ? t.detail : t)) ? i : l) === r ? i.call(o, {
+                    }) : i) + '</div>\r\n<div class="detail">' + u(typeof(i = null != (i = n.detail || (null != t ? t.detail : t)) ? i : l) === r ? i.call(o, {
                         name: "detail",
                         hash: {},
                         data: a
@@ -3502,11 +3365,11 @@
         }, (e, t, n) => {
             "use strict";
             var s = n(1);
-            n(124);
+            n(121);
             var a = n(32),
                 i = n(30),
                 o = n(29);
-            const l = n(125),
+            const l = n(122),
                 r = "ranked-eos";
             e.exports = s.Ember.Component.extend({
                 classNames: ["eos-notifications"],
@@ -3538,28 +3401,28 @@
                         n = this.get("shownNotifications") || [];
                     if (!t || n.includes(t)) return;
                     const l = this.get("regionLocale"),
-                        c = e.notificationType,
-                        u = e.queue || "DEFAULT",
+                        u = e.notificationType,
+                        c = e.queue || "DEFAULT",
                         d = e.tier || "DEFAULT",
                         m = e.division || "NA";
                     let p = "",
                         g = "",
                         E = null;
-                    const f = (0, i.isTftQueueType)(u) ? "TFT" : "SR";
-                    switch (c) {
+                    const f = (0, i.isTftQueueType)(c) ? "TFT" : "SR";
+                    switch (u) {
                         case o.EOS_NOTIFICATION_TYPES.FIRST_WARNING:
                         case o.EOS_NOTIFICATION_TYPES.SECOND_WARNING:
                             p = `ranked_eos_notification_last_day_warning_${f}_title`, g = `ranked_eos_notification_last_day_warning_${f}_description`;
                             break;
                         case o.EOS_NOTIFICATION_TYPES.SEASON_ENDED:
-                            p = `ranked_eos_notification_ended_${f}_title`, g = e.tier && "DEFAULT" !== e.tier ? "ranked_eos_notification_ended_description" : "ranked_eos_notification_ended_tier_DEFAULT", (0, i.isTftQueueType)(u) || (E = this.get("previousSeason"));
+                            p = `ranked_eos_notification_ended_${f}_title`, g = e.tier && "DEFAULT" !== e.tier ? "ranked_eos_notification_ended_description" : "ranked_eos_notification_ended_tier_DEFAULT", (0, i.isTftQueueType)(c) || (E = this.get("previousSeason"));
                             break;
                         default:
                             return
                     }
                     let h = null,
                         _ = null;
-                    if (E ? (h = E.metadata.currentSplit, _ = E.seasonStart) : (h = this.get("activeSeason.metadata.currentSplit"), _ = this.get("activeSeason.seasonStart")), !h && !(0, i.isTftQueueType)(u)) return;
+                    if (E ? (h = E.metadata.currentSplit, _ = E.seasonStart) : (h = this.get("activeSeason.metadata.currentSplit"), _ = this.get("activeSeason.seasonStart")), !h && !(0, i.isTftQueueType)(c)) return;
                     const S = e.seasonEndTime - 36e5,
                         T = {
                             source: r,
@@ -3577,7 +3440,7 @@
                                 }),
                                 split: h ? h.toString() : "",
                                 rank: s.LeagueTierNames.getFullTierDivisionName(d, m),
-                                queue: s.LeagueTierNames.getRankedQueueName(u)
+                                queue: s.LeagueTierNames.getRankedQueueName(c)
                             }
                         };
                     n.push(t), (0, s.dataBinding)("player-notifications").post("/v1/notifications", T), (0, s.dataBinding)("lol-ranked").post(`/v1/eos-notifications/${t}/acknowledge`, {})
@@ -3612,12 +3475,12 @@
                     var i, o = null != t ? t : e.nullContext || {},
                         l = n.helperMissing,
                         r = "function",
-                        c = e.escapeExpression;
-                    return '<div class="title">' + c(typeof(i = null != (i = n.title || (null != t ? t.title : t)) ? i : l) === r ? i.call(o, {
+                        u = e.escapeExpression;
+                    return '<div class="title">' + u(typeof(i = null != (i = n.title || (null != t ? t.title : t)) ? i : l) === r ? i.call(o, {
                         name: "title",
                         hash: {},
                         data: a
-                    }) : i) + '</div>\r\n<div class="detail">' + c(typeof(i = null != (i = n.detail || (null != t ? t.detail : t)) ? i : l) === r ? i.call(o, {
+                    }) : i) + '</div>\r\n<div class="detail">' + u(typeof(i = null != (i = n.detail || (null != t ? t.detail : t)) ? i : l) === r ? i.call(o, {
                         name: "detail",
                         hash: {},
                         data: a
@@ -3633,19 +3496,19 @@
             var s, a = n(1),
                 i = n(5),
                 o = n(32),
-                l = (s = n(116)) && s.__esModule ? s : {
+                l = (s = n(113)) && s.__esModule ? s : {
                     default: s
                 };
-            n(127);
+            n(124);
             var r = n(29);
-            const c = n(128),
-                u = {
+            const u = n(125),
+                c = {
                     420: i.QUEUES.RANKED_SOLO_5x5_QUEUE_TYPE,
                     440: i.QUEUES.RANKED_FLEX_SR_QUEUE_TYPE
                 };
             var d = a.Ember.Component.extend({
                 classNames: ["season-memorial-modal"],
-                layout: c,
+                layout: u,
                 previousSeason: {},
                 regionLocale: {},
                 init() {
@@ -3665,10 +3528,10 @@
                 },
                 highestRankQueue: a.Ember.computed("eosRewardsView.highestRankPerQueueId", (function() {
                     const e = this.get("eosRewardsView.highestRankPerQueueId") || {},
-                        t = Object.keys(e).filter((e => u[e])).map((t => {
+                        t = Object.keys(e).filter((e => c[e])).map((t => {
                             const n = e[t];
                             return {
-                                queueType: u[t],
+                                queueType: c[t],
                                 tier: n?.tier,
                                 division: n?.division
                             }
@@ -3787,8 +3650,8 @@
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({
-                id: "7WNrfIW2",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\season-memorial-modal\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\season-memorial-modal\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\season-memorial-modal\\\\index.js\\" "],["text","\\n"],["block",["uikit-modal"],null,[["displayModal","type","dismissible","closeButton","dismissibleType","okText","onClose"],[["get",["showSeasonMemorialModal"]],"DialogAlert",true,true,"inside",["get",["tra","SPLIT_START_TAKEOVER_CLOSE_BUTTON_TEXT"]],["helper",["action"],[["get",[null]],"closeSeasonMemorialModal"],null]]],2]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","rewards-container-restricted"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","honor-ineligible-panel"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","honor-ineligible-text"],["flush-element"],["append",["unknown",["honorIneligibleText"]],false],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","honor-ineligible-crest"],["flush-element"],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","div",[]],["static-attr","class","reward-container-column"],["flush-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","reward-image-container"],["flush-element"],["text","\\n                    "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["rewardItem","imagePath"]]]]],["dynamic-attr","class",["concat",["rewards-image ",["unknown",["rewardItem","cssClass"]]]]],["flush-element"],["close-element"],["text","\\n                  "],["close-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","reward-description"],["flush-element"],["append",["unknown",["rewardItem","description"]],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":["rewardItem"]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","season-memorial-modal"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-background"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-header"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-modal-title-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-metalwork left"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-season-title"],["flush-element"],["append",["unknown",["seasonTitle"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-metalwork right"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-modal-season-duration"],["flush-element"],["append",["unknown",["splitDurationTitle"]],false],["close-element"],["text","\\n      \\n      "],["open-element","div",[]],["static-attr","class","season-rewards-pending-disclaimer-container"],["flush-element"],["text","\\n        "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","season-rewards-pending-disclaimer-info-icon"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-rewards-pending-disclaimer-spacer"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-rewards-pending-disclaimer-text"],["flush-element"],["append",["unknown",["tra","SEASON_MEMORIAL_MODAL_REWARDS_PENDING_DISCLAIMER"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-header-spacer"],["flush-element"],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-content-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-details"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-title-text"],["flush-element"],["append",["unknown",["tra","SEASON_MEMORIAL_TAKEOVER_FINAL_RANK_TEXT"]],false],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-text"],["flush-element"],["append",["unknown",["previousSeasonHighestRankText"]],false],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","season-memorial-modal-ranked-queue-text"],["flush-element"],["append",["unknown",["previousSeasonRankedQueueText"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-emblem-container"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","rank-crest-container"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","crest"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","crest-sizer"],["flush-element"],["text","\\n                "],["open-element","lol-regalia-emblem-element",[]],["static-attr","animations","false"],["dynamic-attr","ranked-tier",["concat",[["unknown",["highestRankQueue","tier"]]]]],["flush-element"],["text","\\n                "],["close-element"],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["season-memorial-modal-content-separator-pike ",["helper",["unless"],[["get",["isHonorEligible"]],"hidden"],null]]]],["flush-element"],["close-element"],["text","\\n\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-bg"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-title-text"],["flush-element"],["append",["unknown",["seasonRewardsTitleText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-content-spacer"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","scrollable-container"],["flush-element"],["text","\\n          "],["open-element","lol-uikit-scrollable",[]],["dynamic-attr","class",["concat",["season-memorial-rewards-scroller-container ",["helper",["unless"],[["get",["isHonorEligible"]],"restricted"],null]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","rewards-images-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["seasonAndSplitRewards"]]],null,1],["text","            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"],["block",["unless"],[["get",["isHonorEligible"]]],null,0],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "D3hVgFgg",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\season-memorial-modal\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\season-memorial-modal\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\notifications-component\\\\season-memorial-modal\\\\index.js\\" "],["text","\\n"],["block",["uikit-modal"],null,[["displayModal","type","dismissible","closeButton","dismissibleType","okText","onClose"],[["get",["showSeasonMemorialModal"]],"DialogAlert",true,true,"inside",["get",["tra","SPLIT_START_TAKEOVER_CLOSE_BUTTON_TEXT"]],["helper",["action"],[["get",[null]],"closeSeasonMemorialModal"],null]]],2]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","rewards-container-restricted"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","honor-ineligible-panel"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","honor-ineligible-text"],["flush-element"],["append",["unknown",["honorIneligibleText"]],false],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","honor-ineligible-crest"],["flush-element"],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","div",[]],["static-attr","class","reward-container-column"],["flush-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","reward-image-container"],["flush-element"],["text","\\n                    "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["rewardItem","imagePath"]]]]],["dynamic-attr","class",["concat",["rewards-image ",["unknown",["rewardItem","cssClass"]]]]],["flush-element"],["close-element"],["text","\\n                  "],["close-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","reward-description"],["flush-element"],["append",["unknown",["rewardItem","description"]],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":["rewardItem"]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","season-memorial-modal"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-background"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-header"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-modal-title-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-metalwork left"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-season-title"],["flush-element"],["append",["unknown",["seasonTitle"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-metalwork right"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-modal-season-duration"],["flush-element"],["append",["unknown",["splitDurationTitle"]],false],["close-element"],["text","\\n      \\n      "],["open-element","div",[]],["static-attr","class","season-rewards-pending-disclaimer-container"],["flush-element"],["text","\\n        "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","season-rewards-pending-disclaimer-info-icon"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-rewards-pending-disclaimer-spacer"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-rewards-pending-disclaimer-text"],["flush-element"],["append",["unknown",["tra","SEASON_MEMORIAL_MODAL_REWARDS_PENDING_DISCLAIMER"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-header-spacer"],["flush-element"],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","season-memorial-modal-content-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-details"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-title-text"],["flush-element"],["append",["unknown",["tra","SEASON_MEMORIAL_TAKEOVER_FINAL_RANK_TEXT"]],false],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-text"],["flush-element"],["append",["unknown",["previousSeasonHighestRankText"]],false],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","season-memorial-modal-ranked-queue-text"],["flush-element"],["append",["unknown",["previousSeasonRankedQueueText"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-modal-rank-emblem-container"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","rank-crest-container"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","crest"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","crest-sizer"],["flush-element"],["text","\\n                "],["open-element","lol-regalia-emblem-element",[]],["static-attr","animations","false"],["dynamic-attr","ranked-tier",["concat",[["unknown",["highestRankQueue","tier"]]]]],["flush-element"],["text","\\n                "],["close-element"],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["season-memorial-modal-content-separator-pike ",["helper",["unless"],[["get",["isHonorEligible"]],"hidden"],null]]]],["flush-element"],["close-element"],["text","\\n\\n      "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-bg"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-title-text"],["flush-element"],["append",["unknown",["seasonRewardsTitleText"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","season-memorial-rewards-content-spacer"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","scrollable-container"],["flush-element"],["text","\\n          "],["open-element","lol-uikit-scrollable",[]],["dynamic-attr","class",["concat",["season-memorial-rewards-scroller-container ",["helper",["unless"],[["get",["isHonorEligible"]],"restricted"],null]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","rewards-images-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["seasonAndSplitRewards"]]],null,1],["text","            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"],["block",["unless"],[["get",["isHonorEligible"]]],null,0],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3796,12 +3659,12 @@
             var s = n(1),
                 a = n(5),
                 i = n(32);
-            n(130);
-            var o, l = (o = n(116)) && o.__esModule ? o : {
+            n(127);
+            var o, l = (o = n(113)) && o.__esModule ? o : {
                 default: o
             };
-            const r = n(131),
-                c = (0, s.emberDataBinding)({
+            const r = n(128),
+                u = (0, s.emberDataBinding)({
                     Ember: s.Ember,
                     websocket: (0, s.getProvider)().getSocket(),
                     basePaths: {
@@ -3813,7 +3676,7 @@
                         uxSettings: "/lol-settings/v2/local/lol-user-experience"
                     }
                 }),
-                u = "COMPLETED_PROVISIONALS",
+                c = "COMPLETED_PROVISIONALS",
                 d = "LEAGUE_REWARD",
                 m = "LEAGUE_PROMOTED",
                 p = "LEAGUE_DEMOTED",
@@ -3824,7 +3687,7 @@
                 _ = "RATED_TIER_PROMOTED",
                 S = "CHERRY_RATED_TIER_PROMOTED",
                 T = {
-                    [u]: "LeaguesPromotionVignetteV2Component",
+                    [c]: "LeaguesPromotionVignetteV2Component",
                     [d]: "LeaguesRewardVignetteComponent",
                     [m]: "LeaguesPromotionVignetteV2Component",
                     [h]: "RatedPromotionVignetteComponent",
@@ -3832,7 +3695,7 @@
                     [S]: "CherryRatedPromotionVignetteComponent"
                 },
                 v = {
-                    [u]: 500,
+                    [c]: 500,
                     [d]: 1e3,
                     [m]: 500,
                     [h]: 1e3,
@@ -3840,14 +3703,14 @@
                     [S]: 1e3
                 },
                 R = {
-                    [u]: "LARGE",
+                    [c]: "LARGE",
                     [d]: "SMALL",
                     [m]: "LARGE",
                     [h]: "LARGE",
                     [_]: "LARGE",
                     [S]: "LARGE"
                 };
-            e.exports = s.Ember.Component.extend(c, {
+            e.exports = s.Ember.Component.extend(u, {
                 displayedNotificationsIds: new Set,
                 displayedGlobalNotifications: new Set,
                 classNames: ["leagues-dialogs-spawner"],
@@ -3966,45 +3829,41 @@
                     }))
                 },
                 _showVignetteNotification: function(e, t = "") {
+                    if (e.queueType === a.QUEUES.JADE_RANKED_SOLO_5x5) return;
                     const n = this.get("tra"),
                         i = JSON.parse(JSON.stringify(e)),
                         o = i.notifyReason,
                         l = this._acknowledgeNotification.bind(this),
                         r = R[o];
-                    return s.LeagueTierNames.getTiersForQueue(e.queueType).then((c => {
-                        const d = {
+                    return s.LeagueTierNames.getTiersForQueue(e.queueType).then((u => {
+                        const c = {
                                 notification: i,
                                 rewardImagePath: t,
                                 vignetteSize: r,
                                 isShowing: !1,
                                 isLowSpec: this.get("isLowSpec"),
                                 rankedStats: this.get("rankedStats"),
-                                tiers: c,
+                                tiers: u,
                                 acknowledgeNotification: l
                             },
-                            p = e.notifyReason === _ && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE;
+                            d = e.notifyReason === _ && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE;
                         if (e.notifyReason === h && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE) return void l(e);
-                        let g = "",
-                            E = !0,
-                            f = p ? T.CHERRY_RATED_TIER_PROMOTED : T[o];
-                        if (e.queueType === a.QUEUES.JADE_RANKED_SOLO_5x5)
-                            if (g = "demacia-vignette", E = !1, o === m) f = "DemaciaPromotionVignetteComponent";
-                            else if (o === u) return;
-                        const S = s.componentFactory.create({
-                                type: f,
-                                data: d
+                        const m = d ? T.CHERRY_RATED_TIER_PROMOTED : T[o],
+                            p = s.componentFactory.create({
+                                type: m,
+                                data: c
                             }),
-                            R = {
+                            g = {
                                 id: `leagues-notification-${e.id}`,
                                 type: "VignetteCelebration",
                                 data: {
                                     nextButtonText: n.get("LEAGUES_VIGNETTE_OK_BUTTON"),
-                                    nextButtonShown: E
+                                    nextButtonShown: !0
                                 },
-                                customClassName: g,
+                                customClassName: "",
                                 height: r,
                                 timing: "INFINITE",
-                                content: S,
+                                content: p,
                                 onClick: function() {
                                     s.VignetteCelebrationManager.remove(this), s.Ember.run.later((() => {
                                         l(e)
@@ -4012,16 +3871,16 @@
                                 },
                                 onRemove: function() {
                                     s.Ember.run.later((() => {
-                                        S && S.onRemove && S.onRemove()
+                                        p && p.onRemove && p.onRemove()
                                     }), 500)
                                 },
                                 onShow: function() {
                                     s.Ember.run.later((() => {
-                                        s.Ember.set(d, "isShowing", !0)
+                                        s.Ember.set(c, "isShowing", !0)
                                     }), v[o])
                                 }
                             };
-                        s.VignetteCelebrationManager.add(R)
+                        s.VignetteCelebrationManager.add(g)
                     }))
                 },
                 _showModalNotification: function(e) {
@@ -4182,12 +4041,12 @@
                     var i, o = null != t ? t : e.nullContext || {},
                         l = n.helperMissing,
                         r = "function",
-                        c = e.escapeExpression;
-                    return "<h4>" + c(typeof(i = null != (i = n.header || (null != t ? t.header : t)) ? i : l) === r ? i.call(o, {
+                        u = e.escapeExpression;
+                    return "<h4>" + u(typeof(i = null != (i = n.header || (null != t ? t.header : t)) ? i : l) === r ? i.call(o, {
                         name: "header",
                         hash: {},
                         data: a
-                    }) : i) + '</h4>\r\n<hr class="heading-spacer" />\r\n<p>' + c(typeof(i = null != (i = n.body || (null != t ? t.body : t)) ? i : l) === r ? i.call(o, {
+                    }) : i) + '</h4>\r\n<hr class="heading-spacer" />\r\n<p>' + u(typeof(i = null != (i = n.body || (null != t ? t.body : t)) ? i : l) === r ? i.call(o, {
                         name: "body",
                         hash: {},
                         data: a
@@ -4206,17 +4065,17 @@
                 d.className = "lol-leagues lol-leagues-modal", d.type = "LeaguesRootComponent";
                 const m = e.get("rcp-fe-lol-profiles").mainSection(),
                     p = e.get("rcp-fe-lol-profiles").overlaySection(),
-                    g = u(m, a, n),
+                    g = c(m, a, n),
                     E = s.Ember.Object.create();
                 r(g, a, t, !1, null, E);
-                (function(e, t, n, a, u) {
+                (function(e, t, n, a, c) {
                     if (!t) return;
-                    r(e, n, u, !0);
+                    r(e, n, c, !0);
                     const d = {
                         summonerId: null
                     };
                     t.addEventListener(i.EVENT_OUT_SCREEN_HIDDEN, (() => {
-                        c(e, n), e.setHideSubsection(!0), d.summonerId = null
+                        u(e, n), e.setHideSubsection(!0), d.summonerId = null
                     })), t.addEventListener(i.EVENT_OUT_SHOW_SUBSECTION, ((t, n) => {
                         n.summonerId && d.summonerId !== n.summonerId && (e.setHideSubsection(!0), d.summonerId = null, function(e) {
                             const t = l + e;
@@ -4230,11 +4089,11 @@
                             t && (d.summonerId = n.summonerId, e.setHideSubsection(!1))
                         })))
                     }))
-                })(u(p, d, n, !0), p, d, 0, t), t.create("LeaguesNotificationsApp")
+                })(c(p, d, n, !0), p, d, 0, t), t.create("LeaguesNotificationsApp")
             };
             var s = n(1),
                 a = n(29),
-                i = n(133);
+                i = n(130);
             const o = "/lol-ranked",
                 l = "/v1/league-ladders/";
 
@@ -4249,10 +4108,10 @@
                         overlayMode: a
                     }) : s.Ember.Object.create());
                     t.appendChild(r.domNode), e.lastDisplayedLeagueComponent = r
-                })), e.addEventListener("deselected", (() => c(e, t)))
+                })), e.addEventListener("deselected", (() => u(e, t)))
             }
 
-            function c(e, t) {
+            function u(e, t) {
                 if (e && e.lastDisplayedLeagueComponent) {
                     const {
                         lastDisplayedLeagueComponent: n
@@ -4261,7 +4120,7 @@
                 }
             }
 
-            function u(e, t, n, i) {
+            function c(e, t, n, i) {
                 const o = () => n.get("LEAGUES_PROFILE_SECTION_NAME"),
                     l = e.registerSection({
                         id: a.PROFILE_RANKED_SUBSECTION_ID,
@@ -4275,12 +4134,12 @@
                     l && l.setTitle(o())
                 }));
                 let r = !1,
-                    c = !1;
+                    u = !1;
                 (0, s.dataBinding)("/lol-platform-config", (0, s.getProvider)().getSocket()).observe("v1/namespaces/LeagueConfig", (e => {
-                    r = e && !1 !== e.LeagueServiceEnabled, d(l, r, c, n)
+                    r = e && !1 !== e.LeagueServiceEnabled, d(l, r, u, n)
                 }));
                 return (0, s.dataBinding)("/lol-ranked", (0, s.getProvider)().getSocket()).observe("v1/signed-ranked-stats", (e => {
-                    c = Boolean(e), d(l, r, c, n)
+                    u = Boolean(e), d(l, r, u, n)
                 })), l
             }
 
@@ -4401,8 +4260,8 @@
                     } = e.default, l = (0, t.default)(s, i);
                     e.default.tra = i;
                     const r = n(3).default,
-                        c = n(132).default;
-                    return r(o, a, l), c(e.default.getProvider(), o, i), {}
+                        u = n(129).default;
+                    return r(o, a, l), u(e.default.getProvider(), o, i), {}
                 }))
             }))
         }), {

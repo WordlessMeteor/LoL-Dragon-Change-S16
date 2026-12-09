@@ -986,12 +986,10 @@
             };
             t.navigateToLoot = Y;
             const w = {
-                    TFT: "tft",
-                    JADE: "jade"
+                    TFT: "tft"
                 },
                 z = {
-                    [w.TFT]: "rcp-fe-lol-tft",
-                    [w.JADE]: "rcp-fe-lol-jade"
+                    [w.TFT]: "rcp-fe-lol-tft"
                 },
                 V = (e, t) => {
                     const n = t?.hubType?.toLowerCase(),
@@ -1372,9 +1370,7 @@
             var n = {
                 CHERRY: "CHERRY",
                 CLASSIC: "CLASSIC",
-                CRAB: "CRAB",
                 CUSTOM: "CUSTOM",
-                JADE: "JADE",
                 KIWI: "KIWI",
                 KIWI_JADE: "KIWI_JADE",
                 PRACTICETOOL: "PRACTICETOOL",
@@ -1630,39 +1626,37 @@
             const n = "UNRANKED",
                 a = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND"],
                 r = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER"],
-                o = "LEGEND",
-                i = a[a.length - 1],
-                E = [i, "MASTER", "GRANDMASTER", "CHALLENGER"],
-                _ = ["IV", "III", "II", "I"],
-                s = ["GRAY", "GREEN", "BLUE", "PURPLE", "ORANGE"];
+                o = a[a.length - 1],
+                i = [o, "MASTER", "GRANDMASTER", "CHALLENGER"],
+                E = ["IV", "III", "II", "I"],
+                _ = ["GRAY", "GREEN", "BLUE", "PURPLE", "ORANGE"];
 
-            function T(e) {
+            function s(e) {
                 const t = {};
                 for (let n = 0; n < e.length; n++) {
                     t[e[n]] = n
                 }
                 return t
             }
-            var l = {
+            var T = {
                 TIER_NAME_UNRANKED: n,
                 TIER_NAME_NONE: "NONE",
                 TIER_NAME_PROVISIONAL: "PROVISIONAL",
-                TIER_NAME_LEGEND: o,
+                TIER_NAME_LEGEND: "LEGEND",
                 DIVISION_NAME_NONE: "NA",
-                JADE_APEX_TIERS: [o],
                 APEX_TIERS: ["MASTER", "GRANDMASTER", "CHALLENGER"],
                 REGULAR_TIERS: a,
                 TIERS: r,
                 ALL_TIERS: [n, "IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER", "SALT", "WOOD", "LEGEND"],
                 TIERS_WITH_NO_DIVISIONS: [n, "MASTER", "GRANDMASTER", "CHALLENGER"],
-                HIGHEST_TIER: i,
+                HIGHEST_TIER: o,
                 LOWEST_TIER: a[0],
-                DIVISIONS: _,
-                HIGHEST_DIVISION: _[_.length - 1],
-                LOWEST_DIVISION: _[0],
+                DIVISIONS: E,
+                HIGHEST_DIVISION: E[E.length - 1],
+                LOWEST_DIVISION: E[0],
                 LP_PER_DIVISION: 100,
-                TIER_NAME_TO_ORDINAL: T(r),
-                DIVISION_TO_ORDINAL: T(_),
+                TIER_NAME_TO_ORDINAL: s(r),
+                DIVISION_TO_ORDINAL: s(E),
                 DIVISION_TO_NUMERAL: Object.freeze({
                     NA: 0,
                     I: 1,
@@ -1670,9 +1664,9 @@
                     III: 3,
                     IV: 4
                 }),
-                TFT_RATED_TIERS: s,
+                TFT_RATED_TIERS: _,
                 RATED_TIER_NAME_NONE: "NONE",
-                LOWEST_TFT_RATED_TIER: s[0],
+                LOWEST_TFT_RATED_TIER: _[0],
                 REWARD_TYPES: {
                     ETERNALS_CAPSULE: "ETERNALS_CAPSULE",
                     CHAMPION_TOKEN: "CHAMPION_TOKEN",
@@ -1690,9 +1684,9 @@
                     HEXTECH_KEY_FRAGMENT: "HEXTECH_KEY_FRAGMENT"
                 },
                 DEFAULT_ORANGE_ESSENCE_QUANTITY: 500,
-                TIERS_WITH_DECAY: E
+                TIERS_WITH_DECAY: i
             };
-            t.default = l
+            t.default = T
         }, (e, t) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -1828,8 +1822,8 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "mZUJomzO",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-full-page-backdrop",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-dialog-frame",[]],["flush-element"],["text","\\n    "],["open-element","lol-uikit-content-block",[]],["static-attr","type","dialog-medium"],["flush-element"],["text","\\n"],["block",["if"],[["get",["transferring"]]],null,4,3],["text","    "],["close-element"],["text","\\n\\n    "],["open-element","lol-uikit-flat-button",[]],["dynamic-attr","disabled",["unknown",["quitDisabled"]],null],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"quit"],null],null],["flush-element"],["text","\\n      "],["append",["unknown",["tra","account_transfer_restart"]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","account_transferred_out"]],false],["close-element"],["text","\\n      "]],"locals":[]},{"statements":[["block",["if"],[["get",["transferred"]]],null,0]],"locals":[]},{"statements":[["text","        "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","account_transfer_failed"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["transferFailed"]]],null,2,1]],"locals":[]},{"statements":[["text","        "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","account_transferring_out"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","transferring-spinner"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "aCuNij6N",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-full-page-backdrop",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-dialog-frame",[]],["flush-element"],["text","\\n    "],["open-element","lol-uikit-content-block",[]],["static-attr","type","dialog-medium"],["flush-element"],["text","\\n"],["block",["if"],[["get",["transferring"]]],null,4,3],["text","    "],["close-element"],["text","\\n\\n    "],["open-element","lol-uikit-flat-button",[]],["dynamic-attr","disabled",["unknown",["quitDisabled"]],null],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"quit"],null],null],["flush-element"],["text","\\n      "],["append",["unknown",["tra","account_transfer_restart"]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","account_transferred_out"]],false],["close-element"],["text","\\n      "]],"locals":[]},{"statements":[["block",["if"],[["get",["transferred"]]],null,0]],"locals":[]},{"statements":[["text","        "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","account_transfer_failed"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["transferFailed"]]],null,2,1]],"locals":[]},{"statements":[["text","        "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","account_transferring_out"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","transferring-spinner"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -1847,8 +1841,8 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "GCKOU9xa",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-conditions\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-conditions\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-conditions\\\\index.js\\" "],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h1"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p1"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h2"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p2"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h3"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p3"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h4"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p4"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h5"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p5"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h6"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p6"]],true],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "83nUVeQs",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-conditions\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-conditions\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-store\\\\src\\\\app\\\\account-transfer-conditions\\\\index.js\\" "],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h1"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p1"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h2"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p2"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h3"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p3"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h4"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p4"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h5"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p5"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","article",[]],["flush-element"],["text","\\n  "],["open-element","h6",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_h6"]],false],["close-element"],["text","\\n  "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","account_transfer_conditions_p6"]],true],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }],

@@ -575,9 +575,8 @@
                 _updateVoiceSkinIndicator() {
                     if (!this.shadowRoot.querySelector(this._selectors.currentPlayerVoiceSkin)) return;
                     const e = this._settings && this._settings.voiceFontId,
-                        t = (this._voiceFonts || []).find((t => t.id === e)),
-                        n = this._settings && (this._settings.voiceFontEnabledForParty || this._settings.voiceFontEnabledForTeam);
-                    if (!t || !n) return this.hide(this._selectors.currentPlayerVoiceSkin), void this._removeToggleTooltip(this._selectors.currentPlayerVoiceSkin);
+                        t = (this._voiceFonts || []).find((t => t.id === e));
+                    if (!t) return this.hide(this._selectors.currentPlayerVoiceSkin), void this._removeToggleTooltip(this._selectors.currentPlayerVoiceSkin);
                     this.show(this._selectors.currentPlayerVoiceSkin), this._attachToggleTooltip(this._selectors.currentPlayerVoiceSkin, i.tra.get("parties_comm_panel_tooltip_voice_skin"), t.name || t.id)
                 }
                 _updateKeyBindIndicators() {

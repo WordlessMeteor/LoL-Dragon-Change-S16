@@ -15642,9 +15642,7 @@
             var r = {
                 CHERRY: "CHERRY",
                 CLASSIC: "CLASSIC",
-                CRAB: "CRAB",
                 CUSTOM: "CUSTOM",
-                JADE: "JADE",
                 KIWI: "KIWI",
                 KIWI_JADE: "KIWI_JADE",
                 PRACTICETOOL: "PRACTICETOOL",
@@ -15900,39 +15898,37 @@
             const r = "UNRANKED",
                 n = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND"],
                 i = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER"],
-                o = "LEGEND",
-                a = n[n.length - 1],
-                s = [a, "MASTER", "GRANDMASTER", "CHALLENGER"],
-                u = ["IV", "III", "II", "I"],
-                l = ["GRAY", "GREEN", "BLUE", "PURPLE", "ORANGE"];
+                o = n[n.length - 1],
+                a = [o, "MASTER", "GRANDMASTER", "CHALLENGER"],
+                s = ["IV", "III", "II", "I"],
+                u = ["GRAY", "GREEN", "BLUE", "PURPLE", "ORANGE"];
 
-            function c(t) {
+            function l(t) {
                 const e = {};
                 for (let r = 0; r < t.length; r++) {
                     e[t[r]] = r
                 }
                 return e
             }
-            var h = {
+            var c = {
                 TIER_NAME_UNRANKED: r,
                 TIER_NAME_NONE: "NONE",
                 TIER_NAME_PROVISIONAL: "PROVISIONAL",
-                TIER_NAME_LEGEND: o,
+                TIER_NAME_LEGEND: "LEGEND",
                 DIVISION_NAME_NONE: "NA",
-                JADE_APEX_TIERS: [o],
                 APEX_TIERS: ["MASTER", "GRANDMASTER", "CHALLENGER"],
                 REGULAR_TIERS: n,
                 TIERS: i,
                 ALL_TIERS: [r, "IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER", "SALT", "WOOD", "LEGEND"],
                 TIERS_WITH_NO_DIVISIONS: [r, "MASTER", "GRANDMASTER", "CHALLENGER"],
-                HIGHEST_TIER: a,
+                HIGHEST_TIER: o,
                 LOWEST_TIER: n[0],
-                DIVISIONS: u,
-                HIGHEST_DIVISION: u[u.length - 1],
-                LOWEST_DIVISION: u[0],
+                DIVISIONS: s,
+                HIGHEST_DIVISION: s[s.length - 1],
+                LOWEST_DIVISION: s[0],
                 LP_PER_DIVISION: 100,
-                TIER_NAME_TO_ORDINAL: c(i),
-                DIVISION_TO_ORDINAL: c(u),
+                TIER_NAME_TO_ORDINAL: l(i),
+                DIVISION_TO_ORDINAL: l(s),
                 DIVISION_TO_NUMERAL: Object.freeze({
                     NA: 0,
                     I: 1,
@@ -15940,9 +15936,9 @@
                     III: 3,
                     IV: 4
                 }),
-                TFT_RATED_TIERS: l,
+                TFT_RATED_TIERS: u,
                 RATED_TIER_NAME_NONE: "NONE",
-                LOWEST_TFT_RATED_TIER: l[0],
+                LOWEST_TFT_RATED_TIER: u[0],
                 REWARD_TYPES: {
                     ETERNALS_CAPSULE: "ETERNALS_CAPSULE",
                     CHAMPION_TOKEN: "CHAMPION_TOKEN",
@@ -15960,9 +15956,9 @@
                     HEXTECH_KEY_FRAGMENT: "HEXTECH_KEY_FRAGMENT"
                 },
                 DEFAULT_ORANGE_ESSENCE_QUANTITY: 500,
-                TIERS_WITH_DECAY: s
+                TIERS_WITH_DECAY: a
             };
-            e.default = h
+            e.default = c
         }, (t, e) => {
             "use strict";
             Object.defineProperty(e, "__esModule", {
