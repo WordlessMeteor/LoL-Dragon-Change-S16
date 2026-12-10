@@ -157,6 +157,11 @@
                     EosNotificationsComponent: n(120),
                     SeasonMemorialModalComponent: n(123).default,
                     LeaguesDialogsComponent: n(126)
+                }), t.setFactoryDefinition({
+                    name: "RankedRushFtuxModalComponent",
+                    tra: s,
+                    ComponentFactory: e,
+                    RankedRushFtuxModalComponent: n(129).default
                 })
             };
             var s, a = (s = n(1)) && s.__esModule ? s : {
@@ -463,8 +468,8 @@
                     return !this.get("isViewingTft") && !this.get("isViewingCherry") && !this.get("isViewingRankedPremade")
                 })),
                 isShowingSplitEndCountdown: s.Ember.computed("isViewingLocalSummoner", "activeDisplayedSeason", (function() {
-                    const e = this.get("activeDisplayedSeason");
-                    return this.get("isViewingLocalSummoner") && e
+                    this.get("activeDisplayedSeason");
+                    return !1
                 })),
                 splitTimeRemainingText: s.Ember.computed("activeDisplayedSeason.seasonEnd", (function() {
                     const e = this.get("activeDisplayedSeason.seasonEnd") - Date.now(),
@@ -3055,7 +3060,7 @@
                 i = (n(5), (s = n(113)) && s.__esModule ? s : {
                     default: s
                 });
-            const o = "ranked-5s-ftux-seen",
+            const o = "ranked-rush-ftux-seen",
                 l = ["Matchmaking", "ReadyCheck", "ChampSelect", "GameStart", "FailedToLaunch", "InProgress", "Reconnect", "WaitingForStats", "PreEndOfGame", "EndOfGame", "TerminatedInError"];
             e.exports = a.Ember.Component.extend({
                 classNames: ["notifications-root"],
@@ -3065,6 +3070,13 @@
                 },
                 willDestroyElement() {
                     this._super(...arguments), a.db.unobserve(this)
+                },
+                didRender() {
+                    this._super(...arguments);
+                    const e = this.get("shouldShowRankedRushInfoModal"),
+                        t = this.get("rankedRushInfoModalShown"),
+                        n = this.get("hasSeenSeasonMemorialModal");
+                    e && !t && n && this._showRankedRushInfoModal()
                 },
                 handleAccountLeaguesSettings(e) {
                     this.set("accountLeaguesSettings", e)
@@ -3112,6 +3124,13 @@
                         s = Boolean(this.get("activeSeason"));
                     return !e && t && n && s
                 })),
+                shouldShowRankedRushInfoModal: a.Ember.computed("isGameflowPhaseValid", "isDependenciesInitialized", "accountLeaguesSettings.data.ranked-rush-ftux-seen", "accountLeaguesSettings", "rankedInfoModalShown", (function() {
+                    const e = Boolean(this.get("isDependenciesInitialized")),
+                        t = this.get("isGameflowPhaseValid"),
+                        n = !!this.get("accountLeaguesSettings.data.ranked-rush-ftux-seen") || void 0 === this.get("accountLeaguesSettings"),
+                        s = this.get("rankedRushInfoModalShown");
+                    return e && t && !n && !s
+                })),
                 activeSeason: a.Ember.computed("recentSeasons.@each.seasonStart", "recentSeasons.@each.seasonEnd", (function() {
                     const e = this.get("recentSeasons") || [],
                         t = Date.now();
@@ -3134,9 +3153,31 @@
                         l = Boolean(this.get("regionLocale"));
                     return !this._isLoginSessionInvalid(e) && this._isNamedSummoner(t) && n && s && a && i && o && l
                 })),
+                _showRankedRushInfoModal() {
+                    this.set("rankedRushInfoModalShown", !0);
+                    const e = a.componentFactory.create("RankedRushFtuxModalComponent"),
+                        t = a.ModalManager.add({
+                            type: "DialogAlert",
+                            data: {
+                                contents: e.domNode,
+                                okText: this.get("tra.RANKED_FIVES_FTUX_CLOSE_BUTTON_TEXT"),
+                                dismissible: !0,
+                                dismissibleType: "inside",
+                                onClose: () => this._saveRankedRushFtuxModalSeen()
+                            },
+                            show: !0
+                        });
+                    t.okPromise.then((() => {
+                        a.ModalManager.remove(t), e && e.componentPromise && e.componentPromise.then((e => a.Ember.run((() => {
+                            e.app.destroy()
+                        }))))
+                    })).catch((e => {
+                        a.logger.error(`Failed to destroy modal: ${e}`)
+                    }))
+                },
                 _isLoginSessionInvalid: e => "SUCCEEDED" !== e,
                 _isNamedSummoner: e => e && !e.unnamed && !e.nameChangeFlag,
-                _saveRankedFivesFtuxModalSeen() {
+                _saveRankedRushFtuxModalSeen() {
                     try {
                         return i.default.saveAccountSetting(o, !0)
                     } catch (e) {
@@ -3817,7 +3858,7 @@
                     e.notifyReason === E ? s.Telemetry.sendEvent("leagues-first-challenger-toast-shown") : e.notifyReason === f && s.Telemetry.sendEvent("leagues-final-rank-one-toast-shown")
                 },
                 _showNotification: function(e) {
-                    "TOAST" === e.displayType ? this._showToastNotification(e) : "VIGNETTE" === e.displayType ? e.notifyReason === d && e.rewardEarnedId ? this._showVignetteNotificationAfterLoadingRewardAssets(e) : this._showVignetteNotification(e) : "MODAL" === e.displayType && this._showModalNotification(e)
+                    "VIGNETTE" === e.displayType ? e.notifyReason === d && e.rewardEarnedId ? this._showVignetteNotificationAfterLoadingRewardAssets(e) : this._showVignetteNotification(e) : "TOAST" === e.displayType ? this._showToastNotification(e) : "MODAL" === e.displayType && this._showModalNotification(e)
                 },
                 _showVignetteNotificationAfterLoadingRewardAssets: function(e) {
                     const {
@@ -4058,6 +4099,28 @@
             "use strict";
             Object.defineProperty(t, "__esModule", {
                 value: !0
+            }), t.default = void 0;
+            var s = n(1);
+            n(130);
+            var a = s.Ember.Component.extend({
+                layout: n(131),
+                classNames: ["ranked-rush-ftux-modal"]
+            });
+            t.default = a
+        }, (e, t, n) => {
+            "use strict";
+            n.r(t)
+        }, (e, t, n) => {
+            const s = n(1).Ember;
+            e.exports = s.HTMLBars.template({
+                id: "C2qKtIot",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-rush-ftux-modal\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-rush-ftux-modal\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-leagues\\\\src\\\\app\\\\ranked-rush-ftux-modal\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-content-block",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux--header"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux-header--title-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux-header--title"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TITLE"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux--content-image-wrapper"],["flush-element"],["text","\\n      "],["open-element","img",[]],["static-attr","class","content-image"],["static-attr","src","lol-game-data/assets/ASSETS/LeagueClient/GameModeAssets/Ranked/tutorial-modal-landscape.png"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux--content-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux-content--item"],["flush-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","ranked-rush-ftux-item--title"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TEXT_1_TITLE"]],false],["close-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","ranked-rush-ftux-item--desc"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TEXT_1_DESC"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux-content--item"],["flush-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","ranked-rush-ftux-item--title"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TEXT_2_TITLE"]],false],["close-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","ranked-rush-ftux-item--desc"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TEXT_2_DESC"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","ranked-rush-ftux-content--item"],["flush-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","ranked-rush-ftux-item--title"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TEXT_3_TITLE"]],false],["close-element"],["text","\\n        "],["open-element","p",[]],["static-attr","class","ranked-rush-ftux-item--desc"],["flush-element"],["append",["unknown",["tra","RANKED_RUSH_FTUX_MODAL_TEXT_3_DESC"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                meta: {}
+            })
+        }, (e, t, n) => {
+            "use strict";
+            Object.defineProperty(t, "__esModule", {
+                value: !0
             }), t.default = function(e, t, n) {
                 const a = document.createElement("div");
                 a.className = "lol-leagues lol-leagues-full", a.type = "LeaguesRootComponent";
@@ -4093,7 +4156,7 @@
             };
             var s = n(1),
                 a = n(29),
-                i = n(130);
+                i = n(133);
             const o = "/lol-ranked",
                 l = "/v1/league-ladders/";
 
@@ -4260,7 +4323,7 @@
                     } = e.default, l = (0, t.default)(s, i);
                     e.default.tra = i;
                     const r = n(3).default,
-                        u = n(129).default;
+                        u = n(132).default;
                     return r(o, a, l), u(e.default.getProvider(), o, i), {}
                 }))
             }))

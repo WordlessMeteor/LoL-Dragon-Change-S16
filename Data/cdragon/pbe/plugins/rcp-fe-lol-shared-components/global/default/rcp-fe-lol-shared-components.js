@@ -490,10 +490,10 @@
                     a.getApi_SharedChallengesConstants = () => n(679).default, a.getApi_SharedChallengesComponents = () => n(680).default, a.getApi_SharedDiscordPopupComponents = () => n(687).getDiscordComponents(A), a.getApi_SharedChallengesApps = () => x, a.getApi_SharedRankedComponents = () => n(688).default;
                     const k = new(0, n(704).default);
                     a.getApi_SharedReportModalApps = () => k;
-                    const C = new(0, n(713).default);
-                    a.getApi_SharedPlayerBehaviorApps = () => C, a.getShoppefrontComponents = () => n(771).default;
-                    const T = (0, n(821).default)();
-                    a.getApi_Payments = () => T, a.getApi_SharedChampionMasteryComponents = () => n(831).default, a.getApi_SharedChampionMasteryConstants = () => n(852).default, a.getApi_SfxUiAudioManager = () => n(864).default
+                    const T = new(0, n(713).default);
+                    a.getApi_SharedPlayerBehaviorApps = () => T, a.getShoppefrontComponents = () => n(771).default;
+                    const C = (0, n(821).default)();
+                    a.getApi_Payments = () => C, a.getApi_SharedChampionMasteryComponents = () => n(831).default, a.getApi_SharedChampionMasteryConstants = () => n(852).default, a.getApi_SfxUiAudioManager = () => n(864).default
                 },
                 privateApi: s,
                 publicApi: a
@@ -5907,11 +5907,11 @@
                 A = r(d),
                 x = r(u),
                 k = r(m),
-                C = r(p),
-                T = r(h),
+                T = r(p),
+                C = r(h),
                 w = r(g),
                 S = r(f);
-            _.push([e.id, ":host {\n  --regalia-emblem-unranked: url(" + b + ");\n  --regalia-emblem-iron: url(" + y + ");\n  --regalia-emblem-bronze: url(" + v + ");\n  --regalia-emblem-silver: url(" + E + ");\n  --regalia-emblem-gold: url(" + A + ");\n  --regalia-emblem-platinum: url(" + x + ");\n  --regalia-emblem-emerald: url(" + k + ");\n  --regalia-emblem-diamond: url(" + C + ");\n  --regalia-emblem-master: url(" + T + ");\n  --regalia-emblem-grandmaster: url(" + w + ");\n  --regalia-emblem-challenger: url(" + S + ');\n}\n:host .regalia-emblem-container {\n  display: flex;\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  align-items: center;\n  justify-content: center;\n}\n:host .regalia-emblem-container .regalia-emblem {\n  width: 100%;\n  height: 100%;\n  background-size: contain;\n  background-repeat: no-repeat;\n  background-position: center;\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="unranked"] {\n  background-image: var(--regalia-emblem-unranked);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="iron"] {\n  background-image: var(--regalia-emblem-iron);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="bronze"] {\n  background-image: var(--regalia-emblem-bronze);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="silver"] {\n  background-image: var(--regalia-emblem-silver);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="gold"] {\n  background-image: var(--regalia-emblem-gold);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="platinum"] {\n  background-image: var(--regalia-emblem-platinum);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="emerald"] {\n  background-image: var(--regalia-emblem-emerald);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="diamond"] {\n  background-image: var(--regalia-emblem-diamond);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="master"] {\n  background-image: var(--regalia-emblem-master);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="grandmaster"] {\n  background-image: var(--regalia-emblem-grandmaster);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="challenger"] {\n  background-image: var(--regalia-emblem-challenger);\n}\n', "", {
+            _.push([e.id, ":host {\n  --regalia-emblem-unranked: url(" + b + ");\n  --regalia-emblem-iron: url(" + y + ");\n  --regalia-emblem-bronze: url(" + v + ");\n  --regalia-emblem-silver: url(" + E + ");\n  --regalia-emblem-gold: url(" + A + ");\n  --regalia-emblem-platinum: url(" + x + ");\n  --regalia-emblem-emerald: url(" + k + ");\n  --regalia-emblem-diamond: url(" + T + ");\n  --regalia-emblem-master: url(" + C + ");\n  --regalia-emblem-grandmaster: url(" + w + ");\n  --regalia-emblem-challenger: url(" + S + ');\n}\n:host .regalia-emblem-container {\n  display: flex;\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  align-items: center;\n  justify-content: center;\n}\n:host .regalia-emblem-container .regalia-emblem {\n  width: 100%;\n  height: 100%;\n  background-size: contain;\n  background-repeat: no-repeat;\n  background-position: center;\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="unranked"] {\n  background-image: var(--regalia-emblem-unranked);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="iron"] {\n  background-image: var(--regalia-emblem-iron);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="bronze"] {\n  background-image: var(--regalia-emblem-bronze);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="silver"] {\n  background-image: var(--regalia-emblem-silver);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="gold"] {\n  background-image: var(--regalia-emblem-gold);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="platinum"] {\n  background-image: var(--regalia-emblem-platinum);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="emerald"] {\n  background-image: var(--regalia-emblem-emerald);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="diamond"] {\n  background-image: var(--regalia-emblem-diamond);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="master"] {\n  background-image: var(--regalia-emblem-master);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="grandmaster"] {\n  background-image: var(--regalia-emblem-grandmaster);\n}\n:host .regalia-emblem-container .regalia-emblem[ranked-tier="challenger"] {\n  background-image: var(--regalia-emblem-challenger);\n}\n', "", {
                 version: 3,
                 sources: ["webpack://./fe/rcp-fe-lol-shared-components/src/lib/regalia/addon/elements/emblem-element/component-style.styl"],
                 names: [],
@@ -5986,7 +5986,7 @@
                     super.disconnectedCallback(), this._binding.removeObserver(u, this)
                 }
                 static get observedAttributes() {
-                    return ["crest-sizing", "crest-type", "crystal-level", "hide-crest-border", "hide-crest", "hide-crystal", "profile-icon", "profile-icon-url", "summoner-level", "ranked-tier", "ranked-division", "animations", "hide-wing-intro", "intro-video", "intro-sound", "voice-puuid", "prestige-crest-id"]
+                    return ["crest-sizing", "crest-type", "crystal-level", "hide-crest-border", "hide-crest", "hide-crystal", "profile-icon", "profile-icon-url", "summoner-level", "ranked-tier", "ranked-division", "animations", "hide-wing-intro", "show-current-crest", "intro-video", "intro-sound", "voice-puuid", "prestige-crest-id"]
                 }
                 attributeChangedCallback(e, t, n) {
                     switch (super.attributeChangedCallback(e, t, n), e) {
@@ -6026,6 +6026,9 @@
                             break;
                         case "hide-wing-intro":
                             this._handleDisableWingIntroAnimation(n);
+                            break;
+                        case "show-current-crest":
+                            this._handleSelectedCrest(n);
                             break;
                         case "intro-video":
                             this._updateIntroVideo(n);
@@ -6075,6 +6078,9 @@
                 }
                 _updateIntroSound(e) {
                     this._introSound = e
+                }
+                _handleSelectedCrest(e) {
+                    e = (0, o.attributeValueIsTruthy)(e), this._getCrestRootElement().setAttribute("show-current-crest", e), this._updateRankedCrest()
                 }
                 _handleDisableWingIntroAnimation(e) {
                     this._getStateMachine().setAttribute("show-wing-intro", !e);
@@ -6170,7 +6176,9 @@
                 _updateCrestType(e) {
                     this._crestType = e;
                     const t = this._getCrestRootElement();
-                    (0, o.attributeValueNotSet)(e) || (this._hideCrestBorder && (e = "none"), t.setAttribute("data-type", e), this._updateRankedCrest())
+                    if ((0, o.attributeValueNotSet)(e)) return;
+                    const n = this.getAttribute("ranked-tier");
+                    e !== l.CREST_TYPES.RANKED || n && "undefined" !== n || (e = "none"), this._hideCrestBorder && (e = "none"), t.setAttribute("data-type", e), this._updateRankedCrest()
                 }
                 _updatePrestigeCrest(e) {
                     const t = "prestige-crest-id";
@@ -6602,7 +6610,7 @@
                     super(), this._showIntro = null, this._memberType = null
                 }
                 static get observedAttributes() {
-                    return ["queue", "hide-banner", "hide-crest", "hide-crest-border", "summoner-id", "puuid", "member-type", "show-intro", "waiting-in-postgame", "show-outro", "animations", "is-quick-play"]
+                    return ["queue", "hide-banner", "hide-crest", "hide-crest-border", "summoner-id", "puuid", "member-type", "show-intro", "waiting-in-postgame", "show-outro", "animations", "is-quick-play", "show-current-crest"]
                 }
                 attributeChangedCallback(e, t, n) {
                     switch (super.attributeChangedCallback(e, t, n), e) {
@@ -6637,7 +6645,10 @@
                             this._handleAnimationsChanged(n);
                             break;
                         case "is-quick-play":
-                            this._handleQuickPlayChanged(n)
+                            this._handleQuickPlayChanged(n);
+                            break;
+                        case "show-current-crest":
+                            this._handleCrestSelectionDisplay(n)
                     }
                 }
                 _updateIntro() {
@@ -6669,6 +6680,9 @@
                 }
                 _handleQuickPlayChanged(e) {
                     e = (0, r.attributeValueIsTruthy)(e), this._getRegaliaPartiesRoot().setAttribute("is-quick-play", e)
+                }
+                _handleCrestSelectionDisplay(e) {
+                    e = (0, r.attributeValueIsTruthy)(e), this._getRegaliaCrestElement().setAttribute("show-current-crest", e)
                 }
                 _setCrestSizeOnMemberChange(e) {
                     e === i.BANNER_TYPES.OTHER_PLAYER ? this._getRegaliaCrestElement().setAttribute("crest-sizing", "medium") : this._getRegaliaCrestElement().setAttribute("crest-sizing", "")
@@ -6797,7 +6811,11 @@
                     if (!this.getRegaliaCrestElement()) return;
                     const e = this.getRegaliaCrestElement();
                     this._regalia ? (this._updateCrystalAttributes(), s.SharedComponentsApi_Private.Regalia.getProfileIcons().getIconUrlPromise(this._regalia.profileIconId).then((t => {
-                        this._regalia && (e.setAttribute("profile-icon-url", t), e.setAttribute("summoner-level", this._regalia.summonerLevel), e.setAttribute("prestige-crest-id", this._regalia.selectedPrestigeCrest), e.setAttribute("ranked-tier", s.lodash.get(this._regalia, "highestRankedEntry.tier")), e.setAttribute("ranked-division", s.lodash.get(this._regalia, "highestRankedEntry.division")), e.setAttribute("ranked-split-reward", s.lodash.get(this._regalia, "highestRankedEntry.splitRewardLevel")), e.setAttribute("crest-type", this._regalia.crestType), this.handleCrestChanged(this._regalia), e.classList.add("regalia-crest-loaded"))
+                        if (!this._regalia) return;
+                        const n = e.getAttribute("show-current-crest"),
+                            a = n ? "highestRankedEntry.tier" : "recentHighestTier",
+                            r = n ? "highestRankedEntry.division" : "recentHighestRank";
+                        e.setAttribute("profile-icon-url", t), e.setAttribute("summoner-level", this._regalia.summonerLevel), e.setAttribute("prestige-crest-id", this._regalia.selectedPrestigeCrest), e.setAttribute("ranked-tier", s.lodash.get(this._regalia, a)), e.setAttribute("ranked-division", s.lodash.get(this._regalia, r)), e.setAttribute("ranked-split-reward", s.lodash.get(this._regalia, "highestRankedEntry.splitRewardLevel")), e.setAttribute("crest-type", this._regalia.crestType), this.handleCrestChanged(this._regalia), e.classList.add("regalia-crest-loaded")
                     }))) : e.classList.remove("regalia-crest-loaded")
                 }
                 _updateBannerAttributes() {
@@ -8635,13 +8653,13 @@
         }, (e, t, n) => {
             "use strict";
             n.r(t), n.d(t, {
-                AsYouType: () => V,
+                AsYouType: () => G,
                 AsYouTypeCustom: () => b.default,
                 DIGITS: () => x.DIGITS,
                 DIGIT_PLACEHOLDER: () => b.DIGIT_PLACEHOLDER,
                 Metadata: () => y.default,
                 ParseError: () => k.default,
-                PhoneNumberMatcher: () => G,
+                PhoneNumberMatcher: () => V,
                 PhoneNumberSearch: () => B,
                 PhoneNumberSearchCustom: () => h.PhoneNumberSearch,
                 findNumbers: () => H,
@@ -8670,9 +8688,9 @@
                 parseDigits: () => x.default,
                 parseIncompletePhoneNumber: () => A.default,
                 parseNumber: () => w,
-                parsePhoneNumber: () => C,
+                parsePhoneNumber: () => T,
                 parsePhoneNumberCharacter: () => A.parsePhoneNumberCharacter,
-                parsePhoneNumberFromString: () => T,
+                parsePhoneNumberFromString: () => C,
                 parseRFC3966: () => Y,
                 searchNumbers: () => U,
                 searchPhoneNumbers: () => $,
@@ -8701,12 +8719,12 @@
                 x = n(208),
                 k = n(209);
 
-            function C() {
+            function T() {
                 var e = Array.prototype.slice.call(arguments);
                 return e.push(a), s.default.apply(this, e)
             }
 
-            function T() {
+            function C() {
                 var e = Array.prototype.slice.call(arguments);
                 return e.push(a), r.default.apply(this, e)
             }
@@ -8780,11 +8798,11 @@
                 return e.push(a), f.default.apply(this, e)
             }
 
-            function G(e, t) {
+            function V(e, t) {
                 _.default.call(this, e, t, a)
             }
 
-            function V(e) {
+            function G(e) {
                 b.default.call(this, e, a)
             }
 
@@ -8824,7 +8842,7 @@
             function Q(e, t) {
                 return (0, y.getCountryCallingCode)(e, t)
             }
-            B.prototype = Object.create(h.PhoneNumberSearch.prototype, {}), B.prototype.constructor = B, G.prototype = Object.create(_.default.prototype, {}), G.prototype.constructor = G, V.prototype = Object.create(b.default.prototype, {}), V.prototype.constructor = V
+            B.prototype = Object.create(h.PhoneNumberSearch.prototype, {}), B.prototype.constructor = B, V.prototype = Object.create(_.default.prototype, {}), V.prototype.constructor = V, G.prototype = Object.create(b.default.prototype, {}), G.prototype.constructor = G
         }, (e, t, n) => {
             "use strict";
             n.r(t), n.d(t, {
@@ -9429,7 +9447,7 @@
                     b = _.country,
                     x = _.national_number,
                     k = _.countryCallingCode,
-                    C = _.carrierCode;
+                    T = _.carrierCode;
                 if (!n.selectedCountry()) {
                     if (t.v2) throw new r.default("INVALID_COUNTRY");
                     return {}
@@ -9443,14 +9461,14 @@
                     return {}
                 }
                 if (t.v2) {
-                    var T = new h.default(k, x, n.metadata);
-                    return b && (T.country = b), C && (T.carrierCode = C), f && (T.ext = f), T
+                    var C = new h.default(k, x, n.metadata);
+                    return b && (C.country = b), T && (C.carrierCode = T), f && (C.ext = f), C
                 }
                 var w = !(!b || !(0, s.matchesEntirely)(x, n.nationalNumberPattern()));
                 return t.extended ? {
                     country: b,
                     countryCallingCode: k,
-                    carrierCode: C,
+                    carrierCode: T,
                     valid: w,
                     possible: !!w || !0 === t.extended && n.possibleLengths() && (0, u.is_possible_number)(x, void 0 !== k, n),
                     phone: x,
@@ -10583,7 +10601,7 @@
         }, (e, t, n) => {
             "use strict";
             n.r(t), n.d(t, {
-                default: () => T
+                default: () => C
             });
             var a = n(215),
                 s = n(214),
@@ -10623,8 +10641,8 @@
                 A = o.pNd + (0, i.limit)(1, y),
                 x = "(?:" + u.LEAD_CLASS + E + ")" + _ + A + "(?:" + E + A + ")" + v + "(?:" + r.EXTN_PATTERNS_FOR_MATCHING + ")?",
                 k = new RegExp("[^" + o._pN + o._pL + "#]+$"),
-                C = Number.MAX_SAFE_INTEGER || Math.pow(2, 53) - 1;
-            const T = function() {
+                T = Number.MAX_SAFE_INTEGER || Math.pow(2, 53) - 1;
+            const C = function() {
                 function e() {
                     var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
                         n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
@@ -10634,7 +10652,7 @@
                         }(this, e), this.state = "NOT_READY", this.searchIndex = 0, !(n = h({}, n, {
                             defaultCountry: n.defaultCountry && (0, m.isSupportedCountry)(n.defaultCountry, a) ? n.defaultCountry : void 0,
                             leniency: n.leniency || n.extended ? "POSSIBLE" : "VALID",
-                            maxTries: n.maxTries || C
+                            maxTries: n.maxTries || T
                         })).leniency) throw new TypeError("`Leniency` not supplied");
                     if (n.maxTries < 0) throw new TypeError("`maxTries` not supplied");
                     if (this.text = t, this.options = n, this.metadata = a, this.leniency = l.default[n.leniency], !this.leniency) throw new TypeError("Unknown leniency: " + n.leniency + ".");
@@ -10892,7 +10910,7 @@
                 count_occurences: () => k,
                 cut_stripping_dangling_braces: () => A,
                 default: () => v,
-                repeat: () => C,
+                repeat: () => T,
                 strip_dangling_braces: () => E
             });
             var a = n(205),
@@ -10914,7 +10932,7 @@
                         return n && e(t.prototype, n), a && e(t, a), t
                     }
                 }();
-            var m = C("9", 15),
+            var m = T("9", 15),
                 p = "x",
                 h = new RegExp(p),
                 g = function() {
@@ -11109,7 +11127,7 @@
                     value: function(e) {
                         if (!(e.pattern().indexOf("|") >= 0)) {
                             var t = this.getTemplateForNumberFormatPattern(e);
-                            if (t) return this.partially_populated_template = t, this.isInternational() ? this.template = p + C(p, this.countryCallingCode.length) + " " + t : this.template = t.replace(/\d/g, p), this.template
+                            if (t) return this.partially_populated_template = t, this.isInternational() ? this.template = p + T(p, this.countryCallingCode.length) + " " + t : this.template = t.replace(/\d/g, p), this.template
                         }
                     }
                 }, {
@@ -11240,7 +11258,7 @@
                 return n
             }
 
-            function C(e, t) {
+            function T(e, t) {
                 if (t < 1) return "";
                 for (var n = ""; t > 1;) 1 & t && (n += e), t >>= 1, e += e;
                 return n + e
@@ -12550,8 +12568,8 @@
                 A = K(n(425)),
                 x = K(n(428)),
                 k = K(n(434)),
-                C = K(n(437)),
-                T = K(n(443)),
+                T = K(n(437)),
+                C = K(n(443)),
                 w = K(n(447)),
                 S = K(n(450)),
                 I = K(n(453)),
@@ -12566,8 +12584,8 @@
                 B = K(n(485)),
                 H = K(n(488)),
                 U = K(n(491)),
-                G = K(n(497)),
-                V = K(n(512)),
+                V = K(n(497)),
+                G = K(n(512)),
                 F = K(n(515)),
                 j = K(n(518)),
                 Y = K(n(521)),
@@ -12601,8 +12619,8 @@
                 PerkPageTooltipComponent: A.default,
                 PlayerRestrictionInfoComponent: x.default,
                 PlayerNameComponent: k.default,
-                PlayerNameInputApi: C.default,
-                PostgameReportModal: T.default,
+                PlayerNameInputApi: T.default,
+                PostgameReportModal: C.default,
                 RemainingTimeTextComponent: w.default,
                 RenderTelemetrySenderComponent: S.default,
                 ResetTimerComponent: I.default,
@@ -12617,8 +12635,8 @@
                 PlayerBlockSelectorComponent: B.default,
                 PlayerBlockSelectionComponent: H.default,
                 HonorV3ExplainerModalComponent: U.default,
-                HonorV3LevelExplainerCarouselComponent: G.default,
-                PlayerReadyStateBlockComponent: V.default,
+                HonorV3LevelExplainerCarouselComponent: V.default,
+                PlayerReadyStateBlockComponent: G.default,
                 WardSkinSelectComponent: F.default,
                 WardSkinPopupComponent: j.default,
                 WardSkinPopupButtonComponent: Y.default,
@@ -14706,7 +14724,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = function(e, t, n, N, M) {
-                (0, a.addAudioListeners)(e.allRegions, t, N), (0, s.addClientDataListener)(e.allRegions, t, n), (0, r.addEventHubListeners)(e.allRegions, t, n), (0, i.addEventShopListeners)(e.allRegions, t, n), (0, o.addFoundationListeners)(e.allRegions, t, n), (0, l.addGameDataListeners)(e.allRegions, t, n), (0, c.addGameflowListener)(e.allRegions, t, n), (0, d.addHubRoutingListener)(e.allRegions, t, M), (0, u.addHubSettingsListeners)(e.allRegions, t, n), (0, m.addLolSettingsListeners)(e.allRegions, t, n), (0, p.addMarketingPreferencesListeners)(e.allRegions, t, n), (0, h.addMissionsListeners)(e.allRegions, t, n), (0, g.addProgressionListeners)(e.allRegions, t, n), (0, f.addRewardsListeners)(e.allRegions, t, n), (0, _.addOpenFullPageModalListener)(e.allRegions, t, n, N), (0, b.addOpenPAWListener)(e.allRegions, t, n), (0, y.addOpenStoreListener)(e.allRegions, t), (0, v.addOpenUiListeners)(e.allRegions, t), (0, E.addPubHubConfigListener)(e.allRegions, t, n), (0, A.addQueuesListeners)(e.allRegions, t, n), (0, x.addSessionDataListener)(e.allRegions, t, n), (0, k.addTastesListeners)(e.allRegions, t, n), (0, C.addTFTPassListeners)(e.allRegions, t, n), (0, T.addTFTTrovesListeners)(e.allRegions, t, n), (0, w.addTokenListeners)(e.allRegions, t, n), (0, S.addSeasonListeners)(e.allRegions, t, n), (0, I.addActivityCenterListeners)(e.allRegions, t, n), (0, R.addMetagamesListeners)(e.allRegions, t, n), (0, L.addLaunchTFTListeners)(e.allRegions, t, n), (0, P.addKiwiVotingListener)(e.allRegions, t)
+                (0, a.addAudioListeners)(e.allRegions, t, N), (0, s.addClientDataListener)(e.allRegions, t, n), (0, r.addEventHubListeners)(e.allRegions, t, n), (0, i.addEventShopListeners)(e.allRegions, t, n), (0, o.addFoundationListeners)(e.allRegions, t, n), (0, l.addGameDataListeners)(e.allRegions, t, n), (0, c.addGameflowListener)(e.allRegions, t, n), (0, d.addHubRoutingListener)(e.allRegions, t, M), (0, u.addHubSettingsListeners)(e.allRegions, t, n), (0, m.addLolSettingsListeners)(e.allRegions, t, n), (0, p.addMarketingPreferencesListeners)(e.allRegions, t, n), (0, h.addMissionsListeners)(e.allRegions, t, n), (0, g.addProgressionListeners)(e.allRegions, t, n), (0, f.addRewardsListeners)(e.allRegions, t, n), (0, _.addOpenFullPageModalListener)(e.allRegions, t, n, N), (0, b.addOpenPAWListener)(e.allRegions, t, n), (0, y.addOpenStoreListener)(e.allRegions, t), (0, v.addOpenUiListeners)(e.allRegions, t), (0, E.addPubHubConfigListener)(e.allRegions, t, n), (0, A.addQueuesListeners)(e.allRegions, t, n), (0, x.addSessionDataListener)(e.allRegions, t, n), (0, k.addTastesListeners)(e.allRegions, t, n), (0, T.addTFTPassListeners)(e.allRegions, t, n), (0, C.addTFTTrovesListeners)(e.allRegions, t, n), (0, w.addTokenListeners)(e.allRegions, t, n), (0, S.addSeasonListeners)(e.allRegions, t, n), (0, I.addActivityCenterListeners)(e.allRegions, t, n), (0, R.addMetagamesListeners)(e.allRegions, t, n), (0, L.addLaunchTFTListeners)(e.allRegions, t, n), (0, P.addKiwiVotingListener)(e.allRegions, t)
             };
             var a = n(386),
                 s = n(387),
@@ -14730,8 +14748,8 @@
                 A = n(408),
                 x = n(409),
                 k = n(410),
-                C = n(411),
-                T = n(412),
+                T = n(411),
+                C = n(412),
                 w = n(413),
                 S = n(414),
                 I = n(415),
@@ -22859,6 +22877,9 @@
                     return this.get("summoner.displayName") || null
                 })),
                 highestRankedEntry: a.Ember.computed.alias("currentSummonerRegalia.highestRankedEntry"),
+                recentHighestTier: a.Ember.computed.alias("currentSummonerRegalia.recentHighestTier"),
+                recentHighestRank: a.Ember.computed.alias("currentSummonerRegalia.recentHighestRank"),
+                recentHighestQueueType: a.Ember.computed.alias("currentSummonerRegalia.recentHighestQueueType"),
                 lastSeasonHighestRank: a.Ember.computed.alias("currentSummonerRegalia.lastSeasonHighestRank"),
                 isTencentRegion: a.Ember.computed.equal("region", "TENCENT"),
                 animationsEnabled: a.Ember.computed.alias("settingsPreferences.largeAreaAnimationsEnabled"),
@@ -23381,8 +23402,8 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "GoFSGM2e",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-shared-components\\\\src\\\\lib\\\\challenges\\\\addon\\\\templates\\\\components\\\\identity-customizer\\\\identity-customizer-root.hbs\\" style-path=\\"null\\" js-path=\\"null\\" "],["text","\\n"],["block",["if"],[["get",["isVisible"]]],null,13]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-error-container"],["flush-element"],["text","\\n              "],["append",["unknown",["tra","challenges_identity_customizer_save_error"]],false],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-banners"],null,[["allBanners","lastSeasonHighestRank","selectedBannerType","selectedBannerId","bannerSkinsEnabled","selectBanner","setBannersLastVisitTime"],[["get",["allBanners"]],["get",["lastSeasonHighestRank"]],["get",["selectedBannerType"]],["get",["selectedBannerId"]],["get",["bannerSkinsEnabled"]],["helper",["action"],[["get",[null]],"selectBanner"],null],["helper",["action"],[["get",[null]],"setBannersLastVisitTime"],null]]]],false],["text","\\n            "]],"locals":[]},{"statements":[["block",["if"],[["get",["isBannersTabSelected"]]],null,1]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-borders"],null,[["highestRankedEntry","rankedQueues","summonerLevel","selectedCrestType","selectedPrestigeCrest","selectBorder"],[["get",["highestRankedEntry"]],["get",["rankedQueues"]],["get",["summonerLevel"]],["get",["selectedCrestType"]],["get",["selectedPrestigeCrest"]],["helper",["action"],[["get",[null]],"selectBorder"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isBordersTabSelected"]]],null,3,2]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-icons"],null,[["icons","selectedIconId","lastIconsVisitTime","selectIcon","isTencentRegion","setIconsLastVisitTime"],[["get",["icons"]],["get",["selectedIconId"]],["get",["lastIconsVisitTime"]],["helper",["action"],[["get",[null]],"selectIcon"],null],["get",["isTencentRegion"]],["helper",["action"],[["get",[null]],"setIconsLastVisitTime"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isIconsTabSelected"]]],null,5,4]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-titles"],null,[["ownedTitles","allTitles","challenges","selectedTitle","selectTitle","setTitlesLastVisitTime"],[["get",["ownedTitles"]],["get",["allTitles"]],["get",["challenges"]],["get",["selectedTitle"]],["helper",["action"],[["get",[null]],"selectTitle"],null],["helper",["action"],[["get",[null]],"setTitlesLastVisitTime"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isTitlesTabSelected"]]],null,7,6]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-tokens"],null,[["challenges","selectedTokens","selectedTokenId","previewTokens","summary","lastTokensVisitTime","selectToken","selectTokenSlot","setTokenLastVisitTime"],[["get",["challenges"]],["get",["selectedTokens"]],["get",["selectedTokenId"]],["get",["previewTokens"]],["get",["summary"]],["get",["lastTokensVisitTime"]],["helper",["action"],[["get",[null]],"selectToken"],null],["helper",["action"],[["get",[null]],"selectTokenSlot"],null],["helper",["action"],[["get",[null]],"setTokenLastVisitTime"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","                      "],["open-element","div",[]],["static-attr","class","tab-unread-pip"],["flush-element"],["append",["unknown",["call-to-action-pip"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","div",[]],["static-attr","class","customizer-nav-item-container"],["modifier",["action"],[["get",[null]],"selectTab",["get",["index"]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["tab","showUnreadPip"]]],null,10],["text","                    "],["open-element","lol-uikit-navigation-item",[]],["dynamic-attr","active",["concat",[["helper",["if"],[["get",["tab","selected"]],"true"],null]]]],["flush-element"],["text","\\n                      "],["append",["unknown",["tab","nameLoc"]],false],["text","\\n                    "],["close-element"],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":["index","tab"]},{"statements":[["text","                  "],["open-element","div",[]],["static-attr","class","banner-token"],["flush-element"],["text","\\n                    "],["append",["helper",["challenge-banner-token"],null,[["challengeData","isLocalPlayer","isInteractable"],[["get",["token"]],true,false]]],false],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":["token","index"]},{"statements":[["text","  "],["open-element","lol-uikit-full-page-backdrop",[]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","backdrop-click"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"savePreferences"],null],null],["flush-element"],["close-element"],["text","\\n    "],["open-element","lol-uikit-dialog-frame",[]],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-contents"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-left-container"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-banner-container"],["flush-element"],["text","\\n              "],["open-element","lol-regalia-identity-customizer-element",[]],["dynamic-attr","summoner-id",["unknown",["localSummonerId"]],null],["dynamic-attr","profile-icon",["unknown",["selectedIconId"]],null],["dynamic-attr","crest-type",["unknown",["selectedCrestType"]],null],["dynamic-attr","banner-id",["unknown",["selectedBannerId"]],null],["dynamic-attr","banner-type",["unknown",["selectedBannerType"]],null],["dynamic-attr","banner-rank",["unknown",["lastSeasonHighestRank"]],null],["dynamic-attr","summoner-level",["unknown",["summonerLevel"]],null],["dynamic-attr","prestige-crest-id",["unknown",["selectedPrestigeCrest"]],null],["dynamic-attr","ranked-tier",["unknown",["selectedBorder","tier"]],null],["dynamic-attr","ranked-division",["unknown",["selectedBorder","division"]],null],["dynamic-attr","puuid",["unknown",["puuid"]],null],["flush-element"],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","banner-summoner-name"],["flush-element"],["text","\\n                "],["append",["helper",["player-name"],null,[["format","gameName","tagLine","summonerName","isCopyEnabled"],["tooltip",["get",["gameName"]],["get",["tagLine"]],["get",["summonerName"]],true]]],false],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","div",[]],["dynamic-attr","class",["concat",["banner-title ",["helper",["if"],[["get",["isTitlesTabSelected"]],"title-tab-active"],null]]]],["flush-element"],["append",["unknown",["previewTitle"]],false],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","banner-tokens-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["previewTokens"]]],null,12],["text","                "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["video-preview-token slot-",["unknown",["selectedTokenSlot"]]]]],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-token.webm"],["flush-element"],["close-element"],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-icon"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-icon.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-border"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-border.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-border-ranked"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-border-ranked.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-title"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-title.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-banner"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-banner.webm"],["flush-element"],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-right-container"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-title"],["flush-element"],["text","\\n              "],["append",["unknown",["tra","challenges_identity_customizer_title"]],false],["text","\\n            "],["close-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-tabs"],["flush-element"],["text","\\n              "],["open-element","lol-uikit-navigation-bar",[]],["static-attr","type","nav-bar-secondary"],["static-attr","class","challenges-identity-customizer-tab"],["flush-element"],["text","\\n"],["block",["each"],[["helper",["-each-in"],[["get",["tabs"]]],null]],null,11],["text","              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n"],["block",["if"],[["get",["isTokensTabSelected"]]],null,9,8],["text","          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-footer-container"],["flush-element"],["text","\\n"],["block",["if"],[["get",["saveError"]]],null,0],["text","        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","update-icon-close-btn"],["modifier",["action"],[["get",[null]],"closeWindow"]],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "zZ2Rc7KU",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-shared-components\\\\src\\\\lib\\\\challenges\\\\addon\\\\templates\\\\components\\\\identity-customizer\\\\identity-customizer-root.hbs\\" style-path=\\"null\\" js-path=\\"null\\" "],["text","\\n"],["block",["if"],[["get",["isVisible"]]],null,13]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-error-container"],["flush-element"],["text","\\n              "],["append",["unknown",["tra","challenges_identity_customizer_save_error"]],false],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-banners"],null,[["allBanners","lastSeasonHighestRank","selectedBannerType","selectedBannerId","bannerSkinsEnabled","selectBanner","setBannersLastVisitTime"],[["get",["allBanners"]],["get",["lastSeasonHighestRank"]],["get",["selectedBannerType"]],["get",["selectedBannerId"]],["get",["bannerSkinsEnabled"]],["helper",["action"],[["get",[null]],"selectBanner"],null],["helper",["action"],[["get",[null]],"setBannersLastVisitTime"],null]]]],false],["text","\\n            "]],"locals":[]},{"statements":[["block",["if"],[["get",["isBannersTabSelected"]]],null,1]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-borders"],null,[["highestRankedEntry","recentHighestTier","recentHighestRank","recentHighestQueueType","rankedQueues","summonerLevel","selectedCrestType","selectedPrestigeCrest","selectBorder"],[["get",["highestRankedEntry"]],["get",["recentHighestTier"]],["get",["recentHighestRank"]],["get",["recentHighestQueueType"]],["get",["rankedQueues"]],["get",["summonerLevel"]],["get",["selectedCrestType"]],["get",["selectedPrestigeCrest"]],["helper",["action"],[["get",[null]],"selectBorder"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isBordersTabSelected"]]],null,3,2]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-icons"],null,[["icons","selectedIconId","lastIconsVisitTime","selectIcon","isTencentRegion","setIconsLastVisitTime"],[["get",["icons"]],["get",["selectedIconId"]],["get",["lastIconsVisitTime"]],["helper",["action"],[["get",[null]],"selectIcon"],null],["get",["isTencentRegion"]],["helper",["action"],[["get",[null]],"setIconsLastVisitTime"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isIconsTabSelected"]]],null,5,4]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-titles"],null,[["ownedTitles","allTitles","challenges","selectedTitle","selectTitle","setTitlesLastVisitTime"],[["get",["ownedTitles"]],["get",["allTitles"]],["get",["challenges"]],["get",["selectedTitle"]],["helper",["action"],[["get",[null]],"selectTitle"],null],["helper",["action"],[["get",[null]],"setTitlesLastVisitTime"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isTitlesTabSelected"]]],null,7,6]],"locals":[]},{"statements":[["text","              "],["append",["helper",["identity-customizer-tab-tokens"],null,[["challenges","selectedTokens","selectedTokenId","previewTokens","summary","lastTokensVisitTime","selectToken","selectTokenSlot","setTokenLastVisitTime"],[["get",["challenges"]],["get",["selectedTokens"]],["get",["selectedTokenId"]],["get",["previewTokens"]],["get",["summary"]],["get",["lastTokensVisitTime"]],["helper",["action"],[["get",[null]],"selectToken"],null],["helper",["action"],[["get",[null]],"selectTokenSlot"],null],["helper",["action"],[["get",[null]],"setTokenLastVisitTime"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","                      "],["open-element","div",[]],["static-attr","class","tab-unread-pip"],["flush-element"],["append",["unknown",["call-to-action-pip"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","div",[]],["static-attr","class","customizer-nav-item-container"],["modifier",["action"],[["get",[null]],"selectTab",["get",["index"]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["tab","showUnreadPip"]]],null,10],["text","                    "],["open-element","lol-uikit-navigation-item",[]],["dynamic-attr","active",["concat",[["helper",["if"],[["get",["tab","selected"]],"true"],null]]]],["flush-element"],["text","\\n                      "],["append",["unknown",["tab","nameLoc"]],false],["text","\\n                    "],["close-element"],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":["index","tab"]},{"statements":[["text","                  "],["open-element","div",[]],["static-attr","class","banner-token"],["flush-element"],["text","\\n                    "],["append",["helper",["challenge-banner-token"],null,[["challengeData","isLocalPlayer","isInteractable"],[["get",["token"]],true,false]]],false],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":["token","index"]},{"statements":[["text","  "],["open-element","lol-uikit-full-page-backdrop",[]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","backdrop-click"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"savePreferences"],null],null],["flush-element"],["close-element"],["text","\\n    "],["open-element","lol-uikit-dialog-frame",[]],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-container"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-contents"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-left-container"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-banner-container"],["flush-element"],["text","\\n              "],["open-element","lol-regalia-identity-customizer-element",[]],["dynamic-attr","summoner-id",["unknown",["localSummonerId"]],null],["dynamic-attr","profile-icon",["unknown",["selectedIconId"]],null],["dynamic-attr","crest-type",["unknown",["selectedCrestType"]],null],["dynamic-attr","banner-id",["unknown",["selectedBannerId"]],null],["dynamic-attr","banner-type",["unknown",["selectedBannerType"]],null],["dynamic-attr","banner-rank",["unknown",["recentHighestTier"]],null],["dynamic-attr","summoner-level",["unknown",["summonerLevel"]],null],["dynamic-attr","prestige-crest-id",["unknown",["selectedPrestigeCrest"]],null],["dynamic-attr","ranked-tier",["unknown",["selectedBorder","tier"]],null],["dynamic-attr","ranked-division",["unknown",["selectedBorder","division"]],null],["dynamic-attr","puuid",["unknown",["puuid"]],null],["flush-element"],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","banner-summoner-name"],["flush-element"],["text","\\n                "],["append",["helper",["player-name"],null,[["format","gameName","tagLine","summonerName","isCopyEnabled"],["tooltip",["get",["gameName"]],["get",["tagLine"]],["get",["summonerName"]],true]]],false],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","div",[]],["dynamic-attr","class",["concat",["banner-title ",["helper",["if"],[["get",["isTitlesTabSelected"]],"title-tab-active"],null]]]],["flush-element"],["append",["unknown",["previewTitle"]],false],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","banner-tokens-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["previewTokens"]]],null,12],["text","                "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["video-preview-token slot-",["unknown",["selectedTokenSlot"]]]]],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-token.webm"],["flush-element"],["close-element"],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-icon"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-icon.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-border"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-border.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-border-ranked"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-border-ranked.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-title"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-title.webm"],["flush-element"],["close-element"],["text","\\n              "],["open-element","uikit-video",[]],["static-attr","class","video-preview-banner"],["static-attr","src","/fe/lol-static-assets/videos/challenges/customizer/preview-banner.webm"],["flush-element"],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-right-container"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-title"],["flush-element"],["text","\\n              "],["append",["unknown",["tra","challenges_identity_customizer_title"]],false],["text","\\n            "],["close-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-tabs"],["flush-element"],["text","\\n              "],["open-element","lol-uikit-navigation-bar",[]],["static-attr","type","nav-bar-secondary"],["static-attr","class","challenges-identity-customizer-tab"],["flush-element"],["text","\\n"],["block",["each"],[["helper",["-each-in"],[["get",["tabs"]]],null]],null,11],["text","              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n"],["block",["if"],[["get",["isTokensTabSelected"]]],null,9,8],["text","          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","challenges-identity-customizer-footer-container"],["flush-element"],["text","\\n"],["block",["if"],[["get",["saveError"]]],null,0],["text","        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","update-icon-close-btn"],["modifier",["action"],[["get",[null]],"closeWindow"]],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -23615,6 +23636,9 @@
                 classNames: ["identity-customizer-tab-borders-component"],
                 summonerLevel: null,
                 highestRankedEntry: null,
+                recentHighestTier: null,
+                recentHighestRank: null,
+                recentHighestQueueType: null,
                 rankedQueues: null,
                 selectedBorder: null,
                 selectedPrestigeCrest: null,
@@ -23663,7 +23687,7 @@
                         }
                     }))
                 })),
-                rankedBorder: a.Ember.computed("highestRankedEntry", "rankedQueues", "leagueNames", "selectedBorder", "selectedCrestType", (function() {
+                rankedBorderPastRank: a.Ember.computed("highestRankedEntry", "rankedQueues", "leagueNames", "selectedBorder", "selectedCrestType", (function() {
                     const e = this._getHighestNonFilteredEntry(),
                         t = this.get("leagueNames"),
                         n = this.get("tra.formatString");
@@ -23691,6 +23715,35 @@
                         crestType: i,
                         isRanked: !0,
                         disabled: !o
+                    }
+                })),
+                rankedBorder: a.Ember.computed("recentHighestTier", "recentHighestRank", "recentHighestQueueType", "highestRankedEntry", "rankedQueues", "leagueNames", "selectedBorder", "selectedCrestType", (function() {
+                    const e = this.get("recentHighestTier"),
+                        t = this.get("recentHighestRank"),
+                        n = this.get("recentHighestQueueType"),
+                        a = this.get("leagueNames"),
+                        s = this.get("tra.formatString");
+                    if (!a) return {};
+                    let o, l, c, d = !1,
+                        u = !1,
+                        m = this.get("tra.identity_customizer_border_rank_title_unranked"),
+                        p = this.get("tra.identity_customizer_border_rank_desc_unranked");
+                    if (e && (c = n, o = e, l = t, d = o && "NONE" !== o, d && c)) {
+                        m = s("identity_customizer_border_rank_title", {
+                            rankedTier: a.getTierName(o)
+                        }), p = a.getRankedQueueName(c), u = this.get("selectedCrestType") === i
+                    }
+                    return {
+                        crestId: r.CREST_ID_CURRENT_RANK,
+                        id: i,
+                        tier: o,
+                        division: l,
+                        title: m,
+                        desc: p,
+                        selected: u,
+                        crestType: i,
+                        isRanked: !0,
+                        disabled: !d
                     }
                 })),
                 borders: a.Ember.computed("rankedBorder", "prestigeBorders", (function() {
@@ -24082,7 +24135,7 @@
                 if (e.percentile < t.percentile) return 1;
                 if (e.percentile > t.percentile) return -1;
                 return u(e, t)
-            }, t.compareByRarityAsc = h, t.compareBySource = c, t.compareByTimeAcquired = p, t.compareByTitleChallengeCompletion = v, t.compareByTitleChallengeId = E, t.compareByTitleName = f, t.compareByTitleOwned = A, t.compareByTitleRarityAsc = k, t.compareByTitleTimeAcquired = y, t.getCurrentTitleChallengeCompletionPercent = C, t.sortChallenges = function(e, t) {
+            }, t.compareByRarityAsc = h, t.compareBySource = c, t.compareByTimeAcquired = p, t.compareByTitleChallengeCompletion = v, t.compareByTitleChallengeId = E, t.compareByTitleName = f, t.compareByTitleOwned = A, t.compareByTitleRarityAsc = k, t.compareByTitleTimeAcquired = y, t.getCurrentTitleChallengeCompletionPercent = T, t.sortChallenges = function(e, t) {
                 if (!t || !e) return e;
                 switch (t) {
                     case a.CHALLENGE_SORT_TYPES.RARITY:
@@ -24198,8 +24251,8 @@
             }
 
             function v(e, t) {
-                const n = C(e),
-                    a = C(t);
+                const n = T(e),
+                    a = T(t);
                 return n < a ? 1 : n > a ? -1 : E(e, t)
             }
 
@@ -24212,21 +24265,21 @@
             }
 
             function x(e, t) {
-                return e.titleAcquisitionType !== t.titleAcquisitionType ? a.TITLES_SORT_PRIORITY_BY_TITLE_TYPE[e.titleAcquisitionType] - a.TITLES_SORT_PRIORITY_BY_TITLE_TYPE[t.titleAcquisitionType] : T(e) && T(t) ? k(e, t) : w(e) && w(t) ? _(e, t) : f(e, t)
+                return e.titleAcquisitionType !== t.titleAcquisitionType ? a.TITLES_SORT_PRIORITY_BY_TITLE_TYPE[e.titleAcquisitionType] - a.TITLES_SORT_PRIORITY_BY_TITLE_TYPE[t.titleAcquisitionType] : C(e) && C(t) ? k(e, t) : w(e) && w(t) ? _(e, t) : f(e, t)
             }
 
             function k(e, t) {
                 return !e.challengeData || e.challengeData && !e.challengeData.percentile ? 1 : !t.challengeData || t.challengeData && !t.challengeData.percentile || e.challengeData.percentile < t.challengeData.percentile ? -1 : e.challengeData.percentile > t.challengeData.percentile ? 1 : b(e, t)
             }
 
-            function C(e) {
+            function T(e) {
                 if (!e.challengeData) return 0;
                 const t = Math.max(e.challengeData.currentValue - e.challengeData.currentThreshold, 0),
                     n = Math.max(e.challengeData.nextThreshold - e.challengeData.currentThreshold, 0);
                 return n ? t / n : 0
             }
 
-            function T(e) {
+            function C(e) {
                 return e.titleAcquisitionType === r.PLAYER_TITLE_FILTER_TYPES.CHALLENGES
             }
 
@@ -27544,8 +27597,8 @@
                 A = I(n(814)),
                 x = I(n(815)),
                 k = I(n(816)),
-                C = I(n(817)),
-                T = I(n(818)),
+                T = I(n(817)),
+                C = I(n(818)),
                 w = n(774),
                 S = n(775);
 
@@ -27581,8 +27634,8 @@
                 ShoppefrontAudioService: y.default,
                 ShoppefrontLolInventoryService: x.default,
                 ShoppefrontService: k.default,
-                ShoppefrontUxSettingsService: C.default,
-                ConfirmToastService: T.default
+                ShoppefrontUxSettingsService: T.default,
+                ConfirmToastService: C.default
             };
             t.default = R
         }, (e, t, n) => {
@@ -29278,7 +29331,9 @@
                             i = this.getItemTraTitle(t?.gipName, n, s, r),
                             o = t?.gipName,
                             l = t?.gipDescription || t?.description,
-                            c = await this.getGenericItemImageTypeClass(e);
+                            c = await this.getGenericItemImageTypeClass(e),
+                            d = "RANKED_TIMELESS_TOKEN_SHOP" === e.shoppefrontId ? t?.modelPreviewImagePath : t?.gipImage,
+                            u = "RANKED_TIMELESS_TOKEN_SHOP" === e.shoppefrontId ? t?.modelPreviewImagePath : t?.uncenteredSplashPath ?? t?.splashPath;
                         return {
                             ...e,
                             itemId: t?.id,
@@ -29288,9 +29343,9 @@
                             traTitle: i,
                             itemName: o,
                             itemDescription: l,
-                            tilePath: t?.gipImage,
+                            tilePath: d,
                             splashPath: t?.splashPath,
-                            purchaseModalSplashPath: t?.uncenteredSplashPath ?? t?.splashPath,
+                            purchaseModalSplashPath: u,
                             isSkinWithBorderIcon: r,
                             relatedPrimeContentId: t?.relatedPrimeContentId,
                             inventoryTypeId: e.purchaseUnits[0]?.fulfillment.itemTypeId,

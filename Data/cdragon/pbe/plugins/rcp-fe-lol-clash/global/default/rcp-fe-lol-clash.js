@@ -408,40 +408,39 @@
             }), t.default = void 0;
             var a = n(1),
                 s = n(9),
-                o = y(n(10)),
-                i = y(n(11)),
-                r = y(n(12)),
-                l = y(n(13)),
-                c = y(n(14)),
-                m = y(n(40)),
-                d = y(n(42)),
-                u = y(n(43)),
-                p = y(n(44)),
-                h = y(n(45)),
-                g = y(n(46)),
-                f = y(n(47)),
-                _ = y(n(50)),
-                b = y(n(51)),
-                x = y(n(53));
+                o = x(n(10)),
+                i = x(n(11)),
+                r = x(n(12)),
+                l = x(n(13)),
+                c = x(n(14)),
+                m = x(n(40)),
+                d = x(n(42)),
+                u = x(n(43)),
+                p = x(n(44)),
+                h = x(n(45)),
+                g = x(n(46)),
+                f = x(n(49)),
+                _ = x(n(50)),
+                b = x(n(52));
 
-            function y(e) {
+            function x(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            const v = "rcp-fe-lol-clash",
-                k = "/namespaces/ClashConfig/FindTeamViewEnabled",
-                E = ["ReadyCheck", "ChampSelect", "GameStart", "FailedToLaunch", "InProgress", "Reconnect", "WaitingForStats", "PreEndOfGame", "EndOfGame", "TerminatedInError"];
+            const y = "rcp-fe-lol-clash",
+                v = "/namespaces/ClashConfig/FindTeamViewEnabled",
+                k = ["ReadyCheck", "ChampSelect", "GameStart", "FailedToLaunch", "InProgress", "Reconnect", "WaitingForStats", "PreEndOfGame", "EndOfGame", "TerminatedInError"];
             t.default = class {
                 constructor(e, t) {
-                    a.logger.trace("constructing PrivateAPI"), this._navigationApi = e, this._tra = t, this._createStartupEmberApplicationDefinitions(), this._clashBinding = (0, a.dataBinding)("/lol-clash", (0, a.getProvider)().getSocket()), this._gameflowBinding = (0, a.dataBinding)("/lol-gameflow", (0, a.getProvider)().getSocket()), this._configBinding = (0, a.dataBinding)("/lol-platform-config/v1", (0, a.getProvider)().getSocket()), this._gameflowPhase = "None", this._simpleStateFlags = [], this._clashTelemetry = new h.default;
+                    a.logger.trace("constructing PrivateAPI"), this._navigationApi = e, this._tra = t, this._createStartupEmberApplicationDefinitions(), this._clashBinding = (0, a.dataBinding)("/lol-clash", (0, a.getProvider)().getSocket()), this._gameflowBinding = (0, a.dataBinding)("/lol-gameflow", (0, a.getProvider)().getSocket()), this._configBinding = (0, a.dataBinding)("/lol-platform-config/v1", (0, a.getProvider)().getSocket()), this._gameflowPhase = "None", this._simpleStateFlags = [];
                     const o = () => this._isNavigatingToClash = !1;
                     a.Viewport.main().on("push", o), a.Viewport.fullScreen().on("push", o), this._appData = a.Ember.Object.create({
                         currentTabId: s.ClashTab.INVALID,
                         tournamentId: s.INVALID_TOURNAMENT_ID,
                         isLoading: !0,
                         currentTournamentSummary: null
-                    }), this._appData.navTabs = {}, this._appData.hasNewTab = !1, this._targetTab = null, this._appData.selectTournament = this._selectTournamentId.bind(this), this._loginModalObserver = new m.default(this._tra, this), this._rewardsModalObserver = new d.default(this._tra, this), this._clashStartModalObserver = new u.default(this._tra), this._antiCheatConfirmationModal = new _.default(this._tra), this._eosCelebration = new b.default, (0, f.default)(), this._clashPersistentApp = new r.default(this), this._clashStateObserver = new l.default({
+                    }), this._appData.navTabs = {}, this._appData.hasNewTab = !1, this._targetTab = null, this._appData.selectTournament = this._selectTournamentId.bind(this), this._loginModalObserver = new m.default(this._tra, this), this._rewardsModalObserver = new d.default(this._tra, this), this._clashStartModalObserver = new u.default(this._tra), this._antiCheatConfirmationModal = new f.default(this._tra), this._eosCelebration = new _.default, (0, g.default)(), this._clashPersistentApp = new r.default(this), this._clashStateObserver = new l.default({
                         onVisible: e => {
                             e && (this._navigationApi.initialize(this._clashStateObserver.isEnabled), this._initSubnavigation())
                         },
@@ -449,7 +448,7 @@
                             this._updatePersistentPanel(), this._updateGameInfoPanel()
                         },
                         onEnabled: e => {
-                            this._navigationApi.setEnabled(e), this._updatePersistentPanel(), this._updateGameInfoPanel(), e ? (this._isGlobalEmberAppsDefined || (this._createGlobalEmberApplicationDefinitions(), this._clashPersistentApp.createEmberApplication(), this._isGlobalEmberAppsDefined = !0), this._inventoryUpdateObserver = new g.default(this._appData), this._clashEATTooltip = new x.default(this._tra, this._navigationApi.getNavigation().mainNavigationItem), this._clashBinding.addObserver("/v1/tournament-summary", this, (e => {
+                            this._navigationApi.setEnabled(e), this._updatePersistentPanel(), this._updateGameInfoPanel(), e ? (this._isGlobalEmberAppsDefined || (this._createGlobalEmberApplicationDefinitions(), this._clashPersistentApp.createEmberApplication(), this._isGlobalEmberAppsDefined = !0), this._inventoryUpdateObserver = new h.default(this._appData), this._clashEATTooltip = new b.default(this._tra, this._navigationApi.getNavigation().mainNavigationItem), this._clashBinding.addObserver("/v1/tournament-summary", this, (e => {
                                 this._navigationApi.isActive() && (this._isNavigatingToClash = !0), this._updateTournamentSummary(e)
                             })), this._clashBinding.addObserver("/v1/simple-state-flags", this, (e => {
                                 this._simpleStateFlags = [];
@@ -480,24 +479,24 @@
                         PlayerNameInputApi: i
                     } = a.SharedComponents.getSharedEmberComponents();
                     this.clashInviteDialogComponents = {
-                        InviteDialogComponent: n(54),
-                        InviteDialogGroupComponent: n(58),
-                        InviteDialogThirdPartyGroupComponent: n(61),
-                        InviteDialogLftGroupComponent: n(64),
-                        InviteDialogSuggestedGroupComponent: n(67),
-                        InviteDialogPendingGroupComponent: n(70),
-                        InviteDialogSummonerDisplayComponent: n(73),
-                        DiscordIntegrationService: n(77).default,
+                        InviteDialogComponent: n(53),
+                        InviteDialogGroupComponent: n(57),
+                        InviteDialogThirdPartyGroupComponent: n(60),
+                        InviteDialogLftGroupComponent: n(63),
+                        InviteDialogSuggestedGroupComponent: n(66),
+                        InviteDialogPendingGroupComponent: n(69),
+                        InviteDialogSummonerDisplayComponent: n(72),
+                        DiscordIntegrationService: n(76).default,
                         ...i.fetchPlayerNameInputAndDependencies()
                     }
                 }
                 addConfigListeners() {
-                    this._configBinding.addObserver(k, this, (e => {
+                    this._configBinding.addObserver(v, this, (e => {
                         this._isFindTeamViewEnabled = !!e
                     }))
                 }
                 removeConfigListeners() {
-                    this._configBinding.removeObserver(k, this)
+                    this._configBinding.removeObserver(v, this)
                 }
                 open(e) {
                     a.logger.trace("external api called - open"), this._selectTournamentId(s.INVALID_TOURNAMENT_ID), this._targetTab = e || null, this._openInternal()
@@ -513,25 +512,6 @@
                     this._viewRosterModal = new c.default(this, this._tra, e, t, (() => {
                         this._viewRosterModal = null, this._clashPersistentApp.setViewRosterId(null)
                     }).bind()), this._clashPersistentApp.setViewRosterId(t), i.default.stopAutoShowTooltip()
-                }
-                getCurrentRosterId() {
-                    return this._appData && this._appData.currentTournamentSummary && this._appData.currentTournamentSummary.rosterId
-                }
-                getCurrentTournamentId() {
-                    return this._appData && this._appData.currentTournamentSummary && this._appData.currentTournamentSummary.tournamentId
-                }
-                sendTelemetryEvent(e, t = {}) {
-                    const n = Object.assign({}, t);
-                    n.tournamentId = this.getCurrentTournamentId(), n.rosterId = this.getCurrentRosterId(), this._clashTelemetry.sendEvent(e, n)
-                }
-                sendClientState(e = {}) {
-                    const t = Object.assign({}, e);
-                    try {
-                        t.viewports = a.Viewport.getAllRenderStackNames(), Object.assign(t, a.Viewport.getTopRenderStackNames())
-                    } catch (e) {
-                        t.error = e.toString()
-                    }
-                    this.sendTelemetryEvent("ClientState", t)
                 }
                 showAlert(e) {
                     this._navigationApi.showAlert(e)
@@ -549,7 +529,7 @@
                     return this._clashStateObserver.isClashAvailable
                 }
                 _openInternal() {
-                    !this._forceAllowNav && E.indexOf(this._gameflowPhase) > -1 || (this._navigationApi.isActive() ? (a.logger.trace("already on Clash tab, calling _onClashShown manually to force update"), this._onClashShown(!0)) : this._navigationApi.setActive(!0), this._forceAllowNav = !1)
+                    !this._forceAllowNav && k.indexOf(this._gameflowPhase) > -1 || (this._navigationApi.isActive() ? (a.logger.trace("already on Clash tab, calling _onClashShown manually to force update"), this._onClashShown(!0)) : this._navigationApi.setActive(!0), this._forceAllowNav = !1)
                 }
                 _initSubnavigation() {
                     if (a.logger.trace("initializing subnavigation..."), this._isSubnavInitialized) return;
@@ -593,7 +573,7 @@
                     }))
                 }
                 _createEmberAppIfNeeded() {
-                    this._application || (a.logger.trace("creating clash ember application"), this._createMainEmberApplicationDefinitions(), this._application = a.componentFactory.create(v, {
+                    this._application || (a.logger.trace("creating clash ember application"), this._createMainEmberApplicationDefinitions(), this._application = a.componentFactory.create(y, {
                         appData: this._appData
                     }), this._rootElement = this._application.domNode)
                 }
@@ -602,9 +582,7 @@
                     o.addClass("clash-nav-tab-" + e), t.render = () => o.get(0);
                     const i = this._navigationApi.getNavigation().subnavigationApi.registerSection(t),
                         r = () => {
-                            a.logger.trace(`nav tab [${e}] selected`), this._onShowClash(), this._appData.hasNewTab = !0, this._clashTelemetry.sendEvent("ClashTab", {
-                                tab: e
-                            }), i.setShowAlert(!1)
+                            a.logger.trace(`nav tab [${e}] selected`), this._onShowClash(), this._appData.hasNewTab = !0, i.setShowAlert(!1)
                         };
                     i.addEventListener("selected", r.bind(this));
                     const l = () => {
@@ -647,7 +625,7 @@
                     e !== t && (this._appData.set("previousTabId", t), this._appData.set("currentTabId", e), a.logger.trace(`setCurrentTabId [${t}] -> [${e}]`))
                 }
                 _onClashShown(e) {
-                    !e && E.indexOf(this._gameflowPhase) > -1 || (a.logger.trace("refresh -- Clash tab selected. refreshing clash..."), this._isNavigatingToClash = !0, this.showAlert(!1), this._antiCheatConfirmationModal.tryShowModal(), this._rewardsModalObserver.tryShowModal(), this._startLoading(), this._clashBinding.post("/v1/refresh").then((() => {
+                    !e && k.indexOf(this._gameflowPhase) > -1 || (a.logger.trace("refresh -- Clash tab selected. refreshing clash..."), this._isNavigatingToClash = !0, this.showAlert(!1), this._antiCheatConfirmationModal.tryShowModal(), this._rewardsModalObserver.tryShowModal(), this._startLoading(), this._clashBinding.post("/v1/refresh").then((() => {
                         a.logger.trace("refresh -- tournament info refreshed, updating tournament summary...");
                         let e = this._appData.get("tournamentId");
                         this._clashBinding.get("/v1/tournament-summary", {
@@ -750,25 +728,25 @@
                     }
                 }
                 _createStartupEmberApplicationDefinitions() {
-                    const e = n(78);
+                    const e = n(77);
                     a.emberApplicationFactory.setFactoryDefinition({
                         name: "LoginModalComponent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        LoginModalComponent: n(82),
+                        LoginModalComponent: n(81),
                         GenericButtonComponent: e
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "RewardsModalComponent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        RewardsModalComponent: n(85),
-                        ClashService: n(88),
+                        RewardsModalComponent: n(84),
+                        ClashService: n(87),
                         GenericButtonComponent: e
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "ClashStartModalComponent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        ClashStartModalComponent: n(101),
+                        ClashStartModalComponent: n(100),
                         GenericButtonComponent: e
                     })
                 }
@@ -776,358 +754,350 @@
                     const {
                         ArrowFooterComponent: e,
                         PlayerNameComponent: t
-                    } = a.SharedComponents.getSharedEmberComponents(), s = n(104), o = n(105), i = n(78), r = n(106), l = n(107), c = n(110), m = n(113), d = {
-                        GenericButtonComponent: i,
-                        TicketDisplayComponent: n(116),
-                        TicketOfferComponent: n(120),
-                        PendingIndicatorComponent: l
+                    } = a.SharedComponents.getSharedEmberComponents(), s = n(103), o = n(77), i = n(104), r = n(105), l = n(108), c = n(111), m = {
+                        GenericButtonComponent: o,
+                        TicketDisplayComponent: n(114),
+                        TicketOfferComponent: n(118),
+                        PendingIndicatorComponent: r
+                    }, d = {
+                        RosterDetailsVisualComponent: n(122),
+                        RosterDetailsVisualTeamComponent: n(125),
+                        OpenTeamToggleComponent: n(128),
+                        PipCounterComponent: c
                     }, u = {
-                        RosterDetailsVisualComponent: n(124),
-                        RosterDetailsVisualTeamComponent: n(127),
-                        OpenTeamToggleComponent: n(130),
-                        PipCounterComponent: m
+                        StateCountdownComponent: n(131),
+                        ClashTimerManagementService: s
                     }, p = {
-                        StateCountdownComponent: n(133),
-                        ClashTimerManagementService: o
-                    }, h = {
-                        BracketLayoutComponent: n(136),
-                        BracketLayout16Component: n(185),
-                        BracketMatchComponent: n(195),
-                        BracketMatchRosterComponent: n(198),
-                        DashCircleSpinnerComponent: n(201),
-                        SpectateButtonComponent: n(204)
+                        BracketLayoutComponent: n(134),
+                        BracketLayout16Component: n(183),
+                        BracketMatchComponent: n(193),
+                        BracketMatchRosterComponent: n(196),
+                        DashCircleSpinnerComponent: n(199),
+                        SpectateButtonComponent: n(202)
                     };
                     a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "ClashPersistent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        AppRootComponent: n(209),
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
-                        SummonerService: n(212),
-                        TutorialService: n(213),
-                        ClashEventObserverComponent: n(217),
-                        SocialPersistentComponent: n(224),
-                        SectionHeaderComponent: n(227),
-                        TournamentScheduleComponent: n(230),
-                        TournamentInvitePanelComponent: n(235),
-                        TournamentInviteComponent: n(238),
-                        WithdrawStatusPanelComponent: n(241),
-                        ArrowToggleComponent: n(245),
-                        GenericButtonComponent: n(78),
-                        PipCounterComponent: m,
-                        PendingIndicatorComponent: l
-                    }, p)), a.emberApplicationFactory.setFactoryDefinition({
+                        AppRootComponent: n(207),
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        SummonerService: n(210),
+                        TutorialService: n(211),
+                        ClashEventObserverComponent: n(215),
+                        SocialPersistentComponent: n(222),
+                        SectionHeaderComponent: n(225),
+                        TournamentScheduleComponent: n(228),
+                        TournamentInvitePanelComponent: n(233),
+                        TournamentInviteComponent: n(236),
+                        WithdrawStatusPanelComponent: n(239),
+                        ArrowToggleComponent: n(243),
+                        GenericButtonComponent: n(77),
+                        PipCounterComponent: c,
+                        PendingIndicatorComponent: r
+                    }, u)), a.emberApplicationFactory.setFactoryDefinition({
                         name: "ClashScoutingIntroFlow",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        ScoutingIntroFlowComponent: n(248),
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
-                        GenericButtonComponent: i,
+                        ScoutingIntroFlowComponent: n(246),
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        GenericButtonComponent: o,
                         ArrowFooterComponent: e
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "TournamentEndOfGameFlow",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        TournamentEndOfGameFlowComponent: n(251),
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
-                        GenericButtonComponent: i
+                        TournamentEndOfGameFlowComponent: n(249),
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        GenericButtonComponent: o
                     }), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "BracketCelebration",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        BracketCelebrationComponent: n(255),
-                        BracketCelebrationViewComponent: n(258),
-                        GdsService: n(211),
-                        TelemetryService: s
-                    }, h)), a.emberApplicationFactory.setFactoryDefinition({
+                        BracketCelebrationComponent: n(253),
+                        BracketCelebrationViewComponent: n(256),
+                        GdsService: n(209)
+                    }, p)), a.emberApplicationFactory.setFactoryDefinition({
                         name: "CapsuleGrantCelebration",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        CapsuleGrantCelebrationComponent: n(261)
+                        CapsuleGrantCelebrationComponent: n(259)
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "CapsuleUpgradeCelebration",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        CapsuleUpgradeCelebrationComponent: n(264)
+                        CapsuleUpgradeCelebrationComponent: n(262)
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "VpGrantCelebration",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        VpGrantCelebrationComponent: n(267),
-                        RewardGrantCelebrationComponent: n(272),
-                        GdsService: n(211)
+                        VpGrantCelebrationComponent: n(265),
+                        RewardGrantCelebrationComponent: n(270),
+                        GdsService: n(209)
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "RewardGrantCelebration",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        RewardGrantCelebrationComponent: n(272)
+                        RewardGrantCelebrationComponent: n(270)
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "ClashEosCelebration",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        EosCelebrationComponent: n(275),
-                        ClashService: n(88),
-                        GdsService: n(211),
-                        GenericButtonComponent: i
+                        EosCelebrationComponent: n(273),
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        GenericButtonComponent: o
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "TicketOfferNotification",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        TicketOfferNotificationComponent: n(278),
-                        GenericButtonComponent: i,
+                        TicketOfferNotificationComponent: n(276),
+                        GenericButtonComponent: o,
                         PlayerNameComponent: t
                     }), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "ViewRosterModal",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        ViewRosterModalComponent: n(281),
-                        RosterLayoutComponent: n(284),
-                        ChatService: n(287),
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
-                        ClashNavService: n(288),
-                        SummonerService: n(212),
-                        TutorialService: n(213),
-                        ClientSettingsService: r,
-                        GenericButtonComponent: i,
-                        TierPlacementComponent: n(289),
-                        TierPlacementVisualComponent: c,
-                        RosterDetailsComponent: n(292),
-                        RosterMemberListComponent: n(297),
-                        RosterMemberComponent: n(300),
-                        PositionSelectorComponent: n(305),
-                        PositionSelectorModalComponent: n(308),
+                        ViewRosterModalComponent: n(279),
+                        RosterLayoutComponent: n(282),
+                        ChatService: n(285),
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        ClashNavService: n(286),
+                        SummonerService: n(210),
+                        TutorialService: n(211),
+                        ClientSettingsService: i,
+                        GenericButtonComponent: o,
+                        TierPlacementComponent: n(287),
+                        TierPlacementVisualComponent: l,
+                        RosterDetailsComponent: n(290),
+                        RosterMemberListComponent: n(295),
+                        RosterMemberComponent: n(298),
+                        PositionSelectorComponent: n(303),
+                        PositionSelectorModalComponent: n(306),
                         PlayerNameComponent: t
-                    }, d, u, p, this.clashInviteDialogComponents))
+                    }, m, d, u, this.clashInviteDialogComponents))
                 }
                 _createMainEmberApplicationDefinitions() {
                     const {
                         ArrowFooterComponent: e,
                         PlayerNameComponent: t
-                    } = a.SharedComponents.getSharedEmberComponents(), s = n(104), o = n(105), i = n(78), r = n(106), l = n(107), c = n(110), m = n(113), d = {
-                        BracketLayoutComponent: n(136),
-                        BracketLayout16Component: n(185),
-                        BracketMatchComponent: n(195),
-                        BracketMatchRosterComponent: n(198),
-                        DashCircleSpinnerComponent: n(201),
-                        SpectateButtonComponent: n(204)
+                    } = a.SharedComponents.getSharedEmberComponents(), s = n(103), o = n(77), i = n(104), r = n(105), l = n(108), c = n(111), m = {
+                        BracketLayoutComponent: n(134),
+                        BracketLayout16Component: n(183),
+                        BracketMatchComponent: n(193),
+                        BracketMatchRosterComponent: n(196),
+                        DashCircleSpinnerComponent: n(199),
+                        SpectateButtonComponent: n(202)
+                    }, d = {
+                        GenericButtonComponent: o,
+                        TicketDisplayComponent: n(114),
+                        TicketOfferComponent: n(118),
+                        PendingIndicatorComponent: r
                     }, u = {
-                        GenericButtonComponent: i,
-                        TicketDisplayComponent: n(116),
-                        TicketOfferComponent: n(120),
-                        PendingIndicatorComponent: l
+                        RosterDetailsVisualComponent: n(122),
+                        RosterDetailsVisualTeamComponent: n(125),
+                        OpenTeamToggleComponent: n(128),
+                        PipCounterComponent: c
                     }, p = {
-                        RosterDetailsVisualComponent: n(124),
-                        RosterDetailsVisualTeamComponent: n(127),
-                        OpenTeamToggleComponent: n(130),
-                        PipCounterComponent: m
-                    }, h = {
-                        StateCountdownComponent: n(133),
-                        ClashTimerManagementService: o
+                        StateCountdownComponent: n(131),
+                        ClashTimerManagementService: s
                     };
                     a.emberApplicationFactory.setFactoryDefinition(a._.assign({
-                        name: v,
+                        name: y,
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        AppRootComponent: n(311),
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
-                        ClashNavService: n(288),
-                        ClashTimerManagementService: o,
-                        ClientConfigService: n(315).default,
-                        SummonerService: n(212),
-                        ChatService: n(287),
-                        TutorialService: n(213),
-                        ClientSettingsService: r,
-                        ClashTabHubComponent: n(316),
-                        ClashTabTeamComponent: n(319),
-                        ClashTabBracketComponent: n(326),
-                        ClashTabWinnersComponent: n(329),
-                        ClashTabAwardsComponent: n(332),
-                        GenericButtonComponent: i,
-                        IsLastHelper: n(335).helper,
-                        ClashLandingComponent: n(336),
-                        TournamentInfoComponent: n(339),
-                        LftToggleComponent: n(342),
-                        OpenTeamToggleComponent: n(130),
-                        TierPlacementComponent: n(289),
-                        ClashTrophyComponent: n(345),
-                        TierPlacementVisualComponent: c,
-                        RosterDetailsComponent: n(292),
-                        RosterMemberListComponent: n(297),
-                        RosterMemberComponent: n(300),
-                        RosterLobbyViewComponent: n(348),
-                        RosterLobbyMemberComponent: n(351),
-                        MatchInfoComponent: n(354),
-                        ClashFaqComponent: n(357),
-                        PositionSelectorComponent: n(305),
-                        PositionSelectorModalComponent: n(308),
-                        ClashHubComponent: n(360),
-                        ParallaxBackgroundComponent: n(363),
-                        BracketHeaderComponent: n(366),
-                        BracketNavComponent: n(369),
-                        BracketNav16Component: n(372),
-                        ActionTimelineComponent: n(375),
+                        AppRootComponent: n(309),
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        ClashNavService: n(286),
+                        ClashTimerManagementService: s,
+                        ClientConfigService: n(313).default,
+                        SummonerService: n(210),
+                        ChatService: n(285),
+                        TutorialService: n(211),
+                        ClientSettingsService: i,
+                        ClashTabHubComponent: n(314),
+                        ClashTabTeamComponent: n(317),
+                        ClashTabBracketComponent: n(324),
+                        ClashTabWinnersComponent: n(327),
+                        ClashTabAwardsComponent: n(330),
+                        GenericButtonComponent: o,
+                        IsLastHelper: n(333).helper,
+                        ClashLandingComponent: n(334),
+                        TournamentInfoComponent: n(337),
+                        LftToggleComponent: n(340),
+                        OpenTeamToggleComponent: n(128),
+                        TierPlacementComponent: n(287),
+                        ClashTrophyComponent: n(343),
+                        TierPlacementVisualComponent: l,
+                        RosterDetailsComponent: n(290),
+                        RosterMemberListComponent: n(295),
+                        RosterMemberComponent: n(298),
+                        RosterLobbyViewComponent: n(346),
+                        RosterLobbyMemberComponent: n(349),
+                        MatchInfoComponent: n(352),
+                        ClashFaqComponent: n(355),
+                        PositionSelectorComponent: n(303),
+                        PositionSelectorModalComponent: n(306),
+                        ClashHubComponent: n(358),
+                        ParallaxBackgroundComponent: n(361),
+                        BracketHeaderComponent: n(364),
+                        BracketNavComponent: n(367),
+                        BracketNav16Component: n(370),
+                        ActionTimelineComponent: n(373),
                         ArrowFooterComponent: e,
-                        TournamentSelectorComponent: n(429),
-                        WinnersRosterComponent: n(432),
-                        CapsuleProgressComponent: n(435),
-                        PendingIndicatorComponent: l,
-                        RosterLayoutComponent: n(284),
-                        UnderlinedSelectorComponent: n(438),
-                        VpProgressComponent: n(441),
-                        ClashCarouselComponent: n(444),
-                        ClashCarouselButtonComponent: n(448),
-                        HubRosterComponent: n(451),
-                        HubRosterDetailsComponent: n(454),
-                        HubRosterRecordDayComponent: n(457),
-                        DayPlannerComponent: n(460),
-                        DayPlannerNodeComponent: n(463),
-                        HubRosterCurrentComponent: n(467),
-                        SeasonVpDisplayComponent: n(470),
-                        MyTicketsContainerComponent: n(473),
-                        CapacityIndicatorComponent: n(476),
-                        ShuffleTextComponent: n(479),
-                        HubContentComponent: n(482),
-                        ScheduleViewComponent: n(485),
-                        HistoryViewComponent: n(488),
-                        UpcomingTournamentEntryComponent: n(491),
-                        ScheduleGraphComponent: n(494),
-                        ClashAwardsRootComponent: n(497),
-                        ClashAwardsGridComponent: n(541),
-                        ClashAwardsControlPanelComponent: n(545),
-                        FindTeamViewComponent: n(552),
-                        FindTeamEntryComponent: n(555),
-                        AramIntroModalComponent: n(558),
-                        ArurfIntroModalComponent: n(561),
-                        MemberSummonerComponent: n(564),
+                        TournamentSelectorComponent: n(427),
+                        WinnersRosterComponent: n(430),
+                        CapsuleProgressComponent: n(433),
+                        PendingIndicatorComponent: r,
+                        RosterLayoutComponent: n(282),
+                        UnderlinedSelectorComponent: n(436),
+                        VpProgressComponent: n(439),
+                        ClashCarouselComponent: n(442),
+                        ClashCarouselButtonComponent: n(446),
+                        HubRosterComponent: n(449),
+                        HubRosterDetailsComponent: n(452),
+                        HubRosterRecordDayComponent: n(455),
+                        DayPlannerComponent: n(458),
+                        DayPlannerNodeComponent: n(461),
+                        HubRosterCurrentComponent: n(465),
+                        SeasonVpDisplayComponent: n(468),
+                        MyTicketsContainerComponent: n(471),
+                        CapacityIndicatorComponent: n(474),
+                        ShuffleTextComponent: n(477),
+                        HubContentComponent: n(480),
+                        ScheduleViewComponent: n(483),
+                        HistoryViewComponent: n(486),
+                        UpcomingTournamentEntryComponent: n(489),
+                        ScheduleGraphComponent: n(492),
+                        ClashAwardsRootComponent: n(495),
+                        ClashAwardsGridComponent: n(539),
+                        ClashAwardsControlPanelComponent: n(543),
+                        FindTeamViewComponent: n(550),
+                        FindTeamEntryComponent: n(553),
+                        AramIntroModalComponent: n(556),
+                        ArurfIntroModalComponent: n(559),
+                        MemberSummonerComponent: n(562),
                         ...a.Social.getHovercardComponent(),
-                        ViewRosterModalComponent: n(281),
+                        ViewRosterModalComponent: n(279),
                         PlayerNameComponent: t,
                         TEMPLATES: {
                             ...a.Social.getHovercardTemplates()
                         }
-                    }, d, u, p, h, this.clashInviteDialogComponents)), a.emberApplicationFactory.setFactoryDefinition({
+                    }, m, d, u, p, this.clashInviteDialogComponents)), a.emberApplicationFactory.setFactoryDefinition({
                         name: "RosterDetailsSelectorComponent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        RosterDetailsSelectorComponent: n(567),
-                        SanitizerService: n(570),
-                        TutorialService: n(213),
-                        GdsService: n(211),
-                        GenericButtonComponent: i,
-                        PipCounterComponent: m,
-                        AsyncTextFieldComponent: n(571)
+                        RosterDetailsSelectorComponent: n(565),
+                        SanitizerService: n(568),
+                        TutorialService: n(211),
+                        GdsService: n(209),
+                        GenericButtonComponent: o,
+                        PipCounterComponent: c,
+                        AsyncTextFieldComponent: n(569)
                     }), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "TicketSelectComponent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        TicketSelectModalComponent: n(575),
-                        TicketSelectModalElementComponent: n(578),
-                        ClashService: n(88),
-                        ClientSettingsService: r,
-                        GenericButtonComponent: i
-                    }, u)), a.emberApplicationFactory.setFactoryDefinition({
+                        TicketSelectModalComponent: n(573),
+                        TicketSelectModalElementComponent: n(576),
+                        ClashService: n(87),
+                        ClientSettingsService: i,
+                        GenericButtonComponent: o
+                    }, d)), a.emberApplicationFactory.setFactoryDefinition({
                         name: "PositionSelectorModal",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        PositionSelectorComponent: n(308)
+                        PositionSelectorComponent: n(306)
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "SelectorPaletteComponent",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        SelectorPaletteComponent: n(581)
+                        SelectorPaletteComponent: n(579)
                     }), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "TournamentScouting",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        ScoutingComponent: n(584),
-                        GenericButtonComponent: i,
-                        ScoutingNavComponent: n(589),
-                        ScoutingFillerRowComponent: n(592),
-                        ScoutingMemberRankedComponent: n(595),
-                        TopChampionComponent: n(598),
-                        ScoutingMemberMasteryComponent: n(601),
-                        TopMasteryComponent: n(604),
-                        ScoutingMemberHistoryComponent: n(607),
-                        LastMatchesComponent: n(610),
-                        PendingIndicatorComponent: l,
-                        TierPlacementComponent: n(289),
-                        TierPlacementVisualComponent: c,
-                        IsLastHelper: n(335).helper,
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
-                        SummonerService: n(212),
-                        ScoutingService: n(613),
-                        ClientConfigService: n(315).default,
+                        ScoutingComponent: n(582),
+                        GenericButtonComponent: o,
+                        ScoutingNavComponent: n(587),
+                        ScoutingFillerRowComponent: n(590),
+                        ScoutingMemberRankedComponent: n(593),
+                        TopChampionComponent: n(596),
+                        ScoutingMemberMasteryComponent: n(599),
+                        TopMasteryComponent: n(602),
+                        ScoutingMemberHistoryComponent: n(605),
+                        LastMatchesComponent: n(608),
+                        PendingIndicatorComponent: r,
+                        TierPlacementComponent: n(287),
+                        TierPlacementVisualComponent: l,
+                        IsLastHelper: n(333).helper,
+                        ClashService: n(87),
+                        GdsService: n(209),
+                        SummonerService: n(210),
+                        ScoutingService: n(611),
+                        ClientConfigService: n(313).default,
                         PlayerNameComponent: t
-                    }, p)), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
+                    }, u)), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "TournamentOverview",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        OverviewComponent: n(615),
-                        ClashCarouselComponent: n(444),
-                        ClashCarouselButtonComponent: n(448),
-                        TierPlacementComponent: n(289),
-                        ClashTrophyComponent: n(345),
-                        TierPlacementVisualComponent: c,
-                        OverviewPeriodComponent: n(618),
-                        OverviewMatchComponent: n(621),
-                        OverviewGameComponent: n(624),
-                        OverviewStatsCarouselComponent: n(627),
-                        OverviewStatComponent: n(631),
-                        MemberSummonerComponent: n(564),
+                        OverviewComponent: n(613),
+                        ClashCarouselComponent: n(442),
+                        ClashCarouselButtonComponent: n(446),
+                        TierPlacementComponent: n(287),
+                        ClashTrophyComponent: n(343),
+                        TierPlacementVisualComponent: l,
+                        OverviewPeriodComponent: n(616),
+                        OverviewMatchComponent: n(619),
+                        OverviewGameComponent: n(622),
+                        OverviewStatsCarouselComponent: n(625),
+                        OverviewStatComponent: n(629),
+                        MemberSummonerComponent: n(562),
                         ...a.Social.getHovercardComponent(),
-                        GenericButtonComponent: i,
-                        ChatService: n(287),
-                        ClashService: n(88),
-                        TelemetryService: s,
-                        GdsService: n(211),
+                        GenericButtonComponent: o,
+                        ChatService: n(285),
+                        ClashService: n(87),
+                        GdsService: n(209),
                         TEMPLATES: {
                             ...a.Social.getHovercardTemplates()
                         }
-                    }, p)), a.emberApplicationFactory.setFactoryDefinition({
+                    }, u)), a.emberApplicationFactory.setFactoryDefinition({
                         name: "MissedLockinModal",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        MissedLockinModalComponent: n(634),
-                        DayPlannerComponent: n(460),
-                        DayPlannerNodeComponent: n(463)
+                        MissedLockinModalComponent: n(632),
+                        DayPlannerComponent: n(458),
+                        DayPlannerNodeComponent: n(461)
                     }), a.emberApplicationFactory.setFactoryDefinition(a._.assign({
                         name: "TicketSelector",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        TicketSelectorComponent: n(637),
-                        TicketSelectorElementComponent: n(640),
-                        ClientSettingsService: r,
-                        ClashService: n(88),
-                        GenericButtonComponent: i
+                        TicketSelectorComponent: n(635),
+                        TicketSelectorElementComponent: n(638),
+                        ClientSettingsService: i,
+                        ClashService: n(87),
+                        GenericButtonComponent: o
                     })), a.emberApplicationFactory.setFactoryDefinition({
                         name: "ClashAwardsTooltip",
                         ComponentFactory: a.componentFactory,
                         tra: this._tra,
-                        ClashAwardsTooltipComponent: n(643),
-                        TierPlacementVisualComponent: c
+                        ClashAwardsTooltipComponent: n(641),
+                        TierPlacementVisualComponent: l
                     }), a.emberApplicationFactory.setFactoryDefinition({
                         name: "PendingLftRequestsModal",
                         tra: this._tra,
                         ComponentFactory: a.componentFactory,
-                        PendingLftRequestsModalComponent: n(646),
-                        PendingLftRequestsEntryComponent: n(649),
-                        TierPlacementComponent: n(289),
-                        TierPlacementVisualComponent: c,
-                        GenericButtonComponent: i,
-                        ClashService: n(88),
-                        GdsService: n(211)
+                        PendingLftRequestsModalComponent: n(644),
+                        PendingLftRequestsEntryComponent: n(647),
+                        TierPlacementComponent: n(287),
+                        TierPlacementVisualComponent: l,
+                        GenericButtonComponent: o,
+                        ClashService: n(87),
+                        GdsService: n(209)
                     })
                 }
                 _showBrackets() {
@@ -1187,10 +1157,7 @@
                         }
                     }), i.default.disablePopups(), this._overviewModal.domNode.addEventListener("close", (() => {
                         a.Util.destroyEmberApp(t), this._overviewModal = null, i.default.enablePopups()
-                    })), this._clashTelemetry.sendEvent("TeamOverview", {
-                        source: e.source,
-                        rosterId: e.rosterStats.rosterId
-                    })
+                    }))
                 }
                 _forceShowClashLoginModal() {
                     this._loginModalObserver && this._loginModalObserver.showLoginModal()
@@ -2759,38 +2726,6 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(1);
-            t.default = class {
-                constructor() {
-                    a.logger.trace("Clash Telemetry initializing"), this._eventQueue = [], this._configBinding = (0, a.dataBinding)("/lol-platform-config/v1", (0, a.getProvider)().getSocket()), this._configBinding.addObserver("/namespaces/ClashConfig/DisabledEvents", this, (e => {
-                        this._disabledEvents = null === e || "" === e || void 0 === e ? [] : e, this._processQueue()
-                    })), this._configBinding.addObserver("/namespaces/ClashConfig/EventSendingEnabled", this, (e => {
-                        this._isEventSendingEnabled = null === e || "" === e || void 0 === e || e, this._processQueue()
-                    })), this._configBinding.addObserver("/namespaces/ClashConfig/EventSendingRoute", this, (e => {
-                        this._isEventSendingRoute = null === e || "" === e || void 0 === e ? "BE" : e, this._processQueue()
-                    })), this._summoner = (0, a.dataBinding)("/lol-summoner", (0, a.getProvider)().getSocket()), this._summoner.addObserver("/v1/current-summoner", this, (e => {
-                        this._localPlayerSummonerId = e && e.summonerId, this._processQueue()
-                    })), this._telemetry = (0, a.dataBinding)("/telemetry", (0, a.getProvider)().getSocket())
-                }
-                sendEvent(e, t = {}) {
-                    const n = Object.assign({}, t);
-                    n.type = e, this._isReady() ? this._sendTelemetryEvent(n, this._localPlayerSummonerId) : (a.logger.trace("Clash Telemetry queuing event", n), this._eventQueue.push(n))
-                }
-                _isReady() {
-                    return Boolean(this._localPlayerSummonerId) && void 0 !== this._isEventSendingRoute && void 0 !== this._disabledEvents && void 0 !== this._isEventSendingEnabled
-                }
-                _processQueue() {
-                    this._isReady() && (a.logger.trace(`Clash Telemetry initialized for summonerId = ${this._localPlayerSummonerId}`), 0 !== this._eventQueue.length && (a.logger.trace(`Clash Telemetry sending ${this._eventQueue.length} queued events`), this._eventQueue.forEach((e => this._sendTelemetryEvent(e, this._localPlayerSummonerId))), this._eventQueue = []))
-                }
-                _sendTelemetryEvent(e, t) {
-                    this._isEventSendingEnabled && !this._disabledEvents.includes(e.type) ? (e.summonerId = t, a.logger.trace(`Clash Telemetry sending event (${this._isEventSendingRoute})`, e), "BE" === this._isEventSendingRoute ? this._telemetry.post("/v1/events/lcu_clash__event", e).then((() => a.logger.trace("Clash Telemetry sent event (BE)", e)), (t => a.logger.warning(`Clash Telemetry failed to send event ${e.type}`, t))) : "FE" === this._isEventSendingRoute ? (a.Telemetry.sendCustomData("lcu_clash__event", e), a.logger.trace("Clash Telemetry sent event (FE)", e)) : a.logger.warning(`Clash Telemetry unknown event sending route ${this._isEventSendingRoute}`)) : a.logger.trace(`Clash Telemetry event logging disabled for ${e.type}`)
-                }
-            }
-        }, (e, t, n) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.default = void 0;
             var a = n(1),
                 s = n(9);
             t.default = class {
@@ -2820,7 +2755,7 @@
             }), t.default = void 0;
             var a = n(1);
             var s = function() {
-                (0, a.webComponents.registerCustomElementV1)(n(48).default)
+                (0, a.webComponents.registerCustomElementV1)(n(47).default)
             };
             t.default = s
         }, (e, t, n) => {
@@ -2831,7 +2766,7 @@
             var a = n(1);
             class s extends a.webComponents.ShadowElement {
                 templateMarkup() {
-                    return n(49)
+                    return n(48)
                 }
                 static createSpacer(e) {
                     const t = document.createElement("div");
@@ -3154,7 +3089,7 @@
                 value: !0
             }), t.default = void 0;
             var a = n(1),
-                s = n(52);
+                s = n(51);
             const o = "/lol-login/v1/session",
                 i = "/lol-summoner/v1/current-summoner",
                 r = "/lol-settings/v1/account/lol-clash",
@@ -3462,8 +3397,8 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = n(55);
-            n(56);
+                o = n(54);
+            n(55);
             const {
                 RunMixin: i
             } = a.EmberAddons.EmberLifeline, r = (0, a.emberDataBinding)({
@@ -3497,11 +3432,10 @@
                 }
             }), l = "/v2/local/lol-clash";
             e.exports = a.Ember.Component.extend(r, i, {
-                layout: n(57),
+                layout: n(56),
                 classNames: ["clash-invite-dialog"],
                 summonerService: a.Ember.inject.service("summoner"),
                 chatService: a.Ember.inject.service("chat"),
-                telemetryService: a.Ember.inject.service("telemetry"),
                 clashService: a.Ember.inject.service("clash"),
                 friends: a.Ember.computed.alias("chatService.friends"),
                 me: a.Ember.computed.alias("chatService.me"),
@@ -4081,10 +4015,7 @@
                                         }
                                     }
                                 for (let e = 0; e < t.length; e++) this._addToThirdPartyInviteList(t[e])
-                            })), this.get("telemetryService").sendEvent("ThirdParty", {
-                                action: "team-data-received",
-                                memberCount: t.length
-                            })
+                            }))
                         }))
                     },
                     addFetchTierSummoners: function(e) {
@@ -4098,11 +4029,6 @@
                         this.toggleProperty("selectedUpdated"), this._incrementUpdateFlag()
                     },
                     sendInvites: function() {
-                        this.get("telemetryService").sendEvent("Inviting", {
-                            inviteableFriends: this.get("selectedInviteableFriends").length,
-                            summonersCount: this.get("selectedSummoners").length,
-                            thirdPartySummonersCount: this.get("selectedThirdPartySummoners").length
-                        });
                         const e = this.aggregateSelectedPlayers();
                         this._eligiblePlayers(e).then((e => {
                             if (!e || !e.length) return;
@@ -4154,9 +4080,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(59);
+            n(58);
             e.exports = a.Ember.Component.extend({
-                layout: n(60),
+                layout: n(59),
                 classNames: ["clash-invite-dialog-group"],
                 classNameBindings: ["showExpanded:expanded"],
                 isExpanded: !0,
@@ -4245,8 +4171,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(62), e.exports = a.Ember.Component.extend({
-                layout: n(63),
+            n(61), e.exports = a.Ember.Component.extend({
+                layout: n(62),
                 classNames: ["clash-thirdparty-group"],
                 classNameBindings: ["showExpanded:expanded"],
                 isExpanded: !1,
@@ -4270,9 +4196,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(65);
+            n(64);
             e.exports = a.Ember.Component.extend({
-                layout: n(66),
+                layout: n(65),
                 classNames: ["clash-lft-group"],
                 classNameBindings: ["showExpanded:expanded"],
                 isExpanded: !0,
@@ -4315,8 +4241,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(68), e.exports = a.Ember.Component.extend({
-                layout: n(69),
+            n(67), e.exports = a.Ember.Component.extend({
+                layout: n(68),
                 classNames: ["clash-suggested-group"],
                 classNameBindings: ["showExpanded:expanded"],
                 updateFlag: 0,
@@ -4352,8 +4278,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(71), e.exports = a.Ember.Component.extend({
-                layout: n(72),
+            n(70), e.exports = a.Ember.Component.extend({
+                layout: n(71),
                 classNames: ["clash-pending-group"],
                 classNameBindings: ["isExpanded:expanded"],
                 updateFlag: 0,
@@ -4383,11 +4309,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(74);
-            var s = n(75),
+            n(73);
+            var s = n(74),
                 o = n(9);
             e.exports = a.Ember.Component.extend({
-                layout: n(76),
+                layout: n(75),
                 classNames: ["clash-summoner-display"],
                 discordIntegrationService: a.Ember.inject.service("discord-integration"),
                 hasAcceptButton: !0,
@@ -4563,12 +4489,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(79);
-            n(80);
+                s = n(78);
+            n(79);
             const o = a.Ember.Component.extend({
                 classNames: ["clash-generic-button"],
                 classNameBindings: ["matchHeight:match-h", "matchWidth:match-w", "isImgFlippedX:flip-x", "isImgFlippedY:flip-y"],
-                layout: n(81),
+                layout: n(80),
                 canBeSelected: !1,
                 triggerSelected: !1,
                 selectionGroup: null,
@@ -4729,8 +4655,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(83), e.exports = a.Ember.Component.extend({
-                layout: n(84),
+            n(82), e.exports = a.Ember.Component.extend({
+                layout: n(83),
                 closeCallback: null,
                 actions: {
                     close() {
@@ -4752,7 +4678,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(86);
+            n(85);
             const s = {
                     0: 0,
                     1: 100,
@@ -4789,7 +4715,7 @@
                 });
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["clash-rewards-modal-display"],
-                layout: n(87),
+                layout: n(86),
                 clashNav: a.Ember.inject.service("clash-nav"),
                 clashService: a.Ember.inject.service("clash"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
@@ -5003,10 +4929,10 @@
             var a = n(1),
                 s = n(15),
                 o = n(9),
-                i = m(n(89)),
-                r = m(n(90)),
-                l = m(n(93)),
-                c = m(n(100));
+                i = m(n(88)),
+                r = m(n(89)),
+                l = m(n(92)),
+                c = m(n(99));
 
             function m(e) {
                 return e && e.__esModule ? e : {
@@ -5069,7 +4995,6 @@
                 }
             });
             e.exports = a.Ember.Service.extend(i.default, d, {
-                telemetryService: a.Ember.inject.service("telemetry"),
                 summonerService: a.Ember.inject.service("summoner"),
                 tutorialService: a.Ember.inject.service("tutorial"),
                 tournamentId: null,
@@ -5291,24 +5216,23 @@
                 },
                 getCall(e, t, n, a) {
                     const s = this.get("api.clash").get(e, t || {});
-                    return this._errorWrap(s, n, a, "GET " + e)
+                    return this._errorWrap(s, n, a)
                 },
                 post(e, t, n, a) {
                     const s = this.get("api.clash").post(e, t || {});
-                    return this._errorWrap(s, n, a, "POST " + e)
+                    return this._errorWrap(s, n, a)
                 },
                 put(e, t, n, a) {
                     const s = this.get("api.clash").put(e, t || {});
-                    return this._errorWrap(s, n, a, "PUT " + e)
+                    return this._errorWrap(s, n, a)
                 },
                 delete(e, t, n, a) {
                     const s = this.get("api.clash").delete(e, t || {});
-                    return this._errorWrap(s, n, a, "DELETE " + e)
+                    return this._errorWrap(s, n, a)
                 },
-                _errorWrap(e, t, n, a) {
-                    const s = n && n > 0 ? n : 1e4,
-                        o = this.get("telemetryService");
-                    return (0, c.default)(e, this.get("tra"), o, t || "generic", s, a)
+                _errorWrap(e, t, n) {
+                    const a = n && n > 0 ? n : 1e4;
+                    return (0, c.default)(e, this.get("tra"), t || "generic", a)
                 },
                 _processFailedInvitesError(e) {
                     if (e && e.length) {
@@ -5380,9 +5304,9 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = l(n(89)),
+                o = l(n(88)),
                 i = l(n(10)),
-                r = l(n(91));
+                r = l(n(90));
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -5407,7 +5331,7 @@
                             scoutingDurationMs: 0
                         },
                         objectTypes: {
-                            "phases[]": n(92)
+                            "phases[]": n(91)
                         }
                     },
                     tournamentStateInfo: {
@@ -5629,8 +5553,8 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = r(n(94)),
-                i = r(n(97));
+                o = r(n(93)),
+                i = r(n(96));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -5768,7 +5692,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(95)) && a.__esModule ? a : {
+                o = (a = n(94)) && a.__esModule ? a : {
                     default: a
                 },
                 i = n(9);
@@ -5835,7 +5759,7 @@
             "use strict";
             var a, s = n(1),
                 o = n(9),
-                i = (a = n(96)) && a.__esModule ? a : {
+                i = (a = n(95)) && a.__esModule ? a : {
                     default: a
                 };
             e.exports = i.default.extend({
@@ -5915,8 +5839,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = r(n(98)),
-                o = r(n(99)),
+                s = r(n(97)),
+                o = r(n(98)),
                 i = n(9);
 
             function r(e) {
@@ -6085,35 +6009,28 @@
             "use strict";
             Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), t.default = function(e, t, n, a, s, i) {
+            }), t.default = function(e, t, n, a) {
                 ! function(e, t, n) {
                     if (!e || !t || !n) throw new Error("calling errorWrapServiceCall with invalid or missing arguments")
                 }(...arguments);
-                let m = e;
-                if (s && s > 0) {
-                    const t = r(s);
-                    m = Promise.race([e, t])
+                let s = e;
+                if (a && a > 0) {
+                    const t = r(a);
+                    s = Promise.race([e, t])
                 }
-                return m.then((e => e)).catch((e => {
-                    if (e === o) return n.sendEvent("ClashError", {
-                        errorMsg: o,
-                        url: i
-                    }), c(a, t, "front end timed out waiting for service response", !0, !0);
+                return s.then((e => e)).catch((e => {
+                    if (e === o) return c(n, t, "front end timed out waiting for service response", !0, !0);
                     {
-                        let s = e.text || e.message;
+                        let a = e.text || e.message;
                         if (e.text) {
-                            s = JSON.parse(e.text).message;
+                            a = JSON.parse(e.text).message;
                             try {
-                                const e = JSON.parse(s);
-                                e.message && (s = JSON.parse(e.message))
+                                const e = JSON.parse(a);
+                                e.message && (a = JSON.parse(e.message))
                             } catch (e) {}
                         }
-                        n.sendEvent("ClashError", {
-                            errorMsg: s,
-                            url: i
-                        });
-                        const o = t.exists(l(s, !1));
-                        return c(o ? s : a, t, `error returned from service: ${s}`, !1, !o)
+                        const s = t.exists(l(a, !1));
+                        return c(s ? a : n, t, `error returned from service: ${a}`, !1, !s)
                     }
                 }))
             };
@@ -6163,8 +6080,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(102), e.exports = a.Ember.Component.extend({
-                layout: n(103),
+            n(101), e.exports = a.Ember.Component.extend({
+                layout: n(102),
                 closeCallback: null,
                 actions: {
                     close() {
@@ -6182,20 +6099,6 @@
                 id: "RIKQI7DW",
                 block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-clash\\\\src\\\\app\\\\components\\\\clash-start-modal\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-clash\\\\src\\\\app\\\\components\\\\clash-start-modal\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-clash\\\\src\\\\app\\\\components\\\\clash-start-modal\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","clash-start-modal"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","clash-start-modal-close-button"],["flush-element"],["text","\\n    "],["append",["helper",["generic-button"],null,[["baseImgPath","overImgPath","downImgPath","onClickSound","onClick"],["/fe/lol-clash/assets/images/buttons/icon-x.png","/fe/lol-clash/assets/images/buttons/icon-x-over.png","/fe/lol-clash/assets/images/buttons/icon-x-down.png","generic-click-small",["helper",["action"],[["get",[null]],"close"],null]]]],false],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","clash-start-modal-header-logo"],["static-attr","src","/fe/lol-clash/assets/images/clash-start-modal/logo.png"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","clash-start-modal-header"],["flush-element"],["text","\\n    "],["open-element","img",[]],["static-attr","class","clash-start-modal-header-decoration flipped"],["static-attr","src","/fe/lol-clash/assets/images/clash-start-modal/flair.svg"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","clash-start-modal-header-text"],["flush-element"],["append",["unknown",["tra","clash_start_modal_header_text"]],false],["close-element"],["text","\\n    "],["open-element","img",[]],["static-attr","class","clash-start-modal-header-decoration"],["static-attr","src","/fe/lol-clash/assets/images/clash-start-modal/flair.svg"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","clash-start-modal-subheader-text"],["flush-element"],["append",["unknown",["tra","clash_start_modal_subheader_text"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","clash-start-modal-main-content"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","clash-start-modal-section"],["flush-element"],["text","\\n      "],["open-element","img",[]],["static-attr","class","clash-start-modal-section-frame"],["static-attr","style","background-image:url(/fe/lol-clash/assets/images/clash-start-modal/img0.png)"],["static-attr","src","/fe/lol-clash/assets/images/clash-start-modal/frame.png"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-text"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-title"],["flush-element"],["append",["unknown",["tra","clash_start_modal_col0_title"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-description"],["flush-element"],["append",["unknown",["tra","clash_start_modal_col0_description"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","clash-start-modal-section"],["flush-element"],["text","\\n      "],["open-element","img",[]],["static-attr","class","clash-start-modal-section-frame"],["static-attr","style","background-image:url(/fe/lol-clash/assets/images/clash-start-modal/img1.png)"],["static-attr","src","/fe/lol-clash/assets/images/clash-start-modal/frame.png"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-text"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-title"],["flush-element"],["append",["unknown",["tra","clash_start_modal_col1_title"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-description"],["flush-element"],["append",["unknown",["tra","clash_start_modal_col1_description"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","clash-start-modal-section"],["flush-element"],["text","\\n      "],["open-element","img",[]],["static-attr","class","clash-start-modal-section-frame"],["static-attr","style","background-image:url(/fe/lol-clash/assets/images/clash-start-modal/img2.png)"],["static-attr","src","/fe/lol-clash/assets/images/clash-start-modal/frame.png"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-text"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-title"],["flush-element"],["append",["unknown",["tra","clash_start_modal_col2_title"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","clash-start-modal-section-description"],["flush-element"],["append",["unknown",["tra","clash_start_modal_col2_description"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
-            })
-        }, (e, t, n) => {
-            "use strict";
-            var a, s = n(1),
-                o = (a = n(45)) && a.__esModule ? a : {
-                    default: a
-                };
-            e.exports = s.Ember.Service.extend({
-                onInit: s.Ember.on("init", (function() {
-                    s.logger.trace("Initializing clash telemetry service"), this.set("clashTelemetry", new o.default)
-                })),
-                sendEvent(e, t = {}) {
-                    this.get("clashTelemetry").sendEvent(e, t)
-                }
             })
         }, (e, t, n) => {
             "use strict";
@@ -6299,9 +6202,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(108), e.exports = a.Ember.Component.extend({
+            n(106), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-lol-pending-indicator"],
-                layout: n(109),
+                layout: n(107),
                 width: 16,
                 dotHeight: 4,
                 dotWidth: 4
@@ -6320,9 +6223,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(111), e.exports = a.Ember.Component.extend({
+            n(109), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tier-placement-visual"],
-                layout: n(112),
+                layout: n(110),
                 tier: s.INVALID_TIER,
                 tierDisplay: a.Ember.computed("tier", (function() {
                     const e = this.get("tier");
@@ -6346,10 +6249,10 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(114), e.exports = a.Ember.Component.extend({
+            n(112), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-pip-counter"],
                 classNameBindings: ["hasPips:has-pips"],
-                layout: n(115),
+                layout: n(113),
                 pipCount: 0,
                 hasPips: a.Ember.computed.gt("pipCount", 0)
             })
@@ -6366,7 +6269,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = r(n(117)),
+                s = r(n(115)),
                 o = r(n(10)),
                 i = n(9);
 
@@ -6375,10 +6278,10 @@
                     default: e
                 }
             }
-            n(118), e.exports = a.Ember.Component.extend({
+            n(116), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-ticket-display"],
                 classNameBindings: ["isLocalPlayer:ticket-display-local:ticket-display-remote"],
-                layout: n(119),
+                layout: n(117),
                 clientSettings: a.Ember.inject.service("client-settings"),
                 clashService: a.Ember.inject.service("clash"),
                 premiumTicketsEnabled: a.Ember.computed.alias("clashService.premiumTicketsEnabled"),
@@ -6603,14 +6506,14 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(121)) && a.__esModule ? a : {
+                o = (a = n(119)) && a.__esModule ? a : {
                     default: a
                 };
-            n(122);
+            n(120);
             var i = n(9);
             let r = null;
             e.exports = s.Ember.Component.extend({
-                layout: n(123),
+                layout: n(121),
                 classNames: ["clash-ticket-offer"],
                 rosterId: "",
                 rosterMember: null,
@@ -6891,9 +6794,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(125), e.exports = a.Ember.Component.extend({
+            n(123), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-details-visual"],
-                layout: n(126),
+                layout: n(124),
                 name: null,
                 shortName: null,
                 logoId: s.INVALID_LOGO_ID,
@@ -6973,9 +6876,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(128), e.exports = a.Ember.Component.extend({
+            n(126), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-details-visual-team"],
-                layout: n(129),
+                layout: n(127),
                 pickOrder: 0,
                 isDetailsEditable: !1,
                 hasClosedRosterDetailsDialog: !1,
@@ -7023,14 +6926,14 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(131);
-            var s = n(55);
+            n(129);
+            var s = n(54);
             const {
                 RunMixin: o
             } = a.EmberAddons.EmberLifeline, i = "/v2/account/LCUPreferences/lol-clash", r = "openTeamToggleTooltipSeen", l = "clash-open-team-tooltip-icon";
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["clash-open-team-toggle"],
-                layout: n(132),
+                layout: n(130),
                 hasClosedRosterDetailsDialog: !1,
                 roster: null,
                 clashService: a.Ember.inject.service("clash"),
@@ -7158,7 +7061,7 @@
                 o = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(134);
+            n(132);
             var i = n(9);
             const r = 1e3,
                 l = 6e4,
@@ -7172,7 +7075,7 @@
                 });
             e.exports = s.Ember.Component.extend(m, {
                 classNames: ["clash-state-countdown"],
-                layout: n(135),
+                layout: n(133),
                 clashService: s.Ember.inject.service("clash"),
                 clashTimerManagementService: s.Ember.inject.service("clash-timer-management"),
                 localPlayerState: s.Ember.computed.alias("clashService.localPlayer.state"),
@@ -7396,12 +7299,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = m(n(137)),
-                o = m(n(154)),
+                s = m(n(135)),
+                o = m(n(152)),
                 i = m(n(3)),
-                r = m(n(98)),
-                l = m(n(155));
-            n(177), n(178);
+                r = m(n(97)),
+                l = m(n(153));
+            n(175), n(176);
             var c = n(9);
 
             function m(e) {
@@ -7409,11 +7312,11 @@
                     default: e
                 }
             }
-            const d = n(179),
-                u = n(180),
-                p = n(181),
-                h = n(182),
-                g = n(183),
+            const d = n(177),
+                u = n(178),
+                p = n(179),
+                h = n(180),
+                g = n(181),
                 f = {
                     x: 1055,
                     y: 522
@@ -7448,7 +7351,7 @@
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-bracket-layout"],
                 classNameBindings: ["isScrollAnimating:force-visible", "isEog::is-bracket-tab"],
-                layout: n(184),
+                layout: n(182),
                 oldBracket: null,
                 bracket: null,
                 targetRound: -1,
@@ -8329,7 +8232,7 @@
             }), t.default = void 0;
             var a = n(1),
                 s = n(9),
-                o = r(n(98)),
+                o = r(n(97)),
                 i = r(n(3));
 
             function r(e) {
@@ -8338,22 +8241,22 @@
                 }
             }
             const l = {
-                    currentConsolation: n(138),
-                    currentLose: n(139),
-                    currentWin: n(140),
-                    currentWinFinals: n(141),
-                    extraEmpty: n(142),
-                    extraOtherTeams: n(143),
-                    extraPastRound: n(144),
-                    finalsLoss: n(145),
-                    finalsOppKnown: n(146),
-                    finalsOppUnknown: n(147),
-                    nextOppKnown: n(148),
-                    nextOppUnknown: n(149),
-                    matchupIntroWin: n(150),
-                    matchupIntroLoss: n(151),
-                    dashes: n(152),
-                    trophyAppear: n(153)
+                    currentConsolation: n(136),
+                    currentLose: n(137),
+                    currentWin: n(138),
+                    currentWinFinals: n(139),
+                    extraEmpty: n(140),
+                    extraOtherTeams: n(141),
+                    extraPastRound: n(142),
+                    finalsLoss: n(143),
+                    finalsOppKnown: n(144),
+                    finalsOppUnknown: n(145),
+                    nextOppKnown: n(146),
+                    nextOppUnknown: n(147),
+                    matchupIntroWin: n(148),
+                    matchupIntroLoss: n(149),
+                    dashes: n(150),
+                    trophyAppear: n(151)
                 },
                 c = "brackets-checkmark",
                 m = "brackets-xmark",
@@ -9135,11 +9038,11 @@
             t.default = d
         }, (e, t, n) => {
             "use strict";
-            e.exports = n(156)
+            e.exports = n(154)
         }, (e, t, n) => {
             "use strict";
-            var a = n(157),
-                s = n(162);
+            var a = n(155),
+                s = n(160);
 
             function o(e) {
                 e.fn.perfectScrollbar = function(e) {
@@ -9158,9 +9061,9 @@
             void 0 !== i && o(i), e.exports = o
         }, (e, t, n) => {
             "use strict";
-            var a = n(158),
-                s = n(166),
-                o = n(176);
+            var a = n(156),
+                s = n(164),
+                o = n(174);
             e.exports = {
                 initialize: s,
                 update: o,
@@ -9168,17 +9071,17 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(161),
-                o = n(162);
+            var a = n(157),
+                s = n(159),
+                o = n(160);
             e.exports = function(e) {
                 var t = o.get(e);
                 t && (t.event.unbindAll(), s.remove(t.scrollbarX), s.remove(t.scrollbarY), s.remove(t.scrollbarXRail), s.remove(t.scrollbarYRail), a.removePsClasses(e), o.remove(e))
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(160),
-                s = n(161),
+            var a = n(158),
+                s = n(159),
                 o = t.toInt = function(e) {
                     return parseInt(e, 10) || 0
                 },
@@ -9263,12 +9166,12 @@
             }, e.exports = t
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(160),
-                o = n(163),
-                i = n(161),
-                r = n(164),
-                l = n(165),
+            var a = n(157),
+                s = n(158),
+                o = n(161),
+                i = n(159),
+                r = n(162),
+                l = n(163),
                 c = {};
 
             function m(e) {
@@ -9364,19 +9267,19 @@
             }()
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(160),
-                o = n(162),
-                i = n(167),
+            var a = n(157),
+                s = n(158),
+                o = n(160),
+                i = n(165),
                 r = {
-                    "click-rail": n(169),
-                    "drag-scrollbar": n(170),
-                    keyboard: n(171),
-                    wheel: n(172),
-                    touch: n(173),
-                    selection: n(174)
+                    "click-rail": n(167),
+                    "drag-scrollbar": n(168),
+                    keyboard: n(169),
+                    wheel: n(170),
+                    touch: n(171),
+                    selection: n(172)
                 },
-                l = n(175);
+                l = n(173);
             e.exports = function(e, t) {
                 t = "object" == typeof t ? t : {}, s.add(e, "ps-container");
                 var n = o.add(e);
@@ -9386,11 +9289,11 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(160),
-                o = n(161),
-                i = n(162),
-                r = n(168);
+            var a = n(157),
+                s = n(158),
+                o = n(159),
+                i = n(160),
+                r = n(166);
 
             function l(e, t) {
                 return e.settings.minScrollbarLength && (t = Math.max(t, e.settings.minScrollbarLength)), e.settings.maxScrollbarLength && (t = Math.min(t, e.settings.maxScrollbarLength)), t
@@ -9422,7 +9325,7 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a, s, o = n(162),
+            var a, s, o = n(160),
                 i = function(e) {
                     var t = document.createEvent("Event");
                     return t.initEvent(e, !0, !0), t
@@ -9437,9 +9340,9 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(162),
-                s = n(167),
-                o = n(168);
+            var a = n(160),
+                s = n(165),
+                o = n(166);
             e.exports = function(e) {
                 ! function(e, t) {
                     function n(e) {
@@ -9459,11 +9362,11 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(161),
-                o = n(162),
-                i = n(167),
-                r = n(168);
+            var a = n(157),
+                s = n(159),
+                o = n(160),
+                i = n(165),
+                r = n(166);
 
             function l(e, t) {
                 var n = null,
@@ -9510,11 +9413,11 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(161),
-                o = n(162),
-                i = n(167),
-                r = n(168);
+            var a = n(157),
+                s = n(159),
+                o = n(160),
+                i = n(165),
+                r = n(166);
 
             function l(e, t) {
                 var n = !1;
@@ -9590,9 +9493,9 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(162),
-                s = n(167),
-                o = n(168);
+            var a = n(160),
+                s = n(165),
+                o = n(166);
 
             function i(e, t) {
                 var n = !1;
@@ -9636,10 +9539,10 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(162),
-                o = n(167),
-                i = n(168);
+            var a = n(157),
+                s = n(160),
+                o = n(165),
+                i = n(166);
 
             function r(e, t, n, a) {
                 function r(t, n) {
@@ -9714,10 +9617,10 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(162),
-                o = n(167),
-                i = n(168);
+            var a = n(157),
+                s = n(160),
+                o = n(165),
+                i = n(166);
 
             function r(e, t) {
                 var n = null,
@@ -9760,8 +9663,8 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(162),
-                s = n(167);
+            var a = n(160),
+                s = n(165);
             e.exports = function(e) {
                 ! function(e, t) {
                     t.event.bind(e, "scroll", (function() {
@@ -9771,11 +9674,11 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = n(159),
-                s = n(161),
-                o = n(162),
-                i = n(167),
-                r = n(168);
+            var a = n(157),
+                s = n(159),
+                o = n(160),
+                i = n(165),
+                r = n(166);
             e.exports = function(e) {
                 var t = o.get(e);
                 t && (t.negativeScrollAdjustment = t.isNegativeScroll ? e.scrollWidth - e.clientWidth : 0, s.css(t.scrollbarXRail, "display", "block"), s.css(t.scrollbarYRail, "display", "block"), t.railXMarginWidth = a.toInt(s.css(t.scrollbarXRail, "marginLeft")) + a.toInt(s.css(t.scrollbarXRail, "marginRight")), t.railYMarginHeight = a.toInt(s.css(t.scrollbarYRail, "marginTop")) + a.toInt(s.css(t.scrollbarYRail, "marginBottom")), s.css(t.scrollbarXRail, "display", "none"), s.css(t.scrollbarYRail, "display", "none"), i(e), r(e, "top", e.scrollTop), r(e, "left", e.scrollLeft), s.css(t.scrollbarXRail, "display", ""), s.css(t.scrollbarYRail, "display", ""))
@@ -9894,12 +9797,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = m(n(186)),
-                o = m(n(187)),
+                s = m(n(184)),
+                o = m(n(185)),
                 i = m(n(3)),
-                r = m(n(98)),
-                l = m(n(155));
-            n(177), n(188);
+                r = m(n(97)),
+                l = m(n(153));
+            n(175), n(186);
             var c = n(9);
 
             function m(e) {
@@ -9907,11 +9810,11 @@
                     default: e
                 }
             }
-            const d = n(189),
-                u = n(190),
-                p = n(191),
-                h = n(192),
-                g = n(193),
+            const d = n(187),
+                u = n(188),
+                p = n(189),
+                h = n(190),
+                g = n(191),
                 f = {
                     x: 1055,
                     y: 522
@@ -9969,7 +9872,7 @@
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-bracket-layout-16"],
                 classNameBindings: ["isScrollAnimating:force-visible", "isEog::is-bracket-tab"],
-                layout: n(194),
+                layout: n(192),
                 oldBracket: null,
                 bracket: null,
                 targetRound: -1,
@@ -10952,7 +10855,7 @@
             }), t.default = void 0;
             var a = n(1),
                 s = n(9),
-                o = (i(n(98)), i(n(3)));
+                o = (i(n(97)), i(n(3)));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -10960,22 +10863,22 @@
                 }
             }
             const r = {
-                    currentConsolation: n(138),
-                    currentLose: n(139),
-                    currentWin: n(140),
-                    currentWinFinals: n(141),
-                    extraEmpty: n(142),
-                    extraOtherTeams: n(143),
-                    extraPastRound: n(144),
-                    finalsLoss: n(145),
-                    finalsOppKnown: n(146),
-                    finalsOppUnknown: n(147),
-                    nextOppKnown: n(148),
-                    nextOppUnknown: n(149),
-                    matchupIntroWin: n(150),
-                    matchupIntroLoss: n(151),
-                    dashes: n(152),
-                    trophyAppear: n(153)
+                    currentConsolation: n(136),
+                    currentLose: n(137),
+                    currentWin: n(138),
+                    currentWinFinals: n(139),
+                    extraEmpty: n(140),
+                    extraOtherTeams: n(141),
+                    extraPastRound: n(142),
+                    finalsLoss: n(143),
+                    finalsOppKnown: n(144),
+                    finalsOppUnknown: n(145),
+                    nextOppKnown: n(146),
+                    nextOppUnknown: n(147),
+                    matchupIntroWin: n(148),
+                    matchupIntroLoss: n(149),
+                    dashes: n(150),
+                    trophyAppear: n(151)
                 },
                 l = "brackets-checkmark",
                 c = "brackets-xmark",
@@ -11843,10 +11746,10 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(196), e.exports = a.Ember.Component.extend({
+            n(194), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-bracket-match"],
                 classNameBindings: ["isLocal:is-local", "showAsFinals:finals", "hasRoster:has-roster", "match.hasBracketAnim:hidden"],
-                layout: n(197),
+                layout: n(195),
                 summonerService: a.Ember.inject.service("summoner"),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
@@ -11944,11 +11847,10 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(199), e.exports = a.Ember.Component.extend({
-                telemetryService: a.Ember.inject.service("telemetry"),
+            n(197), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-bracket-match-roster"],
                 classNameBindings: ["isLocal:local", "isFinals:finals", "hasAndIsWinner:winner", "isLoserOrForfeit:loser", "isMirrored:mirrored", "hasRoster:has-roster", "isReplaced:is-replaced", "wasReplaced:was-replaced"],
-                layout: n(200),
+                layout: n(198),
                 roster: null,
                 rosterId: s.INVALID_ROSTER_ID,
                 forfeitRosterId: s.INVALID_ROSTER_ID,
@@ -11986,17 +11888,11 @@
                     return this.get("gdsService").getLogoPath(e, t)
                 })),
                 _openScoutingPanel: function() {
-                    const e = this.get("tournament"),
-                        t = this.get("roster"),
-                        n = this.get("roster.id"),
-                        s = {
-                            tournament: e,
-                            roster: t
-                        };
-                    this.get("telemetryService").sendEvent("ScoutingEntered", {
-                        rosterId: n,
-                        source: "bracket-match-roster"
-                    }), a.PrivateAPI._scoutTeam(s)
+                    const e = {
+                        tournament: this.get("tournament"),
+                        roster: this.get("roster")
+                    };
+                    a.PrivateAPI._scoutTeam(e)
                 },
                 actions: {
                     onMouseEnter() {
@@ -12026,9 +11922,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(202), e.exports = a.Ember.Component.extend({
+            n(200), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-dash-circle-spinner"],
-                layout: n(203)
+                layout: n(201)
             })
         }, (e, t, n) => {
             "use strict";
@@ -12044,15 +11940,15 @@
             "use strict";
             var a = n(1),
                 s = r(n(2)),
-                o = r(n(205)),
-                i = r(n(206));
+                o = r(n(203)),
+                i = r(n(204));
 
             function r(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(207);
+            n(205);
             const l = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -12072,7 +11968,7 @@
             }
             e.exports = a.Ember.Component.extend(l, {
                 classNames: ["clash-spectate-button"],
-                layout: n(208),
+                layout: n(206),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 spectatorService: a.Ember.inject.service("spectator"),
@@ -12179,7 +12075,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(94)) && a.__esModule ? a : {
+                o = (a = n(93)) && a.__esModule ? a : {
                     default: a
                 };
             const i = (0, s.emberDataBinding)({
@@ -12292,7 +12188,7 @@
             var a = n(1);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-persistence-root"],
-                layout: n(210),
+                layout: n(208),
                 clashApi: null,
                 shared: null,
                 setSocialPanelComponent: null
@@ -12412,9 +12308,9 @@
                 }),
                 i = ["captainRosterScreenTutorialFlow", "captainTutorialFlow"],
                 r = ["memberTutorialFlow"],
-                l = n(214),
-                c = n(215),
-                m = n(216);
+                l = n(212),
+                c = n(213),
+                m = n(214);
             e.exports = a.Ember.Service.extend(s, {
                 onInit: a.Ember.on("init", (function() {
                     this._postClashTutorialUpdate("initialized", !0)
@@ -12595,11 +12491,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(218);
+            n(216);
             var s = n(9),
                 o = l(n(11)),
                 i = l(n(44)),
-                r = l(n(219));
+                r = l(n(217));
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -12608,9 +12504,9 @@
             }
             const c = "clash",
                 m = "BRACKET_STATUS_COMPLETE_TOURNAMENT_OVER",
-                d = n(220),
-                u = n(221),
-                p = n(222),
+                d = n(218),
+                u = n(219),
+                p = n(220),
                 h = ["UPDATE_TOURNAMENT", "CANCEL_TOURNAMENT", "CANCEL_PERIOD", "ADD_PHASE", "UPDATE_PHASE", "REVERT_PHASE", "CR_TOURNAMENT_LOCK_IN_OPEN", "CR_TOURNAMENT_REGISTRATION_OPEN"],
                 g = (0, a.emberDataBinding)({
                     Ember: a.Ember,
@@ -12623,7 +12519,6 @@
                     },
                     boundProperties: {
                         session: "/lol-login/v1/session",
-                        summoner: "/lol-summoner/v1/current-summoner",
                         preEndOfGame: "/lol-pre-end-of-game/v1/currentSequenceEvent",
                         gameFlow: "/lol-gameflow/v1/session",
                         clashQueueIds: {
@@ -12690,8 +12585,7 @@
             }
             e.exports = a.Ember.Component.extend(g, {
                 classNames: ["clash-event-observer"],
-                layout: n(223),
-                localSummonerId: a.Ember.computed.alias("summoner.summonerId"),
+                layout: n(221),
                 tournamentId: a.Ember.computed.alias("eogPlayerUpdate.tournamentId"),
                 earnedVp: a.Ember.computed.alias("eogPlayerUpdate.earnedVp"),
                 themeVp: a.Ember.computed.alias("eogPlayerUpdate.themeVp"),
@@ -12888,47 +12782,28 @@
                 },
                 _handleMissedLockin(e = "") {
                     this.get("api.clash").post(`/v1/simple-state-flags/${e}/acknowledge`);
-                    const t = {
-                            reason: "MissedLockin",
-                            details: e
-                        },
-                        n = a.PrivateAPI.getCurrentRosterId(),
-                        i = this.get("localSummonerId");
-                    n ? this.get("api.clash").get(`/v1/roster/${n}`).then((e => {
-                        if (e) {
-                            const n = e.members || [];
-                            Object.assign(t, n.reduce(((e, t) => (e[t.state] = (e[t.state] || 0) + 1, e)), {}));
-                            const a = n.find((t => t.summonerId === e.captainSummonerId));
-                            a && (t.captainLockedIn = a.state === s.RosterMemberState.READY);
-                            const o = n.find((e => e.summonerId === i));
-                            o && (t.summonerLockedIn = o.state === s.RosterMemberState.READY)
-                        }
-                        a.PrivateAPI.sendClientState(t)
-                    }), (e => {
-                        t.error = e.toString(), a.PrivateAPI.sendClientState(t)
-                    })) : a.PrivateAPI.sendClientState(t);
                     if (!this.get("isMissedLockinModalEnabled")) return;
-                    const r = this.get("gameFlow.phase");
-                    if (a.Util.isGameflowInGame(r)) return;
-                    const l = e.split("_");
-                    if (5 !== l.length) return;
-                    const c = parseInt(l[2]),
-                        m = parseInt(l[4]);
-                    if (!a.Util.isNumberOk(c) || !a.Util.isNumberOk(m)) return;
+                    const t = this.get("gameFlow.phase");
+                    if (a.Util.isGameflowInGame(t)) return;
+                    const n = e.split("_");
+                    if (5 !== n.length) return;
+                    const s = parseInt(n[2]),
+                        i = parseInt(n[4]);
+                    if (!a.Util.isNumberOk(s) || !a.Util.isNumberOk(i)) return;
                     a.logger.trace("displaying missed lockin, id", e), o.default.disablePopups();
-                    const d = a.componentFactory.create("MissedLockinModal", {
-                            tournamentId: c,
-                            phaseId: m
+                    const r = a.componentFactory.create("MissedLockinModal", {
+                            tournamentId: s,
+                            phaseId: i
                         }),
-                        u = () => o.default.enablePopups();
+                        l = () => o.default.enablePopups();
                     return a.ModalManager.add({
                         type: "DialogAlert",
                         data: {
-                            contents: d.domNode,
+                            contents: r.domNode,
                             okText: this.get("tra.clash_missed_lockin_modal_button_text"),
                             dismissible: !1
                         }
-                    }).okPromise.then(u, u)
+                    }).okPromise.then(l, l)
                 },
                 _extractLoc(e) {
                     let t = e.data.reason;
@@ -13230,7 +13105,7 @@
                 i = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(225);
+            n(223);
             const r = (0, s.emberDataBinding)({
                 Ember: s.Ember,
                 websocket: (0, s.getProvider)().getSocket(),
@@ -13254,7 +13129,7 @@
             });
             e.exports = s.Ember.Component.extend(r, {
                 classNames: ["clash-social-persistent"],
-                layout: n(226),
+                layout: n(224),
                 clashService: s.Ember.inject.service("clash"),
                 localPlayer: s.Ember.computed.alias("clashService.localPlayer"),
                 tournament: s.Ember.computed.alias("clashService.tournament"),
@@ -13342,9 +13217,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(228), e.exports = a.Ember.Component.extend({
+            n(226), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-section-header"],
-                layout: n(229),
+                layout: n(227),
                 headerText: "",
                 isCollapsible: !1,
                 pipCount: 0,
@@ -13369,8 +13244,8 @@
             "use strict";
             var a = n(1),
                 s = r(n(10)),
-                o = r(n(231));
-            n(232);
+                o = r(n(229));
+            n(230);
             var i = n(9);
 
             function r(e) {
@@ -13378,7 +13253,7 @@
                     default: e
                 }
             }
-            const l = n(233),
+            const l = n(231),
                 c = (0, a.emberDataBinding)({
                     Ember: a.Ember,
                     websocket: (0, a.getProvider)().getSocket(),
@@ -13399,7 +13274,7 @@
             e.exports = a.Ember.Component.extend(c, {
                 classNames: ["clash-tournament-schedule"],
                 classNameBindings: ["isVisible:is-schedule-visible"],
-                layout: n(234),
+                layout: n(232),
                 isPlaymodeRestricted: !1,
                 clashService: a.Ember.inject.service("clash"),
                 gdsService: a.Ember.inject.service("gds"),
@@ -13660,7 +13535,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(236);
+            n(234);
             const s = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -13674,7 +13549,7 @@
             e.exports = a.Ember.Component.extend(s, {
                 classNames: ["clash-tournament-invite-panel"],
                 classNameBindings: ["isContentVisible:is-content-visible"],
-                layout: n(237),
+                layout: n(235),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 clashApi: null,
@@ -13779,7 +13654,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(239);
+            n(237);
             const s = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -13790,7 +13665,7 @@
             e.exports = a.Ember.Component.extend(s, {
                 classNames: ["clash-tournament-invite"],
                 classNameBindings: ["invite.isVisible:is-invite-visible"],
-                layout: n(240),
+                layout: n(238),
                 summonerService: a.Ember.inject.service("summoner"),
                 clashService: a.Ember.inject.service("clash"),
                 gdsService: a.Ember.inject.service("gds"),
@@ -13860,11 +13735,11 @@
                 o = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(242);
-            const i = n(243);
+            n(240);
+            const i = n(241);
             e.exports = s.Ember.Component.extend({
                 classNames: ["clash-withdraw-status-panel"],
-                layout: n(244),
+                layout: n(242),
                 clashService: s.Ember.inject.service("clash"),
                 localPlayer: s.Ember.computed.alias("clashService.localPlayer"),
                 tournament: s.Ember.computed.alias("clashService.tournament"),
@@ -13954,9 +13829,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(246), e.exports = a.Ember.Component.extend({
+            n(244), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-arrow-toggle"],
-                layout: n(247),
+                layout: n(245),
                 isOpen: !1,
                 useAnimation: !0,
                 arrowStyle: "medium"
@@ -13974,9 +13849,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = m(n(90)),
-                o = m(n(93)),
-                i = m(n(219)),
+                s = m(n(89)),
+                o = m(n(92)),
+                i = m(n(217)),
                 r = m(n(44)),
                 l = m(n(11)),
                 c = n(9);
@@ -13986,7 +13861,7 @@
                     default: e
                 }
             }
-            n(249);
+            n(247);
             const d = (0, a.emberDataBinding)({
                     Ember: a.Ember,
                     websocket: (0, a.getProvider)().getSocket(),
@@ -13996,9 +13871,8 @@
                 }),
                 u = ["localPlayer.roster.id", "match.rosterId1", "match.rosterId2", "bracket", "bracket.size", "tournament.id"];
             e.exports = a.Ember.Component.extend(d, {
-                telemetryService: a.Ember.inject.service("telemetry"),
                 classNames: ["clash-scouting-intro-flow"],
-                layout: n(250),
+                layout: n(248),
                 closeModalCallback: null,
                 tournamentId: -1,
                 bracketId: -1,
@@ -14196,19 +14070,13 @@
                         this._completeAndUpdateScoutingFlow(), this._destroyScoutingIntroAnim(), this.closeModalCallback()
                     },
                     closeModalAndOpenScouting() {
-                        const e = this.get("tournament"),
-                            t = this.get("opponentRoster"),
-                            n = this.get("opponentRosterId"),
-                            s = {
-                                tournament: e,
-                                roster: t
-                            };
-                        this.get("telemetryService").sendEvent("ScoutingEntered", {
-                            rosterId: n,
-                            source: "scouting-intro-flow"
-                        }), a.PrivateAPI._scoutTeam(s);
-                        const o = this.get("localRosterId");
-                        r.default.setReminded(r.default.Type.POPUP_TEAM_SCOUTING_STARTED, o), this._completeAndUpdateScoutingFlow(), this._destroyScoutingIntroAnim(), this.closeModalCallback()
+                        const e = {
+                            tournament: this.get("tournament"),
+                            roster: this.get("opponentRoster")
+                        };
+                        a.PrivateAPI._scoutTeam(e);
+                        const t = this.get("localRosterId");
+                        r.default.setReminded(r.default.Type.POPUP_TEAM_SCOUTING_STARTED, t), this._completeAndUpdateScoutingFlow(), this._destroyScoutingIntroAnim(), this.closeModalCallback()
                     }
                 }
             })
@@ -14225,15 +14093,15 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = i(n(252)),
-                o = i(n(219));
+                s = i(n(250)),
+                o = i(n(217));
 
             function i(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(253);
+            n(251);
             const r = (0, a.emberDataBinding)({
                     Ember: a.Ember,
                     websocket: (0, a.getProvider)().getSocket(),
@@ -14255,7 +14123,7 @@
                 m = ["FLAG", "VP", "LOGO", "TROPHY"];
             e.exports = a.Ember.Component.extend(r, {
                 classNames: ["tournament-end-of-game-flow"],
-                layout: n(254),
+                layout: n(252),
                 isPreEog: !1,
                 isWithdraw: !1,
                 startCeremony: !1,
@@ -14597,10 +14465,10 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(97)) && a.__esModule ? a : {
+                o = (a = n(96)) && a.__esModule ? a : {
                     default: a
                 };
-            n(256);
+            n(254);
             const i = (0, s.emberDataBinding)({
                 Ember: s.Ember,
                 websocket: (0, s.getProvider)().getSocket(),
@@ -14620,7 +14488,7 @@
             });
             e.exports = s.Ember.Component.extend(i, {
                 classNames: ["bracket-celebration"],
-                layout: n(257),
+                layout: n(255),
                 totalDuration: 18,
                 localPlayerRosterId: s.Ember.computed("playerTournamentData.rosterId", (function() {
                     const e = this.get("playerTournamentData.rosterId");
@@ -14658,9 +14526,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(259), e.exports = a.Ember.Component.extend({
+            n(257), e.exports = a.Ember.Component.extend({
                 classNames: ["bracket-celebration-view"],
-                layout: n(260),
+                layout: n(258),
                 gameEnd: null,
                 bracket: null,
                 localPlayerRosterId: null,
@@ -14683,13 +14551,13 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(252)) && a.__esModule ? a : {
+                o = (a = n(250)) && a.__esModule ? a : {
                     default: a
                 };
-            n(262);
+            n(260);
             e.exports = s.Ember.Component.extend({
                 classNames: ["capsule-grant-celebration"],
-                layout: n(263),
+                layout: n(261),
                 isInitialized: !1,
                 capsuleVideoObserver: s.Ember.computed("rewardSpec", "bracketSize", "lowestPosition", (function() {
                     const e = this.get("bracketSize"),
@@ -14751,11 +14619,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(265);
+            n(263);
             const s = "capsule";
             e.exports = a.Ember.Component.extend({
                 classNames: ["capsule-upgrade-celebration"],
-                layout: n(266),
+                layout: n(264),
                 rewardSpec: {},
                 isInitialized: !1,
                 onDidInsertElement: a.Ember.on("didInsertElement", (function() {
@@ -14817,7 +14685,7 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(268);
+            n(266);
             const o = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -14834,7 +14702,7 @@
             });
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["vp-grant-celebration"],
-                layout: n(269),
+                layout: n(267),
                 gdsService: a.Ember.inject.service("gds"),
                 vpLoop: null,
                 regularVp: 0,
@@ -14938,9 +14806,9 @@
                 _animateMeterFill(e, t, s, o, i) {
                     const r = e + t > 0,
                         l = s > 0,
-                        c = n(270);
+                        c = n(268);
                     c.layers[0].shapes[0].it[1].o.k = Math.max(0, e + t - 4.5), c.layers[0].shapes[0].it[1].e.k[0].e = [Math.min(100, s)];
-                    const m = n(271);
+                    const m = n(269);
                     m.layers[0].shapes[1].s.k = e, m.layers[0].shapes[1].e.k[0].e = [e + t];
                     const d = a.lottie.loadAnimation({
                             container: document.getElementById("clash-vp-meter-regular"),
@@ -15087,12 +14955,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(273);
+            n(271);
             const s = "FRAME",
                 o = "SUMMONER_ICON_";
             e.exports = a.Ember.Component.extend({
                 classNames: ["reward-grant-celebration"],
-                layout: n(274),
+                layout: n(272),
                 reward: null,
                 showBackground: !1,
                 showRewardImage: !1,
@@ -15156,14 +15024,14 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(276);
+            n(274);
             var s = n(9);
             const o = 0,
                 i = 2e3,
                 r = 5e3;
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-eos-celebration"],
-                layout: n(277),
+                layout: n(275),
                 gdsService: a.Ember.inject.service("gds"),
                 closeModalCallback: null,
                 data: {},
@@ -15259,11 +15127,11 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(117)) && a.__esModule ? a : {
+                o = (a = n(115)) && a.__esModule ? a : {
                     default: a
                 },
                 i = n(9);
-            n(279);
+            n(277);
             const r = (0, s.emberDataBinding)({
                 Ember: s.Ember,
                 websocket: (0, s.getProvider)().getSocket(),
@@ -15276,7 +15144,7 @@
             });
             e.exports = s.Ember.Component.extend(r, {
                 classNames: ["clash-ticket-offer-notification"],
-                layout: n(280),
+                layout: n(278),
                 rosterMember: null,
                 summoner: null,
                 offer: null,
@@ -15331,7 +15199,7 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = r(n(94)),
+                o = r(n(93)),
                 i = r(n(11));
 
             function r(e) {
@@ -15339,7 +15207,7 @@
                     default: e
                 }
             }
-            n(282);
+            n(280);
             const l = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -15361,7 +15229,7 @@
             });
             e.exports = a.Ember.Component.extend(l, {
                 classNames: ["clash-view-roster-modal"],
-                layout: n(283),
+                layout: n(281),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
@@ -15438,11 +15306,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(285);
+            n(283);
             const s = a.UIKit.getContextualNotificationManager();
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-layout"],
-                layout: n(286),
+                layout: n(284),
                 tournament: null,
                 roster: null,
                 isViewRosterModal: !1,
@@ -15581,9 +15449,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(290), e.exports = a.Ember.Component.extend({
+            n(288), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tier-placement"],
-                layout: n(291),
+                layout: n(289),
                 rosterTier: s.INVALID_TIER,
                 rosterMemberTiers: [],
                 customTooltipTitle: null,
@@ -15625,15 +15493,15 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = r(n(293)),
-                i = r(n(294));
+                o = r(n(291)),
+                i = r(n(292));
 
             function r(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(295);
+            n(293);
             const l = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -15647,7 +15515,7 @@
             e.exports = a.Ember.Component.extend(l, {
                 classNames: ["clash-roster-details"],
                 classNameBindings: ["isLocalPlayerCaptain:is-captain:is-member", "isDetailsEditable:is-roster-details-editable"],
-                layout: n(296),
+                layout: n(294),
                 clashService: a.Ember.inject.service("clash"),
                 gdsService: a.Ember.inject.service("gds"),
                 roster: null,
@@ -15938,14 +15806,14 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(231)) && a.__esModule ? a : {
+                o = (a = n(229)) && a.__esModule ? a : {
                     default: a
                 };
-            n(298);
+            n(296);
             const i = s.UIKit.getContextualNotificationManager();
             e.exports = s.Ember.Component.extend({
                 classNames: ["clash-roster-member-list"],
-                layout: n(299),
+                layout: n(297),
                 clashService: s.Ember.inject.service("clash"),
                 tutorialService: s.Ember.inject.service("tutorial"),
                 localPlayer: s.Ember.computed.alias("clashService.localPlayer"),
@@ -16025,10 +15893,10 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = n(75),
-                i = l(n(301));
-            n(302);
-            var r = l(n(303));
+                o = n(74),
+                i = l(n(299));
+            n(300);
+            var r = l(n(301));
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -16039,9 +15907,8 @@
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-member"],
                 classNameBindings: ["isLocalPlayer:clash-roster-member-local:clash-roster-member-remote", "isRosterBeingViewed:is-being-viewed"],
-                layout: n(304),
+                layout: n(302),
                 clashService: a.Ember.inject.service("clash"),
-                telemetryService: a.Ember.inject.service("telemetry"),
                 chatService: a.Ember.inject.service("chat"),
                 tutorialService: a.Ember.inject.service("tutorial"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
@@ -16193,8 +16060,7 @@
                         d = this.get("rosterMember.displayName"),
                         u = this.get("rosterMember.puuid"),
                         p = this.get("tra"),
-                        h = this.get("chatService"),
-                        g = this.get("telemetryService");
+                        h = this.get("chatService");
                     return n.concat((0, i.default)({
                         puuid: u,
                         pid: c,
@@ -16202,9 +16068,7 @@
                         summonerName: d,
                         tra: p,
                         chatService: h,
-                        telemetry: g,
                         options: {
-                            source: "roster-member",
                             hide: {
                                 invite: !0
                             }
@@ -16367,11 +16231,7 @@
                         !n || "captainRoleStep" !== n.name && "memberRoleStep" !== n.name || (this.get("tutorialService").completeTutorialStep(t, n.name), this._closeContextualNotification(this.get("_roleTutorialStepTooltip")));
                         const a = this.get("clashService"),
                             s = this.get("roster.id");
-                        return this.get("telemetryService").sendEvent("SetPosition", {
-                            rosterId: s,
-                            position: e,
-                            source: "Roster"
-                        }), a.setPositionRole(s, e)
+                        return a.setPositionRole(s, e)
                     },
                     setTicket(e, t) {
                         const n = this.get("clashService"),
@@ -16598,39 +16458,35 @@
                 summonerName: s,
                 tra: o,
                 chatService: i,
-                telemetry: r,
-                options: l
+                options: r
             }) {
-                (l = l || {}).hide = l.hide || {}, l.source = l.source || "Unknown";
-                const c = [],
-                    m = i.isFriend(n),
-                    d = e => {
-                        c.push(a._.assign({
+                (r = r || {}).hide = r.hide || {};
+                const l = [],
+                    c = i.isFriend(n),
+                    m = e => {
+                        l.push(a._.assign({
                             target: !0
                         }, e))
                     };
-                l.hide.invite || d({
+                r.hide.invite || m({
                     target: a.Parties,
                     label: o.get("clash_overview_context_menu_game_invite"),
                     action: () => a.Parties.invitePlayer(n, s),
                     disabled: !a.Parties.canInvitePlayer(n)
                 });
-                m || l.hide.addFriend || d({
+                c || r.hide.addFriend || m({
                     target: i,
                     label: o.get("clash_overview_context_menu_add_friend"),
                     action: () => {
-                        i.addFriend(e), r.sendEvent("AddFriend", {
-                            source: l.source,
-                            addPuuid: e
-                        })
+                        i.addFriend(e)
                     }
                 });
-                m && !l.hide.sendMessage && d({
+                c && !r.hide.sendMessage && m({
                     target: i,
                     label: o.get("clash_overview_context_menu_send_message"),
                     action: () => a.Social.openConversation(t)
                 });
-                l.hide.viewProfile || d({
+                r.hide.viewProfile || m({
                     target: a.Profiles,
                     label: o.get("clash_overview_context_menu_view_profile"),
                     action: () => a.Profiles.showOverlay({
@@ -16638,7 +16494,7 @@
                         puuid: e
                     })
                 });
-                m && !l.hide.removeFriend && d({
+                c && !r.hide.removeFriend && m({
                     label: o.get("clash_overview_context_menu_unfriend"),
                     action: () => async function(e, t, n, s) {
                         const {
@@ -16659,7 +16515,7 @@
                         })).catch((() => {}))
                     }(t, n, o, i)
                 });
-                m && !l.hide.blockPlayer && d({
+                c && !r.hide.blockPlayer && m({
                     label: o.get("clash_overview_context_menu_block"),
                     action: () => async function(e, t, n, s, o) {
                         const {
@@ -16680,7 +16536,7 @@
                         })).catch((() => {}))
                     }(t, n, o, i, e)
                 });
-                return c
+                return l
             };
             var a = n(1)
         }, (e, t, n) => {
@@ -16784,11 +16640,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(75);
-            n(306);
+                s = n(74);
+            n(304);
             const o = ".clash-position-selector-background";
             e.exports = a.Ember.Component.extend({
-                layout: n(307),
+                layout: n(305),
                 classNames: ["clash-player-positions"],
                 classNameBindings: ["isCurrentPlayer:is-current-player:is-member", "showSingleSelector:single-selector"],
                 screenRoot: a.Viewport.fullScreen().getScreenRoot(a.Viewport.getApiKey("rcp-fe-lol-clash_apikey"), "rcp-fe-lol-clash"),
@@ -16884,9 +16740,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(75);
-            n(309), e.exports = a.Ember.Component.extend({
-                layout: n(310),
+                s = n(74);
+            n(307), e.exports = a.Ember.Component.extend({
+                layout: n(308),
                 classNames: ["clash-position-selector-modal"],
                 playerPositionData: null,
                 selectorId: a.Ember.computed.alias("playerPositionData.selectorId"),
@@ -17018,7 +16874,7 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = r(n(312)),
+                o = r(n(310)),
                 i = r(n(10));
 
             function r(e) {
@@ -17026,7 +16882,7 @@
                     default: e
                 }
             }
-            n(313);
+            n(311);
             const l = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -17039,7 +16895,7 @@
             });
             e.exports = a.Ember.Component.extend(o.default, l, {
                 classNames: ["clash-root"],
-                layout: n(314),
+                layout: n(312),
                 appData: null,
                 clashNav: a.Ember.inject.service("clash-nav"),
                 clashService: a.Ember.inject.service("clash"),
@@ -17164,9 +17020,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(317), e.exports = a.Ember.Component.extend({
+            n(315), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tab-hub"],
-                layout: n(318),
+                layout: n(316),
                 clashService: a.Ember.inject.service("clash"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
@@ -17206,8 +17062,8 @@
                 s = n(9),
                 o = l(n(10)),
                 i = l(n(44));
-            n(320);
-            var r = l(n(303));
+            n(318);
+            var r = l(n(301));
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -17228,13 +17084,13 @@
                         }
                     }
                 }),
-                m = n(321),
-                d = n(322),
-                u = n(323),
-                p = n(324);
+                m = n(319),
+                d = n(320),
+                u = n(321),
+                p = n(322);
             e.exports = a.Ember.Component.extend(c, {
                 classNames: ["clash-tab-team"],
-                layout: n(325),
+                layout: n(323),
                 clashService: a.Ember.inject.service("clash"),
                 gdsService: a.Ember.inject.service("gds"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
@@ -17340,7 +17196,6 @@
                         if (e) {
                             this.get("clashService").getRosterStats(e).then((e => {
                                 a.PrivateAPI._tournamentOverview({
-                                    source: "clash-tab-team",
                                     rosterStats: e,
                                     isActiveTournament: !0,
                                     tournament: t
@@ -17657,7 +17512,7 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(327);
+            n(325);
             const o = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -17674,7 +17529,7 @@
             });
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["clash-tab-bracket"],
-                layout: n(328),
+                layout: n(326),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
@@ -17749,13 +17604,13 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(330);
-            var o, i = (o = n(91)) && o.__esModule ? o : {
+            n(328);
+            var o, i = (o = n(90)) && o.__esModule ? o : {
                 default: o
             };
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tab-winners"],
-                layout: n(331),
+                layout: n(329),
                 clashService: a.Ember.inject.service("clash"),
                 chatService: a.Ember.inject.service("chat"),
                 friends: a.Ember.computed.alias("chatService.friends"),
@@ -17888,12 +17743,12 @@
             "use strict";
             var a = n(1);
             n(9);
-            n(333);
+            n(331);
             var s;
-            (s = n(91)) && s.__esModule;
+            (s = n(90)) && s.__esModule;
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tab-awards"],
-                layout: n(334),
+                layout: n(332),
                 clashService: a.Ember.inject.service("clash"),
                 loadingRoot: !0,
                 localPlayerSummonerId: a.Ember.computed.alias("summoner.summonerId"),
@@ -17939,10 +17794,10 @@
                     default: a
                 },
                 i = n(9);
-            n(337);
+            n(335);
             e.exports = s.Ember.Component.extend({
                 classNames: ["clash-landing"],
-                layout: n(338),
+                layout: n(336),
                 clashNav: s.Ember.inject.service("clash-nav"),
                 clashService: s.Ember.inject.service("clash"),
                 isCreatingRoster: !1,
@@ -18051,11 +17906,11 @@
                     default: e
                 }
             }
-            n(340);
+            n(338);
             const r = a.UIKit.getContextualNotificationManager();
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tournament-info"],
-                layout: n(341),
+                layout: n(339),
                 tournament: null,
                 localPlayer: null,
                 titleOverride: null,
@@ -18182,15 +18037,15 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(75),
-                o = n(55);
-            n(343);
+                s = n(74),
+                o = n(54);
+            n(341);
             const {
                 RunMixin: i
             } = a.EmberAddons.EmberLifeline, r = "PRIMARY", l = "SECONDARY", c = "/v2/account/LCUPreferences/lol-clash", m = "lftPlayerToggleTooltipSeen", d = "clash-lft-tooltip-icon";
             e.exports = a.Ember.Component.extend(i, {
                 classNames: ["clash-lft-toggle"],
-                layout: n(344),
+                layout: n(342),
                 clashService: a.Ember.inject.service("clash"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
                 lftEnabled: a.Ember.computed.alias("localPlayer.lft"),
@@ -18303,9 +18158,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(346), e.exports = a.Ember.Component.extend({
+            n(344), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-trophy"],
-                layout: n(347),
+                layout: n(345),
                 tier: null,
                 theme: null,
                 bracketSize: null,
@@ -18360,13 +18215,13 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(349);
-            var s, o = (s = n(219)) && s.__esModule ? s : {
+            n(347);
+            var s, o = (s = n(217)) && s.__esModule ? s : {
                 default: s
             };
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-lobby-view"],
-                layout: n(350),
+                layout: n(348),
                 hasMatchInfo: !1,
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
@@ -18415,13 +18270,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(352);
+            n(350);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-lobby-member"],
                 classNameBindings: ["isCenter:local:remote"],
-                layout: n(353),
+                layout: n(351),
                 clashService: a.Ember.inject.service("clash"),
-                telemetryService: a.Ember.inject.service("telemetry"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 isAramQueue: a.Ember.computed.alias("tournament.isAramQueue"),
                 roster: null,
@@ -18487,11 +18341,7 @@
                     setPositionRole(e) {
                         const t = this.get("clashService"),
                             n = this.get("roster.id");
-                        return this.get("telemetryService").sendEvent("SetPosition", {
-                            rosterId: n,
-                            position: e,
-                            source: "Lobby"
-                        }), t.setPositionRole(n, e)
+                        return t.setPositionRole(n, e)
                     }
                 }
             })
@@ -18509,9 +18359,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(355), e.exports = a.Ember.Component.extend({
+            n(353), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-match-info"],
-                layout: n(356),
+                layout: n(354),
                 clashService: a.Ember.inject.service("clash"),
                 gdsService: a.Ember.inject.service("gds"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
@@ -18561,7 +18411,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(358);
+            n(356);
             const s = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -18573,15 +18423,14 @@
                 }
             });
             e.exports = a.Ember.Component.extend(s, {
-                telemetryService: a.Ember.inject.service("telemetry"),
                 classNames: ["clash-faq"],
-                layout: n(359),
+                layout: n(357),
                 clashFaqLink: a.Ember.computed("faqLinkOverride", (function() {
                     return this.get("faqLinkOverride") || this.get("tra.clash_faq_external_link")
                 })),
                 actions: {
                     onClick() {
-                        a.AudioManager.playAudio("button-circlegold-click"), this.get("telemetryService").sendEvent("FAQClicked")
+                        a.AudioManager.playAudio("button-circlegold-click")
                     },
                     onHover() {
                         a.AudioManager.playAudio("button-circlegold-hover")
@@ -18604,9 +18453,9 @@
                 o = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(361), e.exports = s.Ember.Component.extend({
+            n(359), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-hub"],
-                layout: n(362),
+                layout: n(360),
                 clashService: s.Ember.inject.service("clash"),
                 tournament: s.Ember.computed.alias("clashService.tournament"),
                 localPlayer: s.Ember.computed.alias("clashService.localPlayer"),
@@ -18637,9 +18486,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(364), e.exports = a.Ember.Component.extend({
+            n(362), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-parallax-background"],
-                layout: n(365),
+                layout: n(363),
                 imgPath: "",
                 parallaxScale: 1,
                 parallax: 0,
@@ -18680,10 +18529,10 @@
                 o = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(367);
+            n(365);
             e.exports = s.Ember.Component.extend({
                 classNames: ["clash-bracket-header"],
-                layout: n(368),
+                layout: n(366),
                 clashService: s.Ember.inject.service("clash"),
                 tournament: s.Ember.computed.alias("clashService.tournament"),
                 bracket: null,
@@ -18765,9 +18614,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(370), e.exports = a.Ember.Component.extend({
+            n(368), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-bracket-nav"],
-                layout: n(371),
+                layout: n(369),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 bracket: null,
@@ -18824,9 +18673,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(373), e.exports = a.Ember.Component.extend({
+            n(371), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-bracket-nav-16"],
-                layout: n(374),
+                layout: n(372),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 bracket: null,
@@ -18884,17 +18733,17 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(376),
+                s = n(374),
                 o = n(9),
                 i = l(n(10)),
-                r = l(n(312));
+                r = l(n(310));
 
             function l(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(399);
+            n(397);
             const c = Object.freeze(["lockin", "matchmaking_future", "scouting_future"]),
                 m = Object.freeze(["matchmaking", "scouting_future", "in_queue_future"]),
                 d = Object.freeze(["scouting", "in_queue_future"]),
@@ -18908,12 +18757,11 @@
                 x = "/lol-vanguard/v1/session";
             e.exports = a.Ember.Component.extend(r.default, {
                 classNames: ["clash-action-timeline"],
-                layout: n(400),
+                layout: n(398),
                 clashNav: a.Ember.inject.service("clash-nav"),
                 clashService: a.Ember.inject.service("clash"),
                 clientConfigService: a.Ember.inject.service("client-config"),
                 gdsService: a.Ember.inject.service("gds"),
-                telemetryService: a.Ember.inject.service("telemetry"),
                 tutorialService: a.Ember.inject.service("tutorial"),
                 localPlayer: a.Ember.computed.alias("clashService.localPlayer"),
                 tournamentStateInfo: a.Ember.computed.alias("tournament.tournamentStateInfo"),
@@ -18977,7 +18825,7 @@
                     const t = this.get("_actionTimelinesDef");
                     if (t && t.timelinesDef) {
                         e = [];
-                        for (const a of t.timelinesDef) e.push(n(401)(`./${a}`).create({
+                        for (const a of t.timelinesDef) e.push(n(399)(`./${a}`).create({
                             root: this
                         }))
                     }
@@ -18986,7 +18834,7 @@
                 actionData: a.Ember.computed("_actionTimelinesDef", "_actionTimelinesDef.actionDef", "_actionTimelinesDef.timelinesDef", (function() {
                     let e = null;
                     const t = this.get("_actionTimelinesDef");
-                    return t && t.actionDef && (e = n(413)(`./${t.actionDef}`).create({
+                    return t && t.actionDef && (e = n(411)(`./${t.actionDef}`).create({
                         root: this
                     }), this.set("previousActionData", e)), e
                 })),
@@ -19118,19 +18966,19 @@
                     return o.getGameKeyFromGameMode
                 }
             });
-            var a = f(n(377)),
-                s = f(n(378)),
-                o = n(379),
-                i = f(n(380)),
-                r = f(n(381)),
-                l = f(n(392)),
-                c = f(n(393)),
-                m = f(n(394)),
-                d = f(n(395)),
-                u = f(n(396)),
-                p = f(n(397)),
-                h = f(n(52)),
-                g = f(n(398));
+            var a = f(n(375)),
+                s = f(n(376)),
+                o = n(377),
+                i = f(n(378)),
+                r = f(n(379)),
+                l = f(n(390)),
+                c = f(n(391)),
+                m = f(n(392)),
+                d = f(n(393)),
+                u = f(n(394)),
+                p = f(n(395)),
+                h = f(n(51)),
+                g = f(n(396));
 
             function f(e) {
                 return e && e.__esModule ? e : {
@@ -19177,7 +19025,7 @@
             }), t.default = t.GAME_CONTEXT_KEYS = void 0, t.getGameKeyFromGameMode = function(e) {
                 return e === s.default.TFT ? o.TFT : o.LEAGUE_OF_LEGENDS
             };
-            var a, s = (a = n(380)) && a.__esModule ? a : {
+            var a, s = (a = n(378)) && a.__esModule ? a : {
                 default: a
             };
             const o = {
@@ -19209,16 +19057,16 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = p(n(382)),
-                s = p(n(383)),
-                o = p(n(384)),
-                i = p(n(385)),
-                r = p(n(386)),
-                l = p(n(387)),
-                c = p(n(388)),
-                m = p(n(389)),
-                d = p(n(390)),
-                u = p(n(391));
+            var a = p(n(380)),
+                s = p(n(381)),
+                o = p(n(382)),
+                i = p(n(383)),
+                r = p(n(384)),
+                l = p(n(385)),
+                c = p(n(386)),
+                m = p(n(387)),
+                d = p(n(388)),
+                u = p(n(389));
 
             function p(e) {
                 return e && e.__esModule ? e : {
@@ -19578,28 +19426,28 @@
             })
         }, (e, t, n) => {
             var a = {
-                "./_base_timeline": 402,
-                "./_base_timeline.js": 402,
-                "./in_queue": 403,
-                "./in_queue.js": 403,
-                "./in_queue_future": 404,
-                "./in_queue_future.js": 404,
-                "./lockin": 405,
-                "./lockin.js": 405,
-                "./matchmaking": 406,
-                "./matchmaking.js": 406,
-                "./matchmaking_future": 407,
-                "./matchmaking_future.js": 407,
-                "./paused": 408,
-                "./paused.js": 408,
-                "./resuming": 409,
-                "./resuming.js": 409,
-                "./scouting": 410,
-                "./scouting.js": 410,
-                "./scouting_future": 411,
-                "./scouting_future.js": 411,
-                "./scouting_waiting": 412,
-                "./scouting_waiting.js": 412
+                "./_base_timeline": 400,
+                "./_base_timeline.js": 400,
+                "./in_queue": 401,
+                "./in_queue.js": 401,
+                "./in_queue_future": 402,
+                "./in_queue_future.js": 402,
+                "./lockin": 403,
+                "./lockin.js": 403,
+                "./matchmaking": 404,
+                "./matchmaking.js": 404,
+                "./matchmaking_future": 405,
+                "./matchmaking_future.js": 405,
+                "./paused": 406,
+                "./paused.js": 406,
+                "./resuming": 407,
+                "./resuming.js": 407,
+                "./scouting": 408,
+                "./scouting.js": 408,
+                "./scouting_future": 409,
+                "./scouting_future.js": 409,
+                "./scouting_waiting": 410,
+                "./scouting_waiting.js": 410
             };
 
             function s(e) {
@@ -19616,7 +19464,7 @@
             }
             s.keys = function() {
                 return Object.keys(a)
-            }, s.resolve = o, e.exports = s, s.id = 401
+            }, s.resolve = o, e.exports = s, s.id = 399
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
@@ -19655,7 +19503,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(402)) && a.__esModule ? a : {
+                o = (a = n(400)) && a.__esModule ? a : {
                     default: a
                 };
             e.exports = o.default.extend({
@@ -19671,7 +19519,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = r(n(402)),
+                s = r(n(400)),
                 o = r(n(10)),
                 i = n(9);
 
@@ -19727,7 +19575,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = i(n(402)),
+                s = i(n(400)),
                 o = i(n(10));
 
             function i(e) {
@@ -19759,7 +19607,7 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a, s = (a = n(402)) && a.__esModule ? a : {
+            var a, s = (a = n(400)) && a.__esModule ? a : {
                 default: a
             };
             e.exports = s.default.extend({
@@ -19770,7 +19618,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = i(n(402)),
+                s = i(n(400)),
                 o = (i(n(10)), n(9));
 
             function i(e) {
@@ -19800,7 +19648,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = o(n(402));
+                s = o(n(400));
             o(n(10));
 
             function o(e) {
@@ -19821,7 +19669,7 @@
         }, (e, t, n) => {
             "use strict";
             n(1);
-            var a = s(n(402));
+            var a = s(n(400));
             s(n(10));
 
             function s(e) {
@@ -19837,7 +19685,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = r(n(402)),
+                s = r(n(400)),
                 o = r(n(10)),
                 i = n(9);
 
@@ -19859,7 +19707,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(402)) && a.__esModule ? a : {
+                o = (a = n(400)) && a.__esModule ? a : {
                     default: a
                 },
                 i = n(9);
@@ -19884,7 +19732,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = i(n(402)),
+                s = i(n(400)),
                 o = i(n(10));
 
             function i(e) {
@@ -19903,30 +19751,30 @@
             })
         }, (e, t, n) => {
             var a = {
-                "./_base_action": 414,
-                "./_base_action.js": 414,
-                "./create_or_find_team": 415,
-                "./create_or_find_team.js": 415,
-                "./create_team": 416,
-                "./create_team.js": 416,
-                "./find_team": 417,
-                "./find_team.js": 417,
-                "./in_queue": 418,
-                "./in_queue.js": 418,
-                "./lockin": 419,
-                "./lockin.js": 419,
-                "./matchmaking": 423,
-                "./matchmaking.js": 423,
-                "./paused": 424,
-                "./paused.js": 424,
-                "./resuming": 425,
-                "./resuming.js": 425,
-                "./scouting": 426,
-                "./scouting.js": 426,
-                "./scouting_waiting": 427,
-                "./scouting_waiting.js": 427,
-                "./view_team": 428,
-                "./view_team.js": 428
+                "./_base_action": 412,
+                "./_base_action.js": 412,
+                "./create_or_find_team": 413,
+                "./create_or_find_team.js": 413,
+                "./create_team": 414,
+                "./create_team.js": 414,
+                "./find_team": 415,
+                "./find_team.js": 415,
+                "./in_queue": 416,
+                "./in_queue.js": 416,
+                "./lockin": 417,
+                "./lockin.js": 417,
+                "./matchmaking": 421,
+                "./matchmaking.js": 421,
+                "./paused": 422,
+                "./paused.js": 422,
+                "./resuming": 423,
+                "./resuming.js": 423,
+                "./scouting": 424,
+                "./scouting.js": 424,
+                "./scouting_waiting": 425,
+                "./scouting_waiting.js": 425,
+                "./view_team": 426,
+                "./view_team.js": 426
             };
 
             function s(e) {
@@ -19943,7 +19791,7 @@
             }
             s.keys = function() {
                 return Object.keys(a)
-            }, s.resolve = o, e.exports = s, s.id = 413
+            }, s.resolve = o, e.exports = s, s.id = 411
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
@@ -19968,7 +19816,6 @@
                 clashNav: a.Ember.computed.alias("root.clashNav"),
                 clashService: a.Ember.computed.alias("root.clashService"),
                 gdsService: a.Ember.computed.alias("root.gdsService"),
-                telemetryService: a.Ember.computed.alias("root.telemetryService"),
                 localPlayer: a.Ember.computed.alias("root.localPlayer"),
                 tournament: a.Ember.computed.alias("root.tournament"),
                 currentRoster: a.Ember.computed.alias("root.currentRoster"),
@@ -20012,8 +19859,8 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = r(n(414)),
-                i = r(n(312));
+                o = r(n(412)),
+                i = r(n(310));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -20072,8 +19919,8 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = r(n(414)),
-                i = r(n(312));
+                o = r(n(412)),
+                i = r(n(310));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -20121,8 +19968,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = i(n(414)),
-                o = i(n(312));
+                s = i(n(412)),
+                o = i(n(310));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -20157,7 +20004,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(414)) && a.__esModule ? a : {
+                o = (a = n(412)) && a.__esModule ? a : {
                     default: a
                 };
             e.exports = o.default.extend({
@@ -20174,11 +20021,11 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = n(75),
-                i = m(n(414)),
-                r = m(n(294)),
+                o = n(74),
+                i = m(n(412)),
+                r = m(n(292)),
                 l = m(n(10)),
-                c = m(n(312));
+                c = m(n(310));
 
             function m(e) {
                 return e && e.__esModule ? e : {
@@ -20195,9 +20042,9 @@
                     }
                 }),
                 u = "abc";
-            const p = n(420),
-                h = n(421),
-                g = n(422);
+            const p = n(418),
+                h = n(419),
+                g = n(420);
             e.exports = i.default.extend(c.default, d, {
                 name: "lockin",
                 isCallInProgress: !1,
@@ -20559,7 +20406,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(414)) && a.__esModule ? a : {
+                o = (a = n(412)) && a.__esModule ? a : {
                     default: a
                 };
             e.exports = o.default.extend({
@@ -20586,7 +20433,7 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(414)) && a.__esModule ? a : {
+                o = (a = n(412)) && a.__esModule ? a : {
                     default: a
                 };
             e.exports = o.default.extend({
@@ -20600,7 +20447,7 @@
         }, (e, t, n) => {
             "use strict";
             n(1);
-            var a, s = (a = n(414)) && a.__esModule ? a : {
+            var a, s = (a = n(412)) && a.__esModule ? a : {
                 default: a
             };
             e.exports = s.default.extend({
@@ -20612,7 +20459,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = r(n(414)),
+                s = r(n(412)),
                 o = r(n(10)),
                 i = n(9);
 
@@ -20630,26 +20477,21 @@
                     if (!this.get("isForwardButtonEnabled")) return;
                     this.get("clashNav").selectTab(i.ClashTab.BRACKET);
                     const e = this.get("localPlayer.roster.id"),
-                        t = this.get("localPlayer.nextMatch.rosterId1"),
-                        n = this.get("localPlayer.nextMatch.rosterId2");
-                    let s = null,
-                        o = null;
-                    if (String(e) === String(t) ? (s = this.get("localPlayer.nextMatch.roster2"), o = n) : (s = this.get("localPlayer.nextMatch.roster1"), o = t), s) {
+                        t = this.get("localPlayer.nextMatch.rosterId1");
+                    let n = null;
+                    if (n = String(e) === String(t) ? this.get("localPlayer.nextMatch.roster2") : this.get("localPlayer.nextMatch.roster1"), n) {
                         const e = {
                             tournament: this.get("tournament"),
-                            roster: s
+                            roster: n
                         };
-                        this.get("telemetryService").sendEvent("ScoutingEntered", {
-                            rosterId: o,
-                            source: "action-timeline"
-                        }), a.PrivateAPI._scoutTeam(e)
+                        a.PrivateAPI._scoutTeam(e)
                     }
                 }
             })
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = r(n(414)),
+                s = r(n(412)),
                 o = r(n(10)),
                 i = n(9);
 
@@ -20674,7 +20516,7 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a, s = (a = n(414)) && a.__esModule ? a : {
+            var a, s = (a = n(412)) && a.__esModule ? a : {
                     default: a
                 },
                 o = n(9);
@@ -20690,9 +20532,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(430), e.exports = a.Ember.Component.extend({
+            n(428), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-tournament-selector"],
-                layout: n(431),
+                layout: n(429),
                 clashService: a.Ember.inject.service("clash"),
                 tournamentInfos: a.Ember.computed("clashService.currentTournamentIds.[]", (function() {
                     const e = this.get("clashService.currentTournamentIds");
@@ -20724,9 +20566,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(433), e.exports = a.Ember.Component.extend({
+            n(431), e.exports = a.Ember.Component.extend({
                 classNames: ["winners-roster-component"],
-                layout: n(434),
+                layout: n(432),
                 clashService: a.Ember.inject.service("clash"),
                 gdsService: a.Ember.inject.service("gds"),
                 winnerData: null,
@@ -20773,7 +20615,6 @@
                 })),
                 handleRosterStatsSuccess(e) {
                     a.PrivateAPI._tournamentOverview({
-                        source: "winners-roster",
                         rosterStats: e
                     })
                 },
@@ -20800,11 +20641,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(436);
+            n(434);
             var s = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-capsule-progress"],
-                layout: n(437),
+                layout: n(435),
                 tournament: null,
                 localPlayer: null,
                 clashService: a.Ember.inject.service("clash"),
@@ -20883,9 +20724,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(439), e.exports = a.Ember.Component.extend({
+            n(437), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-underlined-selector"],
-                layout: n(440),
+                layout: n(438),
                 title: null,
                 options: [],
                 elements: [],
@@ -20916,7 +20757,7 @@
                 o = (a = n(2)) && a.__esModule ? a : {
                     default: a
                 };
-            n(442);
+            n(440);
             const i = (0, s.emberDataBinding)({
                 Ember: s.Ember,
                 websocket: (0, s.getProvider)().getSocket(),
@@ -20933,7 +20774,7 @@
             });
             e.exports = s.Ember.Component.extend(i, {
                 classNames: ["clash-vp-progress"],
-                layout: n(443),
+                layout: n(441),
                 clashService: s.Ember.inject.service("clash"),
                 tournament: s.Ember.computed.alias("clashService.tournament"),
                 localPlayer: s.Ember.computed.alias("clashService.localPlayer"),
@@ -21079,12 +20920,12 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(445)) && a.__esModule ? a : {
+                o = (a = n(443)) && a.__esModule ? a : {
                     default: a
                 };
-            n(446), e.exports = s.Ember.Component.extend({
+            n(444), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-carousel"],
-                layout: n(447),
+                layout: n(445),
                 itemData: [],
                 wrapStyle: o.default.DISABLE,
                 useButtonsOnContent: !1,
@@ -21168,10 +21009,10 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(449), e.exports = a.Ember.Component.extend({
+            n(447), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-carousel-button"],
                 classNameBindings: ["isButtonVisible:clash-carousel-button-is-visible"],
-                layout: n(450),
+                layout: n(448),
                 isLeft: !0,
                 isEnabled: !0,
                 isButtonVisible: !0,
@@ -21192,8 +21033,8 @@
             var a = n(1),
                 s = n(9),
                 o = r(n(2));
-            n(452);
-            var i = r(n(91));
+            n(450);
+            var i = r(n(90));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -21202,7 +21043,7 @@
             }
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-hub-roster"],
-                layout: n(453),
+                layout: n(451),
                 clashNav: a.Ember.inject.service("clash-nav"),
                 rosterStats: null,
                 roster: null,
@@ -21319,7 +21160,6 @@
                         const e = this.get("clashNav");
                         e.enableTab(s.ClashTab.TEAM), e.selectTab(s.ClashTab.TEAM)
                     } else n && a.PrivateAPI._tournamentOverview({
-                        source: "hub-roster",
                         rosterStats: n
                     })
                 }
@@ -21338,9 +21178,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(455), e.exports = a.Ember.Component.extend({
+            n(453), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-hub-roster-details"],
-                layout: n(456),
+                layout: n(454),
                 name: null,
                 shortName: null,
                 logoId: s.INVALID_LOGO_ID,
@@ -21370,9 +21210,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(458), e.exports = a.Ember.Component.extend({
+            n(456), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-hub-roster-record-day"],
-                layout: n(459),
+                layout: n(457),
                 dayData: null,
                 isParticipant: a.Ember.computed.bool("dayData.isParticipant"),
                 isUpcoming: a.Ember.computed.bool("dayData.isUpcoming"),
@@ -21418,9 +21258,9 @@
                 o = (a = n(11)) && a.__esModule ? a : {
                     default: a
                 };
-            n(461), e.exports = s.Ember.Component.extend({
+            n(459), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-day-planner"],
-                layout: n(462),
+                layout: n(460),
                 tournament: null,
                 isRosterEliminated: !1,
                 warningPhaseId: -1,
@@ -21455,19 +21295,19 @@
             var a = n(1),
                 s = r(n(11)),
                 o = r(n(10)),
-                i = r(n(93));
+                i = r(n(92));
 
             function r(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            n(464);
-            const l = n(465);
+            n(462);
+            const l = n(463);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-day-planner-node"],
                 classNameBindings: ["isActive:active", "isInteractive:interactive"],
-                layout: n(466),
+                layout: n(464),
                 tournament: null,
                 isRosterEliminated: !1,
                 warningPhaseId: -1,
@@ -21648,9 +21488,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(468), e.exports = a.Ember.Component.extend({
+            n(466), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-hub-roster-current"],
-                layout: n(469),
+                layout: n(467),
                 clashService: a.Ember.inject.service("clash"),
                 clashNav: a.Ember.inject.service("clash-nav"),
                 roster: null,
@@ -21676,7 +21516,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(471);
+            n(469);
             const s = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -21694,7 +21534,7 @@
             });
             e.exports = a.Ember.Component.extend(s, {
                 classNames: ["clash-season-vp-display"],
-                layout: n(472),
+                layout: n(470),
                 clashService: a.Ember.inject.service("clash"),
                 isClashRewardsModalEnabled: a.Ember.computed.alias("clashService.isClashRewardsModalEnabled"),
                 seasonVp: a.Ember.computed.alias("playerRewards.seasonVp"),
@@ -21717,7 +21557,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(474);
+            n(472);
             var s = n(9);
             const o = (0, a.emberDataBinding)({
                 Ember: a.Ember,
@@ -21741,8 +21581,7 @@
             });
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["clash-my-tickets-container"],
-                layout: n(475),
-                telemetryService: a.Ember.inject.service("telemetry"),
+                layout: n(473),
                 isTicketPurchaseButtonEnabled: a.Ember.computed.not("areTicketPurchasesDisabled"),
                 tickets: a.Ember.computed.alias("playerData.tickets"),
                 ticketTypes: [s.TicketType.BASIC, s.TicketType.PREMIUM],
@@ -21759,7 +21598,7 @@
                         const e = this.get("storePageLink");
                         a.Router.navigateTo("rcp-fe-lol-store", {
                             page: e
-                        }), this.get("telemetryService").sendEvent("TicketsButtonClicked")
+                        })
                     }
                 }
             })
@@ -21780,9 +21619,9 @@
                     default: a
                 },
                 i = n(9);
-            n(477), e.exports = s.Ember.Component.extend({
+            n(475), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-capacity-indicator"],
-                layout: n(478),
+                layout: n(476),
                 tournament: null,
                 roster: null,
                 showCapacityIndicator: s.Ember.computed("tournament.currentPhase", "tournament.state", "roster.isActiveInCurrentPhase", (function() {
@@ -21818,9 +21657,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(480), e.exports = a.Ember.Component.extend({
+            n(478), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-shuffle-text"],
-                layout: n(481),
+                layout: n(479),
                 locName: "",
                 locPrefix: "in-queue",
                 isEnabled: !1,
@@ -21868,10 +21707,10 @@
             var a = n(1),
                 s = n(9),
                 o = l(n(10)),
-                i = l(n(312));
-            l(n(91));
-            n(483);
-            var r = l(n(89));
+                i = l(n(310));
+            l(n(90));
+            n(481);
+            var r = l(n(88));
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -21896,7 +21735,7 @@
                 }];
             e.exports = a.Ember.Component.extend(c, i.default, r.default, {
                 classNames: ["clash-hub-content"],
-                layout: n(484),
+                layout: n(482),
                 appData: null,
                 history: [],
                 clashService: a.Ember.inject.service("clash"),
@@ -22030,10 +21869,10 @@
             "use strict";
             var a = n(1),
                 s = n(9),
-                o = c(n(312));
-            n(486);
-            var i = c(n(89)),
-                r = c(n(90)),
+                o = c(n(310));
+            n(484);
+            var i = c(n(88)),
+                r = c(n(89)),
                 l = c(n(10));
 
             function c(e) {
@@ -22043,7 +21882,7 @@
             }
             e.exports = a.Ember.Component.extend(o.default, i.default, {
                 classNames: ["clash-schedule-view"],
-                layout: n(487),
+                layout: n(485),
                 appData: null,
                 history: [],
                 isRosterCurrent: !1,
@@ -22144,9 +21983,9 @@
                 i = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(489), e.exports = s.Ember.Component.extend({
+            n(487), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-history-view"],
-                layout: n(490),
+                layout: n(488),
                 appData: null,
                 history: [],
                 clashService: s.Ember.inject.service("clash"),
@@ -22195,9 +22034,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = i(n(91));
-            n(492);
-            var o = i(n(89));
+                s = i(n(90));
+            n(490);
+            var o = i(n(88));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -22206,7 +22045,7 @@
             }
             e.exports = a.Ember.Component.extend(o.default, {
                 classNames: ["clash-upcoming-tournament-entry"],
-                layout: n(493),
+                layout: n(491),
                 tournament: null,
                 tournamentName: a.Ember.computed("tournament", "tournament.nameLocKey", (function() {
                     const e = this.get("tra"),
@@ -22250,9 +22089,9 @@
             "use strict";
             var a = n(1),
                 s = n(9);
-            n(495);
-            var o = r(n(91)),
-                i = r(n(89));
+            n(493);
+            var o = r(n(90)),
+                i = r(n(88));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -22261,7 +22100,7 @@
             }
             e.exports = a.Ember.Component.extend(i.default, {
                 classNames: ["clash-schedule-graph"],
-                layout: n(496),
+                layout: n(494),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: null,
                 showTournamentName: !1,
@@ -22400,15 +22239,15 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = p(n(498)),
+                s = p(n(496)),
                 o = n(9),
-                i = n(518),
-                r = n(526),
-                l = n(531),
-                c = n(503),
-                m = n(500),
-                d = p(n(507)),
-                u = n(525);
+                i = n(516),
+                r = n(524),
+                l = n(529),
+                c = n(501),
+                m = n(498),
+                d = p(n(505)),
+                u = n(523);
 
             function p(e) {
                 return e && e.__esModule ? e : {
@@ -22438,8 +22277,8 @@
             });
             e.exports = s.default.extend(h, {
                 classNames: ["clash-awards-root"],
-                layout: n(539),
-                style: n(540),
+                layout: n(537),
+                style: n(538),
                 clashService: a.Ember.inject.service("clash"),
                 logoConfig: a.Ember.computed.alias("clashService.logoConfig"),
                 gdsService: a.Ember.inject.service("gds"),
@@ -22617,7 +22456,6 @@
                     if (o) {
                         this.get("clashService").getRosterStats(o).then((e => {
                             a.PrivateAPI._tournamentOverview({
-                                source: "awards-tab",
                                 rosterStats: e
                             })
                         }))
@@ -22673,14 +22511,14 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a = n(499),
-                s = n(500),
-                o = n(501),
+            var a = n(497),
+                s = n(498),
+                o = n(499),
                 i = n(1),
-                r = n(504),
-                l = n(502),
-                c = n(503),
-                m = _(n(507)),
+                r = n(502),
+                l = n(500),
+                c = n(501),
+                m = _(n(505)),
                 d = function(e, t) {
                     if (!t && e && e.__esModule) return e;
                     if (null === e || "object" != typeof e && "function" != typeof e) return {
@@ -22696,11 +22534,11 @@
                             i && (i.get || i.set) ? Object.defineProperty(a, o, i) : a[o] = e[o]
                         } a.default = e, n && n.set(e, a);
                     return a
-                }(n(508)),
-                u = _(n(512)),
-                p = _(n(511)),
-                h = _(n(513)),
-                g = _(n(516));
+                }(n(506)),
+                u = _(n(510)),
+                p = _(n(509)),
+                h = _(n(511)),
+                g = _(n(514));
 
             function f(e) {
                 if ("function" != typeof WeakMap) return null;
@@ -23110,8 +22948,8 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.EMPTY_GROUPING_CONFIG = t.CONTROL_PANEL_DROPDOWN_GROUP_OPTIONS_PLACEHOLDER = t.BASE_COLLECTIBLES_DEFAULT_SORTING_OPTION = t.BASE_COLLECTIBLES_DEFAULT_GROUPING_OPTION = void 0;
-            var a = n(502),
-                s = n(503);
+            var a = n(500),
+                s = n(501);
             const o = {
                     groupingType: a.GROUPING_TYPES.EMPTY_GROUPING,
                     getGroupKeys: () => [1],
@@ -23331,7 +23169,7 @@
                     return (0, s.default)(e, i, t, n)
                 }
             };
-            var a, s = (a = n(505)) && a.__esModule ? a : {
+            var a, s = (a = n(503)) && a.__esModule ? a : {
                 default: a
             }
         }, (e, t, n) => {
@@ -23339,7 +23177,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(506)) && a.__esModule ? a : {
+            var a, s = (a = n(504)) && a.__esModule ? a : {
                 default: a
             };
             var o = function(e, t, n, a = !1) {
@@ -23455,9 +23293,9 @@
                     }
                 }))
             };
-            var a = n(509),
-                s = i(n(511)),
-                o = i(n(512));
+            var a = n(507),
+                s = i(n(509)),
+                o = i(n(510));
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -23470,7 +23308,7 @@
                 value: !0
             }), t.EMPTY_GROUPING_STRATEGY = void 0;
             const a = {
-                groupingType: n(510).EMPTY_GROUPING_TYPE,
+                groupingType: n(508).EMPTY_GROUPING_TYPE,
                 getGroupKeys: () => [1],
                 getGroupMetaData: () => ({})
             };
@@ -23519,8 +23357,8 @@
                 value: !0
             }), t.default = void 0;
             var a, s = n(1),
-                o = n(514),
-                i = (a = n(515)) && a.__esModule ? a : {
+                o = n(512),
+                i = (a = n(513)) && a.__esModule ? a : {
                     default: a
                 };
             class r {
@@ -23674,7 +23512,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(517);
+            var a = n(515);
             const s = new Set([a.LOOT_ITEM_TYPES.SKIN, a.LOOT_ITEM_TYPES.SUMMONER_ICON, a.LOOT_ITEM_TYPES.WARD_SKIN]);
             class o {
                 static isAvailableLootItem(e) {
@@ -23736,12 +23574,12 @@
                 }
                 return e.get(t)
             };
-            var a = c(n(519)),
-                s = c(n(521)),
-                o = c(n(522)),
-                i = c(n(523)),
-                r = c(n(524)),
-                l = n(525);
+            var a = c(n(517)),
+                s = c(n(519)),
+                o = c(n(520)),
+                i = c(n(521)),
+                r = c(n(522)),
+                l = n(523);
 
             function c(e) {
                 return e && e.__esModule ? e : {
@@ -23770,7 +23608,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(520)) && a.__esModule ? a : {
+            var a, s = (a = n(518)) && a.__esModule ? a : {
                 default: a
             };
             class o extends s.default {
@@ -23828,7 +23666,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(520)) && a.__esModule ? a : {
+            var a, s = (a = n(518)) && a.__esModule ? a : {
                 default: a
             };
             const o = "clash-award";
@@ -23905,7 +23743,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(520)) && a.__esModule ? a : {
+            var a, s = (a = n(518)) && a.__esModule ? a : {
                 default: a
             };
             const o = "clash-award";
@@ -23992,7 +23830,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(520)) && a.__esModule ? a : {
+            var a, s = (a = n(518)) && a.__esModule ? a : {
                 default: a
             };
             const o = "clash-award";
@@ -24079,7 +23917,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(520)) && a.__esModule ? a : {
+            var a, s = (a = n(518)) && a.__esModule ? a : {
                 default: a
             };
             class o extends s.default {
@@ -24140,11 +23978,11 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.generateRowDataFromGroupingResult = d;
-            var a, s = n(527),
-                o = n(525),
-                i = n(528),
-                r = n(530),
-                l = (a = n(529)) && a.__esModule ? a : {
+            var a, s = n(525),
+                o = n(523),
+                i = n(526),
+                r = n(528),
+                l = (a = n(527)) && a.__esModule ? a : {
                     default: a
                 };
             const c = {
@@ -24248,8 +24086,8 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.GROUP_SEPARATOR_ROW_DATA = void 0;
-            var a, s = n(527);
-            const o = new(((a = n(529)) && a.__esModule ? a : {
+            var a, s = n(525);
+            const o = new(((a = n(527)) && a.__esModule ? a : {
                 default: a
             }).default)({
                 type: s.COLLECTION_GRID_ROW_TYPES.SEPARATOR.id,
@@ -24292,7 +24130,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.START_COLLECTING_SORTING_CONFIG = t.START_COLLECTING_GROUPING_CONFIG = t.DEFAULT_PANEL_SORTING = t.DEFAULT_PANEL_DROPDOWN_OPTION = t.AWARDS_DROPDOWN_GROUP_OPTIONS = void 0;
-            const a = n(532).CLASH_AWARDS_GROUPING_CONFIGS,
+            const a = n(530).CLASH_AWARDS_GROUPING_CONFIGS,
                 s = {
                     groupingByTypeSortByAcquiredDateAscending: {
                         name: "groupingByTypeSortByAcquiredDateAscending",
@@ -24455,12 +24293,12 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.CLASH_AWARDS_GROUPING_CONFIGS = void 0;
-            var a, s = (a = n(533)) && a.__esModule ? a : {
+            var a, s = (a = n(531)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(534),
-                i = n(538),
-                r = n(503);
+                o = n(532),
+                i = n(536),
+                r = n(501);
             const {
                 CLASH_AWARDS_GROUPING_STRATEGIES: l
             } = s.default, c = {
@@ -24515,8 +24353,8 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = n(530),
-                s = n(525);
+            var a = n(528),
+                s = n(523);
             var o = {
                 CLASH_AWARDS_GROUPING_STRATEGIES: {
                     BY_TYPE: {
@@ -24535,7 +24373,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.CLASH_AWARDS_SORTING_CONFIGS = void 0;
-            var a = n(535);
+            var a = n(533);
             const s = {
                 ACQUIRED_ASCENDING: {
                     groupSortingStrategy: a.CLASH_AWARDS_GROUP_SORTING_STRATEGIES.TYPE_ASCENDING,
@@ -24560,7 +24398,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.CLASH_AWARDS_GROUP_SORTING_STRATEGIES = t.CLASH_AWARDS_CONTENT_SORTING_STRATEGIES = void 0;
-            var a = n(536);
+            var a = n(534);
             const s = {
                 TYPE_DESCENDING: (0, a.getPropertiesSortingStrategy)([{
                     property: "groupMetaData.groupId",
@@ -24625,7 +24463,7 @@
                             r && (r.get || r.set) ? Object.defineProperty(a, i, r) : a[i] = e[i]
                         } a.default = e, n && n.set(e, a);
                     return a
-                }(n(537));
+                }(n(535));
 
             function o(e) {
                 if ("function" != typeof WeakMap) return null;
@@ -24683,7 +24521,7 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.GROUPING_FILTER_TROPHIES = t.GROUPING_FILTER_LOGOS = t.GROUPING_FILTER_BANNERS = void 0;
-            var a = n(525);
+            var a = n(523);
             t.GROUPING_FILTER_TROPHIES = e => e && e.awardType === a.CLASH_AWARDS_ROW_CONFIG.TROPHY.id;
             t.GROUPING_FILTER_BANNERS = e => e && e.awardType === a.CLASH_AWARDS_ROW_CONFIG.BANNER.id;
             t.GROUPING_FILTER_LOGOS = e => e && e.awardType === a.CLASH_AWARDS_ROW_CONFIG.LOGO.id
@@ -24700,20 +24538,20 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(542)) && a.__esModule ? a : {
+                o = (a = n(540)) && a.__esModule ? a : {
                     default: a
                 };
             e.exports = o.default.extend({
                 classNames: ["clash-awards-grid"],
-                layout: n(543),
-                style: n(544),
+                layout: n(541),
+                style: n(542),
                 noMatchedCollectiblesLocText: s.Ember.computed("collectibleNameLoc", (function() {
                     return this.get("tra.clash_awards_no_matching_awards")
                 }))
             })
         }, (e, t, n) => {
             "use strict";
-            var a = n(527),
+            var a = n(525),
                 s = n(1);
             const {
                 Component: o,
@@ -24886,14 +24724,14 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(546)) && a.__esModule ? a : {
+                o = (a = n(544)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(531);
+                i = n(529);
             e.exports = o.default.extend({
                 classNames: ["clash-awards-control-panel"],
-                layout: n(550),
-                style: n(551),
+                layout: n(548),
+                style: n(549),
                 availableGroupList: i.AWARDS_DROPDOWN_GROUP_OPTIONS,
                 totalSummaryNumDesc: s.Ember.computed.alias("tra.clash_awards_control_panel_total_count"),
                 showBottomPart: !1,
@@ -24913,9 +24751,9 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a = n(501),
+            var a = n(499),
                 s = n(1),
-                o = n(547);
+                o = n(545);
             const {
                 computed: i,
                 Component: r,
@@ -25132,8 +24970,8 @@
         }, (e, t, n) => {
             "use strict";
             e.exports = {
-                CountingElement: n(548),
-                shallowEquals: n(549)
+                CountingElement: n(546),
+                shallowEquals: n(547)
             }
         }, e => {
             "use strict";
@@ -25178,11 +25016,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(553);
+            n(551);
             const s = "/v1/lft/team/requests";
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-find-team-view"],
-                layout: n(554),
+                layout: n(552),
                 clashService: a.Ember.inject.service("clash"),
                 tournament: a.Ember.computed.alias("clashService.tournament"),
                 tournamentId: a.Ember.computed.alias("tournament.id"),
@@ -25235,12 +25073,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(556);
+            n(554);
             var s;
-            (s = n(219)) && s.__esModule;
+            (s = n(217)) && s.__esModule;
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-find-team-entry"],
-                layout: n(557),
+                layout: n(555),
                 team: {},
                 pendingRequestList: [],
                 gdsService: a.Ember.inject.service("gds"),
@@ -25289,12 +25127,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(559);
+            n(557);
             const s = "/lol-settings/v2/account/LCUPreferences/lol-clash",
                 o = "/lol-platform-config/v1/namespaces/ClashConfig/AramIntroModalEnabled",
                 i = "clash-aram2022-modal-shown";
             e.exports = a.Ember.Component.extend({
-                layout: n(560),
+                layout: n(558),
                 classNames: ["clash-aram-intro-modal"],
                 tournament: null,
                 isEnabled: !1,
@@ -25343,11 +25181,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(562);
+            n(560);
             const s = "/lol-settings/v2/account/LCUPreferences/lol-clash",
                 o = "clash-arurf2025-modal-shown";
             e.exports = a.Ember.Component.extend({
-                layout: n(563),
+                layout: n(561),
                 classNames: ["clash-arurf-intro-modal"],
                 tournament: null,
                 isSettingsReady: !1,
@@ -25392,10 +25230,10 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(301)) && a.__esModule ? a : {
+                o = (a = n(299)) && a.__esModule ? a : {
                     default: a
                 };
-            n(565);
+            n(563);
             const i = (0, s.emberDataBinding)({
                 Ember: s.Ember,
                 websocket: (0, s.getProvider)().getSocket(),
@@ -25414,12 +25252,11 @@
             });
             e.exports = s.Ember.Component.extend(i, {
                 classNames: ["clash-member-summoner"],
-                layout: n(566),
+                layout: n(564),
                 shouldShowFriendIcon: !1,
                 chatService: s.Ember.inject.service("chat"),
                 friends: s.Ember.computed.alias("chatService.friends"),
                 clashService: s.Ember.inject.service("clash"),
-                telemetryService: s.Ember.inject.service("telemetry"),
                 chatParticipants: s.Ember.computed.alias("clashService.localPlayer.chatParticipants"),
                 hoverCardOptions: {
                     targetAnchor: {
@@ -25481,19 +25318,14 @@
                     if (!(t && a && s && i)) return [];
                     if (String(s) === String(t)) return [];
                     const r = this.get("tra"),
-                        l = this.get("chatService"),
-                        c = this.get("telemetryService");
+                        l = this.get("chatService");
                     return (0, o.default)({
                         puuid: a,
                         pid: e,
                         summonerId: t,
                         summonerName: n,
                         tra: r,
-                        chatService: l,
-                        telemetry: c,
-                        options: {
-                            source: "overview-summoner"
-                        }
+                        chatService: l
                     })
                 })),
                 _attachContextMenu: function(e) {
@@ -25539,8 +25371,8 @@
                         } a.default = e, n && n.set(e, a);
                     return a
                 }(n(9));
-            n(568);
-            var o, i = (o = n(294)) && o.__esModule ? o : {
+            n(566);
+            var o, i = (o = n(292)) && o.__esModule ? o : {
                 default: o
             };
 
@@ -25555,7 +25387,7 @@
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-roster-details-selector"],
                 classNameBindings: ["isSaveAllowed:is-save-allowed"],
-                layout: n(569),
+                layout: n(567),
                 sharedData: {},
                 isSaveAllowed: !0,
                 initialName: "",
@@ -25815,12 +25647,12 @@
             "use strict";
             var a, s = n(1),
                 o = n(9),
-                i = (a = n(572)) && a.__esModule ? a : {
+                i = (a = n(570)) && a.__esModule ? a : {
                     default: a
                 };
-            n(573), e.exports = s.Ember.Component.extend({
+            n(571), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-async-text-field"],
-                layout: n(574),
+                layout: n(572),
                 sanitizerService: s.Ember.inject.service("sanitizer"),
                 sourceTxt: "",
                 placeholderTxt: "",
@@ -28085,11 +27917,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(576);
+            n(574);
             var s = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-ticket-select-modal"],
-                layout: n(577),
+                layout: n(575),
                 clashService: a.Ember.inject.service("clash"),
                 premiumTicketsEnabled: a.Ember.computed.alias("clashService.premiumTicketsEnabled"),
                 currentBuyin: 0,
@@ -28158,11 +27990,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(579);
+            n(577);
             var s = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-ticket-select-modal-element"],
-                layout: n(580),
+                layout: n(578),
                 ticketQuantity: null,
                 ticketType: s.TicketType.BASIC,
                 selectedQuantity: null,
@@ -28243,10 +28075,10 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(582);
+            n(580);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-selector-palette"],
-                layout: n(583),
+                layout: n(581),
                 target: null,
                 targetOffset: null,
                 caretPlacement: .5,
@@ -28301,16 +28133,15 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(585)) && a.__esModule ? a : {
+                o = (a = n(583)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(586),
+                i = n(584),
                 r = n(9);
-            n(587), e.exports = s.Ember.Component.extend(o.default, {
+            n(585), e.exports = s.Ember.Component.extend(o.default, {
                 classNames: ["tournament-scouting"],
-                layout: n(588),
+                layout: n(586),
                 clashService: s.Ember.inject.service("clash"),
-                telemetryService: s.Ember.inject.service("telemetry"),
                 summonerService: s.Ember.inject.service("summoner"),
                 scoutingService: s.Ember.inject.service("scouting"),
                 tournament: s.Ember.computed.alias("clashService.tournament"),
@@ -28413,9 +28244,7 @@
                     return this.get("scoutingMode") === i.MODE_HISTORY
                 })),
                 navigateToTab: function(e) {
-                    this.get("scoutingParams") && this.get("scoutingMode") !== e && (this.set("scoutingMode", e), this.get("telemetryService").sendEvent("ScoutingTab", {
-                        tab: e
-                    }))
+                    this.get("scoutingParams") && this.get("scoutingMode") !== e && this.set("scoutingMode", e)
                 },
                 actions: {
                     selectMode(e) {
@@ -28426,7 +28255,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(586);
+                s = n(584);
             const o = function(e) {
                     e.get("isDataCompleted") || function(e) {
                         const {
@@ -28528,9 +28357,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(590), e.exports = a.Ember.Component.extend({
+            n(588), e.exports = a.Ember.Component.extend({
                 classNames: ["tournament-scouting-nav"],
-                layout: n(591),
+                layout: n(589),
                 selectedMode: null,
                 modeInfos: [],
                 selectedModeObserver: a.Ember.computed("selectedMode", "modeInfos", (function() {
@@ -28565,9 +28394,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(593), e.exports = a.Ember.Component.extend({
+            n(591), e.exports = a.Ember.Component.extend({
                 classNames: ["util-tournament-scouting-subitem"],
-                layout: n(594)
+                layout: n(592)
             })
         }, (e, t, n) => {
             "use strict";
@@ -28582,13 +28411,13 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(586),
+                s = n(584),
                 o = n(9);
-            n(596);
+            n(594);
             const i = [s.LEAGUE_QUEUE_SOLO, s.LEAGUE_QUEUE_FLEX];
             e.exports = a.Ember.Component.extend({
                 classNames: ["util-tournament-scouting-member"],
-                layout: n(597),
+                layout: n(595),
                 clashService: a.Ember.inject.service("clash"),
                 rosterMember: null,
                 puuid: a.Ember.computed.alias("rosterMember.puuid"),
@@ -28666,9 +28495,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(599), e.exports = a.Ember.Component.extend({
+            n(597), e.exports = a.Ember.Component.extend({
                 classNames: ["util-tournament-scouting-subitem"],
-                layout: n(600),
+                layout: n(598),
                 championInfo: a.Ember.computed("champion.championInfo", (function() {
                     const e = this.get("champion.championInfo");
                     return e || {
@@ -28718,9 +28547,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(602), e.exports = a.Ember.Component.extend({
+            n(600), e.exports = a.Ember.Component.extend({
                 classNames: ["util-tournament-scouting-member"],
-                layout: n(603),
+                layout: n(601),
                 rosterMember: null,
                 puuid: a.Ember.computed.alias("rosterMember.puuid"),
                 gameName: a.Ember.computed("rosterMember.gameName", (function() {
@@ -28766,9 +28595,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(605), e.exports = a.Ember.Component.extend({
+            n(603), e.exports = a.Ember.Component.extend({
                 classNames: ["util-tournament-scouting-subitem"],
-                layout: n(606),
+                layout: n(604),
                 championInfo: a.Ember.computed("mastery.championInfo", (function() {
                     const e = this.get("mastery.championInfo");
                     return e || {
@@ -28803,11 +28632,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(608);
+            n(606);
             var s = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["util-tournament-scouting-member"],
-                layout: n(609),
+                layout: n(607),
                 rosterMember: null,
                 puuid: a.Ember.computed.alias("rosterMember.puuid"),
                 gameName: a.Ember.computed("rosterMember.gameName", (function() {
@@ -28862,11 +28691,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(611);
+            n(609);
             var s = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["tournament-scouting-subitem"],
-                layout: n(612),
+                layout: n(610),
                 onWillDestroyElement: a.Ember.on("willDestroyElement", (function() {
                     (0, a.getProvider)().getOptional("rcp-fe-lol-match-history").then((e => {
                         e.hideMatchDetails()
@@ -28929,10 +28758,10 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(614)) && a.__esModule ? a : {
+                o = (a = n(612)) && a.__esModule ? a : {
                     default: a
                 },
-                i = n(586);
+                i = n(584);
             const r = "rankedQueuesStep",
                 l = "allChampionsStep",
                 c = "matchHistory",
@@ -29107,8 +28936,8 @@
             var a = n(1),
                 s = n(9),
                 o = r(n(11));
-            n(616);
-            var i = r(n(91));
+            n(614);
+            var i = r(n(90));
 
             function r(e) {
                 return e && e.__esModule ? e : {
@@ -29132,7 +28961,7 @@
             });
             e.exports = a.Ember.Component.extend(l, {
                 classNames: ["clash-tournament-overview"],
-                layout: n(617),
+                layout: n(615),
                 gdsService: a.Ember.inject.service("gds"),
                 rosterStats: a.Ember.computed.alias("overviewParams.rosterStats"),
                 tournament: a.Ember.computed.alias("overviewParams.tournament"),
@@ -29275,7 +29104,7 @@
                 o = (a = n(10)) && a.__esModule ? a : {
                     default: a
                 };
-            n(619);
+            n(617);
             const i = (0, s.emberDataBinding)({
                 Ember: s.Ember,
                 websocket: (0, s.getProvider)().getSocket(),
@@ -29285,7 +29114,7 @@
             });
             e.exports = s.Ember.Component.extend(i, {
                 classNames: ["clash-overview-period"],
-                layout: n(620),
+                layout: n(618),
                 index: -1,
                 rosterStats: null,
                 tournament: null,
@@ -29551,9 +29380,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(622), e.exports = a.Ember.Component.extend({
+            n(620), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-overview-match"],
-                layout: n(623),
+                layout: n(621),
                 rosterStats: null,
                 matchStats: null,
                 bracketSize: 16,
@@ -29626,9 +29455,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(625), e.exports = a.Ember.Component.extend({
+            n(623), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-overview-game"],
-                layout: n(626),
+                layout: n(624),
                 index: -1,
                 rosterStats: {},
                 matchStats: {},
@@ -29730,8 +29559,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(628);
-            var s = n(629);
+            n(626);
+            var s = n(627);
             const o = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -29748,7 +29577,7 @@
             });
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["clash-overview-stats-carousel"],
-                layout: n(630),
+                layout: n(628),
                 onInit: a.Ember.on("init", (function() {
                     const e = this.get("playerStats"),
                         t = [{
@@ -29857,7 +29686,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(632);
+            n(630);
             const s = (0, a.emberDataBinding)({
                 Ember: a.Ember,
                 websocket: (0, a.getProvider)().getSocket(),
@@ -29875,7 +29704,7 @@
             });
             e.exports = a.Ember.Component.extend(s, {
                 classNames: ["clash-overview-stat"],
-                layout: n(633),
+                layout: n(631),
                 clashService: a.Ember.inject.service("clash"),
                 chatParticipants: a.Ember.computed.alias("clashService.localPlayer.chatParticipants"),
                 showSummoner: !1,
@@ -29947,12 +29776,12 @@
         }, (e, t, n) => {
             "use strict";
             var a, s = n(1),
-                o = (a = n(90)) && a.__esModule ? a : {
+                o = (a = n(89)) && a.__esModule ? a : {
                     default: a
                 };
-            n(635), e.exports = s.Ember.Component.extend({
+            n(633), e.exports = s.Ember.Component.extend({
                 classNames: ["clash-missed-lockin-modal"],
-                layout: n(636),
+                layout: n(634),
                 tournamentId: null,
                 phaseId: null,
                 tournament: s.Ember.computed("tournamentId", (function() {
@@ -30040,7 +29869,7 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(638);
+            n(636);
             var s = n(9);
             const o = (0, a.emberDataBinding)({
                 Ember: a.Ember,
@@ -30054,7 +29883,7 @@
             });
             e.exports = a.Ember.Component.extend(o, {
                 classNames: ["clash-ticket-selector"],
-                layout: n(639),
+                layout: n(637),
                 clashService: a.Ember.inject.service("clash"),
                 premiumTicketsEnabled: a.Ember.computed.alias("clashService.premiumTicketsEnabled"),
                 tournament: null,
@@ -30270,11 +30099,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(641);
+            n(639);
             var s = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-ticket-selector-element"],
-                layout: n(642),
+                layout: n(640),
                 clashService: a.Ember.inject.service("clash"),
                 premiumTicketsEnabled: a.Ember.computed.alias("clashService.premiumTicketsEnabled"),
                 ticketQuantity: null,
@@ -30391,12 +30220,12 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(525),
+                s = n(523),
                 o = n(9);
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-awards-tooltip"],
-                layout: n(644),
-                style: n(645),
+                layout: n(642),
+                style: n(643),
                 locale: a.Ember.computed("regionLocale", "collectibleItem", (function() {
                     return (this.get("regionLocale") || "en_US").replace("_", "-")
                 })),
@@ -30452,11 +30281,11 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(647);
+            n(645);
             const s = "/v1/lft/team/requests";
             e.exports = a.Ember.Component.extend({
                 classNames: ["clash-pending-lft-requests-modal"],
-                layout: n(648),
+                layout: n(646),
                 clashService: {},
                 pendingRequestList: [],
                 tournament: a.Ember.computed.alias("clashService.tournament"),
@@ -30502,9 +30331,9 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(650), e.exports = a.Ember.Component.extend({
+            n(648), e.exports = a.Ember.Component.extend({
                 classNames: ["clash-pending-lft-requests-entry"],
-                layout: n(651),
+                layout: n(649),
                 team: {},
                 gdsService: a.Ember.inject.service("gds"),
                 logoId: a.Ember.computed.alias("team.logo"),
@@ -30560,7 +30389,7 @@
                 value: !0
             }), t.default = void 0;
             var a, s = n(1),
-                o = (a = n(654)) && a.__esModule ? a : {
+                o = (a = n(652)) && a.__esModule ? a : {
                     default: a
                 };
             class i extends o.default {
@@ -30645,7 +30474,7 @@
                 value: !0
             }), t.default = void 0;
             var a, s = n(1),
-                o = (a = n(656)) && a.__esModule ? a : {
+                o = (a = n(654)) && a.__esModule ? a : {
                     default: a
                 };
             const i = "clash_subsection_none";
@@ -30716,8 +30545,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                s = n(657);
-            n(671), e.exports = function(e, t) {
+                s = n(655);
+            n(669), e.exports = function(e, t) {
                 const n = a.Navigation.getNavBarMenuItemId("CLASH"),
                     o = new s.MainNavigationMediator({
                         Navigation: a.Navigation,
@@ -30750,12 +30579,12 @@
             }
         }, (e, t, n) => {
             "use strict";
-            var a = c(n(658)),
-                s = c(n(664)),
-                o = c(n(665)),
-                i = c(n(668)),
-                r = c(n(669)),
-                l = c(n(670));
+            var a = c(n(656)),
+                s = c(n(662)),
+                o = c(n(663)),
+                i = c(n(666)),
+                r = c(n(667)),
+                l = c(n(668));
 
             function c(e) {
                 return e && e.__esModule ? e : {
@@ -30775,11 +30604,11 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = l(n(659)),
-                s = l(n(660)),
-                o = l(n(662)),
-                i = n(663),
-                r = n(661);
+            var a = l(n(657)),
+                s = l(n(658)),
+                o = l(n(660)),
+                i = n(661),
+                r = n(659);
 
             function l(e) {
                 return e && e.__esModule ? e : {
@@ -30890,10 +30719,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(659)) && a.__esModule ? a : {
+            var a, s = (a = n(657)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(661);
+                o = n(659);
             t.default = class {
                 constructor(e) {
                     if (e && !(e instanceof Element)) throw new Error("Mediator expects the component to be an instance of Element");
@@ -30955,9 +30784,9 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a = i(n(659)),
-                s = i(n(658)),
-                o = n(661);
+            var a = i(n(657)),
+                s = i(n(656)),
+                o = n(659);
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -31043,11 +30872,11 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = t.NAVIGATION_ITEM_ATTR_REMOVED = t.NAVIGATION_ITEM_ATTR_PRIORITY = t.NAVIGATION_ITEM_ATTR_ID = t.NAVIGATION_ITEM_ATTR_DISABLED = t.NAVIGATION_ITEM_ATTR_ALERT = t.NAVIGATION_BAR_INDEX_ATTR = t.EVENT_NAVIGATION_CLICKED = void 0;
-            var a, s = (a = n(660)) && a.__esModule ? a : {
+            var a, s = (a = n(658)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(661),
-                i = n(663);
+                o = n(659),
+                i = n(661);
             const r = "lol-uikit-navigation-item-click-event";
             t.EVENT_NAVIGATION_CLICKED = r;
             const l = "item-id";
@@ -31153,9 +30982,9 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = t.SECTION_CONTROLLER_ATTR_SELECTED_ITEM = t.SECTION_ATTR_ID = t.SECTION_ATTR_DISABLED = t.EVENT_SECTION_WILL_SHOW = t.EVENT_SECTION_WILL_HIDE = t.EVENT_SECTION_SHOW = t.EVENT_SECTION_HIDE = void 0;
-            var a = i(n(660)),
-                s = i(n(666)),
-                o = n(661);
+            var a = i(n(658)),
+                s = i(n(664)),
+                o = n(659);
 
             function i(e) {
                 return e && e.__esModule ? e : {
@@ -31232,7 +31061,7 @@
             t.default = h
         }, (e, t, n) => {
             "use strict";
-            const a = n(667),
+            const a = n(665),
                 s = new a;
             s.constructorClass = a, e.exports = s
         }, e => {
@@ -31314,10 +31143,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(660)) && a.__esModule ? a : {
+            var a, s = (a = n(658)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(661);
+                o = n(659);
             const i = ["Navigation"];
             class r extends s.default {
                 constructor(e = {}) {
@@ -31358,10 +31187,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(660)) && a.__esModule ? a : {
+            var a, s = (a = n(658)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(661);
+                o = n(659);
             const i = ["UIKit"];
             class r extends s.default {
                 constructor(e = {}) {
@@ -31400,10 +31229,10 @@
             Object.defineProperty(t, "__esModule", {
                 value: !0
             }), t.default = void 0;
-            var a, s = (a = n(660)) && a.__esModule ? a : {
+            var a, s = (a = n(658)) && a.__esModule ? a : {
                     default: a
                 },
-                o = n(661);
+                o = n(659);
             const i = ["screenName", "displayPriority", "displayNameLocKey", "Viewport", "Navigation"];
             class r extends s.default {
                 constructor(e = {}) {
@@ -31553,9 +31382,9 @@
                 }), await t.default.tra.ready();
                 const d = n(7).default,
                     u = n(8).default,
-                    p = n(652).default,
-                    h = n(653).default,
-                    g = new(0, n(655).default),
+                    p = n(650).default,
+                    h = n(651).default,
+                    g = new(0, n(653).default),
                     f = new u(g, m),
                     _ = new d(f);
                 return await t.default.add({

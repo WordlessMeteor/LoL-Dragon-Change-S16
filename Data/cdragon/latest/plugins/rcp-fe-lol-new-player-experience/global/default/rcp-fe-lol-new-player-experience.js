@@ -101,27 +101,26 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1),
-                i = r(n(12)),
-                o = r(n(47)),
-                s = n(48),
-                l = r(n(53));
+                i = l(n(12)),
+                o = n(47),
+                s = l(n(52));
 
-            function r(e) {
+            function l(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
-            const c = "/lol-npe-tutorial-path/v1/tutorials/init",
-                u = "/lol-lobby/v2/lobby",
-                m = "/lol-npe-tutorial-path/v1/settings",
-                p = "/lol-npe-tutorial-path/v1/tutorials",
-                d = a.dataBinding.bindTo(a.socket);
+            const r = "/lol-npe-tutorial-path/v1/tutorials/init",
+                c = "/lol-lobby/v2/lobby",
+                u = "/lol-npe-tutorial-path/v1/settings",
+                m = "/lol-npe-tutorial-path/v1/tutorials",
+                p = a.dataBinding.bindTo(a.socket);
             e.exports = class {
                 constructor(e) {
-                    this.screenRoot = e, this.isShowing = !1, this.application = null, this.binding = d, this.navigationElements = null, this.patcherButtonObserver = null
+                    this.screenRoot = e, this.isShowing = !1, this.application = null, this.binding = p, this.navigationElements = null, this.patcherButtonObserver = null
                 }
                 show() {
-                    d.get(m).then((e => {
+                    p.get(u).then((e => {
                         !e || e.hasSeenTutorialPath ? (this._tutorialSeriesOptIn(), this._addNewPlayerExperience()) : this._addFirstTimeNPE()
                     })).catch((e => {
                         a.logger.warning("There was a problem fetching required settings, with error:", e)
@@ -139,7 +138,7 @@
                                 })).catch((e => a.logger.error("Failed to show parties screen", e)))
                             })).catch((e => a.logger.error("Failed to create lobby", e)))
                         } else this.screenRoot.release(), this.isShowing = !1, this._deleteParty(), this._showNavigationElements(), a.Navigation.show(), a.Home.showHome();
-                        o.default.hideNewPlayerTutorial(), this.screenRoot.getElement().removeChild(this.application.domNode), this.application.onRemove(), this.application = null, this.binding.unobserve(p, this)
+                        this.screenRoot.getElement().removeChild(this.application.domNode), this.application.onRemove(), this.application = null, this.binding.unobserve(m, this)
                     }
                 }
                 _getExperimentQueueId(e) {
@@ -199,18 +198,16 @@
                     }))
                 }
                 _addNewPlayerExperience() {
-                    !this.isShowing && this.screenRoot && (a.logger.trace("NPE: Bumping new player experience viewport."), this.screenRoot.bump(), this.isShowing = !0, (0, l.default)((e => e.hasSeenTutorialPath = !0)), this._hideNavigationExceptPatcher(), o.default.showNewPlayerTutorial(), a.Telemetry.invokeWithLowProbability((() => {
+                    !this.isShowing && this.screenRoot && (a.logger.trace("NPE: Bumping new player experience viewport."), this.screenRoot.bump(), this.isShowing = !0, (0, s.default)((e => e.hasSeenTutorialPath = !0)), this._hideNavigationExceptPatcher(), a.Telemetry.invokeWithLowProbability((() => {
                         a.Telemetry.recordNonTimingTracingEvent("npe-tutorial-seen", 1, "click")
                     })), this.application = this._createApp(), this.screenRoot.getElement().appendChild(this.application.domNode))
                 }
                 _playFirstTutorial() {
                     const e = this;
                     return new Promise(((t, n) => {
-                        this.binding.observe(p, e, (a => {
-                            a && 0 !== a.length && (this.binding.unobserve(p, e), s.TutorialLauncher.playTutorial(a[0]).then((() => {
-                                o.default.sendTelemetryEvent("auto_launch_tutorial", {
-                                    queueId: a[0].queueId
-                                }), t()
+                        this.binding.observe(m, e, (a => {
+                            a && 0 !== a.length && (this.binding.unobserve(m, e), o.TutorialLauncher.playTutorial(a[0]).then((() => {
+                                t()
                             })).catch((() => {
                                 n()
                             })))
@@ -218,10 +215,10 @@
                     }))
                 }
                 _deleteParty() {
-                    return d.delete(u)
+                    return p.delete(c)
                 }
                 _tutorialSeriesOptIn() {
-                    return d.patch(c)
+                    return p.patch(r)
                 }
                 _createApp() {
                     const e = {
@@ -263,13 +260,13 @@
                         tra: e,
                         ComponentFactory: i.ComponentFactory,
                         NpeTutorialPathRootComponent: n(46),
-                        NpeTutorialPathFooterComponent: n(51),
-                        NpeTutorialPathCarouselComponent: n(58),
-                        NpeTutorialPathCarouselNavigationComponent: n(61),
-                        NpeTutorialPathItemCardComponent: n(64),
-                        NpeTutorialPathItemRewardComponent: n(67),
-                        NpeTutorialPathHeaderComponent: n(70),
-                        NpeTutorialPathFooterMissionsTrackerComponent: n(74),
+                        NpeTutorialPathFooterComponent: n(50),
+                        NpeTutorialPathCarouselComponent: n(57),
+                        NpeTutorialPathCarouselNavigationComponent: n(60),
+                        NpeTutorialPathItemCardComponent: n(63),
+                        NpeTutorialPathItemRewardComponent: n(66),
+                        NpeTutorialPathHeaderComponent: n(69),
+                        NpeTutorialPathFooterMissionsTrackerComponent: n(73),
                         MissionsButtonComponent: d.MissionsButtonComponent,
                         GameflowService: t,
                         NpeService: a,
@@ -286,7 +283,7 @@
                         name: "rcp-fe-lol-new-player-experience-reward-celebration",
                         tra: e,
                         ComponentFactory: i.ComponentFactory,
-                        NpeRewardCelebrationComponent: n(77),
+                        NpeRewardCelebrationComponent: n(76),
                         GameflowService: t,
                         NpeService: a,
                         GameDataService: l,
@@ -1027,43 +1024,42 @@
             }), t.default = void 0;
             const n = "RANKED_SOLO_5x5",
                 a = "RANKED_FLEX_SR",
-                i = "RANKED_FLEX_TT",
-                o = "RANKED_PREMADE_5x5",
-                s = "JADE_RANKED_SOLO_5x5",
-                l = "CHERRY",
-                r = "RANKED_TFT",
-                c = "RANKED_TFT_DOUBLE_UP",
-                u = "RANKED_TFT_TURBO",
-                m = "RANKED_TFT_PAIRS",
-                p = [n, a, o, s],
-                d = [...p, i],
-                h = [l],
-                E = [r, c],
-                g = [u, m],
-                f = [...E, ...g],
-                b = [...d, ...E],
-                _ = [...g, ...h];
-            var v = {
+                i = "RANKED_PREMADE_5x5",
+                o = "JADE_RANKED_SOLO_5x5",
+                s = "CHERRY",
+                l = "RANKED_TFT",
+                r = "RANKED_TFT_DOUBLE_UP",
+                c = "RANKED_TFT_TURBO",
+                u = "RANKED_TFT_PAIRS",
+                m = [n, a, i, o],
+                p = [...m],
+                d = [s],
+                h = [l, r],
+                E = [c, u],
+                g = [...h, ...E],
+                f = [...p, ...h],
+                b = [...E, ...d];
+            var _ = {
                 RANKED_SOLO_5x5_QUEUE_TYPE: n,
                 RANKED_FLEX_SR_QUEUE_TYPE: a,
-                RANKED_PREMADE_5X5_QUEUE_TYPE: o,
-                JADE_RANKED_SOLO_5x5: s,
-                RANKED_FLEX_TT_QUEUE_TYPE: i,
-                RANKED_CHERRY_QUEUE_TYPE: l,
-                RANKED_TFT_QUEUE_TYPE: r,
-                RANKED_TFT_DOUBLE_UP_QUEUE_TYPE: c,
-                RANKED_TFT_TURBO_QUEUE_TYPE: u,
-                RANKED_TFT_PAIRS_QUEUE_TYPE: m,
-                RANKED_LOL_QUEUE_TYPES: d,
-                RANKED_SR_QUEUE_TYPES: p,
-                RANKED_TFT_QUEUE_TYPES: E,
-                RATED_TFT_QUEUE_TYPES: g,
-                RANKED_AND_RATED_TFT_QUEUE_TYPES: f,
-                ALL_RANKED_QUEUE_TYPES: b,
-                ALL_RATED_QUEUE_TYPES: _,
-                ALL_RANKED_AND_RATED_QUEUE_TYPES: [...b, ..._]
+                RANKED_PREMADE_5X5_QUEUE_TYPE: i,
+                JADE_RANKED_SOLO_5x5: o,
+                RANKED_FLEX_TT_QUEUE_TYPE: "RANKED_FLEX_TT",
+                RANKED_CHERRY_QUEUE_TYPE: s,
+                RANKED_TFT_QUEUE_TYPE: l,
+                RANKED_TFT_DOUBLE_UP_QUEUE_TYPE: r,
+                RANKED_TFT_TURBO_QUEUE_TYPE: c,
+                RANKED_TFT_PAIRS_QUEUE_TYPE: u,
+                RANKED_LOL_QUEUE_TYPES: p,
+                RANKED_SR_QUEUE_TYPES: m,
+                RANKED_TFT_QUEUE_TYPES: h,
+                RATED_TFT_QUEUE_TYPES: E,
+                RANKED_AND_RATED_TFT_QUEUE_TYPES: g,
+                ALL_RANKED_QUEUE_TYPES: f,
+                ALL_RATED_QUEUE_TYPES: b,
+                ALL_RANKED_AND_RATED_QUEUE_TYPES: [...f, ...b]
             };
-            t.default = v
+            t.default = _
         }, (e, t) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -1282,40 +1278,37 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var a, i = n(1),
-                o = (a = n(47)) && a.__esModule ? a : {
-                    default: a
-                },
-                s = n(48);
-            n(49), e.exports = i.Ember.Component.extend({
+            var a = n(1),
+                i = n(47);
+            n(48), e.exports = a.Ember.Component.extend({
                 classNames: ["npe-root-component"],
-                layout: n(50),
-                gameflowService: i.Ember.inject.service("gameflow"),
-                npeService: i.Ember.inject.service("npe"),
-                tutorials: i.Ember.computed.alias("npeService.tutorials"),
-                partiesService: i.Ember.inject.service("parties"),
-                endOfGameService: i.Ember.inject.service("end-of-game"),
-                uxSettingsService: i.Ember.inject.service("ux-settings"),
-                largeAreaAnimationsEnabled: i.Ember.computed.alias("uxSettingsService.largeAreaAnimationsEnabled"),
-                session: i.Ember.computed.alias("gameflowService.session"),
-                isWaitingForStats: i.Ember.computed.alias("gameflowService.isWaitingForStats"),
-                isEndOfGame: i.Ember.computed.alias("gameflowService.isEndOfGame"),
+                layout: n(49),
+                gameflowService: a.Ember.inject.service("gameflow"),
+                npeService: a.Ember.inject.service("npe"),
+                tutorials: a.Ember.computed.alias("npeService.tutorials"),
+                partiesService: a.Ember.inject.service("parties"),
+                endOfGameService: a.Ember.inject.service("end-of-game"),
+                uxSettingsService: a.Ember.inject.service("ux-settings"),
+                largeAreaAnimationsEnabled: a.Ember.computed.alias("uxSettingsService.largeAreaAnimationsEnabled"),
+                session: a.Ember.computed.alias("gameflowService.session"),
+                isWaitingForStats: a.Ember.computed.alias("gameflowService.isWaitingForStats"),
+                isEndOfGame: a.Ember.computed.alias("gameflowService.isEndOfGame"),
                 waitingForStatsTimer: null,
-                isTutorialDataReady: i.Ember.computed.gt("tutorials.length", 0),
+                isTutorialDataReady: a.Ember.computed.gt("tutorials.length", 0),
                 _selectedTutorialId: 0,
-                selectedTutorial: i.Ember.computed("tutorials.[]", "_selectedTutorialId", (function() {
+                selectedTutorial: a.Ember.computed("tutorials.[]", "_selectedTutorialId", (function() {
                     const e = this.get("tutorials");
                     return e && 0 !== e.length ? this.get("tutorials")[this.get("_selectedTutorialId")] : null
                 })),
-                endOfGameTutorialObserver: i.Ember.observer("session", "session.phase", (function() {
+                endOfGameTutorialObserver: a.Ember.observer("session", "session.phase", (function() {
                     const e = this.get("isWaitingForStats"),
                         t = this.get("isEndOfGame");
                     if (e && !this.waitingForStatsTimer) {
                         const e = this.get("npeService.waitingForStatsTimeout");
-                        this.waitingForStatsTimer = i.Ember.run.later((() => {
+                        this.waitingForStatsTimer = a.Ember.run.later((() => {
                             this.waitingForStatsTimer = null, this.finalizeTutorialGame()
                         }), e)
-                    } else !e && this.waitingForStatsTimer && (i.Ember.run.cancel(this.waitingForStatsTimer), this.waitingForStatsTimer = null);
+                    } else !e && this.waitingForStatsTimer && (a.Ember.run.cancel(this.waitingForStatsTimer), this.waitingForStatsTimer = null);
                     t && this.finalizeTutorialGame()
                 })),
                 finalizeTutorialGame() {
@@ -1325,7 +1318,7 @@
                     playTutorial: function() {
                         const e = this.get("selectedTutorial"),
                             t = this.get("npeService.experimentGroup");
-                        e.isExperimentCard && t ? this.get("closeNPE")(t) : (s.TutorialLauncher.playTutorial(e), o.default.logButtonClick("launch_tutorial", e.queueId))
+                        e.isExperimentCard && t ? this.get("closeNPE")(t) : i.TutorialLauncher.playTutorial(e)
                     },
                     selectTutorial: function(e) {
                         this.set("_selectedTutorialId", e)
@@ -1335,89 +1328,6 @@
                     }
                 }
             })
-        }, (e, t, n) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.default = void 0;
-            var a = function(e, t) {
-                if (!t && e && e.__esModule) return e;
-                if (null === e || "object" != typeof e && "function" != typeof e) return {
-                    default: e
-                };
-                var n = i(t);
-                if (n && n.has(e)) return n.get(e);
-                var a = {},
-                    o = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var s in e)
-                    if ("default" !== s && Object.prototype.hasOwnProperty.call(e, s)) {
-                        var l = o ? Object.getOwnPropertyDescriptor(e, s) : null;
-                        l && (l.get || l.set) ? Object.defineProperty(a, s, l) : a[s] = e[s]
-                    } a.default = e, n && n.set(e, a);
-                return a
-            }(n(1));
-
-            function i(e) {
-                if ("function" != typeof WeakMap) return null;
-                var t = new WeakMap,
-                    n = new WeakMap;
-                return (i = function(e) {
-                    return e ? n : t
-                })(e)
-            }
-            var o = new class {
-                constructor() {
-                    const e = a.default.getProvider().getSocket();
-                    this._telemetryBinding = (0, a.dataBinding)("/telemetry", e), this._pluginName = "rcp-fe-lol-new-player-experience", this._eventName = "new_player_experience"
-                }
-                sendTelemetryEvent(e, t) {
-                    t = t || {};
-                    const n = {
-                        eventName: e,
-                        plugin: this._pluginName
-                    };
-                    Object.assign(t, n), this._logDradisEvent(this._eventName, t)
-                }
-                _sendDetailedEvent(e, t, n, a, i) {
-                    (i = i || {}).eventContext = e, i.eventType = t, i.eventAction = n, this._logDradisEvent(a, i)
-                }
-                _logDradisEvent(e, t) {
-                    this._telemetryBinding.post(`/v1/events/${e}`, t)
-                }
-                logError(e, t, n) {
-                    const a = {
-                        action: e,
-                        errorDescription: t,
-                        errorData: n
-                    };
-                    return this._sendDetailedEvent("app", "general", "error", this._pluginName, a)
-                }
-                showNewPlayerTutorial() {
-                    this._logDradisEvent(this._eventName, {
-                        eventName: "show_screen",
-                        plugin: this._pluginName,
-                        screenName: "npe_tutorial_modules"
-                    })
-                }
-                hideNewPlayerTutorial() {
-                    this._logDradisEvent(this._eventName, {
-                        eventName: "hide_screen",
-                        plugin: this._pluginName,
-                        screenName: "npe_tutorial_modules"
-                    })
-                }
-                logButtonClick(e, t, n) {
-                    n = n || {};
-                    const a = {
-                        eventName: "button_click",
-                        plugin: this._pluginName,
-                        buttonAction: e,
-                        buttonDestination: t
-                    };
-                    Object.assign(n, a), this._logDradisEvent(this._eventName, n)
-                }
-            };
-            t.default = o
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -1502,26 +1412,21 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "LNJkldNN",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\root-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","bg-spinner-wrapper"],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-bg-ticks ",["helper",["if"],[["get",["largeAreaAnimationsEnabled"]],"animated"],null]]]],["flush-element"],["text","\\n    "],["open-element","svg",[]],["static-attr","xmlns","http://www.w3.org/2000/svg","http://www.w3.org/2000/xmlns/"],["flush-element"],["text","\\n      "],["open-element","circle",[]],["static-attr","class","radial-ticks"],["static-attr","cx","287"],["static-attr","cy","287"],["static-attr","r","287"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["append",["unknown",["npe-tutorial-path-header"]],false],["text","\\n"],["block",["if"],[["get",["isTutorialDataReady"]]],null,0],["text","\\n"],["append",["helper",["npe-tutorial-path-footer"],null,[["playTutorial","selectedTutorial","isTutorialDataReady","exit"],["playTutorial",["get",["selectedTutorial"]],["get",["isTutorialDataReady"]],["helper",["action"],[["get",[null]],"exitTutorials"],null]]]],false]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["npe-tutorial-path-carousel"],null,[["class","tutorials","selectTutorial","exit"],["npe-tutorial-carousel",["get",["tutorials"]],"selectTutorial",["helper",["action"],[["get",[null]],"exitTutorials"],null]]]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "FzDMKMyC",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\root-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","bg-spinner-wrapper"],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-bg-ticks ",["helper",["if"],[["get",["largeAreaAnimationsEnabled"]],"animated"],null]]]],["flush-element"],["text","\\n    "],["open-element","svg",[]],["static-attr","xmlns","http://www.w3.org/2000/svg","http://www.w3.org/2000/xmlns/"],["flush-element"],["text","\\n      "],["open-element","circle",[]],["static-attr","class","radial-ticks"],["static-attr","cx","287"],["static-attr","cy","287"],["static-attr","r","287"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["append",["unknown",["npe-tutorial-path-header"]],false],["text","\\n"],["block",["if"],[["get",["isTutorialDataReady"]]],null,0],["text","\\n"],["append",["helper",["npe-tutorial-path-footer"],null,[["playTutorial","selectedTutorial","isTutorialDataReady","exit"],["playTutorial",["get",["selectedTutorial"]],["get",["isTutorialDataReady"]],["helper",["action"],[["get",[null]],"exitTutorials"],null]]]],false]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["npe-tutorial-path-carousel"],null,[["class","tutorials","selectTutorial","exit"],["npe-tutorial-carousel",["get",["tutorials"]],"selectTutorial",["helper",["action"],[["get",[null]],"exitTutorials"],null]]]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
-            var a = n(1),
-                i = l(n(47));
-            n(52);
-            var o = l(n(53)),
-                s = n(54);
-
-            function l(e) {
-                return e && e.__esModule ? e : {
-                    default: e
-                }
-            }
+            var a = n(1);
+            n(51);
+            var i, o = (i = n(52)) && i.__esModule ? i : {
+                    default: i
+                },
+                s = n(53);
             e.exports = a.Ember.Component.extend({
                 classNames: ["npe-footer-component"],
-                layout: n(57),
+                layout: n(56),
                 tutorialService: a.Ember.inject.service("npe"),
                 gameflowService: a.Ember.inject.service("gameflow"),
                 partiesService: a.Ember.inject.service("parties"),
@@ -1612,9 +1517,9 @@
                                 closeButton: !1
                             }
                         }).acceptPromise.then((() => {
-                            (0, o.default)((e => e.hasSkippedTutorialPath = !0)), i.default.logButtonClick("exit_npe_tutorials", "client_home"), this.sendAction("exit")
+                            (0, o.default)((e => e.hasSkippedTutorialPath = !0)), this.sendAction("exit")
                         }), (() => {}))
-                    } else i.default.logButtonClick("exit_npe_tutorials", "client_home"), this.sendAction("exit")
+                    } else this.sendAction("exit")
                 },
                 actions: {
                     exitTutorial: function() {
@@ -1653,8 +1558,8 @@
         }, (e, t, n) => {
             "use strict";
             e.exports = {
-                CountingElement: n(55),
-                shallowEquals: n(56)
+                CountingElement: n(54),
+                shallowEquals: n(55)
             }
         }, e => {
             "use strict";
@@ -1689,20 +1594,20 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "8+8aKxmC",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\footer-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\footer-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\footer-component\\\\index.js\\" "],["text","\\n"],["append",["helper",["arrow-footer"],null,[["removeCloseButton","confirmButtonText","confirmButtonDisabled","confirmButtonClicked","closeButtonClicked","closeButtonDisabled","confirmButtonHoverSound","confirmButtonClickSound","closeButtonHoverSound","closeButtonClickSound","closeButtonTooltipText","closeButtonShowTooltip","closeButtonTooltipType","closeDatadogActionName","confirmDatadogActionName"],[["get",["playButtonCloseHidden"]],["get",["playButtonLocText"]],["get",["playButtonDisabled"]],"startTutorial","arrowFooterCloseClicked",["get",["playButtonCloseDisabled"]],["get",["buttonSounds","playHover"]],["get",["buttonSounds","playClick"]],["get",["buttonSounds","closeHover"]],["get",["buttonSounds","closeClick"]],["get",["closeButtonLocText"]],"true","tooltip-system","button.npe.tutorials.close","button.npe.tutorials.start"]]],false],["text","\\n\\n"],["block",["if"],[["get",["isNew"]]],null,2,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["comment"," bottom-right-buttons "],["text","\\n  "],["open-element","div",[]],["static-attr","class","bottom-right-buttons"],["flush-element"],["text","\\n    "],["open-element","lol-social-chat-toggle-button",[]],["static-attr","position","inside"],["flush-element"],["close-element"],["text","\\n    "],["append",["unknown",["npe-tutorial-path-footer-missions-tracker"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n        "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","npe_tutorial_path_leave"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","lol-uikit-close-button",[]],["dynamic-attr","disabled",["unknown",["exitButtonDisabled"]],null],["static-attr","arrow-right","true"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"exitTutorial"],null],null],["static-attr","data-dd-action-name","button.npe.tutorials.leave"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","type"],["top","system"]],1],["text","  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "xI4bFC0B",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\footer-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\footer-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\footer-component\\\\index.js\\" "],["text","\\n"],["append",["helper",["arrow-footer"],null,[["removeCloseButton","confirmButtonText","confirmButtonDisabled","confirmButtonClicked","closeButtonClicked","closeButtonDisabled","confirmButtonHoverSound","confirmButtonClickSound","closeButtonHoverSound","closeButtonClickSound","closeButtonTooltipText","closeButtonShowTooltip","closeButtonTooltipType","closeDatadogActionName","confirmDatadogActionName"],[["get",["playButtonCloseHidden"]],["get",["playButtonLocText"]],["get",["playButtonDisabled"]],"startTutorial","arrowFooterCloseClicked",["get",["playButtonCloseDisabled"]],["get",["buttonSounds","playHover"]],["get",["buttonSounds","playClick"]],["get",["buttonSounds","closeHover"]],["get",["buttonSounds","closeClick"]],["get",["closeButtonLocText"]],"true","tooltip-system","button.npe.tutorials.close","button.npe.tutorials.start"]]],false],["text","\\n\\n"],["block",["if"],[["get",["isNew"]]],null,2,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["comment"," bottom-right-buttons "],["text","\\n  "],["open-element","div",[]],["static-attr","class","bottom-right-buttons"],["flush-element"],["text","\\n    "],["open-element","lol-social-chat-toggle-button",[]],["static-attr","position","inside"],["flush-element"],["close-element"],["text","\\n    "],["append",["unknown",["npe-tutorial-path-footer-missions-tracker"]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n        "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","npe_tutorial_path_leave"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","lol-uikit-close-button",[]],["dynamic-attr","disabled",["unknown",["exitButtonDisabled"]],null],["static-attr","arrow-right","true"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"exitTutorial"],null],null],["static-attr","data-dd-action-name","button.npe.tutorials.leave"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","type"],["top","system"]],1],["text","  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(59);
-            var i, o = (i = n(53)) && i.__esModule ? i : {
+            n(58);
+            var i, o = (i = n(52)) && i.__esModule ? i : {
                 default: i
             };
             e.exports = a.Ember.Component.extend({
                 classNames: ["npe-tutorial-carousel-component"],
-                layout: n(60),
+                layout: n(59),
                 npeService: a.Ember.inject.service("npe"),
                 gameflowService: a.Ember.inject.service("gameflow"),
                 partiesService: a.Ember.inject.service("parties"),
@@ -1887,25 +1792,22 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "ZZAMw24n",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["largeAreaAnimationsEnabled"]]],null,5],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-carousel ",["helper",["if"],[["get",["hasRendered"]],"visible"],null]]]],["flush-element"],["text","\\n"],["block",["each"],[["get",["tutorials"]]],[["key"],["id"]],4],["close-element"],["text","\\n\\n"],["block",["unless"],[["get",["tutorials","length"]]],null,0],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-block ",["helper",["if"],[["get",["isUnableToReconnect"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-timer"],["flush-element"],["append",["unknown",["timeRemainingToExitGame"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-timer-label"],["flush-element"],["append",["unknown",["tra","npe_tutorial_patch_ESTIMATED"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-info"],["flush-element"],["append",["unknown",["tra","npe_tutorial_patch_UNABLE_TO_RECONNECT_TEXT"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-block ",["helper",["if"],[["get",["isInQueue"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-timer"],["flush-element"],["append",["unknown",["timeInQueue"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-info"],["flush-element"],["append",["unknown",["tra","npe_tutorial_patch_QUEUE_TEXT"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["append",["helper",["npe-tutorial-path-carousel-navigation"],null,[["carouselNavItemSelect","tutorials","selectedIndex","isUnableToLaunch","class"],["carouselNavItemSelect",["get",["tutorials"]],["get",["selectedIndex"]],["get",["isUnableToLaunch"]],"npe-tutorial-navigation"]]],false],["text","\\n\\n"],["open-element","button",[]],["static-attr","class","npe-tutorial-carousel-arrow npe-tutorial-carousel-left-arrow"],["dynamic-attr","disabled",["unknown",["navigateLeftDisabled"]],null],["modifier",["action"],[["get",[null]],"onLeftArrowClicked"]],["flush-element"],["close-element"],["text","\\n"],["open-element","button",[]],["static-attr","class","npe-tutorial-carousel-arrow npe-tutorial-carousel-right-arrow"],["dynamic-attr","disabled",["unknown",["navigateRightDisabled"]],null],["modifier",["action"],[["get",[null]],"onRightArrowClicked"]],["flush-element"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["uikit-spinner"],null,[["style"],["pointer-events: none;"]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["npe-tutorial-path-item-reward"],null,[["tutorial","onSelect","class"],[["get",["tutorial"]],["helper",["action"],[["get",[null]],"onItemClick",["get",["index"]],["get",["tutorial"]]],null],"npe-tutorial-carousel-item"]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["npe-tutorial-path-item-card"],null,[["tutorial","largeAreaAnimationsEnabled","onUnlocked","onCompleted","onSelect","class","isNotInGameFlow"],[["get",["tutorial"]],["get",["largeAreaAnimationsEnabled"]],["helper",["action"],[["get",[null]],"cardUnlocked",["get",["index"]],["get",["tutorial"]]],null],["helper",["action"],[["get",[null]],"cardCompleted",["get",["index"]],["get",["tutorial"]]],null],["helper",["action"],[["get",[null]],"onItemClick",["get",["index"]],["get",["tutorial"]]],null],"npe-tutorial-carousel-item",["get",["isNotInGameFlow"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","npe-tutorial-carousel-item-spacer"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["index"]]],null,3],["block",["if"],[["get",["tutorial","isCard"]]],null,2,1]],"locals":["tutorial","index"]},{"statements":[["text","  "],["open-element","video",[]],["static-attr","visible-value","true"],["dynamic-attr","class",["concat",["npe-tutorial-item-magic-video ",["helper",["unless"],[["get",["updatingSelection"]],"visible"],null]]]],["static-attr","src","/fe/lol-new-player-experience/vfx-vertical-magic-loop.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","autoplay",""],["static-attr","preload",""],["static-attr","loop",""],["flush-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "eJZmbhHz",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["largeAreaAnimationsEnabled"]]],null,5],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-carousel ",["helper",["if"],[["get",["hasRendered"]],"visible"],null]]]],["flush-element"],["text","\\n"],["block",["each"],[["get",["tutorials"]]],[["key"],["id"]],4],["close-element"],["text","\\n\\n"],["block",["unless"],[["get",["tutorials","length"]]],null,0],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-block ",["helper",["if"],[["get",["isUnableToReconnect"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-timer"],["flush-element"],["append",["unknown",["timeRemainingToExitGame"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-timer-label"],["flush-element"],["append",["unknown",["tra","npe_tutorial_patch_ESTIMATED"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-info"],["flush-element"],["append",["unknown",["tra","npe_tutorial_patch_UNABLE_TO_RECONNECT_TEXT"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-block ",["helper",["if"],[["get",["isInQueue"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-timer"],["flush-element"],["append",["unknown",["timeInQueue"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-info"],["flush-element"],["append",["unknown",["tra","npe_tutorial_patch_QUEUE_TEXT"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["append",["helper",["npe-tutorial-path-carousel-navigation"],null,[["carouselNavItemSelect","tutorials","selectedIndex","isUnableToLaunch","class"],["carouselNavItemSelect",["get",["tutorials"]],["get",["selectedIndex"]],["get",["isUnableToLaunch"]],"npe-tutorial-navigation"]]],false],["text","\\n\\n"],["open-element","button",[]],["static-attr","class","npe-tutorial-carousel-arrow npe-tutorial-carousel-left-arrow"],["dynamic-attr","disabled",["unknown",["navigateLeftDisabled"]],null],["modifier",["action"],[["get",[null]],"onLeftArrowClicked"]],["flush-element"],["close-element"],["text","\\n"],["open-element","button",[]],["static-attr","class","npe-tutorial-carousel-arrow npe-tutorial-carousel-right-arrow"],["dynamic-attr","disabled",["unknown",["navigateRightDisabled"]],null],["modifier",["action"],[["get",[null]],"onRightArrowClicked"]],["flush-element"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["uikit-spinner"],null,[["style"],["pointer-events: none;"]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["npe-tutorial-path-item-reward"],null,[["tutorial","onSelect","class"],[["get",["tutorial"]],["helper",["action"],[["get",[null]],"onItemClick",["get",["index"]],["get",["tutorial"]]],null],"npe-tutorial-carousel-item"]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["npe-tutorial-path-item-card"],null,[["tutorial","largeAreaAnimationsEnabled","onUnlocked","onCompleted","onSelect","class","isNotInGameFlow"],[["get",["tutorial"]],["get",["largeAreaAnimationsEnabled"]],["helper",["action"],[["get",[null]],"cardUnlocked",["get",["index"]],["get",["tutorial"]]],null],["helper",["action"],[["get",[null]],"cardCompleted",["get",["index"]],["get",["tutorial"]]],null],["helper",["action"],[["get",[null]],"onItemClick",["get",["index"]],["get",["tutorial"]]],null],"npe-tutorial-carousel-item",["get",["isNotInGameFlow"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","npe-tutorial-carousel-item-spacer"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["index"]]],null,3],["block",["if"],[["get",["tutorial","isCard"]]],null,2,1]],"locals":["tutorial","index"]},{"statements":[["text","  "],["open-element","video",[]],["static-attr","visible-value","true"],["dynamic-attr","class",["concat",["npe-tutorial-item-magic-video ",["helper",["unless"],[["get",["updatingSelection"]],"visible"],null]]]],["static-attr","src","/fe/lol-new-player-experience/vfx-vertical-magic-loop.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","autoplay",""],["static-attr","preload",""],["static-attr","loop",""],["flush-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
-            var a, i = n(1),
-                o = (a = n(47)) && a.__esModule ? a : {
-                    default: a
-                };
-            n(62);
-            e.exports = i.Ember.Component.extend({
+            var a = n(1);
+            n(61);
+            e.exports = a.Ember.Component.extend({
                 classNames: ["npe-tp-carousel-navigation"],
                 classNameBindings: ["isUnableToLaunch:hidden:visible"],
-                layout: n(63),
+                layout: n(62),
                 isUnableToLaunch: !1,
                 selectedIndex: 0,
-                tutorialNavItems: i.Ember.computed("tutorials.[]", "tutorials.@each.status", "selectedIndex", (function() {
-                    const e = i.Ember.A(),
+                tutorialNavItems: a.Ember.computed("tutorials.[]", "tutorials.@each.status", "selectedIndex", (function() {
+                    const e = a.Ember.A(),
                         t = this.get("tutorials");
                     return t ? (t.forEach(((t, n) => {
                         const a = {},
@@ -1915,7 +1817,7 @@
                 })),
                 actions: {
                     selectCarouselItem: function(e) {
-                        this.sendAction("carouselNavItemSelect", e.position), o.default.logButtonClick("selectCarouselItem", "carouselItem" + e.position)
+                        this.sendAction("carouselNavItemSelect", e.position)
                     }
                 }
             })
@@ -1925,35 +1827,32 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "2ecU0Ya2",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\carousel-navigation-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\carousel-navigation-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\carousel-navigation-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","nav-content"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","nav-pips"],["flush-element"],["text","\\n"],["block",["each"],[["get",["tutorialNavItems"]]],null,2],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_LOCKED_REWARD_DESCRIPTION"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","type"],["right","system"]],0]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["nav-pip ",["helper",["if"],[["get",["navItem","isReward"]],"reward",["get",["navItem","statusClass"]]],null]," ",["unknown",["navItem","selectedClass"]]]]],["modifier",["action"],[["get",[null]],"selectCarouselItem",["get",["navItem"]]],[["on"],["click"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["navItem","isReward"]]],null,1],["text","      "],["close-element"],["text","\\n"]],"locals":["navItem"]}],"hasPartials":false}',
+                id: "4exix20d",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\carousel-navigation-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\carousel-navigation-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-carousel-component\\\\carousel-navigation-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","nav-content"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","nav-pips"],["flush-element"],["text","\\n"],["block",["each"],[["get",["tutorialNavItems"]]],null,2],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_LOCKED_REWARD_DESCRIPTION"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","type"],["right","system"]],0]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["nav-pip ",["helper",["if"],[["get",["navItem","isReward"]],"reward",["get",["navItem","statusClass"]]],null]," ",["unknown",["navItem","selectedClass"]]]]],["modifier",["action"],[["get",[null]],"selectCarouselItem",["get",["navItem"]]],[["on"],["click"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["navItem","isReward"]]],null,1],["text","      "],["close-element"],["text","\\n"]],"locals":["navItem"]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
-            var a, i = n(1),
-                o = (a = n(47)) && a.__esModule ? a : {
-                    default: a
-                };
-            n(65), e.exports = i.Ember.Component.extend({
+            var a = n(1);
+            n(64), e.exports = a.Ember.Component.extend({
                 classNames: ["npe-tutorial-item-card-component"],
                 classNameBindings: ["isSelected:selected", "isReward:reward:card", "isLocked:locked"],
-                layout: n(66),
+                layout: n(65),
                 tutorial: null,
-                title: i.Ember.computed.alias("tutorial.title"),
-                description: i.Ember.computed.alias("tutorial.description"),
-                stepNumber: i.Ember.computed.alias("tutorial.stepNumber"),
-                rewards: i.Ember.computed.alias("tutorial.rewards"),
-                isReward: i.Ember.computed.equal("tutorial.type", "REWARD"),
-                isCompleted: i.Ember.computed.equal("tutorial.status", "COMPLETED"),
-                isNotCompleted: i.Ember.computed.not("isCompleted"),
-                isUnlocked: i.Ember.computed.equal("tutorial.status", "UNLOCKED"),
-                isLocked: i.Ember.computed.equal("tutorial.status", "LOCKED"),
-                isSelected: i.Ember.computed.alias("tutorial.isSelected"),
-                isNotReward: i.Ember.computed.not("isReward"),
-                isSelectedNotReward: i.Ember.computed.and("isNotReward", "isSelected"),
+                title: a.Ember.computed.alias("tutorial.title"),
+                description: a.Ember.computed.alias("tutorial.description"),
+                stepNumber: a.Ember.computed.alias("tutorial.stepNumber"),
+                rewards: a.Ember.computed.alias("tutorial.rewards"),
+                isReward: a.Ember.computed.equal("tutorial.type", "REWARD"),
+                isCompleted: a.Ember.computed.equal("tutorial.status", "COMPLETED"),
+                isNotCompleted: a.Ember.computed.not("isCompleted"),
+                isUnlocked: a.Ember.computed.equal("tutorial.status", "UNLOCKED"),
+                isLocked: a.Ember.computed.equal("tutorial.status", "LOCKED"),
+                isSelected: a.Ember.computed.alias("tutorial.isSelected"),
+                isNotReward: a.Ember.computed.not("isReward"),
+                isSelectedNotReward: a.Ember.computed.and("isNotReward", "isSelected"),
                 largeAreaAnimationsEnabled: !1,
-                backgroundUrlSource: i.Ember.computed.alias("tutorial.backgroundUrl"),
+                backgroundUrlSource: a.Ember.computed.alias("tutorial.backgroundUrl"),
                 shouldAnimate: !1,
                 isAnimating: !1,
                 hasUpdateStateAnimated: !1,
@@ -1967,26 +1866,17 @@
                     this._super(...arguments), this.shouldAnimate && !this.isAnimating && (this.isAnimating = !0, this.animateTutorialCard())
                 },
                 willDestroyElement() {
-                    this._super(...arguments), i.Ember.run.cancel(this.animationReset), i.Ember.run.cancel(this.onCompleteTimeout)
+                    this._super(...arguments), a.Ember.run.cancel(this.animationReset), a.Ember.run.cancel(this.onCompleteTimeout)
                 },
                 animateTutorialCard() {
                     const e = this.get("tutorial.status");
-                    "UNLOCKED" !== e || this.hasUpdateStateAnimated ? "COMPLETED" === e && (i.tutorialSounds.getSound("MODULE_COMPLETE").play(), this.element.querySelector(".npe-tutorial-item-complete-video").play(), this.onCompleteTimeout = i.Ember.run.later(this, (() => this.get("onCompleted")()), 2e3)) : (i.tutorialSounds.getSound("MODULE_UNLOCK").play(), this.element.querySelector(".npe-tutorial-item-unlock-video").play(), this.hasUpdateStateAnimated = !0), this.animationReset = i.Ember.run.later(this, (() => {
+                    "UNLOCKED" !== e || this.hasUpdateStateAnimated ? "COMPLETED" === e && (a.tutorialSounds.getSound("MODULE_COMPLETE").play(), this.element.querySelector(".npe-tutorial-item-complete-video").play(), this.onCompleteTimeout = a.Ember.run.later(this, (() => this.get("onCompleted")()), 2e3)) : (a.tutorialSounds.getSound("MODULE_UNLOCK").play(), this.element.querySelector(".npe-tutorial-item-unlock-video").play(), this.hasUpdateStateAnimated = !0), this.animationReset = a.Ember.run.later(this, (() => {
                         this.shouldAnimate = !1, this.isAnimating = !1
                     }), 3e3)
                 },
                 actions: {
                     onClicked() {
-                        if (this.get("isSelected")) return;
-                        this.get("onSelect")();
-                        const e = "stepNumber" + this.tutorial.stepNumber,
-                            t = {
-                                stepNumber: this.tutorial.stepNumber,
-                                tutorialType: this.tutorial.type,
-                                tutorialStatus: this.tutorial.status,
-                                tutorialTitle: this.tutorial.title.split(" ").join("_").toLowerCase().replace(/\W+/g, "")
-                            };
-                        o.default.logButtonClick("carouselNavigation", e, t)
+                        this.get("isSelected") || this.get("onSelect")()
                     }
                 }
             })
@@ -1996,69 +1886,58 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "u1tR4Rjh",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-card-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-card-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-card-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-dialog-frame",[]],["dynamic-attr","appearance",["concat",[["helper",["if"],[["get",["isLocked"]],"disabled"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","tutorial-item-card-animation"],["modifier",["action"],[["get",[null]],"onClicked"]],["flush-element"],["text","\\n    "],["open-element","img",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-image ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["dynamic-attr","src",["concat",[["unknown",["backgroundUrlSource"]]]]],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-top-block"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-sequence-block"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-sequence ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["append",["unknown",["stepNumber"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-text-block"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-title ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["append",["unknown",["title"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-description ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["append",["unknown",["description"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-rewards-block"],["flush-element"],["text","\\n"],["block",["unless"],[["get",["isCompleted"]]],null,3,0],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-overlay checkmark\\n        ",["helper",["if"],[["get",["isSelected"]],"selected"],null],"\\n        ",["helper",["if"],[["get",["isCompleted"]],"visible","hidden"],null],"\\n        ",["helper",["if"],[["get",["largeAreaAnimationsEnabled"]],"largeAreaAnimationsEnabled"],null]]]],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-checkmark"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-overlay lock\\n        ",["helper",["if"],[["get",["isSelected"]],"selected"],null],"\\n        ",["helper",["if"],[["get",["isLocked"]],"visible","hidden"],null],"\\n        ",["helper",["if"],[["get",["largeAreaAnimationsEnabled"]],"largeAreaAnimationsEnabled"],null]]]],["flush-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-lock-text ",["helper",["if"],[["get",["isSelected"]],"selected"],null]]]],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_LOCKED_DESCRIPTION"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","class","npe-tutorial-item-complete-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-tutorial-complete.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["flush-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","class","npe-tutorial-item-unlock-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-tutorial-unlock.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-description"],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_COMPLETED"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-block"],["flush-element"],["text","\\n              "],["open-element","img",[]],["static-attr","class","npe-tutorial-item-reward-icon"],["dynamic-attr","src",["concat",[["unknown",["reward","iconUrl"]]]]],["flush-element"],["close-element"],["text","\\n              "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-reward-description ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["text","\\n                "],["append",["unknown",["reward","description"]],false],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":["reward"]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-reward-title ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["text","\\n            "],["append",["unknown",["tra","npe_tutorial_item_REWARDS"]],false],["text","\\n          "],["close-element"],["text","\\n"],["block",["each"],[["get",["rewards"]]],null,1]],"locals":[]},{"statements":[["block",["if"],[["get",["rewards","length"]]],null,2]],"locals":[]}],"hasPartials":false}',
-                meta: {}
-            })
-        }, (e, t, n) => {
-            "use strict";
-            var a, i = n(1),
-                o = (a = n(47)) && a.__esModule ? a : {
-                    default: a
-                };
-            n(68), e.exports = i.Ember.Component.extend({
-                classNames: ["npe-tutorial-item-reward-component"],
-                classNameBindings: ["isSelected:selected", "isReward:reward:card", "isLocked:locked"],
-                layout: n(69),
-                tutorial: null,
-                title: i.Ember.computed.alias("tutorial.title"),
-                description: i.Ember.computed.alias("tutorial.description"),
-                stepNumber: i.Ember.computed.alias("tutorial.stepNumber"),
-                rewards: i.Ember.computed.alias("tutorial.rewards"),
-                isReward: i.Ember.computed.equal("tutorial.type", "REWARD"),
-                isCompleted: i.Ember.computed.equal("tutorial.status", "COMPLETED"),
-                isNotCompleted: i.Ember.computed.not("isCompleted"),
-                isUnlocked: i.Ember.computed.equal("tutorial.status", "UNLOCKED"),
-                isLocked: i.Ember.computed.equal("tutorial.status", "LOCKED"),
-                isSelected: i.Ember.computed.alias("tutorial.isSelected"),
-                isNotReward: i.Ember.computed.not("isReward"),
-                isSelectedNotReward: i.Ember.computed.and("isNotReward", "isSelected"),
-                uxSettingsService: i.Ember.inject.service("ux-settings"),
-                largeAreaAnimationsEnabled: i.Ember.computed.alias("uxSettingsService.largeAreaAnimationsEnabled"),
-                backgroundUrlSource: i.Ember.computed("tutorial.backgroundUrl", (function() {
-                    const e = this.get("tutorial.backgroundUrl");
-                    return e ? "background-image: url(" + e + ")" : ""
-                })),
-                actions: {
-                    onClicked() {
-                        this.get("onSelect")();
-                        const e = "stepNumber" + this.tutorial.stepNumber,
-                            t = {
-                                stepNumber: this.tutorial.stepNumber,
-                                tutorialType: this.tutorial.type,
-                                tutorialStatus: this.tutorial.status,
-                                tutorialTitle: this.tutorial.title.split(" ").join("_").toLowerCase().replace(/\W+/g, "")
-                            };
-                        o.default.logButtonClick("carouselNavigation", e, t)
-                    }
-                }
-            })
-        }, (e, t, n) => {
-            "use strict";
-            n.r(t)
-        }, (e, t, n) => {
-            const a = n(1).Ember;
-            e.exports = a.HTMLBars.template({
-                id: "DTh0cL/r",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-reward-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-reward-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-reward-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-wrapper"],["modifier",["action"],[["get",[null]],"onClicked"]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-switch"],["flush-element"],["text","\\n"],["block",["if"],[["get",["largeAreaAnimationsEnabled"]]],null,2,1],["text","  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-reward-checkmark\\n      ",["helper",["if"],[["get",["isCompleted"]],"completed"],null],"\\n      ",["helper",["if"],[["get",["isLocked"]],"locked"],null],"\\n      ",["helper",["if"],[["get",["isSelected"]],"selected"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["isLocked"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-reward-lock-text ",["helper",["if"],[["get",["isSelected"]],"selected"],null]]]],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_LOCKED_REWARD_DESCRIPTION"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-reward-image ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","video",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-reward-video ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["static-attr","src","/fe/lol-new-player-experience/vfx-capsule-loop.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","autoplay",""],["static-attr","preload",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "vpfEJPdI",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-card-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-card-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-card-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-dialog-frame",[]],["dynamic-attr","appearance",["concat",[["helper",["if"],[["get",["isLocked"]],"disabled"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","tutorial-item-card-animation"],["modifier",["action"],[["get",[null]],"onClicked"]],["flush-element"],["text","\\n    "],["open-element","img",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-image ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["dynamic-attr","src",["concat",[["unknown",["backgroundUrlSource"]]]]],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-top-block"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-sequence-block"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-sequence ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["append",["unknown",["stepNumber"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-text-block"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-title ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["append",["unknown",["title"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-description ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["append",["unknown",["description"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-rewards-block"],["flush-element"],["text","\\n"],["block",["unless"],[["get",["isCompleted"]]],null,3,0],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-overlay checkmark\\n        ",["helper",["if"],[["get",["isSelected"]],"selected"],null],"\\n        ",["helper",["if"],[["get",["isCompleted"]],"visible","hidden"],null],"\\n        ",["helper",["if"],[["get",["largeAreaAnimationsEnabled"]],"largeAreaAnimationsEnabled"],null]]]],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-checkmark"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-overlay lock\\n        ",["helper",["if"],[["get",["isSelected"]],"selected"],null],"\\n        ",["helper",["if"],[["get",["isLocked"]],"visible","hidden"],null],"\\n        ",["helper",["if"],[["get",["largeAreaAnimationsEnabled"]],"largeAreaAnimationsEnabled"],null]]]],["flush-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-lock-text ",["helper",["if"],[["get",["isSelected"]],"selected"],null]]]],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_LOCKED_DESCRIPTION"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","class","npe-tutorial-item-complete-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-tutorial-complete.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["flush-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","class","npe-tutorial-item-unlock-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-tutorial-unlock.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-description"],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_COMPLETED"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-block"],["flush-element"],["text","\\n              "],["open-element","img",[]],["static-attr","class","npe-tutorial-item-reward-icon"],["dynamic-attr","src",["concat",[["unknown",["reward","iconUrl"]]]]],["flush-element"],["close-element"],["text","\\n              "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-reward-description ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["text","\\n                "],["append",["unknown",["reward","description"]],false],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":["reward"]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-reward-title ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["text","\\n            "],["append",["unknown",["tra","npe_tutorial_item_REWARDS"]],false],["text","\\n          "],["close-element"],["text","\\n"],["block",["each"],[["get",["rewards"]]],null,1]],"locals":[]},{"statements":[["block",["if"],[["get",["rewards","length"]]],null,2]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(71), e.exports = a.Ember.Component.extend({
+            n(67), e.exports = a.Ember.Component.extend({
+                classNames: ["npe-tutorial-item-reward-component"],
+                classNameBindings: ["isSelected:selected", "isReward:reward:card", "isLocked:locked"],
+                layout: n(68),
+                tutorial: null,
+                title: a.Ember.computed.alias("tutorial.title"),
+                description: a.Ember.computed.alias("tutorial.description"),
+                stepNumber: a.Ember.computed.alias("tutorial.stepNumber"),
+                rewards: a.Ember.computed.alias("tutorial.rewards"),
+                isReward: a.Ember.computed.equal("tutorial.type", "REWARD"),
+                isCompleted: a.Ember.computed.equal("tutorial.status", "COMPLETED"),
+                isNotCompleted: a.Ember.computed.not("isCompleted"),
+                isUnlocked: a.Ember.computed.equal("tutorial.status", "UNLOCKED"),
+                isLocked: a.Ember.computed.equal("tutorial.status", "LOCKED"),
+                isSelected: a.Ember.computed.alias("tutorial.isSelected"),
+                isNotReward: a.Ember.computed.not("isReward"),
+                isSelectedNotReward: a.Ember.computed.and("isNotReward", "isSelected"),
+                uxSettingsService: a.Ember.inject.service("ux-settings"),
+                largeAreaAnimationsEnabled: a.Ember.computed.alias("uxSettingsService.largeAreaAnimationsEnabled"),
+                backgroundUrlSource: a.Ember.computed("tutorial.backgroundUrl", (function() {
+                    const e = this.get("tutorial.backgroundUrl");
+                    return e ? "background-image: url(" + e + ")" : ""
+                })),
+                actions: {
+                    onClicked() {
+                        this.get("onSelect")()
+                    }
+                }
+            })
+        }, (e, t, n) => {
+            "use strict";
+            n.r(t)
+        }, (e, t, n) => {
+            const a = n(1).Ember;
+            e.exports = a.HTMLBars.template({
+                id: "2VYmI1Ch",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-reward-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-reward-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\tutorial-item-reward-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-wrapper"],["modifier",["action"],[["get",[null]],"onClicked"]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","npe-tutorial-item-reward-switch"],["flush-element"],["text","\\n"],["block",["if"],[["get",["largeAreaAnimationsEnabled"]]],null,2,1],["text","  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-reward-checkmark\\n      ",["helper",["if"],[["get",["isCompleted"]],"completed"],null],"\\n      ",["helper",["if"],[["get",["isLocked"]],"locked"],null],"\\n      ",["helper",["if"],[["get",["isSelected"]],"selected"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["isLocked"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-reward-lock-text ",["helper",["if"],[["get",["isSelected"]],"selected"],null]]]],["flush-element"],["append",["unknown",["tra","npe_tutorial_item_LOCKED_REWARD_DESCRIPTION"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["npe-tutorial-reward-image ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","video",[]],["dynamic-attr","class",["concat",["npe-tutorial-item-reward-video ",["helper",["if"],[["get",["isLocked"]],"locked"],null]]]],["static-attr","src","/fe/lol-new-player-experience/vfx-capsule-loop.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","autoplay",""],["static-attr","preload",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                meta: {}
+            })
+        }, (e, t, n) => {
+            "use strict";
+            var a = n(1);
+            n(70), e.exports = a.Ember.Component.extend({
                 classNames: ["npe-header-component"],
-                layout: n(72),
+                layout: n(71),
                 gameDataService: a.Ember.inject.service("game-data"),
                 summonerService: a.Ember.inject.service("summoner"),
                 currentPlayerLevel: a.Ember.computed.alias("summonerService.localSummonerData.summonerLevel"),
@@ -2068,7 +1947,7 @@
                 currentPlayerPuuid: a.Ember.computed.alias("summonerService.localSummonerData.puuid"),
                 hasLongSummonerLevel: a.Ember.computed.gt("summonerService.localSummonerData.summonerLevel", 999),
                 percentCompleteForNextLevel: a.Ember.computed.alias("summonerService.localSummonerData.percentCompleteForNextLevel"),
-                leagueLogoIdle: n(73),
+                leagueLogoIdle: n(72),
                 summonerIconUrl: a.Ember.computed("gameDataService.profileIcons", "gameDataService.profileIcons.[]", "summonerService", "summonerService.localSummonerData", "summonerService.localSummonerData.profileIconId", (function() {
                     let e = this.get("summonerService.localSummonerData.profileIconId");
                     e = !e || e < 0 ? 29 : e;
@@ -2092,8 +1971,8 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "jwlrjC7X",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\header-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\header-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\header-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","npe-header-league-logo"],["flush-element"],["text","\\n  "],["open-element","lol-uikit-video",[]],["static-attr","type","idle"],["static-attr","class","npe-header-league-logo-video"],["dynamic-attr","src",["unknown",["leagueLogoIdle"]],null],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","summoner-info-anchor"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","fancy-icon-with-level"],["flush-element"],["text","\\n    "],["open-element","lol-uikit-radial-progress",[]],["static-attr","class","summoner-level-icon"],["static-attr","type","custom"],["dynamic-attr","percent",["concat",[["unknown",["percentCompleteForNextLevel"]]]]],["static-attr","start-angle","240"],["static-attr","end-angle","-60"],["flush-element"],["text","\\n      "],["comment"," Summoner icon with summoner level rendering "],["text","\\n      "],["open-element","div",[]],["static-attr","slot","bottom"],["static-attr","class","bottom unfilled xp-ring"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","slot","middle"],["static-attr","class","middle filled xp-ring"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","slot","top"],["static-attr","class","top"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","center xp-ring"],["flush-element"],["close-element"],["text","\\n        "],["open-element","img",[]],["static-attr","class","icon-image"],["dynamic-attr","class-has-icon",["concat",[["unknown",["hasSummonerIconUrl"]]]]],["dynamic-attr","src",["concat",[["unknown",["summonerIconUrl"]]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","summoner-level-ring"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","summoner-level"],["dynamic-attr","class-has-long-summoner-level",["concat",[["unknown",["hasLongSummonerLevel"]]]]],["flush-element"],["append",["unknown",["currentPlayerLevel"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","current-player-name"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","gameName","tagLine"],["short",["get",["currentPlayerPuuid"]],["get",["currentPlayerSummonerName"]],["get",["currentPlayerGameName"]],["get",["currentPlayerTagLine"]]]]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","tutorial-path-nav"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","tutorial-path-nav-items"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","tutorial-path-nav-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","tutorial-path-nav-item-text"],["flush-element"],["append",["unknown",["tra","npe_tutorial_path_nav_text"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "dQ4LWXaC",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\header-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\header-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\header-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","npe-header-league-logo"],["flush-element"],["text","\\n  "],["open-element","lol-uikit-video",[]],["static-attr","type","idle"],["static-attr","class","npe-header-league-logo-video"],["dynamic-attr","src",["unknown",["leagueLogoIdle"]],null],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","summoner-info-anchor"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","fancy-icon-with-level"],["flush-element"],["text","\\n    "],["open-element","lol-uikit-radial-progress",[]],["static-attr","class","summoner-level-icon"],["static-attr","type","custom"],["dynamic-attr","percent",["concat",[["unknown",["percentCompleteForNextLevel"]]]]],["static-attr","start-angle","240"],["static-attr","end-angle","-60"],["flush-element"],["text","\\n      "],["comment"," Summoner icon with summoner level rendering "],["text","\\n      "],["open-element","div",[]],["static-attr","slot","bottom"],["static-attr","class","bottom unfilled xp-ring"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","slot","middle"],["static-attr","class","middle filled xp-ring"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","slot","top"],["static-attr","class","top"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","center xp-ring"],["flush-element"],["close-element"],["text","\\n        "],["open-element","img",[]],["static-attr","class","icon-image"],["dynamic-attr","class-has-icon",["concat",[["unknown",["hasSummonerIconUrl"]]]]],["dynamic-attr","src",["concat",[["unknown",["summonerIconUrl"]]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","summoner-level-ring"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","summoner-level"],["dynamic-attr","class-has-long-summoner-level",["concat",[["unknown",["hasLongSummonerLevel"]]]]],["flush-element"],["append",["unknown",["currentPlayerLevel"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","current-player-name"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","gameName","tagLine"],["short",["get",["currentPlayerPuuid"]],["get",["currentPlayerSummonerName"]],["get",["currentPlayerGameName"]],["get",["currentPlayerTagLine"]]]]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","tutorial-path-nav"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","tutorial-path-nav-items"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","tutorial-path-nav-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","tutorial-path-nav-item-text"],["flush-element"],["append",["unknown",["tra","npe_tutorial_path_nav_text"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -2102,8 +1981,8 @@
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(75), e.exports = a.Ember.Component.extend({
-                layout: n(76),
+            n(74), e.exports = a.Ember.Component.extend({
+                layout: n(75),
                 classNames: ["missions-tracker-component"],
                 missionsButton: null,
                 npeService: a.Ember.inject.service("npe"),
@@ -2124,17 +2003,17 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "Peg9tTlG",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\missions-tracker-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\missions-tracker-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\missions-tracker-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["missionsButtonEnabled"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["unknown",["missions-button"]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "TqF67iMP",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\missions-tracker-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\missions-tracker-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\missions-tracker-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["missionsButtonEnabled"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["unknown",["missions-button"]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
             "use strict";
             var a = n(1);
-            n(78);
+            n(77);
             const i = a.Ember.Component.extend({
                 classNames: ["npe-reward-celebration-component"],
-                layout: n(79),
+                layout: n(78),
                 tutorial: null,
                 celebrationComplete: !1,
                 rewardCelebrationState: "",
@@ -2159,8 +2038,8 @@
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "pAP5BKBm",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\reward-celebration-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\reward-celebration-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.23\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\reward-celebration-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","npe-reward-celebration-animation"],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["reward-wrapper capsule-container ",["helper",["if"],[["get",["isShowRewardState"]],"hide"],null]]]],["flush-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","class","npe-reward-capsule-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-capsule-open.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["reward-wrapper blue-essence-container ",["helper",["if"],[["get",["isRewardVisibleState"]],"show"],null]," ",["helper",["if"],[["get",["isHideRewardState"]],"hide"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["largeAreaAnimationsEnabled"]]],null,1,0],["text","    "],["open-element","div",[]],["static-attr","class","reward-text-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","reward-text"],["flush-element"],["append",["unknown",["tra","npe_reward_celebration_text"]],false],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","reward-footer"],["flush-element"],["append",["unknown",["tra","npe_reward_celebration_footer"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","npe-reward-blue-essence-static"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","uikit-video",[]],["static-attr","class","npe-reward-blue-essence-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-essence-big-blue-loop.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["static-attr","loop",""],["flush-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "CM8jQOJM",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\reward-celebration-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\reward-celebration-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\16.24\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-new-player-experience\\\\src\\\\components\\\\reward-celebration-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","npe-reward-celebration-animation"],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["reward-wrapper capsule-container ",["helper",["if"],[["get",["isShowRewardState"]],"hide"],null]]]],["flush-element"],["text","\\n    "],["open-element","uikit-video",[]],["static-attr","class","npe-reward-capsule-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-capsule-open.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["flush-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["reward-wrapper blue-essence-container ",["helper",["if"],[["get",["isRewardVisibleState"]],"show"],null]," ",["helper",["if"],[["get",["isHideRewardState"]],"hide"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["largeAreaAnimationsEnabled"]]],null,1,0],["text","    "],["open-element","div",[]],["static-attr","class","reward-text-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","reward-text"],["flush-element"],["append",["unknown",["tra","npe_reward_celebration_text"]],false],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","reward-footer"],["flush-element"],["append",["unknown",["tra","npe_reward_celebration_footer"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","npe-reward-blue-essence-static"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","uikit-video",[]],["static-attr","class","npe-reward-blue-essence-video"],["static-attr","src","/fe/lol-new-player-experience/vfx-essence-big-blue-loop.webm"],["static-attr","cache-name","rcp-fe-lol-npe-tutorial-path"],["static-attr","preload",""],["static-attr","loop",""],["flush-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, e => {
@@ -2236,7 +2115,7 @@
                     })
                 })).then((() => {
                     const e = new(n(11))(o);
-                    return new(n(80))(e)
+                    return new(n(79))(e)
                 }))
             }))
         }), {
