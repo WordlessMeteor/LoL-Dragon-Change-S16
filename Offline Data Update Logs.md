@@ -3158,5 +3158,16 @@
 				DDragon: 16.23.1 -> 16.24.1
 			</td>
 		</tr>
+		<tr>
+			<td style="text-align:center;">2026-12-11 10-02-40<br></td>
+			<td style="text-align:center;">CDragon: 1/2/1</td>
+			<td>
+				CDragon: <br>
+					<ul style="list-style-type: disc; margin-left: 20px;">
+						<li>Latest: 16.24.845.1217 -> 16.24.846.9498</li>
+						<li>PBE: 17.1.846.5341 -> 17.1.847.0040</li>
+					</ul>
+			</td>
+		</tr>
 	</tbody>
 </table>
