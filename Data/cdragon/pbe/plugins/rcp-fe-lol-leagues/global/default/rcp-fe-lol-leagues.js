@@ -2823,7 +2823,7 @@
                     return !e && (t || n === a.LeaguesConsts.DIVISIONS[0])
                 })),
                 isCompletedProvisionals: a.Ember.computed("notification.notifyReason", (function() {
-                    return "COMPLETED_PROVISIONALS" === this.get("notification.notifyReason")
+                    return "COMPLETED_PROVISIONALS" === this.get("notification.notifyReason") || "LEAGUE_SEEDED" === this.get("notification.notifyReason")
                 })),
                 tierUpperCase: a.Ember.computed("notification.tier", (function() {
                     const e = this.get("notification.tier");
@@ -3721,35 +3721,39 @@
                 d = "LEAGUE_REWARD",
                 m = "LEAGUE_PROMOTED",
                 p = "LEAGUE_DEMOTED",
-                g = "INACTIVITY",
-                E = "FIRST_CHALLENGER_OF_SEASON",
-                f = "FINAL_RANK_ONE_OF_SEASON",
-                h = "RATED_SEEDED",
-                _ = "RATED_TIER_PROMOTED",
-                S = "CHERRY_RATED_TIER_PROMOTED",
-                T = {
+                g = "LEAGUE_SEEDED",
+                E = "INACTIVITY",
+                f = "FIRST_CHALLENGER_OF_SEASON",
+                h = "FINAL_RANK_ONE_OF_SEASON",
+                _ = "RATED_SEEDED",
+                S = "RATED_TIER_PROMOTED",
+                T = "CHERRY_RATED_TIER_PROMOTED",
+                v = {
                     [c]: "LeaguesPromotionVignetteV2Component",
                     [d]: "LeaguesRewardVignetteComponent",
                     [m]: "LeaguesPromotionVignetteV2Component",
-                    [h]: "RatedPromotionVignetteComponent",
+                    [g]: "LeaguesPromotionVignetteV2Component",
                     [_]: "RatedPromotionVignetteComponent",
-                    [S]: "CherryRatedPromotionVignetteComponent"
+                    [S]: "RatedPromotionVignetteComponent",
+                    [T]: "CherryRatedPromotionVignetteComponent"
                 },
-                v = {
+                R = {
                     [c]: 500,
                     [d]: 1e3,
                     [m]: 500,
-                    [h]: 1e3,
+                    [g]: 500,
                     [_]: 1e3,
-                    [S]: 1e3
+                    [S]: 1e3,
+                    [T]: 1e3
                 },
-                R = {
+                y = {
                     [c]: "LARGE",
                     [d]: "SMALL",
                     [m]: "LARGE",
-                    [h]: "LARGE",
+                    [g]: "LARGE",
                     [_]: "LARGE",
-                    [S]: "LARGE"
+                    [S]: "LARGE",
+                    [T]: "LARGE"
                 };
             e.exports = s.Ember.Component.extend(u, {
                 displayedNotificationsIds: new Set,
@@ -3795,7 +3799,7 @@
                             i = this._getSeasonId(a.queueType, a.notifyReason);
                         if (!i || !a.notifyReason || !a.queueType) continue;
                         const o = `${a.notifyReason}-${a.queueType}`;
-                        n.has(o) || t.data[o] && !(t.data[o] < i) || (n.add(o), l.default.saveAccountSetting(o, i), this._waitForUnlock(this._showGlobalNotification, a)), this.set("displayedGlobalNotifications", n)
+                        n?.has(o) || t?.data[o] && !(t?.data[o] < i) || (n?.add(o), l.default.saveAccountSetting(o, i), this._waitForUnlock(this._showGlobalNotification, a)), this.set("displayedGlobalNotifications", n)
                     }
                 },
                 _showGlobalNotification: function(e) {
@@ -3827,13 +3831,13 @@
                         s = "";
                     const o = this.get("tra"),
                         l = e.queueType || a.QUEUES.RANKED_SOLO_5x5_QUEUE_TYPE;
-                    if (e.notifyReason === E) n = o.formatString("TOAST_FIRST_CHALLENGER_HEADER", {
+                    if (e.notifyReason === f) n = o.formatString("TOAST_FIRST_CHALLENGER_HEADER", {
                         name: t
                     }), s = o.formatString("TOAST_FIRST_CHALLENGER_BODY", {
                         queue: o.get(`QUEUE_NAME_${l}`),
                         name: t
                     });
-                    else if (e.notifyReason === f) {
+                    else if (e.notifyReason === h) {
                         const e = this.get("previousSeason.metadata.currentSplit"),
                             a = this.get("previousSeason.seasonStart");
                         if (Boolean(e) && Boolean(a)) {
@@ -3852,13 +3856,13 @@
                     return [n, s]
                 },
                 _handleGlobalNotificationClicked(e) {
-                    e.notifyReason === E ? s.Telemetry.sendEvent("leagues-first-challenger-toast-clicked") : e.notifyReason === f && s.Telemetry.sendEvent("leagues-final-rank-one-toast-clicked")
+                    e.notifyReason === f ? s.Telemetry.sendEvent("leagues-first-challenger-toast-clicked") : e.notifyReason === h && s.Telemetry.sendEvent("leagues-final-rank-one-toast-clicked")
                 },
                 _sendGlobalNotificationShownTelemetry(e) {
-                    e.notifyReason === E ? s.Telemetry.sendEvent("leagues-first-challenger-toast-shown") : e.notifyReason === f && s.Telemetry.sendEvent("leagues-final-rank-one-toast-shown")
+                    e.notifyReason === f ? s.Telemetry.sendEvent("leagues-first-challenger-toast-shown") : e.notifyReason === h && s.Telemetry.sendEvent("leagues-final-rank-one-toast-shown")
                 },
                 _showNotification: function(e) {
-                    "VIGNETTE" === e.displayType ? e.notifyReason === d && e.rewardEarnedId ? this._showVignetteNotificationAfterLoadingRewardAssets(e) : this._showVignetteNotification(e) : "TOAST" === e.displayType ? this._showToastNotification(e) : "MODAL" === e.displayType && this._showModalNotification(e)
+                    "TOAST" === e.displayType ? this._showToastNotification(e) : "VIGNETTE" === e.displayType ? e.notifyReason === d && e.rewardEarnedId ? this._showVignetteNotificationAfterLoadingRewardAssets(e) : this._showVignetteNotification(e) : "MODAL" === e.displayType && this._showModalNotification(e)
                 },
                 _showVignetteNotificationAfterLoadingRewardAssets: function(e) {
                     const {
@@ -3875,7 +3879,7 @@
                         i = JSON.parse(JSON.stringify(e)),
                         o = i.notifyReason,
                         l = this._acknowledgeNotification.bind(this),
-                        r = R[o];
+                        r = y[o];
                     return s.LeagueTierNames.getTiersForQueue(e.queueType).then((u => {
                         const c = {
                                 notification: i,
@@ -3887,9 +3891,9 @@
                                 tiers: u,
                                 acknowledgeNotification: l
                             },
-                            d = e.notifyReason === _ && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE;
-                        if (e.notifyReason === h && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE) return void l(e);
-                        const m = d ? T.CHERRY_RATED_TIER_PROMOTED : T[o],
+                            d = e.notifyReason === S && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE;
+                        if (e.notifyReason === _ && e.queueType === a.QUEUES.RANKED_CHERRY_QUEUE_TYPE) return void l(e);
+                        const m = d ? v.CHERRY_RATED_TIER_PROMOTED : v[o],
                             p = s.componentFactory.create({
                                 type: m,
                                 data: c
@@ -3918,7 +3922,7 @@
                                 onShow: function() {
                                     s.Ember.run.later((() => {
                                         s.Ember.set(c, "isShowing", !0)
-                                    }), v[o])
+                                    }), R[o])
                                 }
                             };
                         s.VignetteCelebrationManager.add(g)
@@ -3952,7 +3956,7 @@
                     const o = e.notifyReason,
                         l = e.changeReason,
                         r = this._getQueueLoc(e);
-                    if (o === p) l === g ? (n = t.get("LEAGUES_SYSTEM_DECAY_DEMOTION_TITLE"), s = t.formatString("LEAGUES_SYSTEM_DECAY_DEMOTION", {
+                    if (o === p) l === E ? (n = t.get("LEAGUES_SYSTEM_DECAY_DEMOTION_TITLE"), s = t.formatString("LEAGUES_SYSTEM_DECAY_DEMOTION", {
                         tierDivisionLoc: this._getTierDivisionLoc(e),
                         queueType: r
                     })) : !0 === e.eligibleForPromoHelper ? (n = t.get("LEAGUES_GENERAL_LEAGUE_UPDATE_TITLE"), s = t.formatString("LEAGUES_MESSAGE_PROMOHELPER_LEAGUE_DEMOTED", {
@@ -3971,7 +3975,7 @@
                     })) : (n = t.get("LEAGUES_GENERAL_LEAGUE_MINISERIES_TITLE"), s = t.formatString("LEAGUES_MESSAGE_MINISERIES_LOST", {
                         queueType: r
                     }));
-                    else if ("MINISERIES_CANCEL" === o) l === g ? (n = t.get("LEAGUES_SYSTEM_SERIES_ENDED_TITLE"), s = t.formatString("LEAGUES_SYSTEM_SERIES_ENDED_DECAY", {
+                    else if ("MINISERIES_CANCEL" === o) l === E ? (n = t.get("LEAGUES_SYSTEM_SERIES_ENDED_TITLE"), s = t.formatString("LEAGUES_SYSTEM_SERIES_ENDED_DECAY", {
                         queueType: r
                     })) : (n = t.get("LEAGUES_SYSTEM_SERIES_ENDED_TITLE"), s = t.formatString("LEAGUES_SYSTEM_SERIES_ENDED", {
                         queueType: r
@@ -3984,7 +3988,7 @@
                         timeUntilInactivityStatusChangesDays: (0, i.timeInMillisToDays)(e.timeUntilInactivityStatusChanges),
                         queueType: r
                     });
-                    else if (l === g) n = t.get("LEAGUES_SYSTEM_DECAY_TITLE"), s = t.formatString("LEAGUES_SYSTEM_DECAY", {
+                    else if (l === E) n = t.get("LEAGUES_SYSTEM_DECAY_TITLE"), s = t.formatString("LEAGUES_SYSTEM_DECAY", {
                         queueType: r
                     });
                     else {
@@ -4018,7 +4022,7 @@
                     const s = this.get("tra"),
                         a = e.notifyReason,
                         i = this._getQueueLoc(e);
-                    return "LEAGUE_SEEDED" === a ? (t = this._getTierDivisionLpLoc(e), n = s.formatString("TOAST_PROVISIONAL_START_BODY", {
+                    return a === g ? (t = this._getTierDivisionLpLoc(e), n = s.formatString("TOAST_PROVISIONAL_START_BODY", {
                         queueType: i
                     })) : a === m ? (t = s.formatString("TOAST_DIVISION_PROMOTION_HEADER", {
                         tierDivisionLoc: this._getTierDivisionLoc(e)
@@ -4043,7 +4047,7 @@
                 _getTierDivisionLpLoc: e => s.LeagueTierNames.getTierDivisionLpLoc(e.tier, e.division, e.leaguePoints),
                 _getQueueLoc: e => s.LeagueTierNames.getRankedQueueName(e.queueType),
                 _getSeasonId(e, t) {
-                    if (t && t === f) {
+                    if (t && t === h) {
                         return this.get("previousSeason.seasonId")
                     } {
                         const t = this.get("rankedStats");

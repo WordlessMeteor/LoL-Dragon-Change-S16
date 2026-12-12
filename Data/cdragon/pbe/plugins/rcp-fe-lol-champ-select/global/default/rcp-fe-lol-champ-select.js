@@ -988,60 +988,60 @@
                         rootElement: t,
                         tra: e,
                         componentFactory: i.ComponentFactory,
-                        Router: n(42),
+                        Router: n(43),
                         ApplicationRoute: o.default,
                         IndexRoute: a.default,
                         ApplicationController: s.default,
                         ChampSelectRootComponent: l.default,
-                        ActionButtonComponent: n(43),
-                        AbilityPreviewsComponent: n(46).default,
+                        ActionButtonComponent: n(44),
+                        AbilityPreviewsComponent: n(47).default,
                         AutofillLpDescComponent: v,
-                        BanShowcaseComponent: n(49),
-                        BansContainerComponent: n(52),
+                        BanShowcaseComponent: n(50),
+                        BansContainerComponent: n(53),
                         BoostNotificationComponent: n(25),
                         ButtonMaskIconComponent: d,
                         ChampionCardComponent: c.ChampionCardComponent,
                         ChampionCardSelectComponent: r.ChampionCardSelectComponent,
-                        ChampionShowcaseTeamComponent: n(55),
-                        ChampionShowcaseItemComponent: n(58),
-                        ChampionBenchComponent: n(60),
-                        ChampionBenchItemComponent: n(63),
-                        ChampionGridComponent: n(66),
-                        ChampionGridChampionComponent: n(77),
-                        ChampionSplashBackgroundComponent: n(80),
-                        ChampionSplashRingComponent: n(84),
-                        ChampionPreviewComponent: n(87),
-                        ChromaModalComponent: n(90),
-                        DisconnectNotificationComponent: n(93),
-                        EmotesEditComponent: n(96),
-                        EnemyScoutingCardComponent: n(101).default,
+                        ChampionShowcaseTeamComponent: n(56),
+                        ChampionShowcaseItemComponent: n(59),
+                        ChampionBenchComponent: n(61),
+                        ChampionBenchItemComponent: n(64),
+                        ChampionGridComponent: n(67),
+                        ChampionGridChampionComponent: n(78),
+                        ChampionSplashBackgroundComponent: n(81),
+                        ChampionSplashRingComponent: n(85),
+                        ChampionPreviewComponent: n(88),
+                        ChromaModalComponent: n(91),
+                        DisconnectNotificationComponent: n(94),
+                        EmotesEditComponent: n(97),
+                        EnemyScoutingCardComponent: n(102).default,
                         FramedIconButtonComponent: u,
-                        FlyoutSelectorPopupButtonComponent: n(104),
-                        FlyoutSelectorTriggerButtonComponent: n(107),
-                        FullScreenModalComponent: n(97),
-                        GameEventInfoCardComponent: n(110).default,
-                        GameInfoComponent: n(113),
-                        LockInButtonComponent: n(116),
-                        LoadoutsEditComponent: n(119).default,
+                        FlyoutSelectorPopupButtonComponent: n(105),
+                        FlyoutSelectorTriggerButtonComponent: n(108),
+                        FullScreenModalComponent: n(98),
+                        GameEventInfoCardComponent: n(111).default,
+                        GameInfoComponent: n(114),
+                        LockInButtonComponent: n(117),
+                        LoadoutsEditComponent: n(120).default,
                         PerkPageTooltipComponent: p,
-                        PerksPageDropdownComponent: n(122),
-                        PerksPageDropdownOptionComponent: n(125),
-                        PhaseTransitionComponent: n(128),
-                        PickBanRingComponent: n(131),
-                        PickPhaseComponent: n(134),
+                        PerksPageDropdownComponent: n(123),
+                        PerksPageDropdownOptionComponent: n(126),
+                        PhaseTransitionComponent: n(129),
+                        PickBanRingComponent: n(132),
+                        PickPhaseComponent: n(135),
                         PlayerNameComponent: h,
-                        PlayerNameWrapperComponent: n(137),
+                        PlayerNameWrapperComponent: n(138),
                         PositionAssignmentIntroComponent: n(5).default,
-                        QuitButtonComponent: n(140),
-                        RerollButtonComponent: n(143),
-                        RingGearComponent: n(146),
-                        RuneRecommenderButtonComponent: n(149).default,
-                        SkinButtonComponent: n(151),
-                        SkinCarouselComponent: n(154),
-                        SkinNameComponent: n(157),
-                        SkinPurchaseButtonComponent: n(160),
-                        SkinSelectComponent: n(163),
-                        SummonerArrayComponent: n(166),
+                        QuitButtonComponent: n(141),
+                        RerollButtonComponent: n(144),
+                        RingGearComponent: n(147),
+                        RuneRecommenderButtonComponent: n(150).default,
+                        SkinButtonComponent: n(152),
+                        SkinCarouselComponent: n(155),
+                        SkinNameComponent: n(158),
+                        SkinPurchaseButtonComponent: n(161),
+                        SkinSelectComponent: n(164),
+                        SummonerArrayComponent: n(167),
                         SummonerOverlayComponent: n(170),
                         SummonerObjectComponent: n(176),
                         SummonerSpellPopupComponent: n(181),
@@ -1061,9 +1061,9 @@
                         WardSkinPopupComponent: f,
                         WardSkinPopupButtonComponent: S,
                         WardSkinRendererComponent: b,
-                        AnimationDispatcherService: n(81).default,
+                        AnimationDispatcherService: n(82).default,
                         AwBoostService: n(217).default,
-                        ChampionAssetSubstitutionService: n(78).default,
+                        ChampionAssetSubstitutionService: n(79).default,
                         ChampionPreviewService: n(218).default,
                         ChampSelectSfxService: n(219).default,
                         ChampSelectDisconnectService: n(221).default,
@@ -1100,8 +1100,8 @@
                 o = m(n(14)),
                 a = m(n(15)),
                 l = m(n(16)),
-                r = n(36),
-                c = n(39);
+                r = n(37),
+                c = n(40);
 
             function m(e) {
                 return e && e.__esModule ? e : {
@@ -1168,30 +1168,31 @@
                 value: !0
             }), t.default = void 0;
             var i = n(1),
-                s = m(n(17)),
+                s = d(n(17)),
                 o = n(28),
-                a = m(n(4)),
-                l = m(n(29)),
+                a = d(n(4)),
+                l = d(n(29)),
                 r = n(6),
-                c = n(30);
+                c = n(30),
+                m = n(31);
 
-            function m(e) {
+            function d(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 }
             }
             const {
-                RunMixin: d,
-                DomMixin: u
-            } = i.EmberAddons.EmberLifeline, p = i.UiKitPlugin.getModalManager(), h = i.PremadeVoice.voiceButton({
+                RunMixin: u,
+                DomMixin: p
+            } = i.EmberAddons.EmberLifeline, h = i.UiKitPlugin.getModalManager(), g = i.PremadeVoice.voiceButton({
                 position: "left"
-            }), g = i.ViewportPlugin.fullScreen().getScreenRoot("rcp-fe-lol-champ-select");
-            n(31), n(32);
-            const f = [...Array(r.MAX_POSSIBLE_SLOTS).keys()];
-            var S = i.Ember.Component.extend(d, u, s.default, l.default, {
+            }), f = i.ViewportPlugin.fullScreen().getScreenRoot("rcp-fe-lol-champ-select");
+            n(32), n(33);
+            const S = [...Array(r.MAX_POSSIBLE_SLOTS).keys()];
+            var b = i.Ember.Component.extend(u, p, s.default, l.default, {
                 classNames: ["champion-select"],
                 classNameBindings: ["showEntryAnimation:entry-animation", "showPreAnimation:pre-animation", "enemyNamesJustCopied:enemy-names-copied", "champSelectScreen", "sessionActions.hasBans:has-bans", "currentSummoner.isActingNow:is-acting-now", "currentSummoner.isPickingNow:is-picking-now", "currentSummoner.isExclusivelyPickIntenting:is-pick-intenting-now", "isLockedInBravery:locked-in-bravery", "showCurrentSummonerBanning:is-banning-now", "sessionActions.currentBanAction:is-current-action", "isShowingGrid:is-showing-grid", "isSpectating", "session.timer.timerLessThan11Seconds:timer-less-than-11-seconds", "allowSubsetChampionPicks:allow-subset-champion-picks", "uxSettings.largeAreaAnimationsEnabled:large-area-animations:no-large-area-animations", "isViewingAbilityPreviews:is-viewing-ability-previews", "subteamSizeClass"],
-                layout: n(33),
+                layout: n(34),
                 isShown: !1,
                 isAnimatingIntro: !1,
                 sentGameStartingMessageId: null,
@@ -1216,7 +1217,7 @@
                     return (this.get("myTeamSummoners") || []).find((t => t.cellId === e))
                 })),
                 boosterPuuid: i.Ember.computed.alias("boostingSummoner.puuid"),
-                eyeImage: n(34),
+                eyeImage: n(35),
                 isViewingAbilityPreviews: i.Ember.computed.alias("championPreviewService.isViewingAbilityPreviews"),
                 shouldShowAbilityPreviews: i.Ember.computed("championPreviewService.isAbilityPreviewEnabled", "champSelectScreen", "currentSummoner.championId", (function() {
                     return this.get("championPreviewService.isAbilityPreviewEnabled") && this.get("champSelectScreen") === r.SCREENS.selected && this.get("currentSummoner.championId") > 0
@@ -1226,7 +1227,7 @@
                 root: null,
                 init: function() {
                     this._super(...arguments), this._puuidToOriginalSlotId = {}, this.set("scoutingDataStore", (0, o.createScoutingDataStore)()), this._playerNames = i.playerNames, this.uxSettingsInit(), this.recordDidRequestSucceed = this._recordDidRequestSucceed.bind(this);
-                    this.set("sessionActions", n(35).create({
+                    this.set("sessionActions", n(36).create({
                         root: this
                     })), this.get("dynamicConfigService").initDynamicConfigs(), i.Telemetry.startTracingEvent("champ-select-init-ember-app-settle"), this.get("chatPublisherService").registerSessionChangeCallback("game-starting", this.gameStartDelayedSysMessage.bind(this)), this.get("champSelectSfxService").initDataBindings(), this.initChatBindings(), this.initChampSelectBindings(), this.initBugReportBindings(), this.championPreviewKeyUpHandler = this.championPreviewKeyUpHandler.bind(this), i.Ember.run.scheduleOnce("afterRender", this, this._syncVoiceNameOverrides)
                 },
@@ -1244,7 +1245,7 @@
                     }, this.element.addEventListener("click", this._swapModalClickHandler))
                 },
                 willDestroyElement: function() {
-                    this._super(...arguments), this.uxSettingsDestroy(), this.set("isShown", !1), this._hideDisconnectNotification(), this._deleteDelayedShowDisconnectNotificationIfExists(), this._swapModalClickHandler && this.element.removeEventListener("click", this._swapModalClickHandler), g.off("show", this._showHandler), g.off("hide", this._hideHandler), window.removeEventListener("keyup", this.championPreviewKeyUpHandler)
+                    this._super(...arguments), this.uxSettingsDestroy(), this.set("isShown", !1), this._hideDisconnectNotification(), this._deleteDelayedShowDisconnectNotificationIfExists(), this._swapModalClickHandler && this.element.removeEventListener("click", this._swapModalClickHandler), f.off("show", this._showHandler), f.off("hide", this._hideHandler), window.removeEventListener("keyup", this.championPreviewKeyUpHandler)
                 },
                 _resetSwapModal() {
                     this.set("showSwapSelectionDialog", !1), this.set("otherSummonerPuuid", null)
@@ -1272,7 +1273,7 @@
                     i.logger.info("champSelect received chatObfuscatedPuuids: " + e), this.set("chatObfuscatedPuuids", e)
                 },
                 _initSummonerObservers: function() {
-                    this.summonerBySlotId = {}, f.forEach((e => {
+                    this.summonerBySlotId = {}, S.forEach((e => {
                         this.summonerBySlotId[e] = i.Ember.Object.create(), this._champSelectBinding.observe(`/v1/summoners/${e}`, this, (t => this.handleSummoner(t, e)))
                     }))
                 },
@@ -1484,9 +1485,9 @@
                                 e()
                             }), 2e3)
                         }
-                    }, g.on("show", this._showHandler), this._hideHandler = () => {
+                    }, f.on("show", this._showHandler), this._hideHandler = () => {
                         this.isDestroyed || this.isDestroying || (this.get("championPreviewService")?.hideAllAbilityPreviewElements(), this.set("abilityPreviewPath", null), this._resetSwapModal(), this.set("isShown", !1), this.resetPuuidToOriginalSlotIdMap())
-                    }, g.on("hide", this._hideHandler), this.set("isShown", document.contains(this.get("element")))
+                    }, f.on("hide", this._hideHandler), this.set("isShown", document.contains(this.get("element")))
                 },
                 resetPuuidToOriginalSlotIdMap() {
                     this._puuidToOriginalSlotId = {}
@@ -1494,8 +1495,12 @@
                 showCurrentSummonerBanning: i.Ember.computed("currentSummoner.isBanningNow", "waitingForBanAnimation", (function() {
                     return this.get("currentSummoner.isBanningNow") && !this.get("waitingForBanAnimation") || this.get("currentSummoner.isBanningNow") && this.get("sessionActions.isSimultaneousBans")
                 })),
-                isFiveSecondsBeforeGameStart: i.Ember.computed("session.timer.timeRemaining", "session.timer.inFinalizationPhase", "session.timer.inBanPickPhase", (function() {
-                    return !(!this.get("session.timer.inFinalizationPhase") && !this.get("session.timer.inBanPickPhase")) && this.get("session.timer.timeRemaining") <= 5
+                isSwapLockoutPeriod: i.Ember.computed("session.timer.timeRemaining", "session.timer.inFinalizationPhase", "session.timer.inBanPickPhase", "isDraftMode", (function() {
+                    const e = this.get("session.timer.timeRemaining");
+                    if (this.get("session.timer.inFinalizationPhase")) {
+                        return e <= (this.get("isDraftMode") ? m.FINALIZATION_SWAP_LOCKOUT_SECONDS : m.DEFAULT_SWAP_LOCKOUT_SECONDS)
+                    }
+                    return this.get("session.timer.inBanPickPhase") && e <= m.DEFAULT_SWAP_LOCKOUT_SECONDS
                 })),
                 delayedLastCompletedActionId: i.EmberHelpers.delayed("sessionActions.lastCompletedAction.id", r.DURATIONS.showLockedInSplash),
                 actionWasJustCompleted: i.Ember.computed("delayedLastCompletedActionId", "sessionActions.lastCompletedAction.id", "sessionActions.lastCompletedAction.isPickOrBanOrVote", (function() {
@@ -1514,7 +1519,7 @@
                     return this.get("isShown") && this.get("uxSettings.largeAreaAnimationsEnabled")
                 })),
                 voiceButton: i.Ember.computed("isShown", (function() {
-                    return this.get("isShown") ? h : ""
+                    return this.get("isShown") ? g : ""
                 })),
                 shouldPlaySplashRingAnimation: i.Ember.computed("isShowingVoteCeremonies", "sessionActions.completedVoteRevealActions.length", (function() {
                     return !this.get("isShowingVoteCeremonies") && 0 === this.get("sessionActions.completedVoteRevealActions.length")
@@ -1842,7 +1847,7 @@
                         const t = this.get("isShown");
                         if (this.set("isShowingPerks", e), !(this.isDestroying || this.isDestroyed || e) && t && this.get("currentPerksPage.hasError")) {
                             const e = this.get("currentPerksPage.isValid") ? "error_could_not_set_perks_page" : "error_perks_page_contains_invalid_choices";
-                            p.add({
+                            h.add({
                                 type: "DialogAlert",
                                 data: {
                                     contents: this.get("tra.service").formatString(e, {
@@ -1929,7 +1934,7 @@
                                 ...e,
                                 isLocalSubteam: e.cellIds.includes(t)
                             }))),
-                            allSlotIds: f
+                            allSlotIds: S
                         }
                     }
                     return null
@@ -1973,7 +1978,7 @@
                     i.logger.trace("availableSpells changed, length is " + (this.get("availableSpells") || []).length)
                 }))
             });
-            t.default = S
+            t.default = b
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -2987,6 +2992,65 @@
                 return null
             };
             var i = n(6)
+        }, (e, t) => {
+            "use strict";
+            Object.defineProperty(t, "__esModule", {
+                value: !0
+            }), t.SWAP_TYPES = t.SWAP_STATES = t.SWAP_SESSION_SERVICE_CALL_PATHS = t.SWAP_SERVICE_CALL_TIMEOUTS = t.SWAP_SERVICE_CALL_METHODS = t.SWAP_RESOLVED_STATES = t.SWAP_ONGOING_SERVICE_CALL_PATHS = t.SWAP_CREATED_STATES = t.SETTINGS_SWAP_TOGGLE_TOOLTIP = t.INVALID_SWAP_ID = t.FINALIZATION_SWAP_LOCKOUT_SECONDS = t.DEFAULT_SWAP_LOCKOUT_SECONDS = void 0, t.getOngoingSwapServiceCallPath = function(e) {
+                return a[e]
+            }, t.getSwapServiceCallPath = function(e) {
+                return o[e]
+            };
+            t.SETTINGS_SWAP_TOGGLE_TOOLTIP = {
+                SEEN_KEY: "swapToggleTooltipSeen",
+                ICON_CLASS: ".swap-button-component",
+                TITLE_CLASS: "swapping-tooltip-title"
+            };
+            t.INVALID_SWAP_ID = -1;
+            t.SWAP_TYPES = {
+                CHAMPION: "CHAMPION",
+                PICK_ORDER: "PICK_ORDER",
+                POSITION: "POSITION"
+            };
+            const n = {
+                RECEIVED: "RECEIVED",
+                AVAILABLE: "AVAILABLE",
+                SENT: "SENT",
+                BUSY: "BUSY",
+                DECLINED: "DECLINED",
+                ACCEPTED: "ACCEPTED",
+                CANCELLED: "CANCELLED"
+            };
+            t.SWAP_STATES = n;
+            const i = [n.ACCEPTED, n.DECLINED, n.CANCELLED, n.BUSY];
+            t.SWAP_RESOLVED_STATES = i;
+            const s = [n.RECEIVED, n.SENT, n.BUSY];
+            t.SWAP_CREATED_STATES = s;
+            t.SWAP_SERVICE_CALL_METHODS = {
+                CANCEL: "cancel",
+                ACCEPT: "accept",
+                DECLINE: "decline",
+                CLEAR: "clear"
+            };
+            const o = {
+                CHAMPION: "/lol-champ-select/v1/session/champion-swaps",
+                PICK_ORDER: "/lol-champ-select/v1/session/pick-order-swaps",
+                POSITION: "/lol-champ-select/v1/session/position-swaps"
+            };
+            t.SWAP_SESSION_SERVICE_CALL_PATHS = o;
+            const a = {
+                CHAMPION: "/lol-champ-select/v1/ongoing-champion-swap",
+                PICK_ORDER: "/lol-champ-select/v1/ongoing-pick-order-swap",
+                POSITION: "/lol-champ-select/v1/ongoing-position-swap"
+            };
+            t.SWAP_ONGOING_SERVICE_CALL_PATHS = a;
+            t.SWAP_SERVICE_CALL_TIMEOUTS = {
+                CANCEL_MS: 15e3,
+                CLEAR_MS: 1700,
+                ACCEPTED_MS: 200
+            };
+            t.DEFAULT_SWAP_LOCKOUT_SECONDS = 5;
+            t.FINALIZATION_SWAP_LOCKOUT_SECONDS = 15
         }, (e, t, n) => {
             "use strict";
             n.r(t)
@@ -2996,8 +3060,8 @@
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "fr7xLrmn",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["position-assignment-intro-container ",["helper",["if"],[["get",["showPositionAssignmentBackground"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n  "],["append",["helper",["position-assignment-intro"],null,[["map","mapStaticPath","currentSideMapIntroVideo","isShown","hidePins","shouldPlayVideos","showPositionAssignment","skipChampSelectIntroAnimations","pinDropSummoners","mapSide","splashDefocus","isViewingAbilityPreviews","isRanked"],[["get",["map"]],["get",["champSelectBackground"]],["get",["currentSideMapIntroVideo"]],["get",["isShown"]],["get",["isNexusBlitz"]],["get",["showPlayPositionAssignmentVideos"]],["get",["showPositionAssignment"]],["get",["skipChampSelectIntroAnimations"]],["get",["pinDropSummoners"]],["get",["pinDropNotification","mapSide"]],["get",["splashDefocus"]],["get",["isViewingAbilityPreviews"]],["get",["isRanked"]]]]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["append",["helper",["champion-splash-background"],null,[["pickJustLockedIn","splashUnlocked","splashDefocus","hasBans","splashPath","showPositionAssignment","sessionActions","currentSummoner","champSelectScreen","isDraftMode","isShowingGrid","emblems","uxSettings","jmxSettings","isShowingVoteReveal","skinAguments","isViewingAbilityPreviews"],[["get",["pickJustLockedIn"]],["get",["splashUnlocked"]],["get",["splashDefocus"]],["get",["sessionActions","hasBans"]],["get",["splashPath"]],["get",["showPositionAssignment"]],["get",["sessionActions"]],["get",["currentSummoner"]],["get",["champSelectScreen"]],["get",["isDraftMode"]],["get",["isShowingGrid"]],["get",["viewSkin","emblems"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["isShowingVoteReveal"]],["get",["skinAguments"]],["get",["isViewingAbilityPreviews"]]]]],false],["text","\\n\\n\\n"],["open-element","div",[]],["static-attr","class","top-darken"],["flush-element"],["close-element"],["text","\\n"],["append",["helper",["champion-splash-ring"],null,[["currentActions","champSelectScreen","uxSettings","isHeaderExpanded","shouldPlayIntroAnimation"],[["get",["sessionActions","currentActions"]],["get",["champSelectScreen"]],["get",["uxSettings"]],["get",["isHeaderExpanded"]],["get",["shouldPlaySplashRingAnimation"]]]]],false],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-select-summoner-array-container ",["helper",["if"],[["get",["session","timer","inFinalizationPhase"]],"in-finalization"],null]]]],["flush-element"],["text","\\n    "],["append",["helper",["summoner-array"],null,[["summoners","sessionActions","isUILockedForGameStart","uxSettings","showPositionAssignment","skipChampSelectIntroAnimations","isLeft","showFirstPick","timer","currentSummoner","subteamDataList","activeSwap","formattedTime","isPlayingSimulBanOutro","team","viewSkin","boosterPuuid","jmxSettings","isCustomGame","recordDidRequestSucceed","championInventory","champSelectScreen","isRoleSwapEnabled","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","queueId","isFiveSecondsBeforeGameStart","toggleSwapSelectionModal","copyEnemyNames"],[["get",["myTeamSummoners"]],["get",["sessionActions"]],["get",["isUILockedForGameStart"]],["get",["uxSettings"]],["get",["showPositionAssignment"]],["get",["skipChampSelectIntroAnimations"]],true,["get",["showLeftSideFirstPick"]],["get",["session","timer"]],["get",["currentSummoner"]],["get",["subteamDataList"]],["get",["activeSwap"]],["get",["formattedTime"]],["get",["isPlayingSimulBanOutro"]],["get",["session","myTeam"]],["get",["viewSkin"]],["get",["boosterPuuid"]],["get",["jmxSettings"]],["get",["gameflow","gameData","isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["inventory"]],["get",["champSelectScreen"]],["get",["isRoleSwapEnabled"]],["get",["dynamicConfigService","championSwapOnlyQueueIds"]],["get",["dynamicConfigService","pickOrderSwapOnlyQueueIds"]],["get",["queue","id"]],["get",["isFiveSecondsBeforeGameStart"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n\\n    "],["append",["helper",["summoner-array"],null,[["summoners","sessionActions","scoutingDataStore","isChampSelectShown","enemyScoutingCardRenderEnabled","scoutingViewFetchEnabled","scoutingCardMasteryAndRecentEnabled","isUILockedForGameStart","uxSettings","showPositionAssignment","isLeft","showFirstPick","timer","currentSummoner","subteamDataList","formattedTime","isPlayingSimulBanOutro","team","jmxSettings","isCustomGame","recordDidRequestSucceed","championInventory","champSelectScreen","isRoleSwapEnabled","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","queueId","isFiveSecondsBeforeGameStart","toggleSwapSelectionModal","copyEnemyNames"],[["get",["theirTeamSummoners"]],["get",["sessionActions"]],["get",["scoutingDataStore"]],["get",["isShown"]],["get",["dynamicConfigService","enemyScoutingCardRenderEnabled"]],["get",["dynamicConfigService","scoutingViewFetchEnabled"]],["get",["dynamicConfigService","scoutingCardMasteryAndRecentEnabled"]],["get",["isUILockedForGameStart"]],["get",["uxSettings"]],["get",["showPositionAssignment"]],false,["get",["showRightSideFirstPick"]],["get",["session","timer"]],["get",["currentSummoner"]],["get",["subteamDataList"]],["get",["formattedTime"]],["get",["isPlayingSimulBanOutro"]],["get",["session","theirTeam"]],["get",["jmxSettings"]],["get",["gameflow","gameData","isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["inventory"]],["get",["champSelectScreen"]],["get",["isRoleSwapEnabled"]],["get",["dynamicConfigService","championSwapOnlyQueueIds"]],["get",["dynamicConfigService","pickOrderSwapOnlyQueueIds"]],["get",["queue","id"]],["get",["isFiveSecondsBeforeGameStart"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","champion-select-main-container"],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["showPositionAssignment"]],"hidden","visible"],null]]]],["flush-element"],["text","\\n    "],["append",["helper",["bans-container"],null,[["hasSimultaneousBans","myTeamBanActions","theirTeamBanActions","numBans","gameMode"],[["get",["session","hasSimultaneousBans"]],["get",["sessionActions","myTeamBanActions"]],["get",["sessionActions","theirTeamBanActions"]],["get",["session","bans","numBans"]],["get",["gameMode"]]]]],false],["text","\\n      "],["append",["helper",["timer-status"],null,[["allowSubsetChampionPicks","timer","summoner","allowSubsetChampionPicks","isDraftMode","activeAction","enemyActiveAction","alliedActiveAction","allPlayersActTogether","currentActions","activeActions","rerolledChampionId","champSelectScreen","isShowingPositionAssignment","isSpectating","isPlayingCeremony","inFinalizationPhase","isShowingVoteCeremonies","isTeamBuilderGame","formattedTime","displayTimeAsMinuteSecond","minuteSecondTime","isHeaderExpanded","showChampionBench","inventory","benchChampions","allowBattleBoost","isUILockedForGameStart","jmxSettings","isShowingPerksModal","boostableSkinCount","recordDidRequestSucceed","isViewingAbilityPreviews"],[["get",["allowSubsetChampionPicks"]],["get",["session","timer"]],["get",["currentSummoner"]],["get",["allowSubsetChampionPicks"]],["get",["isDraftMode"]],["get",["sessionActions","activeAction"]],["get",["sessionActions","enemyActiveAction"]],["get",["sessionActions","alliedActiveAction"]],["get",["sessionActions","allPlayersActTogether"]],["get",["sessionActions","currentActions"]],["get",["sessionActions","activeActions"]],["get",["rerolledChampionId"]],["get",["champSelectScreen"]],["get",["showPositionAssignment"]],["get",["isSpectating"]],["get",["isPlayingCeremony"]],["get",["session","timer","inFinalizationPhase"]],["get",["isShowingVoteCeremonies"]],["get",["queue","isTeamBuilderManaged"]],["get",["formattedTime"]],["get",["displayTimeAsMinuteSecond"]],["get",["minuteSecondTime"]],["get",["isHeaderExpanded"]],["get",["showChampionBench"]],["get",["inventory"]],["get",["benchChampions"]],["get",["session","allowBattleBoost"]],["get",["isUILockedForGameStart"]],["get",["jmxSettings"]],["get",["isShowingPerksModal"]],["get",["boostableSkinCount"]],["get",["recordDidRequestSucceed"]],["get",["isViewingAbilityPreviews"]]]]],false],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["showPickPhaseComponent"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n        "],["append",["helper",["pick-phase"],null,[["allowSubsetChampionPicks","summoner","sessionActions","actionWasJustCompleted","waitingForBanAnimation","waitingForPickAnimation","map","gameMode","isDraftMode","isSpectating","isPlayingSimulBanOutro","isPlayingCeremony","showVoteShowcase","champSelectScreen","splashPath","splashDefocus","splashUnlocked","timer","myTeam","theirTeam","gameId","uxSettings","jmxSettings","updateIsShowingGrid","updatePickJustLockedIn","isRandomChampionEnabled","randomChampionRateLimitConfig","isBraveryChampionEnabled","transitioningToSelectedScreen","recordDidRequestSucceed","UseNewLoyaltyIcon","isViewingAbilityPreviews"],[["get",["allowSubsetChampionPicks"]],["get",["currentSummoner"]],["get",["sessionActions"]],["get",["actionWasJustCompleted"]],["get",["waitingForBanAnimation"]],["get",["waitingForPickAnimation"]],["get",["map"]],["get",["gameMode"]],["get",["isDraftMode"]],["get",["isSpectating"]],["get",["isPlayingSimulBanOutro"]],["get",["isPlayingCeremony"]],["get",["showVoteShowcase"]],["get",["champSelectScreen"]],["get",["pickSplashPath"]],["get",["pickSplashDefocus"]],["get",["pickSplashUnlocked"]],["get",["session","timer"]],["get",["session","myTeam"]],["get",["session","theirTeam"]],["get",["session","gameId"]],["get",["uxSettings"]],["get",["jmxSettings"]],["helper",["action"],[["get",[null]],["helper",["mut"],[["get",["isShowingGrid"]]],null]],null],["helper",["action"],[["get",[null]],["helper",["mut"],[["get",["pickJustLockedIn"]]],null]],null],["get",["isRandomChampionEnabled"]],["get",["randomChampionRateLimitConfig"]],["get",["isBraveryChampionEnabled"]],["get",["transitioningToSelectedScreen"]],["get",["recordDidRequestSucceed"]],["get",["dynamicConfigService","UseNewLoyaltyIcon"]],["get",["isViewingAbilityPreviews"]]]]],false],["text","\\n      "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["vote-showcase-visibility-wrapper ",["helper",["if"],[["get",["showVoteShowcase"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["champion-showcase-team"],null,[["showcaseActions","introAnimation"],[["get",["sessionActions","myTeamVoteActions"]],["get",["localSummonerActionComplete"]]]]],false],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["vote-reveal-visibility-wrapper ",["helper",["if"],[["get",["isShowingVoteReveal"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["vote-reveal"],null,[["visible","activeAction","summoner"],[["get",["isShowingVoteReveal"]],["get",["sessionActions","activeAction"]],["get",["currentSummoner"]]]]],false],["text","\\n    "],["close-element"],["text","\\n\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["showSkinSelectComponent"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n        "],["append",["helper",["skin-select"],null,[["summoner","map","timeRemaining","inFinalization","rootViewSkin","selectViewSkin","allActions","rerollsDisabled","showRerollButton","tbAllowRerolling","tbRerollsRemaining","uxSettings","jmxSettings","rootComponentShown","allowSkinSelection","ip","rp","timer","isSkinSelectVisible","isShowingGrid","isUILockedForGameStart","recordDidRequestSucceed","UseNewLoyaltyIcon","allowSubsetChampionPicks","setRerolledChampionId","clearRerolledChampionId"],[["get",["currentSummoner"]],["get",["map"]],["get",["session","timer","timeRemaining"]],["get",["session","timer","inFinalizationPhase"]],["get",["viewSkin"]],"selectViewSkin",["get",["sessionActions","allActions"]],["get",["rerollsDisabled"]],["get",["showRerollButton"]],["get",["session","allowRerolling"]],["get",["session","rerollsRemaining"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["isShown"]],["get",["session","allowSkinSelection"]],["get",["ip"]],["get",["rp"]],["get",["session","timer"]],["get",["showSkinSelectComponent"]],["get",["isShowingGrid"]],["get",["isUILockedForGameStart"]],["get",["recordDidRequestSucceed"]],["get",["dynamicConfigService","UseNewLoyaltyIcon"]],["get",["allowSubsetChampionPicks"]],["helper",["action"],[["get",[null]],"setRerolledChampionId"],null],["helper",["action"],[["get",[null]],"clearRerolledChampionId"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n"],["block",["if"],[["get",["isLockedInBravery"]]],null,12],["text","    "],["open-element","div",[]],["dynamic-attr","class",["concat",["loadouts-edit-wrapper ",["helper",["if"],[["get",["shouldShowLoadout"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["loadouts-edit"],null,[["localSummonerLevel","currentSummoner","champOrPickIntent","isUILockedForGameStart","showingPerksModalChanged","currentPerksPage","perksPages","perksSettings","perksTutorialSettings","gameModeSupportsPerks","map","queue","timer","jmxSettings","recordDidRequestSucceed","uxSettings","showPositionAssignment","availableSpells","perPositionRequiredSummonerSpells","perPositionDisallowedSummonerSpells","wardSkins","selectedWardSkin","accountLoadout","isCompanionsEnabled","isRuneRecommenderEnabled","unlockAllRunePageFunctionality","useRuneRecommenderAutoSelect","isRoleSwapEnabled"],[["get",["localSummoner","summonerLevel"]],["get",["currentSummoner"]],["get",["currentSummoner","champion","id"]],["get",["isUILockedForGameStart"]],"showingPerksModalChanged",["get",["currentPerksPage"]],["get",["perksPages"]],["get",["perksSettings"]],["get",["tutorial"]],["get",["gameModeSupportsPerks"]],["get",["map"]],["get",["queue"]],["get",["session","timer"]],["get",["jmxSettings"]],["get",["recordDidRequestSucceed"]],["get",["uxSettings"]],["get",["showPositionAssignment"]],["get",["availableSpells"]],["get",["perPositionRequiredSummonerSpells"]],["get",["perPositionDisallowedSummonerSpells"]],["get",["loadoutsService","wardSkins"]],["get",["selectedWardSkin"]],["get",["accountLoadout"]],["get",["isCompanionsEnabled"]],["get",["dynamicConfigService","runeRecommenderEnabled"]],["get",["dynamicConfigService","unlockAllRunePageFunctionality"]],["get",["useRuneRecommenderAutoSelect"]],["get",["isRoleSwapEnabled"]]]]],false],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["game-info-container ",["helper",["if"],[["get",["isSpectating"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["game-info"],null,[["teamSize"],[["get",["queue","numPlayersPerTeam"]]]]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["shouldShowAbilityPreviews"]]],null,10],["text","\\n"],["open-element","div",[]],["static-attr","class","champion-preview-hover-timer"],["flush-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","champion-preview-eye-image"],["dynamic-attr","src",["unknown",["eyeImage"]],null],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","champion-preview-champion-difficulty-plate"],["flush-element"],["append",["unknown",["tra","champion_preview_champion_difficulty_descriptor_hard_to_play"]],false],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["showGameEventInfoCard"]]],null,9],["text","\\n"],["block",["if"],[["get",["shouldShowChatRoom"]]],null,8],["text","\\n"],["open-element","div",[]],["static-attr","class","bottom-right-buttons"],["flush-element"],["text","\\n"],["block",["if"],[["get",["showQuitButton"]]],null,5,4],["text","  "],["open-element","lol-social-chat-toggle-button",[]],["static-attr","position","inside"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"clickChat"],[["on"],["click"]]],null],["flush-element"],["close-element"],["text","\\n  "],["append",["helper",["missions-tracker"],null,[["jmxSettings","entitlements"],[["get",["jmxSettings"]],["get",["entitlements"]]]]],false],["text","\\n  "],["open-element","div",[]],["static-attr","class","champ-select-voice-button-wrapper"],["flush-element"],["append",["unknown",["voiceButton"]],false],["close-element"],["text","\\n\\n  "],["open-element","lc-toast",[]],["dynamic-attr","open",["unknown",["boostToastOpen"]],null],["dynamic-attr","onHide",["helper",["action"],[["get",[null]],"closeBoostNotificationToast"],null],null],["flush-element"],["text","\\n    "],["open-element","lc-toast-content",[]],["flush-element"],["text","\\n      "],["append",["helper",["boost-notification"],null,[["boostedSkinsMessage"],[["get",["boostToastData","boostedSkinsMessage"]]]]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["showSwapDialog"]]],null,2],["text","\\n"],["block",["if"],[["get",["shouldShowDisconnectNotification"]]],null,1],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["isBugReportEnabled"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","button",[]],["static-attr","class","bug-reporter-button"],["dynamic-attr","onClick",["helper",["action"],[["get",[null]],"reportBug"],null],null],["flush-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["unknown",["disconnect-notification"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lc-layer",[]],["static-attr","index","0"],["dynamic-attr","open",true,null],["flush-element"],["text","\\n      "],["open-element","lc-layer-content",[]],["flush-element"],["text","\\n          "],["append",["helper",["swap-dialog"],null,[["swap","summoners","subteamDataList","otherSummonerPuuid","timeRemaining","inPlanningPhase","inBanPickPhase","inFinalPhase","isUILockedForGameStart","isFiveSecondsBeforeGameStart","recordDidRequestSucceed","toggleSwapSelectionModal"],[["get",["activeSwap"]],["get",["myTeamSummoners"]],["get",["subteamDataList"]],["get",["otherSummonerPuuid"]],["get",["session","timer","timeRemaining"]],["get",["session","timer","inPlanningPhase"]],["get",["session","timer","inBanPickPhase"]],["get",["session","timer","inFinalizationPhase"]],["get",["isUILockedForGameStart"]],["get",["isFiveSecondsBeforeGameStart"]],["get",["recordDidRequestSucceed"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","corner-game-info-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","team-size"],["flush-element"],["text","\\n        "],["append",["unknown",["teamSizeText"]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","queue-name"],["flush-element"],["text","\\n        "],["append",["unknown",["queueNameText"]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "]],"locals":[]},{"statements":[["block",["if"],[["get",["queueNameText"]]],null,3]],"locals":[]},{"statements":[["text","    "],["append",["helper",["quit-button"],null,[["isLegacyChampSelect","isSpectating","disabled","recordDidRequestSucceed"],[["get",["session","isLegacyChampSelect"]],["get",["isSpectating"]],["get",["disableQuitButton"]],["get",["recordDidRequestSucceed"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-social-chat-room",[]],["static-attr","type","championSelect"],["dynamic-attr","room-changed-messages",["unknown",["humanoidNamesJoinedLobbyStringsJson"]],null],["dynamic-attr","summoner-ids-to-name-overrides-json",["unknown",["myTeamSummonerIdsToNamesJson"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-social-chat-room",[]],["static-attr","type","championSelect"],["dynamic-attr","room-changed-messages",["unknown",["humanoidNamesJoinedLobbyStringsJson"]],null],["dynamic-attr","puuids-to-name-overrides-json",["unknown",["myTeamPuuidsToNamesJson"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["pregame-chat-box ",["helper",["if"],[["get",["isSpectating"]],"hidden","visible"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["summonerIdRemovalEnabled"]]],null,7,6],["text","  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","game-event-info-card-container"],["flush-element"],["text","\\n    "],["append",["helper",["game-event-info-card"],null,[["map","eventIndex","shiftedToSide"],[["get",["map"]],["get",["lockedEventIndex"]],["get",["shiftGameEventInfoCard"]]]]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["append",["helper",["ability-previews"],null,[["championAssets","isViewingAbilityPreviews","setAbilityPreviewPath"],[["get",["championAssets"]],["get",["isViewingAbilityPreviews"]],["helper",["action"],[["get",[null]],"setAbilityPreviewPath"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","bravery-champion-title"],["flush-element"],["append",["unknown",["tra","bravery-champion-selected-title"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["unless"],[["get",["isShowingGrid"]]],null,11]],"locals":[]}],"hasPartials":false}',
+                id: "6F4tDszz",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["position-assignment-intro-container ",["helper",["if"],[["get",["showPositionAssignmentBackground"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n  "],["append",["helper",["position-assignment-intro"],null,[["map","mapStaticPath","currentSideMapIntroVideo","isShown","hidePins","shouldPlayVideos","showPositionAssignment","skipChampSelectIntroAnimations","pinDropSummoners","mapSide","splashDefocus","isViewingAbilityPreviews","isRanked"],[["get",["map"]],["get",["champSelectBackground"]],["get",["currentSideMapIntroVideo"]],["get",["isShown"]],["get",["isNexusBlitz"]],["get",["showPlayPositionAssignmentVideos"]],["get",["showPositionAssignment"]],["get",["skipChampSelectIntroAnimations"]],["get",["pinDropSummoners"]],["get",["pinDropNotification","mapSide"]],["get",["splashDefocus"]],["get",["isViewingAbilityPreviews"]],["get",["isRanked"]]]]],false],["text","\\n"],["close-element"],["text","\\n\\n"],["append",["helper",["champion-splash-background"],null,[["pickJustLockedIn","splashUnlocked","splashDefocus","hasBans","splashPath","showPositionAssignment","sessionActions","currentSummoner","champSelectScreen","isDraftMode","isShowingGrid","emblems","uxSettings","jmxSettings","isShowingVoteReveal","skinAguments","isViewingAbilityPreviews"],[["get",["pickJustLockedIn"]],["get",["splashUnlocked"]],["get",["splashDefocus"]],["get",["sessionActions","hasBans"]],["get",["splashPath"]],["get",["showPositionAssignment"]],["get",["sessionActions"]],["get",["currentSummoner"]],["get",["champSelectScreen"]],["get",["isDraftMode"]],["get",["isShowingGrid"]],["get",["viewSkin","emblems"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["isShowingVoteReveal"]],["get",["skinAguments"]],["get",["isViewingAbilityPreviews"]]]]],false],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","top-darken"],["flush-element"],["close-element"],["text","\\n"],["append",["helper",["champion-splash-ring"],null,[["currentActions","champSelectScreen","uxSettings","isHeaderExpanded","shouldPlayIntroAnimation"],[["get",["sessionActions","currentActions"]],["get",["champSelectScreen"]],["get",["uxSettings"]],["get",["isHeaderExpanded"]],["get",["shouldPlaySplashRingAnimation"]]]]],false],["text","\\n\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-select-summoner-array-container ",["helper",["if"],[["get",["session","timer","inFinalizationPhase"]],"in-finalization"],null]]]],["flush-element"],["text","\\n  "],["append",["helper",["summoner-array"],null,[["summoners","sessionActions","isUILockedForGameStart","uxSettings","showPositionAssignment","skipChampSelectIntroAnimations","isLeft","showFirstPick","timer","currentSummoner","subteamDataList","activeSwap","formattedTime","isPlayingSimulBanOutro","team","viewSkin","boosterPuuid","jmxSettings","isCustomGame","recordDidRequestSucceed","championInventory","champSelectScreen","isRoleSwapEnabled","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","queueId","isSwapLockoutPeriod","gameMode","toggleSwapSelectionModal","copyEnemyNames"],[["get",["myTeamSummoners"]],["get",["sessionActions"]],["get",["isUILockedForGameStart"]],["get",["uxSettings"]],["get",["showPositionAssignment"]],["get",["skipChampSelectIntroAnimations"]],true,["get",["showLeftSideFirstPick"]],["get",["session","timer"]],["get",["currentSummoner"]],["get",["subteamDataList"]],["get",["activeSwap"]],["get",["formattedTime"]],["get",["isPlayingSimulBanOutro"]],["get",["session","myTeam"]],["get",["viewSkin"]],["get",["boosterPuuid"]],["get",["jmxSettings"]],["get",["gameflow","gameData","isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["inventory"]],["get",["champSelectScreen"]],["get",["isRoleSwapEnabled"]],["get",["dynamicConfigService","championSwapOnlyQueueIds"]],["get",["dynamicConfigService","pickOrderSwapOnlyQueueIds"]],["get",["queue","id"]],["get",["isSwapLockoutPeriod"]],["get",["gameMode"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n\\n  "],["append",["helper",["summoner-array"],null,[["summoners","sessionActions","scoutingDataStore","isChampSelectShown","enemyScoutingCardRenderEnabled","scoutingViewFetchEnabled","scoutingCardMasteryAndRecentEnabled","isUILockedForGameStart","uxSettings","showPositionAssignment","isLeft","showFirstPick","timer","currentSummoner","subteamDataList","formattedTime","isPlayingSimulBanOutro","team","jmxSettings","isCustomGame","recordDidRequestSucceed","championInventory","champSelectScreen","isRoleSwapEnabled","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","queueId","isSwapLockoutPeriod","gameMode","toggleSwapSelectionModal","copyEnemyNames"],[["get",["theirTeamSummoners"]],["get",["sessionActions"]],["get",["scoutingDataStore"]],["get",["isShown"]],["get",["dynamicConfigService","enemyScoutingCardRenderEnabled"]],["get",["dynamicConfigService","scoutingViewFetchEnabled"]],["get",["dynamicConfigService","scoutingCardMasteryAndRecentEnabled"]],["get",["isUILockedForGameStart"]],["get",["uxSettings"]],["get",["showPositionAssignment"]],false,["get",["showRightSideFirstPick"]],["get",["session","timer"]],["get",["currentSummoner"]],["get",["subteamDataList"]],["get",["formattedTime"]],["get",["isPlayingSimulBanOutro"]],["get",["session","theirTeam"]],["get",["jmxSettings"]],["get",["gameflow","gameData","isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["inventory"]],["get",["champSelectScreen"]],["get",["isRoleSwapEnabled"]],["get",["dynamicConfigService","championSwapOnlyQueueIds"]],["get",["dynamicConfigService","pickOrderSwapOnlyQueueIds"]],["get",["queue","id"]],["get",["isSwapLockoutPeriod"]],["get",["gameMode"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","champion-select-main-container"],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["showPositionAssignment"]],"hidden","visible"],null]]]],["flush-element"],["text","\\n    "],["append",["helper",["bans-container"],null,[["hasSimultaneousBans","myTeamBanActions","theirTeamBanActions","numBans","gameMode"],[["get",["session","hasSimultaneousBans"]],["get",["sessionActions","myTeamBanActions"]],["get",["sessionActions","theirTeamBanActions"]],["get",["session","bans","numBans"]],["get",["gameMode"]]]]],false],["text","\\n    "],["append",["helper",["timer-status"],null,[["allowSubsetChampionPicks","timer","summoner","allowSubsetChampionPicks","isDraftMode","activeAction","enemyActiveAction","alliedActiveAction","allPlayersActTogether","currentActions","activeActions","rerolledChampionId","champSelectScreen","isShowingPositionAssignment","isSpectating","isPlayingCeremony","inFinalizationPhase","isShowingVoteCeremonies","isTeamBuilderGame","formattedTime","displayTimeAsMinuteSecond","minuteSecondTime","isHeaderExpanded","showChampionBench","inventory","benchChampions","allowBattleBoost","isUILockedForGameStart","jmxSettings","isShowingPerksModal","boostableSkinCount","recordDidRequestSucceed","isViewingAbilityPreviews"],[["get",["allowSubsetChampionPicks"]],["get",["session","timer"]],["get",["currentSummoner"]],["get",["allowSubsetChampionPicks"]],["get",["isDraftMode"]],["get",["sessionActions","activeAction"]],["get",["sessionActions","enemyActiveAction"]],["get",["sessionActions","alliedActiveAction"]],["get",["sessionActions","allPlayersActTogether"]],["get",["sessionActions","currentActions"]],["get",["sessionActions","activeActions"]],["get",["rerolledChampionId"]],["get",["champSelectScreen"]],["get",["showPositionAssignment"]],["get",["isSpectating"]],["get",["isPlayingCeremony"]],["get",["session","timer","inFinalizationPhase"]],["get",["isShowingVoteCeremonies"]],["get",["queue","isTeamBuilderManaged"]],["get",["formattedTime"]],["get",["displayTimeAsMinuteSecond"]],["get",["minuteSecondTime"]],["get",["isHeaderExpanded"]],["get",["showChampionBench"]],["get",["inventory"]],["get",["benchChampions"]],["get",["session","allowBattleBoost"]],["get",["isUILockedForGameStart"]],["get",["jmxSettings"]],["get",["isShowingPerksModal"]],["get",["boostableSkinCount"]],["get",["recordDidRequestSucceed"]],["get",["isViewingAbilityPreviews"]]]]],false],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["showPickPhaseComponent"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["pick-phase"],null,[["allowSubsetChampionPicks","summoner","sessionActions","actionWasJustCompleted","waitingForBanAnimation","waitingForPickAnimation","map","gameMode","isDraftMode","isSpectating","isPlayingSimulBanOutro","isPlayingCeremony","showVoteShowcase","champSelectScreen","splashPath","splashDefocus","splashUnlocked","timer","myTeam","theirTeam","gameId","uxSettings","jmxSettings","updateIsShowingGrid","updatePickJustLockedIn","isRandomChampionEnabled","randomChampionRateLimitConfig","isBraveryChampionEnabled","transitioningToSelectedScreen","recordDidRequestSucceed","UseNewLoyaltyIcon","isViewingAbilityPreviews"],[["get",["allowSubsetChampionPicks"]],["get",["currentSummoner"]],["get",["sessionActions"]],["get",["actionWasJustCompleted"]],["get",["waitingForBanAnimation"]],["get",["waitingForPickAnimation"]],["get",["map"]],["get",["gameMode"]],["get",["isDraftMode"]],["get",["isSpectating"]],["get",["isPlayingSimulBanOutro"]],["get",["isPlayingCeremony"]],["get",["showVoteShowcase"]],["get",["champSelectScreen"]],["get",["pickSplashPath"]],["get",["pickSplashDefocus"]],["get",["pickSplashUnlocked"]],["get",["session","timer"]],["get",["session","myTeam"]],["get",["session","theirTeam"]],["get",["session","gameId"]],["get",["uxSettings"]],["get",["jmxSettings"]],["helper",["action"],[["get",[null]],["helper",["mut"],[["get",["isShowingGrid"]]],null]],null],["helper",["action"],[["get",[null]],["helper",["mut"],[["get",["pickJustLockedIn"]]],null]],null],["get",["isRandomChampionEnabled"]],["get",["randomChampionRateLimitConfig"]],["get",["isBraveryChampionEnabled"]],["get",["transitioningToSelectedScreen"]],["get",["recordDidRequestSucceed"]],["get",["dynamicConfigService","UseNewLoyaltyIcon"]],["get",["isViewingAbilityPreviews"]]]]],false],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["vote-showcase-visibility-wrapper ",["helper",["if"],[["get",["showVoteShowcase"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["champion-showcase-team"],null,[["showcaseActions","introAnimation"],[["get",["sessionActions","myTeamVoteActions"]],["get",["localSummonerActionComplete"]]]]],false],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["vote-reveal-visibility-wrapper ",["helper",["if"],[["get",["isShowingVoteReveal"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["vote-reveal"],null,[["visible","activeAction","summoner"],[["get",["isShowingVoteReveal"]],["get",["sessionActions","activeAction"]],["get",["currentSummoner"]]]]],false],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["showSkinSelectComponent"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["skin-select"],null,[["summoner","map","timeRemaining","inFinalization","rootViewSkin","selectViewSkin","allActions","rerollsDisabled","showRerollButton","tbAllowRerolling","tbRerollsRemaining","uxSettings","jmxSettings","rootComponentShown","allowSkinSelection","ip","rp","timer","isSkinSelectVisible","isShowingGrid","isUILockedForGameStart","recordDidRequestSucceed","UseNewLoyaltyIcon","allowSubsetChampionPicks","setRerolledChampionId","clearRerolledChampionId"],[["get",["currentSummoner"]],["get",["map"]],["get",["session","timer","timeRemaining"]],["get",["session","timer","inFinalizationPhase"]],["get",["viewSkin"]],"selectViewSkin",["get",["sessionActions","allActions"]],["get",["rerollsDisabled"]],["get",["showRerollButton"]],["get",["session","allowRerolling"]],["get",["session","rerollsRemaining"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["isShown"]],["get",["session","allowSkinSelection"]],["get",["ip"]],["get",["rp"]],["get",["session","timer"]],["get",["showSkinSelectComponent"]],["get",["isShowingGrid"]],["get",["isUILockedForGameStart"]],["get",["recordDidRequestSucceed"]],["get",["dynamicConfigService","UseNewLoyaltyIcon"]],["get",["allowSubsetChampionPicks"]],["helper",["action"],[["get",[null]],"setRerolledChampionId"],null],["helper",["action"],[["get",[null]],"clearRerolledChampionId"],null]]]],false],["text","\\n    "],["close-element"],["text","\\n"],["block",["if"],[["get",["isLockedInBravery"]]],null,12],["text","    "],["open-element","div",[]],["dynamic-attr","class",["concat",["loadouts-edit-wrapper ",["helper",["if"],[["get",["shouldShowLoadout"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["loadouts-edit"],null,[["localSummonerLevel","currentSummoner","champOrPickIntent","isUILockedForGameStart","showingPerksModalChanged","currentPerksPage","perksPages","perksSettings","perksTutorialSettings","gameModeSupportsPerks","map","queue","timer","jmxSettings","recordDidRequestSucceed","uxSettings","showPositionAssignment","availableSpells","perPositionRequiredSummonerSpells","perPositionDisallowedSummonerSpells","wardSkins","selectedWardSkin","accountLoadout","isCompanionsEnabled","isRuneRecommenderEnabled","unlockAllRunePageFunctionality","useRuneRecommenderAutoSelect","isRoleSwapEnabled"],[["get",["localSummoner","summonerLevel"]],["get",["currentSummoner"]],["get",["currentSummoner","champion","id"]],["get",["isUILockedForGameStart"]],"showingPerksModalChanged",["get",["currentPerksPage"]],["get",["perksPages"]],["get",["perksSettings"]],["get",["tutorial"]],["get",["gameModeSupportsPerks"]],["get",["map"]],["get",["queue"]],["get",["session","timer"]],["get",["jmxSettings"]],["get",["recordDidRequestSucceed"]],["get",["uxSettings"]],["get",["showPositionAssignment"]],["get",["availableSpells"]],["get",["perPositionRequiredSummonerSpells"]],["get",["perPositionDisallowedSummonerSpells"]],["get",["loadoutsService","wardSkins"]],["get",["selectedWardSkin"]],["get",["accountLoadout"]],["get",["isCompanionsEnabled"]],["get",["dynamicConfigService","runeRecommenderEnabled"]],["get",["dynamicConfigService","unlockAllRunePageFunctionality"]],["get",["useRuneRecommenderAutoSelect"]],["get",["isRoleSwapEnabled"]]]]],false],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["game-info-container ",["helper",["if"],[["get",["isSpectating"]],"visible","hidden"],null]]]],["flush-element"],["text","\\n      "],["append",["helper",["game-info"],null,[["teamSize"],[["get",["queue","numPlayersPerTeam"]]]]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["shouldShowAbilityPreviews"]]],null,10],["text","\\n"],["open-element","div",[]],["static-attr","class","champion-preview-hover-timer"],["flush-element"],["text","\\n  "],["open-element","img",[]],["static-attr","class","champion-preview-eye-image"],["dynamic-attr","src",["unknown",["eyeImage"]],null],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","champion-preview-champion-difficulty-plate"],["flush-element"],["append",["unknown",["tra","champion_preview_champion_difficulty_descriptor_hard_to_play"]],false],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["showGameEventInfoCard"]]],null,9],["text","\\n"],["block",["if"],[["get",["shouldShowChatRoom"]]],null,8],["text","\\n"],["open-element","div",[]],["static-attr","class","bottom-right-buttons"],["flush-element"],["text","\\n"],["block",["if"],[["get",["showQuitButton"]]],null,5,4],["text","  "],["open-element","lol-social-chat-toggle-button",[]],["static-attr","position","inside"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"clickChat"],[["on"],["click"]]],null],["flush-element"],["close-element"],["text","\\n  "],["append",["helper",["missions-tracker"],null,[["jmxSettings","entitlements"],[["get",["jmxSettings"]],["get",["entitlements"]]]]],false],["text","\\n  "],["open-element","div",[]],["static-attr","class","champ-select-voice-button-wrapper"],["flush-element"],["append",["unknown",["voiceButton"]],false],["close-element"],["text","\\n\\n  "],["open-element","lc-toast",[]],["dynamic-attr","open",["unknown",["boostToastOpen"]],null],["dynamic-attr","onHide",["helper",["action"],[["get",[null]],"closeBoostNotificationToast"],null],null],["flush-element"],["text","\\n    "],["open-element","lc-toast-content",[]],["flush-element"],["text","\\n      "],["append",["helper",["boost-notification"],null,[["boostedSkinsMessage"],[["get",["boostToastData","boostedSkinsMessage"]]]]],false],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["showSwapDialog"]]],null,2],["text","\\n"],["block",["if"],[["get",["shouldShowDisconnectNotification"]]],null,1],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["isBugReportEnabled"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","button",[]],["static-attr","class","bug-reporter-button"],["dynamic-attr","onClick",["helper",["action"],[["get",[null]],"reportBug"],null],null],["flush-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["unknown",["disconnect-notification"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lc-layer",[]],["static-attr","index","0"],["dynamic-attr","open",true,null],["flush-element"],["text","\\n      "],["open-element","lc-layer-content",[]],["flush-element"],["text","\\n        "],["append",["helper",["swap-dialog"],null,[["swap","summoners","subteamDataList","otherSummonerPuuid","timeRemaining","inPlanningPhase","inBanPickPhase","inFinalPhase","isUILockedForGameStart","isSwapLockoutPeriod","isDraftMode","recordDidRequestSucceed","toggleSwapSelectionModal"],[["get",["activeSwap"]],["get",["myTeamSummoners"]],["get",["subteamDataList"]],["get",["otherSummonerPuuid"]],["get",["session","timer","timeRemaining"]],["get",["session","timer","inPlanningPhase"]],["get",["session","timer","inBanPickPhase"]],["get",["session","timer","inFinalizationPhase"]],["get",["isUILockedForGameStart"]],["get",["isSwapLockoutPeriod"]],["get",["isDraftMode"]],["get",["recordDidRequestSucceed"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","corner-game-info-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","team-size"],["flush-element"],["text","\\n        "],["append",["unknown",["teamSizeText"]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","queue-name"],["flush-element"],["text","\\n        "],["append",["unknown",["queueNameText"]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "]],"locals":[]},{"statements":[["block",["if"],[["get",["queueNameText"]]],null,3]],"locals":[]},{"statements":[["text","    "],["append",["helper",["quit-button"],null,[["isLegacyChampSelect","isSpectating","disabled","recordDidRequestSucceed"],[["get",["session","isLegacyChampSelect"]],["get",["isSpectating"]],["get",["disableQuitButton"]],["get",["recordDidRequestSucceed"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-social-chat-room",[]],["static-attr","type","championSelect"],["dynamic-attr","room-changed-messages",["unknown",["humanoidNamesJoinedLobbyStringsJson"]],null],["dynamic-attr","summoner-ids-to-name-overrides-json",["unknown",["myTeamSummonerIdsToNamesJson"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-social-chat-room",[]],["static-attr","type","championSelect"],["dynamic-attr","room-changed-messages",["unknown",["humanoidNamesJoinedLobbyStringsJson"]],null],["dynamic-attr","puuids-to-name-overrides-json",["unknown",["myTeamPuuidsToNamesJson"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["pregame-chat-box ",["helper",["if"],[["get",["isSpectating"]],"hidden","visible"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["summonerIdRemovalEnabled"]]],null,7,6],["text","  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","game-event-info-card-container"],["flush-element"],["text","\\n    "],["append",["helper",["game-event-info-card"],null,[["map","eventIndex","shiftedToSide"],[["get",["map"]],["get",["lockedEventIndex"]],["get",["shiftGameEventInfoCard"]]]]],false],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["append",["helper",["ability-previews"],null,[["championAssets","isViewingAbilityPreviews","setAbilityPreviewPath"],[["get",["championAssets"]],["get",["isViewingAbilityPreviews"]],["helper",["action"],[["get",[null]],"setAbilityPreviewPath"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","bravery-champion-title"],["flush-element"],["append",["unknown",["tra","bravery-champion-selected-title"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["unless"],[["get",["isShowingGrid"]]],null,11]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3250,14 +3314,14 @@
             }), t.ChampionCardSelectComponent = void 0;
             const s = n(1),
                 o = i(n(4));
-            n(37);
+            n(38);
             const {
                 RunMixin: a
             } = s.EmberAddons.EmberLifeline;
             t.ChampionCardSelectComponent = s.Ember.Component.extend(a, {
                 classNames: ["champion-card-select-component"],
                 classNameBindings: ["hasLuckyCard:has-lucky-card", "hasCardSelected:has-card-selected"],
-                layout: n(38),
+                layout: n(39),
                 pendingRequest: !1,
                 champSelectService: s.Ember.inject.service("champ-select"),
                 cardsDisplayDetails: s.Ember.computed("champSelectService.subsetChampionIds", (function() {
@@ -3306,14 +3370,14 @@
             const s = n(1),
                 o = i(n(4)),
                 a = n(6);
-            n(40);
+            n(41);
             const {
                 RunMixin: l
             } = s.EmberAddons.EmberLifeline;
             t.ChampionCardComponent = s.Ember.Component.extend(l, {
                 classNames: ["champion-card-component"],
                 classNameBindings: ["cardsRendered:card-visible", "cardIsHovered:card-hovered", "cardSelected:card-selected", "introAnimationComplete:card-interactable", "isLuckyCard:lucky-card"],
-                layout: n(41),
+                layout: n(42),
                 champSelectService: s.Ember.inject.service("champ-select"),
                 isAnimationsEnabled: s.Ember.computed.readOnly("uxSettings.largeAreaAnimationsEnabled"),
                 hasLuckyCard: !1,
@@ -3382,6 +3446,9 @@
                 isBraveryCard: s.Ember.computed("championId", (function() {
                     return (0, a.isBraveryChampion)(this.get("championId"))
                 })),
+                isBlessingCard: s.Ember.computed("isLuckyCard", "isBraveryCard", (function() {
+                    return this.get("isLuckyCard") && !this.get("isBraveryCard")
+                })),
                 championName: s.Ember.computed("championId", "champSelectService.championDisplayInfoLookup", "isBraveryCard", (function() {
                     if (this.get("isBraveryCard")) return this.get(`tra.${a.BRAVERY_CHAMP.nameTraKey}`);
                     const e = this.get("champSelectService.championDisplayInfoLookup"),
@@ -3421,8 +3488,8 @@
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "ojoG/Z9A",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-card-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-card-component\\\\style.styl\\" js-path=\\"null\\" "],["text","\\n"],["block",["if"],[["get",["isAnimationsEnabled"]]],null,6,2]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","                  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","blessing-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n                      "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-header"]],false],["close-element"],["text","\\n                      "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-body"]],false],["close-element"],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","champion-card-component-blessing-icon-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],0],["text","          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["open-element","div",[]],["static-attr","class","champion-card-component-wrapper-lowspec"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer-wrapper-lowspec"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-1"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-2"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-3"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-lowspec-border"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["lowspecBorderPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-lowspec-hover"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-card-component-card-back-lowspec"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["lowspecCardBack"]],")"]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-outer-wrapper card-component-lowspec"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-wrapper card-component-lowspec"],["flush-element"],["text","\\n          "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-card-component-champion-icon ",["unknown",["championIconClass"]]]]],["flush-element"],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-name"],["flush-element"],["append",["unknown",["championName"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","visible-state","intro,idle"],["static-attr","class","champion-card-component-click-target"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"championCardClicked"],null],null],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"championCardMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"championCardMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["isLuckyCard"]]],null,1],["text","  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","blessing-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n                      "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-header"]],false],["close-element"],["text","\\n                      "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-body"]],false],["close-element"],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","champion-card-component-blessing-icon-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],3],["text","          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","uikit-condition-delay",[]],["static-attr","duration","1900"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["open-element","div",[]],["static-attr","class","champion-card-component-outer-wrapper"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","champion-card-component-wrapper"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-1"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-2"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-3"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","uikit-state-machine",[]],["static-attr","class","champ-card-state-machine"],["static-attr","state","loading"],["flush-element"],["text","\\n    "],["open-element","uikit-states",[]],["flush-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","loading"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-idle-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","intro"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isLuckyCard"]]],null,5],["text","          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","intro"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","idle"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-idle-animation"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","idle"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-idle-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-switch",[]],["static-attr","visible-state","intro,idle"],["dynamic-attr","state",["concat",[["unknown",["stateMachineState"]]]]],["static-attr","match-string","state"],["flush-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","intro"],["static-attr","class","champion-card-intro-animation"],["dynamic-attr","src",["unknown",["introVideo"]],null],["static-attr","autoplay",""],["static-attr","preload",""],["flush-element"],["close-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","idle"],["static-attr","class","champion-card-idle-animation"],["dynamic-attr","src",["unknown",["idleLoopVideo"]],null],["static-attr","autoplay",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n  "],["close-element"],["text","\\n\\n  "],["open-element","uikit-state-machine",[]],["static-attr","class","champ-card-hover-state-machine"],["static-attr","state","loading"],["flush-element"],["text","\\n    "],["open-element","uikit-states",[]],["flush-element"],["text","\\n      "],["open-element","uikit-state",[]],["static-attr","name","loading"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-intro-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-idle-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-state",[]],["static-attr","name","intro"],["flush-element"],["text","\\n      "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-intro-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n      "],["open-element","uikit-transition",[]],["static-attr","next-state","idle"],["flush-element"],["text","\\n        "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-hover-intro-animation"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-hover-idle-animation"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-state",[]],["static-attr","name","idle"],["flush-element"],["text","\\n      "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-idle-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-switch",[]],["static-attr","visible-state","intro,idle"],["dynamic-attr","state",["concat",[["unknown",["stateMachineHoverState"]]]]],["static-attr","match-string","state"],["static-attr","class","champion-card-hover-switch"],["flush-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","intro"],["static-attr","class","champion-card-hover-intro-animation"],["static-attr","src","/fe/lol-champ-select/video/card-select/Champ_Select_Hover_State_Intro.webm"],["static-attr","autoplay",""],["static-attr","preload",""],["flush-element"],["close-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","idle"],["static-attr","class","champion-card-hover-idle-animation"],["static-attr","src","/fe/lol-champ-select/video/card-select/Champ_Select_Hover_State_Idle_Loop.webm"],["static-attr","autoplay",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n  "],["close-element"],["text","\\n\\n  "],["open-element","video",[]],["static-attr","class","champion-card-selected-animation"],["static-attr","src","/fe/lol-champ-select/video/card-select/Champ_Select_Selected_State.webm"],["static-attr","preload","auto"],["flush-element"],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-outer-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-wrapper"],["flush-element"],["text","\\n          "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-card-component-champion-icon ",["unknown",["championIconClass"]]]]],["flush-element"],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-name"],["flush-element"],["append",["unknown",["championName"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","champion-card-component-click-target"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"championCardClicked"],null],null],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"championCardMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"championCardMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["isLuckyCard"]]],null,4],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "97IWN/kY",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-card-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-card-component\\\\style.styl\\" js-path=\\"null\\" "],["text","\\n"],["block",["if"],[["get",["isAnimationsEnabled"]]],null,8,3]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","                  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","blessing-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n                      "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-header"]],false],["close-element"],["text","\\n                      "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-body"]],false],["close-element"],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","champion-card-component-blessing-icon-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],0],["text","          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-details"],["flush-element"],["text","\\n                "],["append",["unknown",["tra","bravery-champion-select-details-kiwi"]],true],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["open-element","div",[]],["static-attr","class","champion-card-component-wrapper-lowspec"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer-wrapper-lowspec"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-1"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-2"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-3"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-lowspec-border"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["lowspecBorderPath"]],")"]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-lowspec-hover"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-card-component-card-back-lowspec"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["lowspecCardBack"]],")"]]],["flush-element"],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-outer-wrapper card-component-lowspec"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-wrapper card-component-lowspec"],["flush-element"],["text","\\n          "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-card-component-champion-icon ",["unknown",["championIconClass"]]]]],["flush-element"],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-name"],["flush-element"],["append",["unknown",["championName"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["isBraveryCard"]]],null,2],["text","      "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","visible-state","intro,idle"],["static-attr","class","champion-card-component-click-target"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"championCardClicked"],null],null],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"championCardMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"championCardMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["isBlessingCard"]]],null,1],["text","  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","blessing-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n                      "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-header"]],false],["close-element"],["text","\\n                      "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-card-body"]],false],["close-element"],["text","\\n                  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","champion-card-component-blessing-icon-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],4],["text","          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-details"],["flush-element"],["text","\\n                "],["append",["unknown",["tra","bravery-champion-select-details-kiwi"]],true],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","uikit-condition-delay",[]],["static-attr","duration","1900"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["open-element","div",[]],["static-attr","class","champion-card-component-outer-wrapper"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","champion-card-component-wrapper"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-1"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-2"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-layer champion-card-component-champion-layer-3"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["champSplashPath"]],")"]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","uikit-state-machine",[]],["static-attr","class","champ-card-state-machine"],["static-attr","state","loading"],["flush-element"],["text","\\n    "],["open-element","uikit-states",[]],["flush-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","loading"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-idle-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","intro"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isLuckyCard"]]],null,7],["text","          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","intro"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","idle"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-intro-animation"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-idle-animation"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","idle"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-idle-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-switch",[]],["static-attr","visible-state","intro,idle"],["dynamic-attr","state",["concat",[["unknown",["stateMachineState"]]]]],["static-attr","match-string","state"],["flush-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","intro"],["static-attr","class","champion-card-intro-animation"],["dynamic-attr","src",["unknown",["introVideo"]],null],["static-attr","autoplay",""],["static-attr","preload",""],["flush-element"],["close-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","idle"],["static-attr","class","champion-card-idle-animation"],["dynamic-attr","src",["unknown",["idleLoopVideo"]],null],["static-attr","autoplay",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n  "],["close-element"],["text","\\n\\n  "],["open-element","uikit-state-machine",[]],["static-attr","class","champ-card-hover-state-machine"],["static-attr","state","loading"],["flush-element"],["text","\\n    "],["open-element","uikit-states",[]],["flush-element"],["text","\\n      "],["open-element","uikit-state",[]],["static-attr","name","loading"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-intro-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-idle-animation"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-state",[]],["static-attr","name","intro"],["flush-element"],["text","\\n      "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-intro-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n      "],["open-element","uikit-transition",[]],["static-attr","next-state","idle"],["flush-element"],["text","\\n        "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-hover-intro-animation"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-condition-media",[]],["static-attr","selector",".champion-card-hover-idle-animation"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-state",[]],["static-attr","name","idle"],["flush-element"],["text","\\n      "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".champion-card-hover-idle-animation"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-switch",[]],["static-attr","visible-state","intro,idle"],["dynamic-attr","state",["concat",[["unknown",["stateMachineHoverState"]]]]],["static-attr","match-string","state"],["static-attr","class","champion-card-hover-switch"],["flush-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","intro"],["static-attr","class","champion-card-hover-intro-animation"],["static-attr","src","/fe/lol-champ-select/video/card-select/Champ_Select_Hover_State_Intro.webm"],["static-attr","autoplay",""],["static-attr","preload",""],["flush-element"],["close-element"],["text","\\n      "],["open-element","uikit-video",[]],["static-attr","visible-state","idle"],["static-attr","class","champion-card-hover-idle-animation"],["static-attr","src","/fe/lol-champ-select/video/card-select/Champ_Select_Hover_State_Idle_Loop.webm"],["static-attr","autoplay",""],["static-attr","loop",""],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n  "],["close-element"],["text","\\n\\n  "],["open-element","video",[]],["static-attr","class","champion-card-selected-animation"],["static-attr","src","/fe/lol-champ-select/video/card-select/Champ_Select_Selected_State.webm"],["static-attr","preload","auto"],["flush-element"],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-outer-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-label-wrapper"],["flush-element"],["text","\\n          "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-card-component-champion-icon ",["unknown",["championIconClass"]]]]],["flush-element"],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-card-component-champion-name"],["flush-element"],["append",["unknown",["championName"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["isBraveryCard"]]],null,6],["text","      "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","champion-card-component-click-target"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"championCardClicked"],null],null],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"championCardMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"championCardMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["isBlessingCard"]]],null,5],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3439,7 +3506,7 @@
             var i, s = (i = n(4)) && i.__esModule ? i : {
                 default: i
             };
-            n(44);
+            n(45);
             const o = n(1),
                 {
                     Ember: a
@@ -3447,7 +3514,7 @@
                 l = "sfx-ui";
             e.exports = a.Component.extend({
                 classNames: ["action-button-container"],
-                layout: n(45),
+                layout: n(46),
                 audioPool: s.default,
                 mouseEnter: function() {
                     this.get("disabled") || this.audioPool.playSound(l, "/fe/lol-champ-select/sounds/sfx-cs-lockin-button-hover.ogg")
@@ -3478,9 +3545,9 @@
             }), t.default = void 0;
             var i = n(1),
                 s = n(6);
-            n(47);
+            n(48);
             var o = i.Ember.Component.extend({
-                layout: n(48),
+                layout: n(49),
                 tra: i.tra,
                 championAssets: null,
                 isViewingAbilityPreviews: !1,
@@ -3585,7 +3652,7 @@
             var i, s = (i = n(4)) && i.__esModule ? i : {
                 default: i
             };
-            n(50);
+            n(51);
             const o = n(1),
                 {
                     Ember: a,
@@ -3597,7 +3664,7 @@
             e.exports = a.Component.extend(r, {
                 classNames: ["ban-showcase"],
                 classNameBindings: ["visible::removed", "waitingForBans::enemy-team-visible", "hideWaitingForTheirBansLabel::waiting-for-their-team-bans", "enemyTeamBansWrappable:enemy-team-bans-wrappable"],
-                layout: n(51),
+                layout: n(52),
                 waitingForBans: a.computed.or("waitingForMyTeamBans", "waitingForTheirTeamBans"),
                 waitingForMyTeamBans: a.computed.and("isSimultaneousBans", "myTeamIsBanning"),
                 waitingForTheirTeamBans: a.computed.and("isSimultaneousBans", "theirTeamIsBanning"),
@@ -3638,10 +3705,10 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(1);
-            n(53), e.exports = i.Ember.Component.extend({
+            n(54), e.exports = i.Ember.Component.extend({
                 classNames: ["bans-container-component"],
                 classNameBindings: ["bansComponentClass"],
-                layout: n(54),
+                layout: n(55),
                 showGroupedBansWithHeader: i.Ember.computed("gameMode", (function() {
                     return "CHERRY" === this.get("gameMode")
                 })),
@@ -3661,7 +3728,7 @@
             })
         }, (e, t, n) => {
             "use strict";
-            n(56);
+            n(57);
             const i = n(1),
                 {
                     Ember: s
@@ -3669,7 +3736,7 @@
             e.exports = s.Component.extend({
                 classNames: ["ban-showcase-team"],
                 classNameBindings: ["theirTeam:their-team:my-team", "enemyBansHidden::enemy-bans-visible", "introAnimation", "type", "myTeamBanning"],
-                layout: n(57),
+                layout: n(58),
                 type: s.computed("showcaseActions.firstObject.type", (function() {
                     return this.get("showcaseActions.firstObject.type") || ""
                 })),
@@ -3699,7 +3766,7 @@
             var i, s = (i = n(4)) && i.__esModule ? i : {
                 default: i
             };
-            n(56);
+            n(57);
             const o = n(1),
                 {
                     Ember: a,
@@ -3711,7 +3778,7 @@
             e.exports = a.Component.extend(r, {
                 classNames: ["ban-champion"],
                 classNameBindings: ["showcaseAction.champion:selected", "showcaseAction.completed:locked-in", "showcaseAction.snipedPlayerPick:sniped-player-pick", "type"],
-                layout: n(59),
+                layout: n(60),
                 championAssetSubstitution: a.inject.service(),
                 squarePortraitPath: a.computed("showcaseAction.champion", "showcaseAction.champion.squarePortraitPath", (function() {
                     const e = this.get("showcaseAction.champion");
@@ -3752,7 +3819,7 @@
                     } i.default = e, n && n.set(e, i);
                 return i
             }(n(1));
-            n(61);
+            n(62);
             var s = l(n(2)),
                 o = n(6),
                 a = l(n(4));
@@ -3778,7 +3845,7 @@
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(m, {
                 classNames: ["champion-bench"],
-                layout: n(62),
+                layout: n(63),
                 championPreviewService: i.Ember.inject.service("champion-preview"),
                 pendingRequest: !1,
                 isPlayingSound: !1,
@@ -3789,6 +3856,7 @@
                 })),
                 benchLabel: i.Ember.computed.alias("tra.champion_bench_label"),
                 benchInfoTooltip: i.Ember.computed.alias("tra.champion_bench_label_tooltip"),
+                shouldShowBraveryBenchInfoTooltip: !1,
                 playSoundOnAllySwap: c.observeMultiChange("summoner.champion.id", "benchChampions.[]", (function(e) {
                     if (void 0 === e["summoner.champion.id"] && void 0 !== e["benchChampions.[]"] && e["benchChampions.[]"].length > 0 && !this.get("benchSoundOnCooldown")) {
                         this.set("benchSoundOnCooldown", !0);
@@ -3829,8 +3897,8 @@
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "o1dwkyDh",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","bench-label"],["flush-element"],["text","\\n  "],["append",["unknown",["benchLabel"]],false],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],4],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","bench-container"],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["each"],[["get",["benchChampionsSize"]]],null,3],["close-element"],["text","\\n"],["block",["if"],[["get",["allowSubsetChampionPicks"]]],null,2]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","blessing-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n          "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-bench-header"]],false],["close-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-bench-body"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","subset-champions-blessing-bench-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],0],["text","    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["unless"],[["get",["displayAlternateTimer"]]],null,1]],"locals":[]},{"statements":[["text","    "],["append",["helper",["champion-bench-item"],null,[["timer","benchChampions","index","championClicked","benchSwapOnCooldown","inventory","rerolledChampionId"],[["get",["timer"]],["get",["benchChampions"]],["get",["champIndex"]],"championClicked",["get",["benchSwapOnCooldown"]],["get",["inventory"]],["get",["rerolledChampionId"]]]]],false],["text","\\n"]],"locals":["champIndex"]},{"statements":[["text","    "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","padding","small"],["flush-element"],["text","\\n      "],["open-element","p",[]],["flush-element"],["append",["unknown",["benchInfoTooltip"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "crc03mSF",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","bench-label"],["flush-element"],["text","\\n  "],["append",["unknown",["benchLabel"]],false],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],6],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","bench-container"],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["each"],[["get",["benchChampionsSize"]]],null,5],["close-element"],["text","\\n"],["block",["if"],[["get",["allowSubsetChampionPicks"]]],null,4]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","bravery-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n            "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","bravery-champion-selected-title"]],false],["close-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["helper",["sanitize"],[["get",["tra","bravery-champion-select-details-kiwi"]]],null],false],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","subset-champions-bravery-bench-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],0],["text","      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","blessing-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n          "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-bench-header"]],false],["close-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["append",["unknown",["tra","subset-champions-blessing-bench-body"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","subset-champions-blessing-bench-tooltip"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],2],["text","    "],["close-element"],["text","\\n"],["block",["if"],[["get",["shouldShowBraveryBenchInfoTooltip"]]],null,1]],"locals":[]},{"statements":[["block",["unless"],[["get",["displayAlternateTimer"]]],null,3]],"locals":[]},{"statements":[["text","    "],["append",["helper",["champion-bench-item"],null,[["timer","benchChampions","index","championClicked","benchSwapOnCooldown","inventory","rerolledChampionId"],[["get",["timer"]],["get",["benchChampions"]],["get",["champIndex"]],"championClicked",["get",["benchSwapOnCooldown"]],["get",["inventory"]],["get",["rerolledChampionId"]]]]],false],["text","\\n"]],"locals":["champIndex"]},{"statements":[["text","    "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","padding","small"],["flush-element"],["text","\\n      "],["open-element","p",[]],["flush-element"],["append",["unknown",["benchInfoTooltip"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -3861,7 +3929,7 @@
                     return e ? n : t
                 })(e)
             }
-            n(64);
+            n(65);
             const {
                 EmberHelpers: a
             } = i.default, {
@@ -3869,7 +3937,7 @@
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(l, {
                 classNames: ["champion-bench-item"],
-                layout: n(65),
+                layout: n(66),
                 classNameBindings: ["isEmpty:empty-bench-item", "benchSwapOnCooldown:on-cooldown1", "showCooldownAnimation2:on-cooldown2", "showCooldownAnimation3:on-cooldown3", "canPlay::locked-out", "waitingOnFinalizationPhase:waiting-on-finalization"],
                 championPreviewService: i.Ember.inject.service("champion-preview"),
                 champSelectService: i.Ember.inject.service("champ-select"),
@@ -3882,7 +3950,9 @@
                 flyoutBackdropElement: null,
                 flyoutOptions: {},
                 hoverDebounce: 0,
-                isChampionPreviewEnabled: i.Ember.computed.alias("championPreviewService.isChampionPreviewEnabled"),
+                isChampionPreviewEnabled: i.Ember.computed("championPreviewService.isChampionPreviewEnabled", "isBravery", (function() {
+                    return this.get("championPreviewService.isChampionPreviewEnabled") && !this.get("isBravery")
+                })),
                 isInChampionPreviewState: i.Ember.computed.alias("championPreviewService.isInChampionPreviewState"),
                 showFlyout: !1,
                 rumContext: i.Ember.computed("champion", (function() {
@@ -3921,17 +3991,19 @@
                     }), s.CHAMPION_BENCH_ALLY_SWAP_COOLDOWN_MS)), this.set("previousChampionId", t))
                 },
                 isEmpty: i.Ember.computed.not("champion.id"),
-                canPlay: i.Ember.computed("pickableChampionSet", "champion.id", (function() {
-                    const e = this.get("champion.id");
-                    if ((0, s.isBraveryChampion)(e)) return !0;
-                    return (this.get("pickableChampionSet") || new Set).has(e)
+                isBravery: i.Ember.computed("champion.id", (function() {
+                    return (0, s.isBraveryChampion)(this.get("champion.id"))
+                })),
+                canPlay: i.Ember.computed("pickableChampionSet", "champion.id", "isBravery", (function() {
+                    if (this.get("isBravery")) return !0;
+                    return (this.get("pickableChampionSet") || new Set).has(this.get("champion.id"))
                 })),
                 championName: i.Ember.computed.alias("champion.name"),
                 showTooltip: i.Ember.computed("isEmpty", "canPlay", "waitingOnFinalizationPhase", (function() {
                     return !this.get("isEmpty") && (this.get("canPlay") || this.get("waitingOnFinalizationPhase"))
                 })),
-                tooltipText: i.Ember.computed("championName", "waitingOnFinalizationPhase", (function() {
-                    return this.get("waitingOnFinalizationPhase") ? this.get("tra.champion_bench_item_unavailable_tooltip") : this.get("tra.service").formatString("champion_bench_item_tooltip", {
+                tooltipText: i.Ember.computed("championName", "waitingOnFinalizationPhase", "isBravery", (function() {
+                    return this.get("waitingOnFinalizationPhase") ? this.get("tra.champion_bench_item_unavailable_tooltip") : this.get("isBravery") ? void 0 : this.get("tra.service").formatString("champion_bench_item_tooltip", {
                         championName: this.get("championName")
                     })
                 })),
@@ -3941,11 +4013,10 @@
                 click() {
                     this.get("isEmpty") || !this.get("canPlay") || this.get("waitingOnFinalizationPhase") || this.get("onCooldownFromAllySwap") || this.sendAction("championClicked", this.get("champion.id"))
                 },
-                backgroundStyle: i.Ember.computed("champion.id", "champion.squarePortraitPath", (function() {
+                backgroundStyle: i.Ember.computed("champion", "champion.squarePortraitPath", "isBravery", (function() {
                     const e = this.get("champion"),
-                        t = this.get("champion.id"),
-                        n = this.get("championAssetSubstitution");
-                    return "background-image: url('" + ((0, s.isBraveryChampion)(t) ? s.BRAVERY_CHAMP.iconUrl : n.maybeSubstituteSquarePortraitPath(e)) + "');"
+                        t = this.get("championAssetSubstitution");
+                    return "background-image: url('" + (this.get("isBravery") ? s.BRAVERY_CHAMP.iconUrl : t.maybeSubstituteSquarePortraitPath(e)) + "');"
                 })),
                 setChampionPreviewFlyout() {
                     this.set("flyoutOptions", {
@@ -3995,8 +4066,8 @@
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "Kt4FzeTP",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\champion-bench-item\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\champion-bench-item\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\champion-bench-item\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","bench-champion-icon"],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","bench-champion-background"],["dynamic-attr","style",["helper",["sanitize"],[["get",["backgroundStyle"]]],null],null],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isChampionPreviewEnabled"]]],null,3,2],["text","  "],["open-element","div",[]],["static-attr","class","cooldown-mask"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","cooldown"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","left-half-mask"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","left-half"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","right-half"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["append",["unknown",["tooltipText"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],0]],"locals":[]},{"statements":[["block",["if"],[["get",["showTooltip"]]],null,1]],"locals":[]},{"statements":[["text","    "],["open-element","lc-flyout",[]],["dynamic-attr","open",["unknown",["showFlyout"]],null],["dynamic-attr","onHide",["helper",["action"],[["get",[null]],"onFlyoutHide"],null],null],["dynamic-attr","uiKitOptionOverrides",["unknown",["flyoutOptions"]],null],["flush-element"],["text","\\n      "],["open-element","lc-flyout-content",[]],["flush-element"],["text","\\n        "],["append",["helper",["champion-preview"],null,[["championData","showPreview"],[["get",["championData"]],["get",["showFlyout"]]]]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "Wsy8G+qQ",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\champion-bench-item\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\champion-bench-item\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\champion-bench-component\\\\champion-bench-item\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","bench-champion-icon"],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","bench-champion-background"],["dynamic-attr","style",["helper",["sanitize"],[["get",["backgroundStyle"]]],null],null],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isChampionPreviewEnabled"]]],null,5,4],["text","  "],["open-element","div",[]],["static-attr","class","cooldown-mask"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","cooldown"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","left-half-mask"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","left-half"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","right-half"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["unknown",["tooltipText"]],false],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","bravery-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n            "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","bravery-champion-selected-title"]],false],["close-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["helper",["sanitize"],[["get",["tra","bravery-champion-select-details-kiwi"]]],null],false],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isBravery"]]],null,1,0]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["bottom","whole-window"]],2]],"locals":[]},{"statements":[["block",["if"],[["get",["showTooltip"]]],null,3]],"locals":[]},{"statements":[["text","    "],["open-element","lc-flyout",[]],["dynamic-attr","open",["unknown",["showFlyout"]],null],["dynamic-attr","onHide",["helper",["action"],[["get",[null]],"onFlyoutHide"],null],null],["dynamic-attr","uiKitOptionOverrides",["unknown",["flyoutOptions"]],null],["flush-element"],["text","\\n      "],["open-element","lc-flyout-content",[]],["flush-element"],["text","\\n        "],["append",["helper",["champion-preview"],null,[["championData","showPreview"],[["get",["championData"]],["get",["showFlyout"]]]]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -4004,12 +4075,12 @@
             var i = n(1),
                 s = u(n(4)),
                 o = n(6),
-                a = n(67),
-                l = n(68),
-                r = n(69),
-                c = n(71),
+                a = n(68),
+                l = n(69),
+                r = n(70),
+                c = n(72),
                 m = u(n(17)),
-                d = u(n(72));
+                d = u(n(73));
 
             function u(e) {
                 return e && e.__esModule ? e : {
@@ -4020,10 +4091,10 @@
                 RunMixin: p,
                 DomMixin: h
             } = i.EmberAddons.EmberLifeline, g = "championFilterPreferenceKey", f = 3e3, S = [], b = [], y = [];
-            n(73), n(74), n(75), e.exports = i.Ember.Component.extend(p, h, m.default, {
+            n(74), n(75), n(76), e.exports = i.Ember.Component.extend(p, h, m.default, {
                 classNames: ["champion-grid"],
                 classNameBindings: ["visible:champion-grid-visible:champion-grid-hidden", "gridSoftSelected:champion-grid-selected", "hasChampionPicked:champion-grid-picked", "summoner.isBanningNow:champion-grid-banning", "sortByFavorites:sort-by-favorites", "isAnimating:champion-grid-animating"],
-                layout: n(76),
+                layout: n(77),
                 gridEstimatedClientWidth: 622,
                 gridEstimatedClientHeight: 440,
                 largeAreaAnimationsEnabled: i.Ember.computed.bool("uxSettings.largeAreaAnimationsEnabled"),
@@ -4543,7 +4614,7 @@
             }), t.ViewChampionClass = void 0;
             var i = n(1),
                 s = n(6);
-            const o = n(70),
+            const o = n(71),
                 a = i.Ember.Object.extend({
                     id: i.Ember.computed.alias("champion.id"),
                     favoritesEnabled: i.Ember.computed.alias("grid.favoritesEnabled"),
@@ -4685,7 +4756,7 @@
             "use strict";
             var i = n(1),
                 s = n(6),
-                o = n(78);
+                o = n(79);
             const {
                 RunMixin: a
             } = i.EmberAddons.EmberLifeline, l = i.UiKitPlugin.getContextMenuManager();
@@ -4693,7 +4764,7 @@
                 classNames: ["grid-champion"],
                 classNameBindings: ["championConfiguration.champion.selectionStatus.selectedByMe:grid-champion-selected", "championConfiguration.champion.selectionStatus.banIntentedByMe:grid-champion-ban-selected", "championConfiguration.champion.selectionStatus.banIntented", "championConfiguration.champion.selectionStatus.pickIntented", "championConfiguration.champion.selectionStatus.pickIntentedPosition", "championConfiguration.champion.selectionStatus.pickIntentedByMe:self-pick-intented", "favoriteIcon:grid-champion-favorite", "loyaltyIconClass", "championConfiguration.champion.freeToPlay:grid-champion-free-to-play", "isCrowdFavorite:grid-champion-crowd-favorite", "freeToPlayForQueueClass", "championConfiguration.champion.rented:grid-champion-rented", "championConfiguration.champion.selectionStatus.isBanned:grid-champion-banned"],
                 attributeBindings: ["championConfiguration.champion.id:data-id", "championConfiguration.disabledAttr:disabled"],
-                layout: n(79),
+                layout: n(80),
                 championAssetSubstitution: i.Ember.inject.service(),
                 championPreviewService: i.Ember.inject.service("champion-preview"),
                 champSelectService: i.Ember.inject.service("champ-select"),
@@ -4932,7 +5003,7 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(6),
-                s = n(81);
+                s = n(82);
             const o = n(1),
                 {
                     Ember: a,
@@ -4944,10 +5015,10 @@
                 {
                     RunMixin: c
                 } = l.EmberLifeline;
-            n(82), e.exports = a.Component.extend(c, {
+            n(83), e.exports = a.Component.extend(c, {
                 classNames: ["champion-splash-background"],
                 classNameBindings: ["champSelectScreen", "largeAreaAnimationsEnabled:large-area-animations-enabled:large-area-animations-disabled", "isAnimating:is-animating:is-pending", "lastCompletedBanIsPlayerTeam:is-player-team:is-enemy-team", "isRotating:is-rotating:is-not-rotating", "isShowingGrid:is-showing-grid:is-not-showing-grid", "isViewingAbilityPreviews:is-viewing-ability-previews", "newOutroLeft:new-pick-outro-left", "newOutroRight:new-pick-outro-right", "isNotPickingAndNotSelectedScreen:mask-splash", "currentNotification", "showPositionAssignment"],
-                layout: n(83),
+                layout: n(84),
                 isViewingAbilityPreviews: !1,
                 animationDispatcher: a.inject.service("animation-dispatcher"),
                 championAssetSubstitution: a.inject.service(),
@@ -5113,7 +5184,7 @@
             })
         }, (e, t, n) => {
             "use strict";
-            n(85);
+            n(86);
             const i = n(1),
                 {
                     Ember: s
@@ -5121,7 +5192,7 @@
             e.exports = s.Component.extend({
                 classNames: ["champion-splash-ring"],
                 classNameBindings: ["champSelectScreen", "actingSummonerCellClass", "largeAreaAnimationsEnabled:animation-enabled", "shouldPlayIntroAnimation:should-play-intro", "isHeaderExpanded:expanded-header"],
-                layout: n(86),
+                layout: n(87),
                 largeAreaAnimationsEnabled: s.computed.equal("uxSettings.largeAreaAnimationsEnabled", !0),
                 actingSummonerCellClass: s.computed("actingSummonerCell", (function() {
                     return "summoner-acting-now-" + this.get("actingSummonerCell")
@@ -5148,13 +5219,13 @@
             "use strict";
             var i = n(1),
                 s = n(6);
-            n(88);
+            n(89);
             const {
                 RunMixin: o
             } = i.EmberAddons.EmberLifeline;
             e.exports = i.Ember.Component.extend(o, {
                 classNames: ["champion-preview"],
-                layout: n(89),
+                layout: n(90),
                 tra: i.tra,
                 championData: null,
                 isTeammate: !1,
@@ -5320,11 +5391,11 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(1);
-            n(91);
+            n(92);
             const s = i.Ember.Component.extend({
                 classNames: ["champ-select-chroma-modal"],
                 classNameBindings: ["baseSkin.chromaPreviewPath:chroma-view"],
-                layout: n(92),
+                layout: n(93),
                 didReceiveAttrs: function() {
                     this._super(...arguments);
                     const e = this.get("baseSkin"),
@@ -5381,8 +5452,8 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(1);
-            n(94), e.exports = i.Ember.Component.extend({
-                layout: n(95),
+            n(95), e.exports = i.Ember.Component.extend({
+                layout: n(96),
                 classNames: ["disconnect-notification"],
                 champSelectDisconnectService: i.Ember.inject.service("champ-select-disconnect"),
                 init: function() {
@@ -5457,15 +5528,15 @@
                 o = (i = n(4)) && i.__esModule ? i : {
                     default: i
                 },
-                a = n(97),
+                a = n(98),
                 l = n(9),
                 r = n(6);
-            n(99);
+            n(100);
             const {
                 DomMixin: c
             } = s.EmberAddons.EmberLifeline, m = s.UiKitPlugin.getLayerManager(), d = s.ViewportPlugin.fullScreen().getScreenRoot("rcp-fe-lol-champ-select");
             e.exports = s.Ember.Component.extend(c, {
-                layout: n(100),
+                layout: n(101),
                 classNames: ["emotes-edit-button-container"],
                 classNameBindings: ["disabled", "showingEmotes"],
                 showingEmotes: !1,
@@ -5533,7 +5604,7 @@
                 })
             };
             var i = n(1);
-            n(98);
+            n(99);
             i.ComponentFactory.setFactory("FullScreenModal", (function(e) {
                 const t = document.createElement("div");
                 t.className = e.elementClassName;
@@ -5561,7 +5632,7 @@
                 l = 0
             };
             var i = n(1);
-            n(102);
+            n(103);
             const {
                 RunMixin: s
             } = i.EmberAddons.EmberLifeline, o = "show-scouting-card", a = "hide-scouting-card";
@@ -5590,7 +5661,7 @@
                 };
             var m = i.Ember.Component.extend(s, {
                 tagName: "template",
-                layout: n(103),
+                layout: n(104),
                 cardData: null,
                 targetDomNode: null,
                 enabled: !1,
@@ -5686,7 +5757,7 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(1);
-            n(105);
+            n(106);
             const {
                 RunMixin: s
             } = i.EmberAddons.EmberLifeline;
@@ -5695,7 +5766,7 @@
                 classNames: ["flyout-selector-button-container"],
                 classNameBindings: ["item.locked:disabled", "isSelectedItem:selected-item"],
                 attributeBindings: ["data-id"],
-                layout: n(106),
+                layout: n(107),
                 isItemVisible: !1,
                 "data-id": i.Ember.computed.alias("item.id"),
                 isSelectedItem: i.Ember.computed("selectedItem", "item", (function() {
@@ -5746,9 +5817,9 @@
                 RunMixin: l,
                 DomMixin: r
             } = s.EmberAddons.EmberLifeline;
-            n(108);
+            n(109);
             e.exports = s.Ember.Component.extend(l, r, {
-                layout: n(109),
+                layout: n(110),
                 classNames: ["flyout-selector-trigger-button"],
                 classNameBindings: ["disabled:disabled:enabled", "animateButton", "isSpellLocked:locked", "isSpellLocked:swap-jungle-button"],
                 disabled: !1,
@@ -5807,7 +5878,7 @@
             "use strict";
             Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), t.default = void 0, n(111);
+            }), t.default = void 0, n(112);
             const i = n(1),
                 {
                     Ember: s,
@@ -5821,7 +5892,7 @@
                 } = i;
             var r = s.Component.extend(a, {
                 classNames: ["game-event-info-card"],
-                layout: n(112),
+                layout: n(113),
                 animationTimeline: null,
                 didInsertElement: function() {
                     const e = this.get("element"),
@@ -5915,8 +5986,8 @@
                     GAME_CFG_BLIND_DRAFT_ST: "blind_draft",
                     GAME_MUTATOR_OVERRIDE_SHOWDOWN: "showdown"
                 };
-            n(114), e.exports = s.Component.extend({
-                layout: n(115),
+            n(115), e.exports = s.Component.extend({
+                layout: n(116),
                 classNameBindings: ["mutatorName::hidden"],
                 teamSizeText: s.computed("teamSize", (function() {
                     return this.get("tra").formatString("map_size", {
@@ -5952,7 +6023,7 @@
                     default: e
                 }
             }
-            n(117);
+            n(118);
             const r = "sfx-ui",
                 c = s.default.createSound(r, "/fe/lol-champ-select/sounds/sfx-cs-draft-ban-button-hover.ogg"),
                 m = s.default.createSound(r, "/fe/lol-champ-select/sounds/sfx-cs-lockin-button-hover.ogg"),
@@ -5962,7 +6033,7 @@
             e.exports = i.Ember.Component.extend(a.default, {
                 classNames: ["lock-in"],
                 classNameBindings: ["visible:visible:hidden", "summoner.isPickingNow:picking", "summoner.isVotingNow:picking", "summoner.isBanningNow:banning"],
-                layout: n(118),
+                layout: n(119),
                 requestPending: !1,
                 disabled: i.Ember.computed("disabledReason", (function() {
                     return void 0 !== this.get("disabledReason")
@@ -6106,14 +6177,14 @@
                 value: !0
             }), t.default = void 0;
             var i = n(1),
-                s = n(71),
+                s = n(72),
                 o = n(9),
                 a = n(6);
-            n(120);
+            n(121);
             const l = [11, 21, 453],
                 r = "/lol-client-config";
             var c = i.Ember.Component.extend({
-                layout: n(121),
+                layout: n(122),
                 classNames: ["loadouts-edit-component"],
                 loadoutsService: i.Ember.inject.service("champ-select-loadouts"),
                 isRoleSwapEnabled: !1,
@@ -6260,8 +6331,8 @@
                     RunMixin: g
                 } = m.EmberLifeline,
                 f = r("/lol-perks", u().getSocket());
-            n(123), e.exports = c.Component.extend(g, {
-                layout: n(124),
+            n(124), e.exports = c.Component.extend(g, {
+                layout: n(125),
                 classNames: ["perks-page-dropdown-container"],
                 classNameBindings: ["currentPerksPageInvalid"],
                 shouldShowDropdownHighlight: !1,
@@ -6432,9 +6503,9 @@
                 {
                     Ember: s
                 } = i;
-            n(126);
+            n(127);
             e.exports = s.Component.extend({
-                layout: n(127),
+                layout: n(128),
                 tagName: "lol-uikit-dropdown-option",
                 classNames: ["perks-page-dropdown-option"],
                 attributeBindings: ["isSelected:selected", "tagName:slot"],
@@ -6493,7 +6564,7 @@
             var i, s = (i = n(4)) && i.__esModule ? i : {
                 default: i
             };
-            n(129);
+            n(130);
             const o = n(1),
                 {
                     Ember: a,
@@ -6505,7 +6576,7 @@
             e.exports = a.Component.extend(r, {
                 classNames: ["phase-transition"],
                 classNameBindings: ["visible:visible:removed"],
-                layout: n(130),
+                layout: n(131),
                 phaseTransitionLabel: a.computed("ceremonyStringSuffix", "tra.phase_transition_finalization", "tra.phase_transition_one_ban_phase", "tra.phase_transition_one_pick_phase", "tra.phase_transition_one_vote_phase", "tra.phase_transition_ban_1", "tra.phase_transition_ban_2", "tra.phase_transition_pick_1", "tra.phase_transition_pick_2", (function() {
                     const e = `tra.phase_transition_${this.get("ceremonyStringSuffix")}`;
                     return this.get(e)
@@ -6536,9 +6607,9 @@
             var i, s = (i = n(4)) && i.__esModule ? i : {
                     default: i
                 },
-                o = n(81),
+                o = n(82),
                 a = n(6);
-            n(132);
+            n(133);
             const l = n(1),
                 {
                     Ember: r,
@@ -6553,7 +6624,7 @@
             e.exports = r.Component.extend(d, {
                 classNames: ["pick-ban-ring"],
                 classNameBindings: ["champSelectScreen", "isInit:is-init:is-waiting", "isAnimating:is-animating:is-pending", "isTeamBan:is-player-team:is-enemy-team", "shouldShowExpandedRing:expanded-ring", "largeAreaAnimationsEnabled:large-area-animations-enabled:large-area-animations-disabled"],
-                layout: n(133),
+                layout: n(134),
                 isAnimating: r.computed.equal("banSlashAnimationState", o.ANIMATION_STATES.STARTED),
                 banSlashAnimating: !1,
                 isInit: !1,
@@ -6625,7 +6696,7 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(6);
-            n(135);
+            n(136);
             const s = n(1),
                 {
                     Ember: o,
@@ -6641,7 +6712,7 @@
             e.exports = o.Component.extend(r, {
                 classNames: ["pick-phase"],
                 classNameBindings: ["shouldShow:pick-phase-visible:pick-phase-hidden", "shouldShowGrid:champion-grid-visible:champion-grid-hidden"],
-                layout: n(136),
+                layout: n(137),
                 championAssetSubstitution: o.inject.service(),
                 championPreviewService: o.inject.service("champion-preview"),
                 gridRequested: void 0,
@@ -6779,8 +6850,8 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(1);
-            n(138), e.exports = i.Ember.Component.extend({
-                layout: n(139),
+            n(139), e.exports = i.Ember.Component.extend({
+                layout: n(140),
                 classNames: ["player-name-wrapper"]
             })
         }, (e, t, n) => {
@@ -6803,9 +6874,9 @@
                     datadogRum: a,
                     Ember: l
                 } = o;
-            n(141), e.exports = l.Component.extend({
+            n(142), e.exports = l.Component.extend({
                 classNameBindings: ["isSpectating:quit-spectate-button:quit-button"],
-                layout: n(142),
+                layout: n(143),
                 actions: {
                     quitCustom: function() {
                         a.startOperation(a.XP_CGL_PREGAME_CHAMP_SELECT_QUIT);
@@ -6843,12 +6914,12 @@
                     default: e
                 }
             }
-            n(144);
+            n(145);
             const {
                 RunMixin: r
             } = i.EmberAddons.EmberLifeline, c = i.ViewportPlugin.fullScreen().getScreenRoot("rcp-fe-lol-champ-select"), m = "sfx-ui";
             e.exports = i.Ember.Component.extend(r, {
-                layout: n(145),
+                layout: n(146),
                 classNameBindings: [":reroll-button"],
                 didInsertElement() {
                     this._super(...arguments), this.setupResetHandler()
@@ -6921,8 +6992,8 @@
             })
         }, (e, t, n) => {
             "use strict";
-            var i = n(81);
-            n(147);
+            var i = n(82);
+            n(148);
             const s = n(1),
                 {
                     Ember: o
@@ -6933,7 +7004,7 @@
             e.exports = o.Component.extend({
                 classNames: ["ring-gear-component"],
                 classNameBindings: ["champSelectScreen", "isInit:is-init:is-waiting", "shouldShowExpandedRing:expanded-ring:default-ring", "isAnimating:is-animating:is-pending", "isTeamBan:is-player-team:is-enemy-team", "isActive:is-active", "isRotating:is-rotating:is-not-rotating", "isBanCompleted:is-ban-completed", "largeAreaAnimationsEnabled:large-area-animations-enabled:large-area-animations-disabled", "isViewingAbilityPreviews:is-viewing-ability-previews"],
-                layout: n(148),
+                layout: n(149),
                 animationDispatcher: o.inject.service("animation-dispatcher"),
                 isAnimating: o.computed.equal("banLockedInAnimationState", i.ANIMATION_STATES.STARTED),
                 isRotating: o.computed.equal("banRotationAnimationState", i.ANIMATION_STATES.STARTED),
@@ -6977,7 +7048,7 @@
                 RunMixin: s
             } = i.EmberAddons.EmberLifeline, o = i.UiKitPlugin.getTemplateHelper();
             var a = i.Ember.Component.extend(s, {
-                layout: n(150),
+                layout: n(151),
                 classNames: ["rune-recommender-button-component"],
                 didUpdateAttrs: function() {
                     this._super(...arguments);
@@ -7030,7 +7101,7 @@
                 {
                     EmberHelpers: l
                 } = o;
-            n(152);
+            n(153);
             const r = o.EmberDataBinding({
                 Ember: a,
                 websocket: o.getProvider().getSocket(),
@@ -7040,7 +7111,7 @@
             });
             e.exports = a.Component.extend(r, {
                 tagName: "div",
-                layout: n(153),
+                layout: n(154),
                 skinPurchaseService: a.inject.service("skin-purchase"),
                 meetsChampionRequirement: a.computed.alias("skin.isChampionUnlocked"),
                 isSelected: a.computed("skin.id", "selectedSkinId", (function() {
@@ -7114,7 +7185,7 @@
                 {
                     RunMixin: r
                 } = i.EmberAddons.EmberLifeline;
-            n(90), n(155);
+            n(91), n(156);
             const c = i.Ember.Object.extend({
                     containerStyle: i.Ember.computed("offset", "faded", (function() {
                         const e = this.get("offset");
@@ -7153,7 +7224,7 @@
                     }))
                 });
             e.exports = i.Ember.Component.extend(r, {
-                layout: n(156),
+                layout: n(157),
                 classNames: ["skin-carousel"],
                 classNameBindings: ["willTransition"],
                 willTransition: !1,
@@ -7385,9 +7456,9 @@
                 {
                     EmberHelpers: o
                 } = i;
-            n(158), e.exports = s.Component.extend({
+            n(159), e.exports = s.Component.extend({
                 classNames: ["champion-skin-name"],
-                layout: n(159),
+                layout: n(160),
                 champSelectService: s.inject.service("champ-select"),
                 skinName: o.throttled("skin.name", 300),
                 fromLuckyCard: s.computed("allowSubsetChampionPicks", "skin.championId", "champSelectService.subsetChampionIds", (function() {
@@ -7406,7 +7477,7 @@
             })
         }, (e, t, n) => {
             "use strict";
-            n(161);
+            n(162);
             const i = n(1),
                 {
                     Ember: s
@@ -7423,7 +7494,7 @@
                 });
             e.exports = s.Component.extend(a, {
                 classNames: ["skin-purchase"],
-                layout: n(162),
+                layout: n(163),
                 skinPurchaseService: s.inject.service("skin-purchase"),
                 disabled: o.computedGate("skinInfo.active", "invalidPriceData", "viewSkin.isChampionUnlocked", "jmxSettings.LcuChampionSelect.SkinPurchaseEnabled", "jmxSettings.LcuChampionSelect.SkinPurchaseTime", "timeRemaining", "inFinalizationPhase", "invalidSkinInfoTag", (function() {
                     return !this.get("jmxSettings.LcuChampionSelect.SkinPurchaseEnabled") || !!(!this.get("viewSkin.isChampionUnlocked") || !this.get("skinInfo.active") || this.get("timeRemaining") < this.get("jmxSettings.LcuChampionSelect.SkinPurchaseTime") && this.get("inFinalizationPhase") || this.get("invalidSkinInfoTag") || this.get("invalidPriceData"))
@@ -7478,10 +7549,10 @@
             const {
                 RunMixin: a
             } = s.EmberAddons.EmberLifeline;
-            n(164), e.exports = s.Ember.Component.extend(a, {
+            n(165), e.exports = s.Ember.Component.extend(a, {
                 classNames: ["skin-select"],
                 classNameBindings: ["showRerollButton:has-reroll"],
-                layout: n(165),
+                layout: n(166),
                 skinCarouselViewSkinId: void 0,
                 parentSkinIdToSelectedChromaIdMap: {},
                 championAssetSubstitution: s.Ember.inject.service(),
@@ -7576,9 +7647,9 @@
         }, (e, t, n) => {
             "use strict";
             var i = n(1),
-                s = n(71),
+                s = n(72),
                 o = n(6),
-                a = n(167);
+                a = n(31);
             n(168);
             const {
                 RunMixin: l
@@ -7596,8 +7667,9 @@
                 swapTooltipShown: !1,
                 showPositionAssignment: !0,
                 isRoleSwapEnabled: !1,
-                isFiveSecondsBeforeGameStart: !1,
+                isSwapLockoutPeriod: !1,
                 queueId: -1,
+                gameMode: null,
                 shouldShowSwapTooltip: i.Ember.computed("isLeft", "swapTooltipShown", "showPositionAssignment", "team.length", "isRoleSwapEnabled", (function() {
                     return this.get("isLeft") && !this.get("swapTooltipShown") && !this.get("showPositionAssignment") && this.get("team.length") > 1 && this.get("isRoleSwapEnabled")
                 })),
@@ -7730,71 +7802,14 @@
                     }
                 }
             })
-        }, (e, t) => {
-            "use strict";
-            Object.defineProperty(t, "__esModule", {
-                value: !0
-            }), t.SWAP_TYPES = t.SWAP_STATES = t.SWAP_SESSION_SERVICE_CALL_PATHS = t.SWAP_SERVICE_CALL_TIMEOUTS = t.SWAP_SERVICE_CALL_METHODS = t.SWAP_RESOLVED_STATES = t.SWAP_ONGOING_SERVICE_CALL_PATHS = t.SWAP_CREATED_STATES = t.SETTINGS_SWAP_TOGGLE_TOOLTIP = t.INVALID_SWAP_ID = void 0, t.getOngoingSwapServiceCallPath = function(e) {
-                return a[e]
-            }, t.getSwapServiceCallPath = function(e) {
-                return o[e]
-            };
-            t.SETTINGS_SWAP_TOGGLE_TOOLTIP = {
-                SEEN_KEY: "swapToggleTooltipSeen",
-                ICON_CLASS: ".swap-button-component",
-                TITLE_CLASS: "swapping-tooltip-title"
-            };
-            t.INVALID_SWAP_ID = -1;
-            t.SWAP_TYPES = {
-                CHAMPION: "CHAMPION",
-                PICK_ORDER: "PICK_ORDER",
-                POSITION: "POSITION"
-            };
-            const n = {
-                RECEIVED: "RECEIVED",
-                AVAILABLE: "AVAILABLE",
-                SENT: "SENT",
-                BUSY: "BUSY",
-                DECLINED: "DECLINED",
-                ACCEPTED: "ACCEPTED",
-                CANCELLED: "CANCELLED"
-            };
-            t.SWAP_STATES = n;
-            const i = [n.ACCEPTED, n.DECLINED, n.CANCELLED, n.BUSY];
-            t.SWAP_RESOLVED_STATES = i;
-            const s = [n.RECEIVED, n.SENT, n.BUSY];
-            t.SWAP_CREATED_STATES = s;
-            t.SWAP_SERVICE_CALL_METHODS = {
-                CANCEL: "cancel",
-                ACCEPT: "accept",
-                DECLINE: "decline",
-                CLEAR: "clear"
-            };
-            const o = {
-                CHAMPION: "/lol-champ-select/v1/session/champion-swaps",
-                PICK_ORDER: "/lol-champ-select/v1/session/pick-order-swaps",
-                POSITION: "/lol-champ-select/v1/session/position-swaps"
-            };
-            t.SWAP_SESSION_SERVICE_CALL_PATHS = o;
-            const a = {
-                CHAMPION: "/lol-champ-select/v1/ongoing-champion-swap",
-                PICK_ORDER: "/lol-champ-select/v1/ongoing-pick-order-swap",
-                POSITION: "/lol-champ-select/v1/ongoing-position-swap"
-            };
-            t.SWAP_ONGOING_SERVICE_CALL_PATHS = a;
-            t.SWAP_SERVICE_CALL_TIMEOUTS = {
-                CANCEL_MS: 15e3,
-                CLEAR_MS: 1700,
-                ACCEPTED_MS: 200
-            }
         }, (e, t, n) => {
             "use strict";
             n.r(t)
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "hysqdemO",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-array-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-array-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-array-component\\\\index.js\\" "],["text","\\n"],["open-element","span",[]],["dynamic-attr","class",["concat",["first-pick ",["helper",["if"],[["get",["showFirstPick"]],"visible","removed"],null]]]],["flush-element"],["append",["unknown",["tra","first_pick"]],false],["close-element"],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["party ",["helper",["if"],[["get",["shouldShow"]],"visible","hidden"],null]]]],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldUseSubteamLayout"]]],null,6,1],["text","\\n  "],["open-element","div",[]],["static-attr","class","summoner-timer-wrapper"],["flush-element"],["text","\\n    "],["append",["helper",["summoner-timer"],null,[["isInfinite","timerCellId","hideSummonerTimer","formattedTime","isMyTeam"],[["get",["timer","isInfinite"]],["get",["timerCellId"]],["get",["hideSummonerTimer"]],["get",["formattedTime"]],["get",["isLeft"]]]]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-wrapper ",["helper",["if"],[["get",["summoner","isPlaceholder"]],"removed","visible"],null]," ",["helper",["if"],[["get",["isLeft"]],"left","right"],null]]]],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["lines ",["helper",["if"],[["get",["showPositionAssignment"]],"hidden","visible"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["append",["helper",["summoner-object"],null,[["team","summoner","champSelectScreen","currentSummoner","currentSummonerChampionName","inFinalizationPhase","activeSwap","summonerId","subteamDataList","uxSettings","jmxSettings","showPositionAssignment","skipChampSelectIntroAnimations","isLeft","viewSkin","boosterPuuid","isUILockedForGameStart","isCustomGame","recordDidRequestSucceed","championInventory","scoutingDataStore","isChampSelectShown","enemyScoutingCardRenderEnabled","scoutingViewFetchEnabled","scoutingCardMasteryAndRecentEnabled","queueId","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","isFiveSecondsBeforeGameStart","toggleSwapSelectionModal","copyEnemyNames"],[["get",["team"]],["get",["summoner"]],["get",["champSelectScreen"]],["get",["currentSummoner"]],["get",["currentSummoner","champion","name"]],["get",["inFinalizationPhase"]],["get",["activeSwap"]],["get",["summoner","summonerId"]],["get",["subteamDataList"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["showPositionAssignment"]],["get",["skipChampSelectIntroAnimations"]],["get",["isLeft"]],["get",["viewSkin"]],["get",["boosterPuuid"]],["get",["isUILockedForGameStart"]],["get",["isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["championInventory"]],["get",["scoutingDataStore"]],["get",["isChampSelectShown"]],["get",["enemyScoutingCardRenderEnabled"]],["get",["scoutingViewFetchEnabled"]],["get",["scoutingCardMasteryAndRecentEnabled"]],["get",["queueId"]],["get",["championSwapOnlyQueueIds"]],["get",["pickOrderSwapOnlyQueueIds"]],["get",["isFiveSecondsBeforeGameStart"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":["summoner"]},{"statements":[["block",["each"],[["get",["summoners"]]],null,0]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-wrapper ",["helper",["if"],[["get",["summoner","isPlaceholder"]],"removed","visible"],null]," ",["helper",["if"],[["get",["isLeft"]],"left","right"],null]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["dynamic-attr","class",["concat",["lines ",["helper",["if"],[["get",["showPositionAssignment"]],"hidden","visible"],null]]]],["flush-element"],["close-element"],["text","\\n            "],["append",["helper",["summoner-object"],null,[["team","summoner","currentSummoner","currentSummonerChampionName","inFinalizationPhase","activeSwap","summonerId","subteamDataList","uxSettings","jmxSettings","showPositionAssignment","isLeft","showChampionIconTooltip","viewSkin","boosterPuuid","isUILockedForGameStart","isCustomGame","recordDidRequestSucceed","championInventory","scoutingDataStore","isChampSelectShown","enemyScoutingCardRenderEnabled","scoutingViewFetchEnabled","scoutingCardMasteryAndRecentEnabled","queueId","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","isFiveSecondsBeforeGameStart","toggleSwapSelectionModal","copyEnemyNames"],[["get",["team"]],["get",["summoner"]],["get",["currentSummoner"]],["get",["currentSummoner","champion","name"]],["get",["inFinalizationPhase"]],["get",["activeSwap"]],["get",["summoner","summonerId"]],["get",["subteamDataList"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["showPositionAssignment"]],["get",["isLeft"]],true,["get",["viewSkin"]],["get",["boosterPuuid"]],["get",["isUILockedForGameStart"]],["get",["isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["championInventory"]],["get",["scoutingDataStore"]],["get",["isChampSelectShown"]],["get",["enemyScoutingCardRenderEnabled"]],["get",["scoutingViewFetchEnabled"]],["get",["scoutingCardMasteryAndRecentEnabled"]],["get",["queueId"]],["get",["championSwapOnlyQueueIds"]],["get",["pickOrderSwapOnlyQueueIds"]],["get",["isFiveSecondsBeforeGameStart"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["summoner"]},{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","padding","small"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["subteamSummonersData","subteamLabel"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","subteam-summoners-wrapper"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-wrapper"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],3],["text","          "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-arrow"],["flush-element"],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["subteamSummonersData","subteamIconPath"]],");"]]],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n"],["block",["each"],[["get",["subteamSummonersData","summoners"]]],null,2],["text","      "],["close-element"],["text","\\n"]],"locals":["subteamSummonersData"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","subteams-current-action-type-header"],["flush-element"],["append",["unknown",["subteamsCurrentActionTypeHeader"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["subteamsCurrentActionTypeHeader"]]],null,5],["block",["each"],[["get",["subteamsSummonersData"]]],null,4]],"locals":[]}],"hasPartials":false}',
+                id: "VYa94tYc",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-array-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-array-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-array-component\\\\index.js\\" "],["text","\\n"],["open-element","span",[]],["dynamic-attr","class",["concat",["first-pick ",["helper",["if"],[["get",["showFirstPick"]],"visible","removed"],null]]]],["flush-element"],["append",["unknown",["tra","first_pick"]],false],["close-element"],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["party ",["helper",["if"],[["get",["shouldShow"]],"visible","hidden"],null]]]],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["shouldUseSubteamLayout"]]],null,6,1],["text","\\n  "],["open-element","div",[]],["static-attr","class","summoner-timer-wrapper"],["flush-element"],["text","\\n    "],["append",["helper",["summoner-timer"],null,[["isInfinite","timerCellId","hideSummonerTimer","formattedTime","isMyTeam"],[["get",["timer","isInfinite"]],["get",["timerCellId"]],["get",["hideSummonerTimer"]],["get",["formattedTime"]],["get",["isLeft"]]]]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-wrapper ",["helper",["if"],[["get",["summoner","isPlaceholder"]],"removed","visible"],null]," ",["helper",["if"],[["get",["isLeft"]],"left","right"],null]]]],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["lines ",["helper",["if"],[["get",["showPositionAssignment"]],"hidden","visible"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["append",["helper",["summoner-object"],null,[["team","summoner","champSelectScreen","currentSummoner","currentSummonerChampionName","inFinalizationPhase","activeSwap","summonerId","subteamDataList","uxSettings","jmxSettings","showPositionAssignment","skipChampSelectIntroAnimations","isLeft","viewSkin","boosterPuuid","isUILockedForGameStart","isCustomGame","recordDidRequestSucceed","championInventory","scoutingDataStore","isChampSelectShown","enemyScoutingCardRenderEnabled","scoutingViewFetchEnabled","scoutingCardMasteryAndRecentEnabled","queueId","gameMode","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","isSwapLockoutPeriod","toggleSwapSelectionModal","copyEnemyNames"],[["get",["team"]],["get",["summoner"]],["get",["champSelectScreen"]],["get",["currentSummoner"]],["get",["currentSummoner","champion","name"]],["get",["inFinalizationPhase"]],["get",["activeSwap"]],["get",["summoner","summonerId"]],["get",["subteamDataList"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["showPositionAssignment"]],["get",["skipChampSelectIntroAnimations"]],["get",["isLeft"]],["get",["viewSkin"]],["get",["boosterPuuid"]],["get",["isUILockedForGameStart"]],["get",["isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["championInventory"]],["get",["scoutingDataStore"]],["get",["isChampSelectShown"]],["get",["enemyScoutingCardRenderEnabled"]],["get",["scoutingViewFetchEnabled"]],["get",["scoutingCardMasteryAndRecentEnabled"]],["get",["queueId"]],["get",["gameMode"]],["get",["championSwapOnlyQueueIds"]],["get",["pickOrderSwapOnlyQueueIds"]],["get",["isSwapLockoutPeriod"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":["summoner"]},{"statements":[["block",["each"],[["get",["summoners"]]],null,0]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-wrapper ",["helper",["if"],[["get",["summoner","isPlaceholder"]],"removed","visible"],null]," ",["helper",["if"],[["get",["isLeft"]],"left","right"],null]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["dynamic-attr","class",["concat",["lines ",["helper",["if"],[["get",["showPositionAssignment"]],"hidden","visible"],null]]]],["flush-element"],["close-element"],["text","\\n            "],["append",["helper",["summoner-object"],null,[["team","summoner","currentSummoner","currentSummonerChampionName","inFinalizationPhase","activeSwap","summonerId","subteamDataList","uxSettings","jmxSettings","showPositionAssignment","isLeft","showChampionIconTooltip","viewSkin","boosterPuuid","isUILockedForGameStart","isCustomGame","recordDidRequestSucceed","championInventory","scoutingDataStore","isChampSelectShown","enemyScoutingCardRenderEnabled","scoutingViewFetchEnabled","scoutingCardMasteryAndRecentEnabled","queueId","gameMode","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds","isSwapLockoutPeriod","toggleSwapSelectionModal","copyEnemyNames"],[["get",["team"]],["get",["summoner"]],["get",["currentSummoner"]],["get",["currentSummoner","champion","name"]],["get",["inFinalizationPhase"]],["get",["activeSwap"]],["get",["summoner","summonerId"]],["get",["subteamDataList"]],["get",["uxSettings"]],["get",["jmxSettings"]],["get",["showPositionAssignment"]],["get",["isLeft"]],true,["get",["viewSkin"]],["get",["boosterPuuid"]],["get",["isUILockedForGameStart"]],["get",["isCustomGame"]],["get",["recordDidRequestSucceed"]],["get",["championInventory"]],["get",["scoutingDataStore"]],["get",["isChampSelectShown"]],["get",["enemyScoutingCardRenderEnabled"]],["get",["scoutingViewFetchEnabled"]],["get",["scoutingCardMasteryAndRecentEnabled"]],["get",["queueId"]],["get",["gameMode"]],["get",["championSwapOnlyQueueIds"]],["get",["pickOrderSwapOnlyQueueIds"]],["get",["isSwapLockoutPeriod"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["helper",["action"],[["get",[null]],"copyEnemyNames"],null]]]],false],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["summoner"]},{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","padding","small"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["subteamSummonersData","subteamLabel"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","subteam-summoners-wrapper"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-wrapper"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],3],["text","          "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-arrow"],["flush-element"],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["subteamSummonersData","subteamIconPath"]],");"]]],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n"],["block",["each"],[["get",["subteamSummonersData","summoners"]]],null,2],["text","      "],["close-element"],["text","\\n"]],"locals":["subteamSummonersData"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","subteams-current-action-type-header"],["flush-element"],["append",["unknown",["subteamsCurrentActionTypeHeader"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["subteamsCurrentActionTypeHeader"]]],null,5],["block",["each"],[["get",["subteamsSummonersData"]]],null,4]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -8010,7 +8025,7 @@
                     default: i
                 },
                 a = n(6),
-                l = n(167),
+                l = n(31),
                 r = n(178),
                 c = n(28);
             n(179);
@@ -8038,6 +8053,8 @@
                 layout: n(180),
                 classNames: ["summoner-object"],
                 classNameBindings: ["isLeft:left:right", "isPickingNow:is-picking-now", "summoner.isSelf", "isBanningNow:is-banning-now", "summoner.areSummonerActionsComplete:actions-complete", "showIntroAnimation:intro-animation", "summoner.pickSnipedClass", "summoner.shouldShowSelectedSkin:skin-showcase-active", "slotIdClass", "isEnemyNameCopyable:enemy-name-copyable"],
+                gameMode: null,
+                isKiwi: s.Ember.computed.equal("gameMode", "KIWI"),
                 isEnemyNameCopyable: s.Ember.computed("queueId", "summoner.isSummonerInMyTeam", (function() {
                     return a.ENEMY_NAMES_VISIBLE_QUEUE_IDS.includes(Number(this.get("queueId"))) && !this.get("summoner.isSummonerInMyTeam")
                 })),
@@ -8198,14 +8215,16 @@
                 isBanningNow: s.Ember.computed.equal("summoner.activeActionType", "ban"),
                 showChampionIconTooltip: !1,
                 isUILockedForGameStart: !1,
-                isFiveSecondsBeforeGameStart: !1,
+                isSwapLockoutPeriod: !1,
                 showPositionAssignment: !1,
                 queueId: -1,
                 caretOffset: 0,
                 flyoutBackdropElement: null,
                 flyoutOptions: {},
                 hoverDebounce: 0,
-                isChampionPreviewEnabled: s.Ember.computed.alias("championPreviewService.isChampionPreviewEnabled"),
+                isChampionPreviewEnabled: s.Ember.computed("championPreviewService.isChampionPreviewEnabled", "isBravery", (function() {
+                    return this.get("championPreviewService.isChampionPreviewEnabled") && !this.get("isBravery")
+                })),
                 isInChampionPreviewState: s.Ember.computed.alias("championPreviewService.isInChampionPreviewState"),
                 showFlyout: !1,
                 previousChampionId: 0,
@@ -8234,9 +8253,9 @@
                     return this.get("animateActingNowIntro") && this.get("summoner.isActingNow")
                 })),
                 isCustomBot: s.Ember.computed.and("summoner.isHumanoid", "isCustomGame"),
-                showSwapButton: s.Ember.computed("summoner.isSelf", "isLeft", "isUILockedForGameStart", "showPositionAssignment", "summoner.showTrades", "summoner.showSwaps", "summoner.showPositionSwaps", "isFiveSecondsBeforeGameStart", "isCustomBot", (function() {
+                showSwapButton: s.Ember.computed("summoner.isSelf", "isLeft", "isUILockedForGameStart", "showPositionAssignment", "summoner.showTrades", "summoner.showSwaps", "summoner.showPositionSwaps", "isSwapLockoutPeriod", "isCustomBot", (function() {
                     const e = this.get("summoner.showTrades") || this.get("summoner.showSwaps") || this.get("summoner.showPositionSwaps");
-                    return this.get("isLeft") && !this.get("summoner.isSelf") && !this.get("isUILockedForGameStart") && !this.get("showPositionAssignment") && e && !this.get("isFiveSecondsBeforeGameStart") && !this.get("isCustomBot")
+                    return this.get("isLeft") && !this.get("summoner.isSelf") && !this.get("isUILockedForGameStart") && !this.get("showPositionAssignment") && e && !this.get("isSwapLockoutPeriod") && !this.get("isCustomBot")
                 })),
                 summonerHasActiveSwap: s.Ember.computed("activeSwap", "summoner.swapId", "summoner.tradeId", "summoner.positionSwapId", (function() {
                     const e = this.get("activeSwap");
@@ -8345,8 +8364,8 @@
                     }
                     return ""
                 })),
-                isBraveryChampion: s.Ember.computed("summoner.championId", (function() {
-                    return this.get("summoner.championId") === a.BRAVERY_CHAMP.championId
+                isBravery: s.Ember.computed("summoner.championId", (function() {
+                    return (0, a.isBraveryChampion)(this.get("summoner.championId"))
                 })),
                 voicePuuid: s.Ember.computed("summoner.obfuscatedPuuid", "summoner.puuid", (function() {
                     return this.get("summoner.obfuscatedPuuid") || this.get("summoner.puuid")
@@ -9236,8 +9255,8 @@
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "CapquR0i",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-object-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-object-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-object-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["showSubteamIcon"]]],null,17],["block",["if"],[["get",["uxSettings","largeAreaAnimationsEnabled"]]],null,15,14],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["active-bar ",["helper",["if"],[["get",["summoner","shouldShowActingBar"]],"","hidden"],null]]]],["flush-element"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","active-bar-spacer"],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","summoner-container-wrapper"],["flush-element"],["text","\\n\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-spells ",["helper",["if"],[["get",["summoner","shouldShowSpells"]],"","removed"],null]," ",["helper",["unless"],[["get",["bright"]],"dim"],null]]]],["flush-element"],["text","\\n    "],["open-element","img",[]],["static-attr","class","spell spell1"],["dynamic-attr","src",["unknown",["summoner","spell1IconPath"]],null],["flush-element"],["close-element"],["text","\\n    "],["open-element","img",[]],["static-attr","class","spell spell2"],["dynamic-attr","src",["unknown",["summoner","spell2IconPath"]],null],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-ban-item ",["helper",["if"],[["get",["summoner","shouldShowBanIntentIcon"]],"visible","removed"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champ-ban-icon"],["dynamic-attr","style",["concat",["background-image:url(",["unknown",["banIntentSquarePortraitPath"]],")"]]],["flush-element"],["text","\\n      "],["open-element","span",[]],["static-attr","class","ban-icon-overlay"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","summoner-container-spacer"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-container ",["helper",["if"],[["get",["summoner","shouldShowExpanded"]],"expanded","collapsed"],null]]]],["flush-element"],["text","\\n    "],["open-element","lol-parties-comm-halo",[]],["dynamic-attr","puuid",["unknown",["voicePuuid"]],null],["static-attr","size","medium"],["flush-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-icon-container ",["helper",["unless"],[["get",["bright"]],"dim"],null]]]],["flush-element"],["text","\\n"],["block",["unless"],[["get",["shouldShowScoutingCard"]]],null,13],["text","        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-pop-animation ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-shine-animation ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-glow-animation"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-magic-animation"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icons"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-icons-bg"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["positionIconPath"]]],null,9],["block",["if"],[["get",["isBraveryChampion"]]],null,8,7],["text","        "],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["static-attr","class","champion-ring"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-ring-animation"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-magic-animation"],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-magic-animation-inner ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-magic-animation-outer ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["image-ring-spinner\\n            ",["helper",["if"],[["get",["showSummonerActing"]],"visible","removed"],null],"\\n            ",["helper",["if"],[["get",["isLeft"]],"left-side","right-side"],null],"\\n            ",["helper",["if"],[["get",["summoner","isSelf"]],"is-self"],null],"\\n            ",["helper",["if"],[["get",["uxSettings","largeAreaAnimationsEnabled"]],"animated","not-animated"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","img",[]],["dynamic-attr","class",["concat",["summoner-muted-icon ",["helper",["unless"],[["get",["summoner","showMuted"]],"removed"],null]]]],["static-attr","src","/fe/lol-champ-select/images/summoner-object/button-mute.svg"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["showSwapButton"]]],null,3],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-details-spacer"],["flush-element"],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-details"],["dynamic-attr","style",["unknown",["playerDetailsStyle"]],null],["flush-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-vote-projection ",["helper",["unless"],[["get",["voteProjectionText"]],"no-vote-percent"],null]]]],["flush-element"],["text","\\n        "],["append",["unknown",["voteProjectionText"]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-secondary-text ",["helper",["unless"],[["get",["summonerSecondaryText"]],"removed"],null]]]],["flush-element"],["text","\\n        "],["open-element","span",[]],["static-attr","class","summoner-secondary-text-inner"],["flush-element"],["append",["unknown",["summonerSecondaryText"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-primary-text ",["helper",["unless"],[["get",["summonerPrimaryText"]],"hidden"],null]]]],["flush-element"],["text","\\n        "],["append",["unknown",["summonerPrimaryText"]],false],["text","\\n"],["text","        "],["open-element","div",[]],["static-attr","class","summoner-primary-text-glow"],["flush-element"],["append",["unknown",["summonerPrimaryText"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-name ",["helper",["if"],[["get",["showTeamBoostIcon"]],"showing-summoner-booster-icon"],null]]]],["flush-element"],["text","\\n        "],["open-element","span",[]],["static-attr","class","name-text"],["modifier",["action"],[["get",[null]],"copyEnemyName"]],["flush-element"],["text","\\n          "],["append",["helper",["player-name-wrapper"],null,[["displayName"],[["get",["summoner","summonerObjectDisplayName"]]]]],false],["text","\\n        "],["close-element"],["text","\\n"],["block",["if"],[["get",["showTeamBoostIcon"]]],null,2],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"],["block",["if"],[["get",["shouldShowOverlay"]]],null,1],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["shouldShowScoutingCard"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["enemy-scouting-card"],null,[["cardData","enabled","copyRiotId","justCopied","isBanning","selectBan"],[["get",["scoutingCardData"]],["get",["isScoutingCardActive"]],["helper",["action"],[["get",[null]],"copyScoutingRiotId"],null],["get",["scoutingRiotIdJustCopied"]],["get",["isLocalPlayerBanning"]],["helper",["action"],[["get",[null]],"selectScoutingCardBan"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["summoner-overlay"],null,[["displayName","isHumanoid","puuid","summonerId","obfuscatedPuuid","obfuscatedSummonerId","isMuted","isReportingEnabled","jmxSettings","recordDidRequestSucceed","queueId"],[["get",["summoner","summonerObjectDisplayName"]],["get",["summoner","isHumanoid"]],["get",["summoner","puuid"]],["get",["summoner","summonerId"]],["get",["summoner","obfuscatedPuuid"]],["get",["summoner","obfuscatedSummonerId"]],["get",["summoner","showMuted"]],["get",["isReportingEnabled"]],["get",["jmxSettings"]],["get",["recordDidRequestSucceed"]],["get",["queueId"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","summoner-name-booster-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["append",["helper",["swap-button"],null,[["summoner","toggleSwapSelectionModal","uxSettings","recordDidRequestSucceed","summonerHasActiveSwap","queueId","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds"],[["get",["summoner"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["get",["uxSettings"]],["get",["recordDidRequestSucceed"]],["get",["summonerHasActiveSwap"]],["get",["queueId"]],["get",["championSwapOnlyQueueIds"]],["get",["pickOrderSwapOnlyQueueIds"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","                    "],["open-element","lc-flyout",[]],["dynamic-attr","open",["unknown",["showFlyout"]],null],["dynamic-attr","didShow",["helper",["action"],[["get",[null]],"repositionCaret"],null],null],["dynamic-attr","onHide",["helper",["action"],[["get",[null]],"onFlyoutHide"],null],null],["dynamic-attr","uiKitOptionOverrides",["unknown",["flyoutOptions"]],null],["flush-element"],["text","\\n                      "],["open-element","lc-flyout-content",[]],["flush-element"],["text","\\n                        "],["append",["helper",["champion-preview"],null,[["championData","showPreview"],[["get",["championData"]],["get",["showFlyout"]]]]],false],["text","\\n                      "],["close-element"],["text","\\n                    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isChampionPreviewEnabled"]]],null,4]],"locals":[]},{"statements":[["block",["unless"],[["get",["shouldShowScoutingCard"]]],null,5]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","portrait-icon fit-icon"],["dynamic-attr","style",["helper",["sanitize"],[["get",["championIconStyle"]]],null],null],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["unless"],[["get",["showChampionIconTooltip"]]],null,6],["text","            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","portrait-icon fit-icon"],["dynamic-attr","style",["concat",["background-image: url(","/fe/lol-champ-select/images/champion-grid/bravery-champion-circle.png",")"]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","img",[]],["dynamic-attr","src",["unknown",["positionIconPath"]],null],["static-attr","class","svg-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","padding","small"],["flush-element"],["text","\\n                  "],["open-element","p",[]],["flush-element"],["append",["unknown",["summoner","championName"]],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],10]],"locals":[]},{"statements":[["block",["if"],[["get",["summoner","championName"]]],null,11]],"locals":[]},{"statements":[["block",["if"],[["get",["showChampionIconTooltip"]]],null,12]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["image-magic-background ",["unknown",["summoner","actingBackgroundAnimationState"]]," skin-showcase"]]],["dynamic-attr","style",["unknown",["skinShowcaseStyle"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","uikit-state-machine",[]],["static-attr","state","not-acting"],["dynamic-attr","acting-state",["unknown",["summoner","actingBackgroundAnimationState"]],null],["static-attr","class","video-magic-background-state-machine skin-showcase"],["dynamic-attr","style",["unknown",["skinShowcaseStyle"]],null],["flush-element"],["text","\\n    "],["open-element","uikit-states",[]],["flush-element"],["text","\\n      "],["open-element","uikit-state",[]],["static-attr","name","not-acting"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-outro-vid"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","intro"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","is-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","intro"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","idle"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","outro"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","not-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","idle"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","outro"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","not-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","outro"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-outro-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","not-acting"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-outro-vid"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","not-acting"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","not-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["bg-intro-vid video-magic-background ",["helper",["unless"],[["get",["isLeft"]],"right"],null]]]],["static-attr","visible-state","intro"],["dynamic-attr","src",["concat",[["unknown",["banMagicVideo","intro"]]]]],["static-attr","cache-name","rcp-fe-lol-champ-select"],["flush-element"],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["bg-idle-vid video-magic-background ",["helper",["unless"],[["get",["isLeft"]],"right"],null]]]],["static-attr","visible-state","idle"],["dynamic-attr","src",["concat",[["unknown",["banMagicVideo","idle"]]]]],["static-attr","loop","loop"],["static-attr","cache-name","rcp-fe-lol-champ-select"],["flush-element"],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["bg-outro-vid video-magic-background ",["helper",["unless"],[["get",["isLeft"]],"right"],null]]]],["static-attr","visible-state","outro"],["dynamic-attr","src",["concat",[["unknown",["banMagicVideo","outro"]]]]],["static-attr","cache-name","rcp-fe-lol-champ-select"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","padding","small"],["flush-element"],["text","\\n        "],["open-element","p",[]],["flush-element"],["append",["unknown",["subteamLabel"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-wrapper"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],16],["text","    "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-arrow"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["subteamIconPath"]],");"]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "HconJ07v",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-object-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-object-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-champ-select\\\\src\\\\app\\\\summoner-object-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["showSubteamIcon"]]],null,19],["block",["if"],[["get",["uxSettings","largeAreaAnimationsEnabled"]]],null,17,16],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["active-bar ",["helper",["if"],[["get",["summoner","shouldShowActingBar"]],"","hidden"],null]]]],["flush-element"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","active-bar-spacer"],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","summoner-container-wrapper"],["flush-element"],["text","\\n\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-spells ",["helper",["if"],[["get",["summoner","shouldShowSpells"]],"","removed"],null]," ",["helper",["unless"],[["get",["bright"]],"dim"],null]]]],["flush-element"],["text","\\n    "],["open-element","img",[]],["static-attr","class","spell spell1"],["dynamic-attr","src",["unknown",["summoner","spell1IconPath"]],null],["flush-element"],["close-element"],["text","\\n    "],["open-element","img",[]],["static-attr","class","spell spell2"],["dynamic-attr","src",["unknown",["summoner","spell2IconPath"]],null],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-ban-item ",["helper",["if"],[["get",["summoner","shouldShowBanIntentIcon"]],"visible","removed"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champ-ban-icon"],["dynamic-attr","style",["concat",["background-image:url(",["unknown",["banIntentSquarePortraitPath"]],")"]]],["flush-element"],["text","\\n      "],["open-element","span",[]],["static-attr","class","ban-icon-overlay"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n  "],["open-element","div",[]],["static-attr","class","summoner-container-spacer"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-container ",["helper",["if"],[["get",["summoner","shouldShowExpanded"]],"expanded","collapsed"],null]]]],["flush-element"],["text","\\n    "],["open-element","lol-parties-comm-halo",[]],["dynamic-attr","puuid",["unknown",["voicePuuid"]],null],["static-attr","size","medium"],["flush-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-icon-container ",["helper",["unless"],[["get",["bright"]],"dim"],null]]]],["flush-element"],["text","\\n"],["block",["unless"],[["get",["shouldShowScoutingCard"]]],null,15],["text","        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-pop-animation ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-shine-animation ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-glow-animation"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-magic-animation"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icons"],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","champion-icons-bg"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["positionIconPath"]]],null,11],["block",["if"],[["get",["isBravery"]]],null,10,7],["text","        "],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["static-attr","class","champion-ring"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-ring-animation"],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","champion-icon-pick-snipe-magic-animation"],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-magic-animation-inner ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-ring-magic-animation-outer ",["helper",["if"],[["get",["summoner","shouldShowRingAnimations"]],"visible","removed"],null]]]],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["image-ring-spinner\\n            ",["helper",["if"],[["get",["showSummonerActing"]],"visible","removed"],null],"\\n            ",["helper",["if"],[["get",["isLeft"]],"left-side","right-side"],null],"\\n            ",["helper",["if"],[["get",["summoner","isSelf"]],"is-self"],null],"\\n            ",["helper",["if"],[["get",["uxSettings","largeAreaAnimationsEnabled"]],"animated","not-animated"],null]]]],["flush-element"],["close-element"],["text","\\n        "],["open-element","img",[]],["dynamic-attr","class",["concat",["summoner-muted-icon ",["helper",["unless"],[["get",["summoner","showMuted"]],"removed"],null]]]],["static-attr","src","/fe/lol-champ-select/images/summoner-object/button-mute.svg"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["showSwapButton"]]],null,3],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-details-spacer"],["flush-element"],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-details"],["dynamic-attr","style",["unknown",["playerDetailsStyle"]],null],["flush-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["champion-vote-projection ",["helper",["unless"],[["get",["voteProjectionText"]],"no-vote-percent"],null]]]],["flush-element"],["text","\\n        "],["append",["unknown",["voteProjectionText"]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-secondary-text ",["helper",["unless"],[["get",["summonerSecondaryText"]],"removed"],null]]]],["flush-element"],["text","\\n        "],["open-element","span",[]],["static-attr","class","summoner-secondary-text-inner"],["flush-element"],["append",["unknown",["summonerSecondaryText"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-primary-text ",["helper",["unless"],[["get",["summonerPrimaryText"]],"hidden"],null]]]],["flush-element"],["text","\\n        "],["append",["unknown",["summonerPrimaryText"]],false],["text","\\n"],["text","        "],["open-element","div",[]],["static-attr","class","summoner-primary-text-glow"],["flush-element"],["append",["unknown",["summonerPrimaryText"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["dynamic-attr","class",["concat",["summoner-name ",["helper",["if"],[["get",["showTeamBoostIcon"]],"showing-summoner-booster-icon"],null]]]],["flush-element"],["text","\\n        "],["open-element","span",[]],["static-attr","class","name-text"],["modifier",["action"],[["get",[null]],"copyEnemyName"]],["flush-element"],["text","\\n          "],["append",["helper",["player-name-wrapper"],null,[["displayName"],[["get",["summoner","summonerObjectDisplayName"]]]]],false],["text","\\n        "],["close-element"],["text","\\n"],["block",["if"],[["get",["showTeamBoostIcon"]]],null,2],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"],["block",["if"],[["get",["shouldShowOverlay"]]],null,1],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["shouldShowScoutingCard"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["enemy-scouting-card"],null,[["cardData","enabled","copyRiotId","justCopied","isBanning","selectBan"],[["get",["scoutingCardData"]],["get",["isScoutingCardActive"]],["helper",["action"],[["get",[null]],"copyScoutingRiotId"],null],["get",["scoutingRiotIdJustCopied"]],["get",["isLocalPlayerBanning"]],["helper",["action"],[["get",[null]],"selectScoutingCardBan"],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["summoner-overlay"],null,[["displayName","isHumanoid","puuid","summonerId","obfuscatedPuuid","obfuscatedSummonerId","isMuted","isReportingEnabled","jmxSettings","recordDidRequestSucceed","queueId"],[["get",["summoner","summonerObjectDisplayName"]],["get",["summoner","isHumanoid"]],["get",["summoner","puuid"]],["get",["summoner","summonerId"]],["get",["summoner","obfuscatedPuuid"]],["get",["summoner","obfuscatedSummonerId"]],["get",["summoner","showMuted"]],["get",["isReportingEnabled"]],["get",["jmxSettings"]],["get",["recordDidRequestSucceed"]],["get",["queueId"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","summoner-name-booster-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["append",["helper",["swap-button"],null,[["summoner","toggleSwapSelectionModal","uxSettings","recordDidRequestSucceed","summonerHasActiveSwap","queueId","championSwapOnlyQueueIds","pickOrderSwapOnlyQueueIds"],[["get",["summoner"]],["helper",["action"],[["get",[null]],"toggleSwapSelectionModal"],null],["get",["uxSettings"]],["get",["recordDidRequestSucceed"]],["get",["summonerHasActiveSwap"]],["get",["queueId"]],["get",["championSwapOnlyQueueIds"]],["get",["pickOrderSwapOnlyQueueIds"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","                    "],["open-element","lc-flyout",[]],["dynamic-attr","open",["unknown",["showFlyout"]],null],["dynamic-attr","didShow",["helper",["action"],[["get",[null]],"repositionCaret"],null],null],["dynamic-attr","onHide",["helper",["action"],[["get",[null]],"onFlyoutHide"],null],null],["dynamic-attr","uiKitOptionOverrides",["unknown",["flyoutOptions"]],null],["flush-element"],["text","\\n                      "],["open-element","lc-flyout-content",[]],["flush-element"],["text","\\n                        "],["append",["helper",["champion-preview"],null,[["championData","showPreview"],[["get",["championData"]],["get",["showFlyout"]]]]],false],["text","\\n                      "],["close-element"],["text","\\n                    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["isChampionPreviewEnabled"]]],null,4]],"locals":[]},{"statements":[["block",["unless"],[["get",["shouldShowScoutingCard"]]],null,5]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","portrait-icon fit-icon"],["dynamic-attr","style",["helper",["sanitize"],[["get",["championIconStyle"]]],null],null],["dynamic-attr","onmouseenter",["helper",["action"],[["get",[null]],"handleMouseEnter"],null],null],["dynamic-attr","onmouseleave",["helper",["action"],[["get",[null]],"handleMouseLeave"],null],null],["flush-element"],["text","\\n"],["block",["unless"],[["get",["showChampionIconTooltip"]]],null,6],["text","            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["static-attr","class","bravery-icon-tooltip-content"],["static-attr","padding","medium"],["flush-element"],["text","\\n                  "],["open-element","h5",[]],["flush-element"],["append",["unknown",["tra","bravery-champion-selected-title"]],false],["close-element"],["text","\\n                  "],["open-element","p",[]],["flush-element"],["append",["helper",["sanitize"],[["get",["tra","bravery-champion-select-details-kiwi"]]],null],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["right","whole-window"]],8]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","portrait-icon fit-icon"],["dynamic-attr","style",["concat",["background-image: url(","/fe/lol-champ-select/images/champion-grid/bravery-champion-circle.png",")"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["isKiwi"]]],null,9],["text","            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","img",[]],["dynamic-attr","src",["unknown",["positionIconPath"]],null],["static-attr","class","svg-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","padding","small"],["flush-element"],["text","\\n                  "],["open-element","p",[]],["flush-element"],["append",["unknown",["summoner","championName"]],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],12]],"locals":[]},{"statements":[["block",["if"],[["get",["summoner","championName"]]],null,13]],"locals":[]},{"statements":[["block",["if"],[["get",["showChampionIconTooltip"]]],null,14]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["image-magic-background ",["unknown",["summoner","actingBackgroundAnimationState"]]," skin-showcase"]]],["dynamic-attr","style",["unknown",["skinShowcaseStyle"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","uikit-state-machine",[]],["static-attr","state","not-acting"],["dynamic-attr","acting-state",["unknown",["summoner","actingBackgroundAnimationState"]],null],["static-attr","class","video-magic-background-state-machine skin-showcase"],["dynamic-attr","style",["unknown",["skinShowcaseStyle"]],null],["flush-element"],["text","\\n    "],["open-element","uikit-states",[]],["flush-element"],["text","\\n      "],["open-element","uikit-state",[]],["static-attr","name","not-acting"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-outro-vid"],["static-attr","preloading",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","intro"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","can-play",""],["flush-element"],["close-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","is-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","intro"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","idle"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-intro-vid"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","outro"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","not-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","idle"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","outro"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","not-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n      "],["open-element","uikit-state",[]],["static-attr","name","outro"],["flush-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-idle-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n        "],["open-element","uikit-behavior-media",[]],["static-attr","selector",".bg-outro-vid"],["static-attr","playing",""],["flush-element"],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","not-acting"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-media",[]],["static-attr","selector",".bg-outro-vid"],["static-attr","ended",""],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n\\n        "],["open-element","uikit-transition",[]],["static-attr","next-state","not-acting"],["flush-element"],["text","\\n          "],["open-element","uikit-condition-parameter",[]],["static-attr","name","acting-state"],["static-attr","value","not-acting-background"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["bg-intro-vid video-magic-background ",["helper",["unless"],[["get",["isLeft"]],"right"],null]]]],["static-attr","visible-state","intro"],["dynamic-attr","src",["concat",[["unknown",["banMagicVideo","intro"]]]]],["static-attr","cache-name","rcp-fe-lol-champ-select"],["flush-element"],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["bg-idle-vid video-magic-background ",["helper",["unless"],[["get",["isLeft"]],"right"],null]]]],["static-attr","visible-state","idle"],["dynamic-attr","src",["concat",[["unknown",["banMagicVideo","idle"]]]]],["static-attr","loop","loop"],["static-attr","cache-name","rcp-fe-lol-champ-select"],["flush-element"],["close-element"],["text","\\n    "],["open-element","uikit-video",[]],["dynamic-attr","class",["concat",["bg-outro-vid video-magic-background ",["helper",["unless"],[["get",["isLeft"]],"right"],null]]]],["static-attr","visible-state","outro"],["dynamic-attr","src",["concat",[["unknown",["banMagicVideo","outro"]]]]],["static-attr","cache-name","rcp-fe-lol-champ-select"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","padding","small"],["flush-element"],["text","\\n        "],["open-element","p",[]],["flush-element"],["append",["unknown",["subteamLabel"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-wrapper"],["flush-element"],["text","\\n"],["block",["uikit-tooltip"],null,[["tooltipPosition","restrictArea"],["top","whole-window"]],18],["text","    "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon-arrow"],["flush-element"],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-select-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["subteamIconPath"]],");"]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
@@ -9906,7 +9925,7 @@
             var i = n(1),
                 s = r(n(2)),
                 o = r(n(4)),
-                a = n(167),
+                a = n(31),
                 l = n(205);
 
             function r(e) {
@@ -10034,7 +10053,7 @@
                 }(n(1)),
                 s = r(n(2)),
                 o = r(n(4)),
-                a = n(167),
+                a = n(31),
                 l = n(6);
 
             function r(e) {
@@ -10059,7 +10078,7 @@
                 layout: n(210),
                 classNames: ["swap-dialog-component"],
                 subteamDataList: [],
-                isFiveSecondsBeforeGameStart: !1,
+                isSwapLockoutPeriod: !1,
                 init() {
                     this._super(...arguments), this.audioPool = o.default, this.set("isAnimated", !0)
                 },
@@ -10074,7 +10093,7 @@
                     const e = this.get("swap");
                     if (!e) return this.set("isDisplayed", !0), this.swapDialog(this.get("swapResponderIndex"));
                     const t = this.get("summoners");
-                    this.prevSwapState !== e.state ? (this.cancelTask(this._swapCancelTimeout), this.cancelTask(this._swapClearTimeout), e.state === a.SWAP_STATES.SENT && this.scheduleSwapCancel(e.id, e.type), a.SWAP_CREATED_STATES.includes(e.state) && (this.set("isDisplayed", !0), this.swapDialog(this.get("swapOtherSummonerIndex"))), a.SWAP_RESOLVED_STATES.includes(e.state) && this.scheduleSwapClear(e.id, e.state, e.type), this.playSwapSfx(e.state)) : t && t[this.get("swapRequestorIndex")] && t[this.get("swapResponderIndex")] && (this.get("isUILockedForGameStart") || this.get("isFiveSecondsBeforeGameStart")) && this.swapServiceCall(e.id, (0, a.getSwapServiceCallPath)(e.type), a.SWAP_SERVICE_CALL_METHODS.CANCEL), this.prevSwapState = e.state
+                    this.prevSwapState !== e.state ? (this.cancelTask(this._swapCancelTimeout), this.cancelTask(this._swapClearTimeout), e.state === a.SWAP_STATES.SENT && this.scheduleSwapCancel(e.id, e.type), a.SWAP_CREATED_STATES.includes(e.state) && (this.set("isDisplayed", !0), this.swapDialog(this.get("swapOtherSummonerIndex"))), a.SWAP_RESOLVED_STATES.includes(e.state) && this.scheduleSwapClear(e.id, e.state, e.type), this.playSwapSfx(e.state)) : t && t[this.get("swapRequestorIndex")] && t[this.get("swapResponderIndex")] && (this.get("isUILockedForGameStart") || this.get("isSwapLockoutPeriod")) && this.swapServiceCall(e.id, (0, a.getSwapServiceCallPath)(e.type), a.SWAP_SERVICE_CALL_METHODS.CANCEL), this.prevSwapState = e.state
                 },
                 isSelectionDialog: i.Ember.computed("showPickOrderSwapButton", "showPositionSwapButton", "showChampionSwapButton", "isSwapInProgress", (function() {
                     return (this.get("showPickOrderSwapButton") || this.get("showPositionSwapButton") || this.get("showChampionSwapButton")) && !this.get("isSwapInProgress")
@@ -10145,9 +10164,12 @@
                     }
                     t && this.audioPool.playSound("sfx-notifications", t)
                 },
-                swapTimeRemaining: i.Ember.computed("timeRemaining", "inPlanningPhase", "inBanPickPhase", "inFinalPhase", (function() {
-                    let e = a.SWAP_SERVICE_CALL_TIMEOUTS.CANCEL_MS;
-                    return (this.get("inFinalPhase") || this.get("inBanPickPhase")) && (e = this.get("timeRemaining") < 15 ? 1e3 * (this.get("timeRemaining") - 5) : Math.min(e, 1e3 * this.get("timeRemaining"))), e
+                swapTimeRemaining: i.Ember.computed("timeRemaining", "inPlanningPhase", "inBanPickPhase", "inFinalPhase", "isDraftMode", (function() {
+                    if (this.get("inFinalPhase") || this.get("inBanPickPhase")) {
+                        const e = this.get("inFinalPhase") && this.get("isDraftMode") ? a.FINALIZATION_SWAP_LOCKOUT_SECONDS : a.DEFAULT_SWAP_LOCKOUT_SECONDS;
+                        return Math.max(0, Math.min(a.SWAP_SERVICE_CALL_TIMEOUTS.CANCEL_MS, 1e3 * (this.get("timeRemaining") - e)))
+                    }
+                    return a.SWAP_SERVICE_CALL_TIMEOUTS.CANCEL_MS
                 })),
                 scheduleSwapCancel(e, t) {
                     const n = this.get("swapTimeRemaining") > 0 ? this.get("swapTimeRemaining") : 0;
@@ -10218,14 +10240,14 @@
                         swap: i
                     })
                 })),
-                showPickOrderSwapButton: i.Ember.computed("inPlanningPhase", "inBanPickPhase", "currentSummoner", "otherSummoner.showSwaps", "otherSummoner.isDonePicking", "currentSummoner.isDonePicking", "showChampionSwapButton", "swap", "isFiveSecondsBeforeGameStart", (function() {
-                    return !this.get("swap") && Boolean(this.get("currentSummoner")) && (this.get("inPlanningPhase") || this.get("inBanPickPhase")) && !this.get("showChampionSwapButton") && this.get("otherSummoner.showSwaps") && !this.get("otherSummoner.isDonePicking") && !this.get("currentSummoner.isDonePicking") && !this.get("isFiveSecondsBeforeGameStart")
+                showPickOrderSwapButton: i.Ember.computed("inPlanningPhase", "inBanPickPhase", "currentSummoner", "otherSummoner.showSwaps", "otherSummoner.isDonePicking", "currentSummoner.isDonePicking", "showChampionSwapButton", "swap", "isSwapLockoutPeriod", (function() {
+                    return !this.get("swap") && Boolean(this.get("currentSummoner")) && (this.get("inPlanningPhase") || this.get("inBanPickPhase")) && !this.get("showChampionSwapButton") && this.get("otherSummoner.showSwaps") && !this.get("otherSummoner.isDonePicking") && !this.get("currentSummoner.isDonePicking") && !this.get("isSwapLockoutPeriod")
                 })),
-                showChampionSwapButton: i.Ember.computed("otherSummoner.isDonePicking", "currentSummoner.isDonePicking", "otherSummoner.showTrades", "swap", "isUILockedForGameStart", "isFiveSecondsBeforeGameStart", (function() {
-                    return !this.get("swap") && this.get("currentSummoner.isDonePicking") && this.get("otherSummoner.isDonePicking") && this.get("otherSummoner.showTrades") && !this.get("isUILockedForGameStart") && !this.get("isFiveSecondsBeforeGameStart")
+                showChampionSwapButton: i.Ember.computed("otherSummoner.isDonePicking", "currentSummoner.isDonePicking", "otherSummoner.showTrades", "swap", "isUILockedForGameStart", "isSwapLockoutPeriod", (function() {
+                    return !this.get("swap") && this.get("currentSummoner.isDonePicking") && this.get("otherSummoner.isDonePicking") && this.get("otherSummoner.showTrades") && !this.get("isUILockedForGameStart") && !this.get("isSwapLockoutPeriod")
                 })),
-                showPositionSwapButton: i.Ember.computed("isUILockedForGameStart", "otherSummoner.showPositionSwaps", "swap", "isFiveSecondsBeforeGameStart", (function() {
-                    return !this.get("swap") && !this.get("isUILockedForGameStart") && this.get("otherSummoner.showPositionSwaps") && !this.get("isFiveSecondsBeforeGameStart")
+                showPositionSwapButton: i.Ember.computed("isUILockedForGameStart", "otherSummoner.showPositionSwaps", "swap", "isSwapLockoutPeriod", (function() {
+                    return !this.get("swap") && !this.get("isUILockedForGameStart") && this.get("otherSummoner.showPositionSwaps") && !this.get("isSwapLockoutPeriod")
                 })),
                 swapServiceCall(e, t, n) {
                     const o = `${t}/${e}/${n}`;
