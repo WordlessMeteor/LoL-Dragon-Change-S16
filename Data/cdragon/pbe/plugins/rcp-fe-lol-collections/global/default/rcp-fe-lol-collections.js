@@ -1777,12 +1777,15 @@
                         }))
                     }))
                 })), t
-            }, t.isBaseSkin = n, t.isJadeSkin = function(e) {
-                const t = Math.floor(e / 1e3);
-                return t >= s && t <= o
+            }, t.isBaseSkin = n, t.isJadeChampion = i, t.isJadeSkin = function(e) {
+                return i(Math.floor(e / 1e3))
             };
             const s = 6e4,
-                o = 60999
+                o = 60999;
+
+            function i(e) {
+                return e >= s && e <= o
+            }
         }, (e, t, n) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
@@ -6649,9 +6652,10 @@
                 };
             n(127);
             var r = n(128),
-                l = n(129);
-            const a = n(130);
-            var c = o.Ember.Component.extend({
+                l = n(129),
+                a = n(49);
+            const c = n(130);
+            var d = o.Ember.Component.extend({
                 classNames: ["item-set-champion-selector"],
                 classNameBindings: ["isSingleSelect"],
                 layout: i.default,
@@ -6670,13 +6674,13 @@
                 recentlyPlayedChamps: o.Ember.computed("itemSetsService.championMasteries", "selectedChamps.[]", (function() {
                     const e = this.get("itemSetsService.championMasteries"),
                         t = this.get("selectedChamps"),
-                        n = (0, o.Lodash)(e).orderBy(["lastPlayTime"], ["desc"]).take(l.RECENT_CHAMPION_NUM).value();
+                        n = (0, o.Lodash)(e).filter((e => !(0, a.isJadeChampion)(e.championId))).orderBy(["lastPlayTime"], ["desc"]).take(l.RECENT_CHAMPION_NUM).value();
                     return o.Lodash.each(n, (e => {
                         o.Ember.set(e, "selected", o.Lodash.includes(t, e.championId))
                     })), n
                 })),
                 allChampions: o.Ember.computed("itemSetsService.sortedChampions", (function() {
-                    const e = this.get("itemSetsService.sortedChampions");
+                    const e = this.get("itemSetsService.sortedChampions").filter((e => !(0, a.isJadeChampion)(e.id)));
                     return o.Ember.A(e.map((e => o.Ember.Object.create(e))))
                 })),
                 championFilterChanged: o.Ember.on("init", o.Ember.observer("allChampions", "isFilteringOwnedChamps", "currentRoleFilter", "nameFilter", "selectedChamps.[]", (function() {
@@ -6703,7 +6707,7 @@
                     })
                 })),
                 _shouldShowChampion: function(e, t, n, s) {
-                    return !(a.filter(t, [e.name]).length <= 0) && (!(n && !o.Lodash.get(e, "ownership.owned")) && (!s || o.Lodash.get(e, "roles.0") === s.name))
+                    return !(c.filter(t, [e.name]).length <= 0) && (!(n && !o.Lodash.get(e, "ownership.owned")) && (!s || o.Lodash.get(e, "roles.0") === s.name))
                 },
                 nameSearchBlurListener: function(e) {
                     e.relatedTarget || this.sendAction("onNameSearchBlur", e)
@@ -6732,7 +6736,7 @@
                     }
                 }
             });
-            t.default = c
+            t.default = d
         }, (e, t, n) => {
             const s = n(1).Ember;
             e.exports = s.HTMLBars.template({

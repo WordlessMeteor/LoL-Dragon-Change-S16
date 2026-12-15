@@ -3147,7 +3147,7 @@
 			</td>
 		</tr>
 		<tr>
-			<td style="text-align:center;">2026-12-10 10-19-19<br>2026-12-10 10-51-39<br></td>
+			<td style="text-align:center;">2026-12-10 10-19-19<br>2026-12-10 10-51-39</td>
 			<td style="text-align:center;">CDragon: 1/2/1<br>DDragon: 1/2</td>
 			<td>
 				CDragon: <br>
@@ -3159,7 +3159,7 @@
 			</td>
 		</tr>
 		<tr>
-			<td style="text-align:center;">2026-12-11 10-02-40<br></td>
+			<td style="text-align:center;">2026-12-11 10-02-40</td>
 			<td style="text-align:center;">CDragon: 1/2/1</td>
 			<td>
 				CDragon: <br>
@@ -3170,12 +3170,32 @@
 			</td>
 		</tr>
 		<tr>
-			<td style="text-align:center;">2026-12-12 10-23-03<br></td>
+			<td style="text-align:center;">2026-12-12 10-23-03</td>
 			<td style="text-align:center;">CDragon: 1/2/1</td>
 			<td>
 				CDragon: <br>
 					<ul style="list-style-type: disc; margin-left: 20px;">
 						<li>PBE: 17.1.847.0040 -> 17.1.847.4928</li>
+					</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">2026-12-13 09-48-19</td>
+			<td style="text-align:center;">CDragon: 1/2/1</td>
+			<td>No changes</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">2026-12-14 10-37-42</td>
+			<td style="text-align:center;">CDragon: 1/2/1</td>
+			<td>No changes</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;">2026-12-15 10-55-47</td>
+			<td style="text-align:center;">CDragon: 1/2/1</td>
+			<td>
+				CDragon: <br>
+					<ul style="list-style-type: disc; margin-left: 20px;">
+						<li>PBE: 17.1.847.4928 -> 17.1.847.9848</li>
 					</ul>
 			</td>
 		</tr>

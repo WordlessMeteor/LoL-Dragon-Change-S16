@@ -3109,9 +3109,11 @@
                 handleSeasonMemorialDebugModel(e) {
                     e && this.setProperties(e)
                 },
-                hasSeenSeasonMemorialModal: a.Ember.computed("previousSeason.seasonId", "accountLeaguesSettings.data.season-memorial-modal", (function() {
-                    const e = this.get("previousSeason.seasonId");
-                    return (this.get("accountLeaguesSettings.data.season-memorial-modal") || 0) >= e
+                hasSeenSeasonMemorialModal: a.Ember.computed("previousSeason.seasonId", "accountLeaguesSettings.data.season-memorial-modal", "currentRankedStats.highestPreviousSeasonEndTier", (function() {
+                    const e = this.get("previousSeason.seasonId"),
+                        t = this.get("accountLeaguesSettings.data.season-memorial-modal"),
+                        n = !!this.get("currentRankedStats.highestPreviousSeasonEndTier");
+                    return t >= e || !n
                 })),
                 isGameflowPhaseValid: a.Ember.computed("gameflowSession.phase", (function() {
                     const e = this.get("gameflowSession.phase");
@@ -3127,9 +3129,10 @@
                 shouldShowRankedRushInfoModal: a.Ember.computed("isGameflowPhaseValid", "isDependenciesInitialized", "accountLeaguesSettings.data.ranked-rush-ftux-seen", "accountLeaguesSettings", "rankedInfoModalShown", (function() {
                     const e = Boolean(this.get("isDependenciesInitialized")),
                         t = this.get("isGameflowPhaseValid"),
-                        n = !!this.get("accountLeaguesSettings.data.ranked-rush-ftux-seen") || void 0 === this.get("accountLeaguesSettings"),
-                        s = this.get("rankedRushInfoModalShown");
-                    return e && t && !n && !s
+                        n = !!this.get("accountLeaguesSettings.data.ranked-rush-ftux-seen"),
+                        s = void 0 === this.get("accountLeaguesSettings.data.ranked-rush-ftux-seen"),
+                        a = this.get("rankedRushInfoModalShown");
+                    return e && t && (!n || s) && !a
                 })),
                 activeSeason: a.Ember.computed("recentSeasons.@each.seasonStart", "recentSeasons.@each.seasonEnd", (function() {
                     const e = this.get("recentSeasons") || [],

@@ -50575,43 +50575,23 @@
         "epicness": 5,
         "mDataValues": [
             {
-                "mName": "SecondsInCombat",
-                "mValue": 4.0,
+                "mName": "DamageIncreasePerSecond",
+                "mValue": 0.007000000216066837,
                 "__type": "ItemDataValue"
             },
             {
-                "mName": "EternityDamageIncreasePerSecond",
-                "mValue": 0.019999999552965164,
+                "mName": "CombatTimer",
+                "mValue": 5.0,
                 "__type": "ItemDataValue"
             },
             {
-                "mName": "EternityDamageIncreaseMax",
-                "mValue": 0.07999999821186066,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "BuffCounterDuration",
-                "mValue": 4.0,
+                "mName": "DoTCombatTimer",
+                "mValue": 3.0,
                 "__type": "ItemDataValue"
             },
             {
                 "mName": "HealthToAPConversionPercent",
-                "mValue": 0.019999999552965164,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "MaxAPMultiplier",
-                "mValue": 0.05000000074505806,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "VampAmountMelee",
-                "mValue": 0.15000000596046448,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "VampAmountRanged",
-                "mValue": 0.07999999821186066,
+                "mValue": 0.02500000037252903,
                 "__type": "ItemDataValue"
             }
         ],
@@ -50626,64 +50606,15 @@
                     }
                 ],
                 "__type": "GameCalculation"
-            },
-            "MeleeItemCalcValue": {
-                "mFormulaParts": [
-                    {
-                        "mDataValue": "VampAmountMelee",
-                        "__type": "NamedDataValueCalculationPart"
-                    }
-                ],
-                "mDisplayAsPercent": true,
-                "__type": "GameCalculation"
-            },
-            "RangedItemCalcValue": {
-                "mFormulaParts": [
-                    {
-                        "mDataValue": "VampAmountRanged",
-                        "__type": "NamedDataValueCalculationPart"
-                    }
-                ],
-                "mDisplayAsPercent": true,
-                "__type": "GameCalculation"
-            },
-            "ChampRange": {
-                "mSimpleTooltipCalculationDisplay": 5,
-                "mExpandedTooltipCalculationDisplay": 5,
-                "mDefaultGameCalculation": "{792cf56b}",
-                "mConditionalGameCalculation": "{06387172}",
-                "mConditionalCalculationRequirements": {
-                    "__type": "IsRangedCastRequirement"
-                },
-                "__type": "GameCalculationConditional"
-            },
-            "{792cf56b}": {
-                "mFormulaParts": [
-                    {
-                        "mNumber": 1.0,
-                        "__type": "NumberCalculationPart"
-                    }
-                ],
-                "__type": "GameCalculation"
-            },
-            "{06387172}": {
-                "mFormulaParts": [
-                    {
-                        "mNumber": 2.0,
-                        "__type": "NumberCalculationPart"
-                    }
-                ],
-                "__type": "GameCalculation"
             }
         },
-        "mAbilityHasteMod": 15.0,
-        "mFlatHPPoolMod": 350.0,
+        "mFlatHPPoolMod": 300.0,
         "mFlatMagicDamageMod": 60.0,
+        "PercentOmnivampMod": 0.10000000149011612,
         "sellBackModifier": 0.5,
         "mCategories": [
             "Health",
             "SpellDamage",
-            "CooldownReduction",
             "SpellVamp"
         ],
         "mItemDataAvailability": {
@@ -50718,7 +50649,7 @@
                                 "__type": "TooltipInstanceListElement"
                             },
                             {
-                                "type": "AbilityHaste",
+                                "type": "Omnivamp",
                                 "__type": "TooltipInstanceListElement"
                             }
                         ],
@@ -252910,6 +252841,18 @@
                 "__type": "ItemDataValue"
             }
         ],
+        "DataValuesModeOverride": {
+            "Kiwi": {
+                "DataValues": [
+                    {
+                        "mName": "DamageIncreasePerSecond",
+                        "mValue": 0.0010000000474974513,
+                        "__type": "ItemDataValue"
+                    }
+                ],
+                "__type": "ItemDataValues"
+            }
+        },
         "mItemCalculations": {
             "{1247259a}": {
                 "mFormulaParts": [
@@ -252991,7 +252934,7 @@
                 "4633_Damage_Tar": "Items/4633/Particles/4633_Damage_Tar",
                 "4633_Damage_Tar_Max": "Items/4633/Particles/4633_Damage_Tar_Max",
                 "4633_Heal_Self": "Items/4633/Particles/4633_Heal_Self",
-                "{d9799fcc}": "{13eee22c}"
+                "4633_Buff_Self_Pulse": "Items/4633/Particles/4633_Buff_Self_Pulse"
             },
             "__type": "ResourceResolver"
         },
@@ -256139,7 +256082,7 @@
         "objectPath": "Items/4633/Particles/4633_Buff_Self_Max",
         "__type": "VfxSystemDefinitionData"
     },
-    "{13eee22c}": {
+    "Items/4633/Particles/4633_Buff_Self_Pulse": {
         "complexEmitterDefinitionData": [
             {
                 "timeBeforeFirstEmission": 0.05000000074505806,
@@ -257245,7 +257188,7 @@
         ],
         "particleName": "4633_Buff_Self_Pulse",
         "particlePath": "Items/4633/Particles/4633_Buff_Self_Pulse",
-        "objectPath": "{13eee22c}",
+        "objectPath": "Items/4633/Particles/4633_Buff_Self_Pulse",
         "__type": "VfxSystemDefinitionData"
     },
     "Items/4633/Particles/4633_Heal_Self": {
@@ -304411,7 +304354,9 @@
             "{a894eef8}"
         ],
         "mItemAdviceAttributes": [
-            "{48ff8661}"
+            "{48ff8661}",
+            "{f3246d2c}",
+            "{39b1adc9}"
         ],
         "price": 1050,
         "mItemCalloutSpectator": true,
@@ -803178,6 +803123,157 @@
         },
         "__type": "SpellObject"
     },
+    "{2432f94b}": {
+        "mDisplayName": "Item_229503_Name",
+        "itemID": 229503,
+        "maxStack": 1,
+        "mItemGroups": [
+            "Items/ItemGroups/Default",
+            "{6ff8512a}"
+        ],
+        "mItemAdviceAttributes": [
+            "{165d7c1f}",
+            "{39b1adc9}"
+        ],
+        "price": 2500,
+        "mCanBeSold": true,
+        "epicness": 5,
+        "mDataValues": [
+            {
+                "mName": "SlowAmount",
+                "mValue": 0.30000001192092896,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "SlowDuration",
+                "mValue": 1.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "StackDuration",
+                "mValue": 3.5,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "HitsToTriggerSlow",
+                "mValue": 3.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "StacksPerHit",
+                "mValue": 1.0,
+                "__type": "ItemDataValue"
+            }
+        ],
+        "mItemCalculations": {
+            "TotalDamage": {
+                "mFormulaParts": [
+                    {
+                        "mLevel1Value": 50.0,
+                        "mBreakpoints": [
+                            {
+                                "mLevel": 9,
+                                "mBonusPerLevelAtAndAfter": 15.0,
+                                "__type": "Breakpoint"
+                            }
+                        ],
+                        "__type": "ByCharLevelBreakpointsCalculationPart"
+                    }
+                ],
+                "__type": "GameCalculation"
+            },
+            "HealingRatio": {
+                "mFormulaParts": [
+                    {
+                        "mLevel1Value": 0.20000000298023224,
+                        "mBreakpoints": [
+                            {
+                                "mLevel": 9,
+                                "mBonusPerLevelAtAndAfter": 0.04170000180602074,
+                                "__type": "Breakpoint"
+                            },
+                            {
+                                "mLevel": 15,
+                                "__type": "Breakpoint"
+                            }
+                        ],
+                        "__type": "ByCharLevelBreakpointsCalculationPart"
+                    }
+                ],
+                "mDisplayAsPercent": true,
+                "__type": "GameCalculation"
+            }
+        },
+        "mFlatArmorMod": 50.0,
+        "mPercentAttackSpeedMod": 0.4000000059604645,
+        "mCategories": [
+            "Armor",
+            "AttackSpeed",
+            "Slow",
+            "OnHit"
+        ],
+        "mItemDataAvailability": {
+            "mInStore": true,
+            "__type": "ItemDataAvailability"
+        },
+        "mItemAttributes": [
+            1,
+            2
+        ],
+        "LastMajorChangeMajorPatchVersion": 17,
+        "LastMajorChangeMinorPatchVersion": 1,
+        "mItemDataClient": {
+            "mTooltipData": {
+                "mObjectName": "229503",
+                "mFormat": "{32559c50}",
+                "mLocKeys": {
+                    "keyName": "Item_229503_Name",
+                    "keyTooltip": "Item_229503_Tooltip",
+                    "keyInventoryOnlyText": "Item_229503_InventoryOnlyText",
+                    "keyTooltipExternal": "Item_229503_TooltipExternal",
+                    "keyTooltipInventory": "Item_229503_TooltipInventory",
+                    "keyBrief": "Item_9503_Brief",
+                    "keySummary": "Item_229503_Summary"
+                },
+                "mLists": {
+                    "Stats": {
+                        "Elements": [
+                            {
+                                "type": "AttackSpeed",
+                                "__type": "TooltipInstanceListElement"
+                            },
+                            {
+                                "type": "Armor",
+                                "__type": "TooltipInstanceListElement"
+                            }
+                        ],
+                        "__type": "TooltipInstanceList"
+                    }
+                },
+                "__type": "TooltipInstanceItem"
+            },
+            "mDescription": "GeneratedTip_Item_229503_Description",
+            "mDynamicTooltip": "GeneratedTip_Item_229503_TooltipInventory",
+            "mShopTooltip": "GeneratedTip_Item_229503_TooltipShop",
+            "inventoryIcon": "assets/items/icons2d/9503_fatetaker.tex",
+            "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/9503_Fatetaker.png",
+            "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/9503_Fatetaker.png",
+            "epicness": 5,
+            "__type": "ItemDataClient"
+        },
+        "mVFXResourceResolver": {
+            "resourceMap": {
+                "9503_Soulcollapse": "Items/9503/Particles/9503_Soulcollapse",
+                "9503_Proc_1": "Items/9503/Particles/9503_Proc_1",
+                "9503_Proc_2": "Items/9503/Particles/9503_Proc_2",
+                "9503_Heal": "Items/9503/Particles/9503_Heal",
+                "9503_Proc_2_child": "Items/9503/Particles/9503_Proc_2_child",
+                "9503_Proc_1_child": "Items/9503/Particles/9503_Proc_1_child"
+            },
+            "__type": "ResourceResolver"
+        },
+        "__type": "ItemData"
+    },
     "Items/773041": {
         "mDisplayName": "Item_3041_Name",
         "itemID": 773041,
@@ -1062111,6 +1062207,9 @@
             "Items/ItemGroups/Default",
             "{94317de8}"
         ],
+        "mItemAdviceAttributes": [
+            "{dfe0e8e4}"
+        ],
         "price": 950,
         "ShowCooldownVfxToAllies": false,
         "mCanBeSold": true,
@@ -1062227,7 +1062326,8 @@
                     "keyTooltipExternal": "Item_3150_TooltipExternal",
                     "keyBrief": "Item_3150_Brief",
                     "keyTooltipExtendedBelowLine": "Item_3150_TooltipExtendedBelowLine",
-                    "keyColloquialism": "Item_3150_Colloquialism"
+                    "keyColloquialism": "Item_3150_Colloquialism",
+                    "keyTooltipExtendedRules": "Item_3150_TooltipExtendedRules"
                 },
                 "mLists": {
                     "Stats": {
@@ -1087340,8 +1087440,7 @@
             "{973182a1}"
         ],
         "mItemAdviceAttributes": [
-            "{e625a35a}",
-            "{3868804c}"
+            "{e625a35a}"
         ],
         "price": 625,
         "mItemCalloutSpectator": true,
@@ -1160484,6 +1160583,10 @@
             "Items/ItemGroups/Default",
             "{6ff8512a}"
         ],
+        "mItemAdviceAttributes": [
+            "{165d7c1f}",
+            "{39b1adc9}"
+        ],
         "price": 1000,
         "mCanBeSold": true,
         "epicness": 5,
@@ -1230504,7 +1230607,8 @@
                     "keyInventoryOnlyText": "Item_6695_InventoryOnlyText",
                     "keyTooltip": "Item_6695_Tooltip",
                     "keyColloquialism": "Item_6695_Colloquialism",
-                    "keyFlavorText": "Item_6695_FlavorText"
+                    "keyFlavorText": "Item_6695_FlavorText",
+                    "keyTooltipExtendedRules": "Item_6695_TooltipExtendedRules"
                 },
                 "mLists": {
                     "Stats": {
@@ -1259389,7 +1259493,7 @@
             },
             {
                 "mName": "VisionRadius",
-                "mValue": 1400.0,
+                "mValue": 1000.0,
                 "__type": "ItemDataValue"
             },
             {
@@ -1259409,7 +1259513,7 @@
             }
         ],
         "mAbilityHasteMod": 25.0,
-        "mFlatMagicDamageMod": 90.0,
+        "mFlatMagicDamageMod": 100.0,
         "sellBackModifier": 0.5,
         "mCategories": [
             "SpellDamage",
@@ -1270594,6 +1270698,283 @@
         "particlePath": "Items/443054/Particles/443054_Tar",
         "objectPath": "Items/443054/Particles/443054_Tar",
         "__type": "VfxSystemDefinitionData"
+    },
+    "{8f92e819}": {
+        "mDisplayName": "Item_223150_Name",
+        "itemID": 223150,
+        "maxStack": 1,
+        "mItemGroups": [
+            "Items/ItemGroups/Default",
+            "{94317de8}"
+        ],
+        "mItemAdviceAttributes": [
+            "{dfe0e8e4}"
+        ],
+        "price": 2500,
+        "ShowCooldownVfxToAllies": false,
+        "mCanBeSold": true,
+        "epicness": 5,
+        "mDataValues": [
+            {
+                "mName": "OverhealPerFaerie",
+                "mValue": 100.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "FaerieCountMinTT",
+                "mValue": 1.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "FaerieCountMaxTT",
+                "mValue": 4.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "MaxHPAPMinTT",
+                "mValue": 10.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "MaxHPAPMaxTT",
+                "mValue": 40.0,
+                "__type": "ItemDataValue"
+            },
+            {
+                "mName": "HealthThreshold",
+                "mValue": 0.699999988079071,
+                "__type": "ItemDataValue"
+            }
+        ],
+        "mItemCalculations": {
+            "{0d14bb54}": {
+                "mFormulaParts": [
+                    {
+                        "mLevel1Value": 1.0,
+                        "mBreakpoints": [
+                            {
+                                "mLevel": 9,
+                                "mAdditionalBonusAtThisLevel": 1.0,
+                                "__type": "Breakpoint"
+                            },
+                            {
+                                "mLevel": 12,
+                                "mAdditionalBonusAtThisLevel": 1.0,
+                                "__type": "Breakpoint"
+                            },
+                            {
+                                "mLevel": 15,
+                                "mAdditionalBonusAtThisLevel": 1.0,
+                                "__type": "Breakpoint"
+                            }
+                        ],
+                        "__type": "ByCharLevelBreakpointsCalculationPart"
+                    }
+                ],
+                "__type": "GameCalculation"
+            },
+            "{102dfe38}": {
+                "mFormulaParts": [
+                    {
+                        "mLevel1Value": 10.0,
+                        "mBreakpoints": [
+                            {
+                                "mLevel": 9,
+                                "mBonusPerLevelAtAndAfter": 5.0,
+                                "__type": "Breakpoint"
+                            },
+                            {
+                                "mLevel": 15,
+                                "__type": "Breakpoint"
+                            }
+                        ],
+                        "__type": "ByCharLevelBreakpointsCalculationPart"
+                    }
+                ],
+                "__type": "GameCalculation"
+            }
+        },
+        "mAbilityHasteMod": 20.0,
+        "mFlatMagicDamageMod": 80.0,
+        "PercentOmnivampMod": 0.10000000149011612,
+        "mCategories": [
+            "LifeSteal",
+            "SpellDamage",
+            "SpellVamp",
+            "AbilityHaste"
+        ],
+        "mItemDataAvailability": {
+            "mInStore": true,
+            "__type": "ItemDataAvailability"
+        },
+        "mItemAttributes": [
+            16
+        ],
+        "LastMajorChangeMajorPatchVersion": 17,
+        "LastMajorChangeMinorPatchVersion": 1,
+        "mItemDataClient": {
+            "mTooltipData": {
+                "mObjectName": "223150",
+                "mFormat": "{32559c50}",
+                "mLocKeys": {
+                    "keyName": "Item_223150_Name",
+                    "keyTooltip": "Item_223150_Tooltip",
+                    "keyTooltipExternal": "Item_223150_TooltipExternal",
+                    "keyBrief": "Item_3150_Brief",
+                    "keyTooltipExtendedBelowLine": "Item_223150_TooltipExtendedBelowLine",
+                    "keyColloquialism": "Item_3150_Colloquialism",
+                    "keySummary": "Item_223150_Summary"
+                },
+                "mLists": {
+                    "Stats": {
+                        "Elements": [
+                            {
+                                "type": "AbilityPower",
+                                "__type": "TooltipInstanceListElement"
+                            },
+                            {
+                                "type": "AbilityHaste",
+                                "__type": "TooltipInstanceListElement"
+                            },
+                            {
+                                "type": "Omnivamp",
+                                "__type": "TooltipInstanceListElement"
+                            }
+                        ],
+                        "__type": "TooltipInstanceList"
+                    }
+                },
+                "__type": "TooltipInstanceItem"
+            },
+            "mDescription": "GeneratedTip_Item_223150_Description",
+            "mDynamicTooltip": "GeneratedTip_Item_223150_TooltipInventory",
+            "mShopTooltip": "GeneratedTip_Item_223150_TooltipShop",
+            "inventoryIcon": "assets/items/icons2d/3150_crown_of_spring.tex",
+            "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3150_Crown_Of_Spring.png",
+            "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3150_Crown_Of_Spring.png",
+            "epicness": 4,
+            "__type": "ItemDataClient"
+        },
+        "mVFXResourceResolver": {
+            "resourceMap": {
+                "3150_Faerie_1": "Items/3150/Particles/3150_Faerie_1",
+                "3150_Faerie_Child": "Items/3150/Particles/3150_Faerie_Child",
+                "3150_Faerie_2": "Items/3150/Particles/3150_Faerie_2",
+                "3150_Faerie_3": "Items/3150/Particles/3150_Faerie_3",
+                "3150_Faerie_4": "Items/3150/Particles/3150_Faerie_4",
+                "3150_DamageBlock": "Items/3150/Particles/3150_DamageBlock",
+                "3150_DamageBlock_Minor": "Items/3150/Particles/3150_DamageBlock_Minor",
+                "3150_Shield_Stackable_1": "Items/3150/Particles/3150_Shield_Stackable_1",
+                "3150_Shield_Stackable_2": "Items/3150/Particles/3150_Shield_Stackable_2",
+                "3150_Shield_Stackable_3": "Items/3150/Particles/3150_Shield_Stackable_3",
+                "3150_Shield_Stackable_4": "Items/3150/Particles/3150_Shield_Stackable_4"
+            },
+            "__type": "ResourceResolver"
+        },
+        "__type": "ItemData"
+    },
+    "{7808cf43}": {
+        "ObjectName": "223150_FaerieMis",
+        "objectPath": "{7808cf43}",
+        "mScriptName": "223150_FaerieMis",
+        "mSpell": {
+            "flags": 4194308,
+            "mAffectsTypeFlags": 8193,
+            "mAffectsStatusFlags": 32,
+            "mAnimationName": "",
+            "cooldownTime": [
+                0.0,
+                12.0,
+                11.0,
+                10.0,
+                9.0,
+                8.0,
+                0.0
+            ],
+            "Cooldown": {
+                "values": [
+                    0.0,
+                    12.0,
+                    11.0,
+                    10.0,
+                    9.0,
+                    8.0,
+                    0.0
+                ],
+                "__type": "{0a0eddc9}"
+            },
+            "cannotBeSuppressed": true,
+            "canCastWhileDisabled": true,
+            "canCastOrQueueWhileCasting": true,
+            "mCantCancelWhileWindingUp": true,
+            "mCantCancelWhileChanneling": true,
+            "mDoesntBreakChannels": true,
+            "mIsDisabledWhileDead": false,
+            "mSpellRevealsChampion": false,
+            "mDisableCastBar": true,
+            "mMinimapIconDisplayFlag": 0,
+            "castRange": [
+                25000.0,
+                25000.0,
+                25000.0,
+                25000.0,
+                25000.0,
+                25000.0,
+                25000.0
+            ],
+            "castRangeValues": {
+                "values": [
+                    25000.0,
+                    25000.0,
+                    25000.0,
+                    25000.0,
+                    25000.0,
+                    25000.0,
+                    25000.0
+                ],
+                "{0a3e0478}": 25000.0,
+                "__type": "{0a0eddc9}"
+            },
+            "castRadius": [
+                210.0,
+                210.0,
+                210.0,
+                210.0,
+                210.0,
+                210.0,
+                210.0
+            ],
+            "castConeDistance": 100.0,
+            "mMissileSpec": {
+                "movementComponent": {
+                    "mStartBoneName": "chest",
+                    "mTargetBoneName": "C_Buffbone_Glb_Chest_Loc",
+                    "mAngularVelocity": -0.30000001192092896,
+                    "mLinearVelocity": 350.0,
+                    "mLifetime": -1.0,
+                    "__type": "CircleMovement"
+                },
+                "visibilityComponent": {
+                    "mTargetControlsVisibility": true,
+                    "__type": "Defaultvisibility"
+                },
+                "verticalFacing": {
+                    "__type": "VeritcalFacingMatchVelocity"
+                },
+                "behaviors": [
+                    {
+                        "__type": "DestroyOnMovementComplete"
+                    }
+                ],
+                "__type": "MissileSpecification"
+            },
+            "mCastType": 4,
+            "mMissileEffectKey": "3150_Faerie_Child",
+            "mHitEffectOrientType": 2,
+            "bHaveHitBone": true,
+            "__type": "SpellDataResource"
+        },
+        "__type": "SpellObject"
     },
     "Items/447111": {
         "mDisplayName": "Item_447111_Name",
@@ -1295215,7 +1295596,9 @@
             "Items/ItemGroups/ArenaLegendaryItems"
         ],
         "mItemAdviceAttributes": [
-            "{48ff8661}"
+            "{48ff8661}",
+            "{f3246d2c}",
+            "{39b1adc9}"
         ],
         "price": 2500,
         "mCanBeSold": true,
@@ -1295310,7 +1295693,7 @@
                                 "__type": "TooltipInstanceListElement"
                             },
                             {
-                                "type": "Tenacity",
+                                "type": "Health",
                                 "__type": "TooltipInstanceListElement"
                             }
                         ],
@@ -1295631,8 +1296014,7 @@
             "Items/ItemGroups/ArenaLegendaryItems"
         ],
         "mItemAdviceAttributes": [
-            "{e625a35a}",
-            "{3868804c}"
+            "{e625a35a}"
         ],
         "price": 2500,
         "mItemCalloutSpectator": true,
@@ -1295646,43 +1296028,18 @@
         ],
         "mDataValues": [
             {
-                "mName": "MoveSpeedMod",
-                "mValue": -0.30000001192092896,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "MoveSpeedDuration",
-                "mValue": 1.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "Cooldown",
-                "mValue": 15.0,
-                "__type": "ItemDataValue"
-            },
-            {
                 "mName": "RangedValue",
-                "mValue": 0.05000000074505806,
+                "mValue": 0.054999999701976776,
                 "__type": "ItemDataValue"
             },
             {
                 "mName": "MeleeValue",
-                "mValue": 0.07999999821186066,
+                "mValue": 0.09000000357627869,
                 "__type": "ItemDataValue"
             },
             {
                 "mName": "MonsterDamageCap",
                 "mValue": 100.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "AttackCounterDuration",
-                "mValue": 6.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "RangedMoveSpeedMod",
-                "mValue": -0.15000000596046448,
                 "__type": "ItemDataValue"
             }
         ],
@@ -1295696,22 +1296053,6 @@
                     "__type": "IsRangedCastRequirement"
                 },
                 "__type": "GameCalculationConditional"
-            },
-            "SiphonDamage": {
-                "mFormulaParts": [
-                    {
-                        "mLevel1Value": 40.0,
-                        "mBreakpoints": [
-                            {
-                                "mLevel": 10,
-                                "mBonusPerLevelAtAndAfter": 7.0,
-                                "__type": "Breakpoint"
-                            }
-                        ],
-                        "__type": "ByCharLevelBreakpointsCalculationPart"
-                    }
-                ],
-                "__type": "GameCalculation"
             },
             "MeleeItemCalcValue": {
                 "mFormulaParts": [
@@ -1295749,52 +1296090,6 @@
                         "__type": "NumberCalculationPart"
                     }
                 ],
-                "__type": "GameCalculation"
-            },
-            "{c0b34d7a}": {
-                "mFormulaParts": [
-                    {
-                        "mDataValue": "MoveSpeedMod",
-                        "__type": "NamedDataValueCalculationPart"
-                    }
-                ],
-                "__type": "GameCalculation"
-            },
-            "{fe7dca43}": {
-                "mFormulaParts": [
-                    {
-                        "mDataValue": "RangedMoveSpeedMod",
-                        "__type": "NamedDataValueCalculationPart"
-                    }
-                ],
-                "__type": "GameCalculation"
-            },
-            "MeleeItemCalcValueB": {
-                "mMultiplier": {
-                    "mNumber": -1.0,
-                    "__type": "NumberCalculationPart"
-                },
-                "mFormulaParts": [
-                    {
-                        "mDataValue": "MoveSpeedMod",
-                        "__type": "NamedDataValueCalculationPart"
-                    }
-                ],
-                "mDisplayAsPercent": true,
-                "__type": "GameCalculation"
-            },
-            "RangedItemCalcValueB": {
-                "mMultiplier": {
-                    "mNumber": -1.0,
-                    "__type": "NumberCalculationPart"
-                },
-                "mFormulaParts": [
-                    {
-                        "mDataValue": "RangedMoveSpeedMod",
-                        "__type": "NamedDataValueCalculationPart"
-                    }
-                ],
-                "mDisplayAsPercent": true,
                 "__type": "GameCalculation"
             }
         },
@@ -1342688,51 +1342983,28 @@
         "mDataValues": [
             {
                 "mName": "LethalityAmount",
-                "mValue": 19.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "ShieldShred",
-                "mValue": 50.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "ShieldWounds",
-                "mValue": 50.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "DebuffDuration",
-                "mValue": 3.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "ShieldWoundsRange",
-                "mValue": 40.0,
-                "__type": "ItemDataValue"
-            },
-            {
-                "mName": "ShieldShredRange",
-                "mValue": 40.0,
+                "mValue": 20.0,
                 "__type": "ItemDataValue"
             }
         ],
-        "StringCalculations": {
-            "ShieldWoundMeleeRangedSplit": {
-                "MeleeResult": "@ShieldWounds@",
-                "RangedResult": "@ShieldWoundsRange@",
-                "DefaultResult": "@ShieldWounds@",
-                "__type": "{4750ceb6}"
-            },
-            "ShieldShredMeleeRangedSplit": {
-                "MeleeResult": "@ShieldShred@",
-                "RangedResult": "@ShieldShredRange@",
-                "DefaultResult": "@ShieldShred@",
-                "__type": "{4750ceb6}"
+        "mItemCalculations": {
+            "{d72b28ae}": {
+                "mFormulaParts": [
+                    {
+                        "mNumber": 0.800000011920929,
+                        "__type": "NumberCalculationPart"
+                    }
+                ],
+                "mDisplayAsPercent": true,
+                "mRangedMultiplier": {
+                    "mNumber": 0.75,
+                    "__type": "NumberCalculationPart"
+                },
+                "__type": "{e9a3c91d}"
             }
         },
-        "mFlatPhysicalDamageMod": 55.0,
-        "PhysicalLethality": 19.0,
+        "mFlatPhysicalDamageMod": 60.0,
+        "PhysicalLethality": 20.0,
         "sellBackModifier": 0.5,
         "mCategories": [
             "Damage",
@@ -1342755,8 +1343027,8 @@
                     "keyInventoryOnlyText": "Item_226695_InventoryOnlyText",
                     "keyTooltip": "Item_226695_Tooltip",
                     "keyColloquialism": "Item_226695_Colloquialism",
-                    "keyTooltipExtendedRules": "Item_226695_TooltipExtendedRules",
-                    "keyTooltipExternal": "Item_226695_TooltipExternal"
+                    "keyFlavorText": "Item_6695_FlavorText",
+                    "keyTooltipExtendedRules": "Item_6695_TooltipExtendedRules"
                 },
                 "mLists": {
                     "Stats": {
@@ -1435727,7 +1435999,7 @@
             },
             {
                 "mName": "PenMax",
-                "mValue": 0.23999999463558197,
+                "mValue": 0.30000001192092896,
                 "__type": "ItemDataValue"
             },
             {
@@ -1435754,7 +1436026,7 @@
                 "__type": "{e9a3c91d}"
             }
         },
-        "mFlatPhysicalDamageMod": 30.0,
+        "mFlatPhysicalDamageMod": 40.0,
         "mPercentAttackSpeedMod": 0.4000000059604645,
         "sellBackModifier": 0.5,
         "mCategories": [

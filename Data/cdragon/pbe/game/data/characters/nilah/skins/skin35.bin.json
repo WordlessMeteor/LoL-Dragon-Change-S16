@@ -158,6 +158,7 @@
             "skeleton": "ASSETS/Characters/Nilah/Skins/Skin30/Nilah_Skin30.skl",
             "simpleSkin": "ASSETS/Characters/Nilah/Skins/Skin30/Nilah_Skin30.skn",
             "texture": "assets/characters/nilah/skins/skin35/nilah_skin35_tx_cm.tex",
+            "{0dd131c7}": 14.300000190734863,
             "selfIllumination": 0.699999988079071,
             "brushAlphaOverride": 0.5,
             "reflectionFresnelColor": [
@@ -166,7 +167,7 @@
                 0,
                 255
             ],
-            "initialSubmeshToHide": "Recallplanetfragment Recallplanet Orb",
+            "initialSubmeshToHide": "Recallplanetfragment Recallplanet",
             "materialOverride": [
                 {
                     "Material": "{95f7c3c1}",
@@ -174,7 +175,7 @@
                     "__type": "SkinMeshDataProperties_MaterialOverride"
                 },
                 {
-                    "texture": "{a906d7fbc15a19b3}",
+                    "texture": "assets/characters/nilah/skins/skin30/nilah_skin30_orb_tx_cm.tex",
                     "submesh": "Orb",
                     "__type": "SkinMeshDataProperties_MaterialOverride"
                 },
@@ -302,6 +303,10 @@
                                     {
                                         "Spell": "Characters/Viego/Spells/ViegoPassiveAbility/ViegoPassiveSoul",
                                         "__type": "HasBuffDynamicMaterialBoolDriver"
+                                    },
+                                    {
+                                        "Spell": "Characters/Nilah/Spells/NilahWAbility/NilahWBuff",
+                                        "__type": "HasBuffDynamicMaterialBoolDriver"
                                     }
                                 ],
                                 "__type": "OneTrueMaterialDriver"
@@ -322,6 +327,9 @@
                         "effectKey": "{098d92aa}",
                         "__type": "PersistentVfxData"
                     }
+                ],
+                "SubmeshesToHide": [
+                    "Orb"
                 ],
                 "__type": "PersistentEffectConditionData"
             },
@@ -824,7 +832,7 @@
             },
             {
                 "TextureName": "Mask1",
-                "texturePath": "{23fc716f4098951b}",
+                "texturePath": "assets/characters/nilah/skins/skin30/nilah_skin30_hairmask_tx_cm.tex",
                 "addressW": 1,
                 "__type": "StaticMaterialShaderSamplerDef"
             },
@@ -6927,11 +6935,11 @@
         "complexEmitterDefinitionData": [
             {
                 "rate": {
-                    "constantValue": 5.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
                 "lifetime": 1.0,
@@ -6991,17 +6999,12 @@
                     },
                     "__type": "VfxPrimitiveMesh"
                 },
-                "blendMode": 3,
+                "blendMode": 1,
                 "Color": {
                     "dynamics": {
                         "times": [
                             0.0,
-                            0.05000000074505806,
-                            0.30000001192092896,
-                            0.7055960893630981,
-                            0.8102189898490906,
-                            0.9124087691307068,
-                            0.949999988079071,
+                            0.875,
                             1.0
                         ],
                         "values": [
@@ -7009,43 +7012,13 @@
                                 1.0,
                                 1.0,
                                 1.0,
-                                1.0
-                            ],
-                            [
-                                1.0,
-                                1.0,
-                                1.0,
-                                1.0
-                            ],
-                            [
-                                1.0,
-                                1.0,
-                                1.0,
-                                1.0
-                            ],
-                            [
-                                1.0,
-                                1.0,
-                                1.0,
-                                0.9553072452545166
-                            ],
-                            [
-                                1.0,
-                                1.0,
-                                1.0,
-                                0.8491619825363159
-                            ],
-                            [
-                                1.0,
-                                1.0,
-                                1.0,
-                                0.21229049563407898
-                            ],
-                            [
-                                1.0,
-                                1.0,
-                                1.0,
                                 0.0
+                            ],
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
                             ],
                             [
                                 1.0,
@@ -7059,7 +7032,35 @@
                     "__type": "ValueColor"
                 },
                 "pass": 501,
+                "meshRenderFlags": 0,
                 "alphaRef": 0,
+                "alphaErosionDefinition": {
+                    "erosionDriveCurve": {
+                        "dynamics": {
+                            "times": [
+                                0.875,
+                                1.0
+                            ],
+                            "values": [
+                                0.0,
+                                1.0
+                            ],
+                            "__type": "VfxAnimatedFloatVariableData"
+                        },
+                        "__type": "ValueFloat"
+                    },
+                    "erosionMapName": "ASSETS/Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_Mis_Energy.tex",
+                    "erosionMapChannelMixer": {
+                        "constantValue": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "__type": "ValueColor"
+                    },
+                    "__type": "VfxAlphaErosionDefinitionData"
+                },
                 "reflectionDefinition": {
                     "fresnel": 0.004999999888241291,
                     "fresnelColor": [
@@ -7096,7 +7097,7 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
                 "lifetime": 1.0,
@@ -7162,7 +7163,7 @@
                         0.9400015473365784,
                         0.8699931502342224,
                         1.0,
-                        0.14999619126319885
+                        0.22999924421310425
                     ],
                     "__type": "ValueColor"
                 },
@@ -7285,8 +7286,8 @@
                     },
                     "__type": "ValueFloat"
                 },
-                "particleLinger": 0.20000000298023224,
-                "lifetime": 5.5,
+                "particleLinger": 0.5,
+                "lifetime": 3.0,
                 "emitterName": "ray_DarkBG",
                 "importance": 1,
                 "birthVelocity": {
@@ -7598,10 +7599,10 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
-                "lifetime": 6.0,
+                "lifetime": 4.0,
                 "isSingleParticle": 1,
                 "childParticleSetDefinition": {
                     "childrenIdentifiers": [
@@ -7748,10 +7749,10 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
-                "lifetime": 6.0,
+                "lifetime": 4.0,
                 "isSingleParticle": 1,
                 "childParticleSetDefinition": {
                     "childrenIdentifiers": [
@@ -7898,10 +7899,10 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
-                "lifetime": 6.0,
+                "lifetime": 4.0,
                 "isSingleParticle": 1,
                 "childParticleSetDefinition": {
                     "childrenIdentifiers": [
@@ -8048,10 +8049,10 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
-                "lifetime": 6.0,
+                "lifetime": 4.0,
                 "isSingleParticle": 1,
                 "childParticleSetDefinition": {
                     "childrenIdentifiers": [
@@ -8212,11 +8213,11 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 5.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
                 "particleLinger": 1.0,
-                "lifetime": 5.0,
+                "lifetime": 4.0,
                 "isSingleParticle": 1,
                 "emitterName": "SoftBigGlow",
                 "bindWeight": {
@@ -8363,11 +8364,11 @@
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
                 "particleLinger": 0.20000000298023224,
-                "lifetime": 5.0,
+                "lifetime": 4.0,
                 "isSingleParticle": 1,
                 "emitterName": "prestige_Flare",
                 "birthOrbitalVelocity": {
@@ -8454,7 +8455,7 @@
                         "times": [
                             0.0,
                             0.30000001192092896,
-                            0.949999988079071,
+                            0.8999999761581421,
                             1.0
                         ],
                         "values": [
@@ -8634,7 +8635,7 @@
                     "__type": "ValueFloat"
                 },
                 "particleLinger": 0.20000000298023224,
-                "lifetime": 6.0,
+                "lifetime": 4.0,
                 "emitterName": "SpecsHot_World",
                 "importance": 3,
                 "birthOrbitalVelocity": {
@@ -8717,9 +8718,8 @@
                     },
                     "__type": "ValueColor"
                 },
-                "pass": 9035,
+                "pass": 9036,
                 "alphaRef": 0,
-                "miscRenderFlags": 1,
                 "isUniformScale": 1,
                 "birthScale0": {
                     "constantValue": [
@@ -8986,6 +8986,7 @@
                     "constantValue": 0.10000000149011612,
                     "__type": "ValueFloat"
                 },
+                "lifetime": 1.0,
                 "isSingleParticle": 1,
                 "emitterName": "Impact_Glow_Round",
                 "importance": 3,
@@ -9219,7 +9220,7 @@
                     "__type": "ValueFloat"
                 },
                 "particleLinger": 0.20000000298023224,
-                "lifetime": 6.0,
+                "lifetime": 4.0,
                 "emitterName": "SpecsHot_World1",
                 "importance": 3,
                 "birthOrbitalVelocity": {
@@ -9304,7 +9305,6 @@
                 },
                 "pass": 9035,
                 "alphaRef": 0,
-                "miscRenderFlags": 1,
                 "isUniformScale": 1,
                 "birthScale0": {
                     "constantValue": [
@@ -9389,7 +9389,7 @@
             },
             {
                 "rate": {
-                    "constantValue": 6.0,
+                    "constantValue": 4.0,
                     "__type": "ValueFloat"
                 },
                 "particleLifetime": {
@@ -9419,7 +9419,7 @@
                     "__type": "ValueFloat"
                 },
                 "particleLinger": 1.0,
-                "lifetime": 10.0,
+                "lifetime": 3.0,
                 "emitterLinger": 1.0,
                 "emitterName": "dustPoofs_ADD",
                 "birthVelocity": {
@@ -9693,6 +9693,115 @@
                 "textureMult": {
                     "__type": "VfxTextureMultDefinitionData"
                 },
+                "__type": "VfxEmitterDefinitionData"
+            },
+            {
+                "rate": {
+                    "constantValue": 4.0,
+                    "__type": "ValueFloat"
+                },
+                "particleLifetime": {
+                    "constantValue": 3.5,
+                    "__type": "ValueFloat"
+                },
+                "lifetime": 1.0,
+                "isSingleParticle": 1,
+                "emitterName": "Hand Model4",
+                "birthOrbitalVelocity": {
+                    "constantValue": [
+                        0.0,
+                        2.0,
+                        0.0
+                    ],
+                    "__type": "ValueVector3"
+                },
+                "bindWeight": {
+                    "constantValue": 1.0,
+                    "__type": "ValueFloat"
+                },
+                "SpawnShape": {
+                    "emitOffset": [
+                        0.0,
+                        -30.0,
+                        0.0
+                    ],
+                    "__type": "{ee39916f}"
+                },
+                "EmitterPosition": {
+                    "dynamics": {
+                        "probabilityTables": [
+                            {
+                                "__type": "VfxProbabilityTableData"
+                            },
+                            {
+                                "__type": "VfxProbabilityTableData"
+                            },
+                            {
+                                "__type": "VfxProbabilityTableData"
+                            }
+                        ],
+                        "times": [
+                            0.0
+                        ],
+                        "values": [
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        ],
+                        "__type": "VfxAnimatedVector3fVariableData"
+                    },
+                    "__type": "ValueVector3"
+                },
+                "primitive": {
+                    "mMesh": {
+                        "mSimpleMeshName": "ASSETS/Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_mesh.scb",
+                        "__type": "VfxMeshDefinitionData"
+                    },
+                    "__type": "VfxPrimitiveMesh"
+                },
+                "blendMode": 3,
+                "pass": 500,
+                "meshRenderFlags": 0,
+                "alphaRef": 0,
+                "alphaErosionDefinition": {
+                    "erosionDriveCurve": {
+                        "constantValue": 0.0,
+                        "dynamics": {
+                            "times": [
+                                0.0,
+                                1.0
+                            ],
+                            "values": [
+                                0.0,
+                                0.0
+                            ],
+                            "__type": "VfxAnimatedFloatVariableData"
+                        },
+                        "__type": "ValueFloat"
+                    },
+                    "erosionMapName": "ASSETS/Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Noise_01.tex",
+                    "__type": "VfxAlphaErosionDefinitionData"
+                },
+                "isUniformScale": 1,
+                "birthScale0": {
+                    "constantValue": [
+                        3.0,
+                        200.0,
+                        1.0
+                    ],
+                    "__type": "ValueVector3"
+                },
+                "scale0": {
+                    "constantValue": [
+                        0.8999999761581421,
+                        0.699999988079071,
+                        0.699999988079071
+                    ],
+                    "__type": "ValueVector3"
+                },
+                "texture": "ASSETS/Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_mesh_texture.tex",
                 "__type": "VfxEmitterDefinitionData"
             }
         ],
@@ -11357,13 +11466,13 @@
     },
     "Characters/Nilah/Skins/Skin35/Resources": {
         "resourceMap": {
-            "Nilah_BA_Crit_hit_01": "{f810cfca}",
-            "Nilah_BA_Crit_hit_02": "{f710ce37}",
-            "Nilah_BA_hit_tar_01": "{4d0628a3}",
-            "Nilah_BA_hit_tar_02": "{4e062a36}",
-            "Nilah_BA_trail_1": "{2406608b}",
-            "Nilah_BA_trail_2": "{2506621e}",
-            "Nilah_Dance_flute_wind": "{8c7f362f}",
+            "Nilah_BA_Crit_hit_01": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BACritHit01",
+            "Nilah_BA_Crit_hit_02": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BACritHit02",
+            "Nilah_BA_hit_tar_01": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BAHitTar01",
+            "Nilah_BA_hit_tar_02": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BAHitTar02",
+            "Nilah_BA_trail_1": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BATrail01",
+            "Nilah_BA_trail_2": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BATrail02",
+            "Nilah_Dance_flute_wind": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Dance_FluteWind",
             "Nilah_Emote_dance_in_sound": "Characters/Nilah/Skins/Skin0/Particles/Nilah_Base_Emote_dance_in_sound",
             "Nilah_Emote_dance_sound": "Characters/Nilah/Skins/Skin0/Particles/Nilah_Base_Emote_dance_sound",
             "Nilah_Emote_death_sound": "Characters/Nilah/Skins/Skin0/Particles/Nilah_Base_Emote_death_sound",
@@ -11376,71 +11485,71 @@
             "Nilah_Emote_taunt_interactive_yi": "Characters/Nilah/Skins/Skin0/Particles/Nilah_Base_Emote_taunt_interactive_yi",
             "Nilah_Emote_taunt_sound": "Characters/Nilah/Skins/Skin0/Particles/Nilah_Base_Emote_taunt_sound",
             "Nilah_E_Dash": "Characters/Nilah/Skins/Skin0/Particles/Nilah_Base_E_Dash",
-            "Nilah_I_sheath_spark": "{aab070e6}",
-            "Nilah_Q_hit_tar": "{caa51a55}",
-            "Nilah_recall_start_sound": "{da21b396}",
-            "Nilah_P_Ring": "{6dfea9f2}",
-            "Nilah_Q_Melee_Cone": "{baccc7d0}",
-            "Nilah_W_Spirit": "{569a2836}",
-            "Nilah_P_cosmetic_mis": "{8fada332}",
-            "Nilah_P_buf": "{8d2c5985}",
-            "Nilah_P_healeffect": "{32e85ddf}",
-            "Nilah_R_buf": "{996ce947}",
-            "Nilah_E_hookmis": "{af02c4e5}",
-            "Nilah_E_Dash_Water": "{b1cb60b0}",
-            "Nilah_E_Cas2": "{bed11d48}",
-            "Nilah_R_CasCircle": "{45a028d3}",
-            "Nilah_R_full_explo": "{fef5d483}",
+            "Nilah_I_sheath_spark": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_ISheathSpark",
+            "Nilah_Q_hit_tar": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_HitTar",
+            "Nilah_recall_start_sound": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Recall_StartSound",
+            "Nilah_P_Ring": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_Ring",
+            "Nilah_Q_Melee_Cone": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_MeleeCone",
+            "Nilah_W_Spirit": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_W_Spirit",
+            "Nilah_P_cosmetic_mis": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_CosmeticMis",
+            "Nilah_P_buf": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_buf",
+            "Nilah_P_healeffect": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_healeffect",
+            "Nilah_R_buf": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_R_buf",
+            "Nilah_E_hookmis": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_hookmis",
+            "Nilah_E_Dash_Water": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_DashWater",
+            "Nilah_E_Cas2": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Cas02",
+            "Nilah_R_CasCircle": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_R_CasCircle",
+            "Nilah_R_full_explo": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_R_FullExplo",
             "Nilah_P_shieldeffect": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_P_shieldeffect",
-            "Nilah_Q_Impact": "{4d6017e3}",
-            "Nilah_W_path_attached_Child": "{a8899066}",
-            "Nilah_P_shieldeffect_Child": "{3774a7ee}",
-            "Nilah_E_Dash_Child": "{696c04fd}",
-            "Nilah_E_Buff_R_Hand": "{88bce64f}",
-            "Nilah_E_Buff_L_Hand": "{60932541}",
-            "Nilah_E_Q_buffer_Mis": "{dd0f301a}",
-            "Nilah_W_Spirit_child": "{9c0dbbb4}",
-            "Nilah_Q_Melee_Cone2": "{f6fea4d6}",
-            "Nilah_W_Spirit_End": "{ce37f8f3}",
-            "Nilah_E_Tar": "{056f786c}",
-            "Nilah_Emote_Recall_Hand_Trail": "{f8568bcd}",
-            "Nilah_Emote_Recall_Pool_Winddown": "{025c04de}",
-            "Nilah_TinyWaterdrops": "{bbece2bc}",
-            "Nilah_Q_Impact_Trail": "{d5dba409}",
-            "Nilah_P_Mis_Small": "{5f497c12}",
-            "Nilah_BA_Crit_Droplets": "{9af317a3}",
-            "Nilah_Q_Empowered_Tar_01": "{0d7266ff}",
-            "Nilah_Q_Empowered_Tar_02": "{0e726892}",
-            "Nilah_E_Q_Mis_Death": "{52b76159}",
-            "Nilah_IdleIn_HandTrail": "{f26017ef}",
+            "Nilah_Q_Impact": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_Impact",
+            "Nilah_W_path_attached_Child": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_W_PathAttachedChild",
+            "Nilah_P_shieldeffect_Child": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_ShieldeffectChild",
+            "Nilah_E_Dash_Child": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_DashChild",
+            "Nilah_E_Buff_R_Hand": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Buff_R_Hand",
+            "Nilah_E_Buff_L_Hand": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_BuffLHand",
+            "Nilah_E_Q_buffer_Mis": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Q_BufferMis",
+            "Nilah_W_Spirit_child": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_W_SpiritChild",
+            "Nilah_Q_Melee_Cone2": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_MeleeCone02",
+            "Nilah_W_Spirit_End": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_W_SpiritEnd",
+            "Nilah_E_Tar": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Tar",
+            "Nilah_Emote_Recall_Hand_Trail": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Emote_Recall_HandTrail",
+            "Nilah_Emote_Recall_Pool_Winddown": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Emote_Recall_PoolWinddown",
+            "Nilah_TinyWaterdrops": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_TinyWaterdrops",
+            "Nilah_Q_Impact_Trail": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_ImpactTrail",
+            "Nilah_P_Mis_Small": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_P_MisSmall",
+            "Nilah_BA_Crit_Droplets": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_BACritDroplets",
+            "Nilah_Q_Empowered_Tar_01": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_EmpoweredTar01",
+            "Nilah_Q_Empowered_Tar_02": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Q_EmpoweredTar02",
+            "Nilah_E_Q_Mis_Death": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Q_Mis_Death",
+            "Nilah_IdleIn_HandTrail": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_IdleInHandTrail",
             "Nilah_Idle_HandGlow": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Idle_HandGlow",
             "Nilah_Idle_HandGlow_2": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Idle_HandGlow02",
-            "Nilah_Z_Run_WhipSplash": "{f0368e72}",
-            "Nilah_Z_Death": "{3ec0279c}",
+            "Nilah_Z_Run_WhipSplash": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_RunWhipSplash",
+            "Nilah_Z_Death": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_Death",
             "Nilah_Emote_Joke": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Emote_Joke",
-            "Nilah_Emote_JokeChild": "{8ba4c2fb}",
-            "Nilah_R_explo_tar": "{1de5018f}",
-            "Nilah_R_hits": "{0a0cd28c}",
-            "{323003cd}": "{cf58353f}",
-            "Nilah_E_Cas2_Child": "{635718b2}",
-            "{d4c46f61}": "{63cb6a66}",
+            "Nilah_Emote_JokeChild": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Emote_JokeChild",
+            "Nilah_R_explo_tar": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_R_ExploTar",
+            "Nilah_R_hits": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_R_hits",
+            "{323003cd}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_DashWaterBlackHoleChild02",
+            "Nilah_E_Cas2_Child": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Cas2Child",
+            "Nilah_Z_Background": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_Background",
             "{1eb46631}": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Idle_BlackHoleHanging",
             "{97099a2d}": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Idle_FresnelBody",
             "{098d92aa}": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Idle_BlackHoleHangingWeapon",
             "{847b4818}": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Idle_LeftHandTwist",
-            "{86884272}": "{33f83f0a}",
-            "{54dc8812}": "{ce2a30fe}",
-            "{d5fac341}": "{84d98e9d}",
-            "{7115453a}": "{e789fe33}",
-            "{e94bf832}": "{abd64c97}",
-            "{4dae1e10}": "{ecd3f208}",
-            "{f3dfd22d}": "{92112b5c}",
-            "{3f57df74}": "{a7183f97}",
-            "{50605479}": "{654fc718}",
+            "{86884272}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_BlackholeSuckIn",
+            "{54dc8812}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_PlanetImpact",
+            "{d5fac341}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_PlanetGlow",
+            "{7115453a}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_Q_MisChildBlackHole",
+            "{e94bf832}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_Phase02",
+            "{4dae1e10}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_WeaponDraw",
+            "Nilah_Z_Swipe": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_Swipe",
+            "{3f57df74}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Z_PlanetTextureOverride",
+            "{50605479}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Idle_WeaponFlame01",
             "{7fd38612}": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Z_HideWeapon",
             "{256ee020}": "Characters/Nilah/Skins/Skin35/Particles/Nilah_Skin35_Z_BlackholeWeaponHide",
-            "{c460f3db}": "{b02c8a09}",
-            "Nilah_E_E2_cas": "{47c6402b}"
+            "{c460f3db}": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_Idle_WeaponStars",
+            "Nilah_E_E2_cas": "Characters/Nilah/Skins/Skin30/Particles/Nilah_Skin30_E_E2Cas"
         },
         "__type": "ResourceResolver"
     },

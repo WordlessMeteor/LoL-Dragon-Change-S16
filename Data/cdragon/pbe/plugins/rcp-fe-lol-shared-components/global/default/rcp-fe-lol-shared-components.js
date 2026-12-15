@@ -6138,7 +6138,7 @@
                                 o = this._isAnimated() ? e : i;
                             s.style.backgroundImage = this._url(o);
                             const l = c.CREST_RANKED_TIER_IMAGE[t];
-                            a.style.backgroundImage = this._url(l), this._leagueTierNames && n && (r.innerHTML = this._leagueTierNames.getDivisionName(n))
+                            a.style.backgroundImage = this._url(l), this._leagueTierNames && n && (r.innerHTML = this._leagueTierNames.getDivisionName(n)), l || (r.style.display = "none")
                         } else a.style.backgroundImage = "", s.style.backgroundImage = "", r.innerHTML = "";
                         this._renderCrest(!0)
                     }
