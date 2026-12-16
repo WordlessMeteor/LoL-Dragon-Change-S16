@@ -544,7 +544,7 @@
                 objectives: n.Ember.computed("cardData", (function() {
                     return this._formatObjectives(this.get("cardData"))
                 })),
-                title: n.Ember.computed("cardData", (function() {
+                title: n.Ember.computed("cardData", "cardData.title", "cardData.missionType", (function() {
                     const e = this.get("cardData"),
                         t = e?.title;
                     return e?.missionType === o.OBJECTIVE_MISSION_TYPES.REPEATING ? `${t} ${this.get("tra.objectives_title_recurring")}` : t || ""
@@ -924,9 +924,9 @@
                         "components/error-state": w.default,
                         "components/header-types-base": A.default,
                         "components/league-hol": M.default,
-                        "components/league-npe": D.default,
+                        "components/league-npe": N.default,
                         "components/league-season-pass": k.default,
-                        "components/league-mayhem-custom-hub": N.default,
+                        "components/league-mayhem-custom-hub": D.default,
                         "components/generic-objectives-header": L.default,
                         "components/objectives-tooltip-requirements": R.default,
                         "components/objectives-tooltip-requirement-icon": G.default
@@ -967,8 +967,8 @@
                 A = X(s(43)),
                 M = X(s(44)),
                 k = X(s(45)),
-                N = X(s(46)),
-                D = X(s(47)),
+                D = X(s(46)),
+                N = X(s(47)),
                 L = X(s(48)),
                 R = X(s(18)),
                 G = X(s(21)),

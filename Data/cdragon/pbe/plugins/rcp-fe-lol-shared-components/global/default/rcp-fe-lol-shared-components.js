@@ -26036,7 +26036,7 @@
                 i = "REWARD_PENDING";
             var o = a.Ember.Service.extend({
                 missions: [],
-                missionSeriesMap: a.Ember.computed("missions", "missions.[]", (function() {
+                missionSeriesMap: a.Ember.computed("missions.[]", "missions.@each.seriesName", (function() {
                     const e = new Map;
                     return this.get("missions").forEach((t => {
                         const n = t?.seriesName;
@@ -27991,6 +27991,7 @@
                 },
                 RANKED_TIMELESS_TOKEN_SHOP: {
                     ID: "RANKED_TIMELESS_TOKEN_SHOP",
+                    USE_MODEL_PREVIEW: !0,
                     HELP_MODAL: {
                         MODAL_TITLE: "shoppefront_help_modal_title_ranked_timeless_token_shop",
                         FIRST_ROW_TOPIC: "shoppefront_help_modal_first_row_topic_ranked_timeless_token_shop",
@@ -29231,6 +29232,7 @@
                 r = n(813),
                 i = a.Ember.Service.extend({
                     lootService: a.Ember.inject.service("shoppefront-loot"),
+                    shoppefrontService: a.Ember.inject.service("shoppefront"),
                     init() {
                         this._super(...arguments), this.db = a.dataBinding.bindTo(a.socket)
                     },
@@ -29332,8 +29334,9 @@
                             o = t?.gipName,
                             l = t?.gipDescription || t?.description,
                             c = await this.getGenericItemImageTypeClass(e),
-                            d = "RANKED_TIMELESS_TOKEN_SHOP" === e.shoppefrontId ? t?.modelPreviewImagePath : t?.gipImage,
-                            u = "RANKED_TIMELESS_TOKEN_SHOP" === e.shoppefrontId ? t?.modelPreviewImagePath : t?.uncenteredSplashPath ?? t?.splashPath;
+                            d = this.get("shoppefrontService.useModelPreview"),
+                            u = d ? t?.modelPreviewImagePath : t?.gipImage,
+                            m = d ? t?.modelPreviewImagePath : t?.uncenteredSplashPath ?? t?.splashPath;
                         return {
                             ...e,
                             itemId: t?.id,
@@ -29343,9 +29346,9 @@
                             traTitle: i,
                             itemName: o,
                             itemDescription: l,
-                            tilePath: d,
+                            tilePath: u,
                             splashPath: t?.splashPath,
-                            purchaseModalSplashPath: u,
+                            purchaseModalSplashPath: m,
                             isSkinWithBorderIcon: r,
                             relatedPrimeContentId: t?.relatedPrimeContentId,
                             inventoryTypeId: e.purchaseUnits[0]?.fulfillment.itemTypeId,
@@ -29712,6 +29715,9 @@
                 })),
                 showCategories: a.Ember.computed("shoppefrontId", (function() {
                     return !!r.STORES[this.get("shoppefrontId")]?.SHOW_CATEGORIES
+                })),
+                useModelPreview: a.Ember.computed("shoppefrontId", (function() {
+                    return !!r.STORES[this.get("shoppefrontId")]?.USE_MODEL_PREVIEW
                 })),
                 additionalDisplayedCurrencies: a.Ember.computed("shoppefrontId", (function() {
                     return r.STORES[this.get("shoppefrontId")]?.ADDITIONAL_DISPLAYED_CURRENCIES || []
