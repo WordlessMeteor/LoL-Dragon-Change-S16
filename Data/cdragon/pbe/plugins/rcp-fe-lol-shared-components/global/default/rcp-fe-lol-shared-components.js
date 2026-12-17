@@ -26134,14 +26134,16 @@
                 layout: r.default,
                 rankedAssetsService: s.Ember.inject.service("ranked-assets"),
                 lobbiesService: s.Ember.inject.service("lobbies"),
+                gameflowService: s.Ember.inject.service("gameflow"),
                 queueId: s.Ember.computed.alias("lobbiesService.lobby.gameConfig.queueId"),
                 inLobby: s.Ember.computed.alias("lobbiesService.inLobby"),
+                queueType: s.Ember.computed.alias("gameflowService.session.gameData.queue.type"),
                 isCarryOver: s.Ember.computed.alias("autoFillDataForQueue.overridePositionSelectionsWithFill"),
                 title: s.Ember.computed("rankedAssetsService.assets.autofillModalTitleCarryOverLoc", "rankedAssetsService.assets.autofillModalTitleDodgingLoc", "inLobby", "isCarryOver", (function() {
                     return this.get("isCarryOver") && this.get("inLobby") ? this.get("rankedAssetsService.assets.autofillModalTitleCarryOverLoc") : this.get("rankedAssetsService.assets.autofillModalTitleDodgingLoc")
                 })),
-                desc: s.Ember.computed("rankedAssetsService.assets.autofillModalCarryOverDescLoc", "rankedAssetsService.assets.autofillModalDodgingDescLoc", "inLobby", "isCarryOver", (function() {
-                    return this.get("isCarryOver") && this.get("inLobby") ? this.get("rankedAssetsService.assets.autofillModalCarryOverDescLoc") : this.get("rankedAssetsService.assets.autofillModalDodgingDescLoc")
+                desc: s.Ember.computed("rankedAssetsService.assets.autofillModalCarryOverDescLoc", "rankedAssetsService.assets.autofillModalDodgingDescLoc", "rankedAssetsService.assets.autofillModalApexCarryOverDescLoc", "rankedAssetsService.assets.autofillModalApexDodgingDescLoc", "inLobby", "isCarryOver", "isApexForQueue", (function() {
+                    return this.get("isApexForQueue") ? this.get("isCarryOver") && this.get("inLobby") ? this.get("rankedAssetsService.assets.autofillModalApexCarryOverDescLoc") : this.get("rankedAssetsService.assets.autofillModalApexDodgingDescLoc") : this.get("isCarryOver") && this.get("inLobby") ? this.get("rankedAssetsService.assets.autofillModalCarryOverDescLoc") : this.get("rankedAssetsService.assets.autofillModalDodgingDescLoc")
                 })),
                 autoFillDataForQueue: s.Ember.computed("queueId", "autofillData.[]", (function() {
                     const e = this.get("queueId"),
@@ -26149,30 +26151,47 @@
                         n = t?.find((t => t.queueId === e));
                     return n || {}
                 })),
-                init() {
-                    this._super(...arguments), s.db.observe(i.AUTOFILL_GET_PATH, this, (e => {
+                isApexForQueue: s.Ember.computed("LeagueTierNames", "rankedData.queueMap", "queueType", (function() {
+                    const e = this.get("rankedData.queueMap"),
+                        t = this.get("queueType");
+                    if (!t || void 0 === e) return !1;
+                    const n = e[t];
+                    return this.get("LeagueTierNames").isApexForQueue(n)
+                })),
+                _getRankedStats() {
+                    s.db.observe(i.CURRENT_RANKED_STATS_PATH, this, (e => {
+                        if (!e) return this.set("rankedData", {});
+                        this.set("rankedData", e || {})
+                    }))
+                },
+                _getAutofillData() {
+                    s.db.observe(i.AUTOFILL_GET_PATH, this, (e => {
                         if (!e) return this.set("autofillData", []);
                         this.set("autofillData", e || [])
                     }))
                 },
+                init() {
+                    this._super(...arguments), this.set("LeagueTierNames", s.SharedComponentsApi.getApi_LeagueTierNames()), this._getAutofillData(), this._getRankedStats()
+                },
                 willDestroyElement() {
-                    this._super(...arguments), s.db.unobserve(i.AUTOFILL_GET_PATH, this)
+                    this._super(...arguments), s.db.unobserve(i.AUTOFILL_GET_PATH, this), s.db.unobserve(i.CURRENT_RANKED_STATS_PATH, this)
                 }
             });
             t.default = o
         }, (e, t, n) => {
             const a = n(1).Ember;
             e.exports = a.HTMLBars.template({
-                id: "2G2Orz4G",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-shared-components\\\\src\\\\lib\\\\ranked\\\\addon\\\\templates\\\\autofill-modal.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-shared-components\\\\src\\\\lib\\\\ranked\\\\addon\\\\styles\\\\autofill-modal.styl\\" js-path=\\"null\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","autofill-modal"],["flush-element"],["text","\\n  "],["open-element","h3",[]],["flush-element"],["append",["unknown",["title"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","autofill-modal-body"],["flush-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["helper",["sanitize"],[["get",["desc"]]],null],false],["close-element"],["text","\\n    "],["append",["unknown",["autofill-lp-desc"]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+                id: "ySqPpriB",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-shared-components\\\\src\\\\lib\\\\ranked\\\\addon\\\\templates\\\\autofill-modal.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-shared-components\\\\src\\\\lib\\\\ranked\\\\addon\\\\styles\\\\autofill-modal.styl\\" js-path=\\"null\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","autofill-modal"],["flush-element"],["text","\\n  "],["open-element","h3",[]],["flush-element"],["append",["unknown",["title"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","autofill-modal-body"],["flush-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["helper",["sanitize"],[["get",["desc"]]],null],false],["close-element"],["text","\\n"],["block",["unless"],[["get",["isApexForQueue"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["unknown",["autofill-lp-desc"]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t) => {
             "use strict";
             Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), t.WIDGET_LAYOUT_TYPE = t.AUTOFILL_GET_PATH = void 0;
+            }), t.WIDGET_LAYOUT_TYPE = t.CURRENT_RANKED_STATS_PATH = t.AUTOFILL_GET_PATH = void 0;
             t.AUTOFILL_GET_PATH = "/lol-summoner/v1/current-summoner/autofill";
+            t.CURRENT_RANKED_STATS_PATH = "/lol-ranked/v1/current-ranked-stats";
             t.WIDGET_LAYOUT_TYPE = {
                 LOBBY: "lobby",
                 AC: "ac"

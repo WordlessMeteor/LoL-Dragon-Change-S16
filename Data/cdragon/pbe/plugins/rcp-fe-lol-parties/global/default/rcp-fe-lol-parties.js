@@ -1668,6 +1668,7 @@
                 ROLE_SWAP_FTUX_MODAL_SEEN_CONFIG: "role-swap-ftux-modal-seen",
                 ROLE_SWAP_ENABLED_QUEUES: [400, 401, 402, 403, 420, 421, 422, 440, 441, 442],
                 AUTOFILL_GET_PATH: "/lol-summoner/v1/current-summoner/autofill",
+                CURRENT_RANKED_STATS_PATH: "/lol-ranked/v1/current-ranked-stats",
                 POSITION_ROLES: {
                     FILL: "FILL"
                 }
@@ -15655,6 +15656,7 @@
                         y: 0
                     }
                 },
+                queueType: o.Ember.computed.alias("gameflowService.session.gameData.queue.type"),
                 isRanked: o.Ember.computed.alias("gameflowService.session.gameData.queue.isRanked"),
                 autoFillDisabled: o.Ember.computed.alias("shouldForceScarcePositionSelection"),
                 overridePositionSelectionsWithFill: o.Ember.computed.alias("autoFillDataForQueue.overridePositionSelectionsWithFill"),
@@ -15668,37 +15670,50 @@
                     return !!e.includes(a.POSITION_ROLES.FILL) || (this.get("scarcePositions") ? e.some((e => this.get("scarcePositions").includes(e))) : void 0)
                 })),
                 autoFillProtected: o.Ember.computed.or("autoFillProtectedForPromos", "autoFillProtectedForSoloing", "autoFillProtectedForStreaking", "autoFillProtectedForScarcePosition", "autoFillProtectedForRemedy"),
-                autofillWarningTooltipText: o.Ember.computed("tra.parties_autofill_force_scarce_position_protection", "hideWarning", "autoFillDisabled", "autoFillEligible", "overridePositionSelectionsWithFill", "autoFillProtected", "rankedAssetsService.assets.autofillProtectedTooltipLoc", "rankedAssetsService.assets.autofillEnabledTooltipLoc", "isRanked", (function() {
+                autofillWarningTooltipText: o.Ember.computed("hideWarning", "autoFillDisabled", "autoFillEligible", "overridePositionSelectionsWithFill", "autoFillProtected", "rankedAssetsService.assets.autofillProtectedTooltipLoc", "rankedAssetsService.assets.autofillEnabledTooltipLoc", "isRanked", (function() {
                     if (this.get("hideWarning")) return;
                     const e = this.get("isRanked");
                     return this.get("autoFillDisabled") ? this.get("tra.parties_autofill_force_scarce_position_protection") : e && this.get("autoFillProtected") ? this.get("rankedAssetsService.assets.autofillProtectedTooltipLoc") : e && (this.get("autoFillEligible") || this.get("overridePositionSelectionsWithFill")) ? this.get("rankedAssetsService.assets.autofillEnabledTooltipLoc") : void 0
                 })),
-                autofillWarning: o.Ember.computed("autoFillEligible", "overridePositionSelectionsWithFill", "autoFillProtected", "hideWarning", "autoFillDisabled", "tra.ready", "tra.parties_autofill_disabled", "tra.parties_autofill_role_guaranteed", "tra.parties_autofill_activated", "tra.parties_autofill_protected", "tra.parties_autofill_carryover", "tra.parties_autofill_possible", "isRanked", (function() {
+                autofillWarning: o.Ember.computed("autoFillEligible", "overridePositionSelectionsWithFill", "autoFillProtected", "hideWarning", "autoFillDisabled", "isRanked", (function() {
                     if (this.get("hideWarning")) return;
                     const e = this.get("isRanked");
                     return this.get("autoFillDisabled") ? this.get("tra.parties_autofill_disabled") : this.get("autoFillProtected") ? e ? this.get("tra.parties_autofill_role_guaranteed") : this.get("tra.parties_autofill_protected") : this.get("overridePositionSelectionsWithFill") ? e ? this.get("tra.parties_autofill_carryover") : this.get("tra.parties_autofill_activated") : this.get("autoFillEligible") ? e ? this.get("tra.parties_autofill_possible") : this.get("tra.parties_autofill_activated") : void 0
                 })),
-                autoFillDataForQueue: o.Ember.computed("queueId", "autofillData.[]", (function() {
+                autoFillDataForQueue: o.Ember.computed("queueId", "autofillData.[]", "queueType", (function() {
                     const e = this.get("queueId"),
                         t = this.get("autofillData"),
                         n = t?.find((t => t.queueId === e));
                     return n || {}
                 })),
+                isApexForQueue: o.Ember.computed("rankedData.queueMap", "queueType", "queueId", (function() {
+                    const e = this.get("rankedData.queueMap"),
+                        t = this.get("queueType");
+                    if (!t || void 0 === e) return !1;
+                    const n = e[t];
+                    return o.LeagueTierNames.isApexForQueue(n)
+                })),
+                shouldShowAutofillIcon: o.Ember.computed("isRanked", "isApexForQueue", (function() {
+                    return this.get("isRanked") && !this.get("isApexForQueue")
+                })),
                 init() {
                     this._super(...arguments), o.db.observe(a.AUTOFILL_GET_PATH, this, (e => {
                         if (!e) return this.set("autofillData", []);
                         this.set("autofillData", e || [])
+                    })), o.db.observe(a.CURRENT_RANKED_STATS_PATH, this, (e => {
+                        if (!e) return this.set("rankedData", {});
+                        this.set("rankedData", e || {})
                     }))
                 },
                 willDestroyElement() {
-                    this._super(...arguments), o.db.unobserve(a.AUTOFILL_GET_PATH, this)
+                    this._super(...arguments), o.db.unobserve(a.CURRENT_RANKED_STATS_PATH, this), o.db.unobserve(a.AUTOFILL_GET_PATH, this)
                 }
             })
         }, (e, t, n) => {
             const i = n(1).Ember;
             e.exports = i.HTMLBars.template({
-                id: "j8EMAtUi",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-parties\\\\src\\\\components\\\\parties-v2\\\\autofill-notification\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-parties\\\\src\\\\components\\\\parties-v2\\\\autofill-notification\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-parties\\\\src\\\\components\\\\parties-v2\\\\autofill-notification\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","autofill-warning"],["flush-element"],["text","\\n"],["block",["if"],[["get",["autofillWarning"]]],null,3],["block",["if"],[["get",["autofillWarningTooltipText"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-content-block",[]],["static-attr","class","autofill-tooltip"],["static-attr","type","tooltip-large"],["flush-element"],["text","\\n        "],["append",["helper",["sanitize"],[["get",["autofillWarningTooltipText"]]],null],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipConfig"],[["get",["tooltipConfig"]]]],0]],"locals":[]},{"statements":[["text","      "],["open-element","img",[]],["static-attr","class","autofill-emblem-icon"],["dynamic-attr","src",["concat",[["unknown",["rankedAssetsService","assets","autofillEmblemIconPath"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["unknown",["autofillWarning"]],false],["text","\\n"],["block",["if"],[["get",["isRanked"]]],null,2]],"locals":[]}],"hasPartials":false}',
+                id: "qLvFF4VP",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-parties\\\\src\\\\components\\\\parties-v2\\\\autofill-notification\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-parties\\\\src\\\\components\\\\parties-v2\\\\autofill-notification\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-parties\\\\src\\\\components\\\\parties-v2\\\\autofill-notification\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","autofill-warning"],["flush-element"],["text","\\n"],["block",["if"],[["get",["autofillWarning"]]],null,3],["block",["if"],[["get",["autofillWarningTooltipText"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-content-block",[]],["static-attr","class","autofill-tooltip"],["static-attr","type","tooltip-large"],["flush-element"],["text","\\n        "],["append",["helper",["sanitize"],[["get",["autofillWarningTooltipText"]]],null],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipConfig"],[["get",["tooltipConfig"]]]],0]],"locals":[]},{"statements":[["text","      "],["open-element","img",[]],["static-attr","class","autofill-emblem-icon"],["dynamic-attr","src",["concat",[["unknown",["rankedAssetsService","assets","autofillEmblemIconPath"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["append",["unknown",["autofillWarning"]],false],["text","\\n"],["block",["if"],[["get",["shouldShowAutofillIcon"]]],null,2]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {

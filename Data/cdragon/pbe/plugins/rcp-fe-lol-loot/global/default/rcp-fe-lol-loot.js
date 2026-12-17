@@ -17456,6 +17456,7 @@
             e.exports = o.Ember.Component.extend(a, {
                 classNames: ["loot-sub-nav-component"],
                 clientConfig: o.Ember.inject.service("client-config"),
+                timelessTokenShopEnabled: o.Ember.computed.alias("clientConfig.timelessTokenShopEnabled"),
                 routes: r.ROUTES,
                 didRender() {
                     this._super(...arguments);
@@ -18428,19 +18429,25 @@
             var o = n(1),
                 r = n(312);
             e.exports = o.Ember.Service.extend({
+                timelessTokenShopEnabled: !1,
                 init() {
-                    this._super(...arguments), this.clientConfigDataBinding = (0, o.dataBinding)("/client-config/v2/config", o.socket), this.initConfigObservers()
+                    this._super(...arguments), this.clientConfigDataBinding = (0, o.dataBinding)("/client-config/v2/config", o.socket), this.clientConfigV3DataBinding = (0, o.dataBinding)("/lol-client-config/v3/client-config", o.socket), this.initConfigObservers()
                 },
                 initConfigObservers() {
-                    this.observeConfig("externalLootSupportUrl", r.CLIENT_CONFIG_SETTING_PATHS.EXTERNAL_LOOT_SUPPORT_URL_PATH)
+                    this.observeConfig("externalLootSupportUrl", r.CLIENT_CONFIG_SETTING_PATHS.EXTERNAL_LOOT_SUPPORT_URL_PATH), this.observeConfigV3("timelessTokenShopEnabled", r.CLIENT_CONFIG_SETTING_PATHS.TIMELESS_TOKEN_SHOP_ENABLED)
                 },
                 observeConfig(e, t) {
                     this.clientConfigDataBinding.observe(t, this, (t => {
                         this.isDestroying || this.isDestroyed || this.set(e, t)
                     }))
                 },
+                observeConfigV3(e, t) {
+                    this.clientConfigV3DataBinding.observe(t, this, (t => {
+                        this.isDestroying || this.isDestroyed || this.set(e, t)
+                    }))
+                },
                 willDestroyElement() {
-                    this._super(...arguments), this.clientConfigDataBinding.unobserve(this)
+                    this._super(...arguments), this.clientConfigDataBinding.unobserve(this), this.clientConfigV3DataBinding.unobserve(this)
                 }
             })
         }, (e, t) => {
@@ -18491,7 +18498,8 @@
             };
             const r = {
                 ACTIVE_BANNERS: "/lol.client_settings.sanctum.active_banners",
-                EXTERNAL_LOOT_SUPPORT_URL_PATH: "/lol.client_settings.store.lcu.externalLootSupportUrl"
+                EXTERNAL_LOOT_SUPPORT_URL_PATH: "/lol.client_settings.store.lcu.externalLootSupportUrl",
+                TIMELESS_TOKEN_SHOP_ENABLED: "/lol.client_settings.timeless_token_shop.enabled"
             };
             t.CLIENT_CONFIG_SETTING_PATHS = r;
             const a = {
@@ -18613,8 +18621,8 @@
         }, (e, t, n) => {
             const o = n(1).Ember;
             e.exports = o.HTMLBars.template({
-                id: "+/pX4+wL",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-loot\\\\src\\\\app\\\\templates\\\\components\\\\loot-sub-nav.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-loot\\\\src\\\\app\\\\styles\\\\components\\\\loot-sub-nav.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-loot\\\\src\\\\app\\\\components\\\\loot-sub-nav.js\\" "],["text","\\n"],["open-element","lol-uikit-navigation-bar",[]],["static-attr","class","loot-nav"],["static-attr","type","nav-bar-secondary"],["static-attr","selectedindex","0"],["flush-element"],["text","\\n"],["block",["link-to"],[["get",["routes","LOOT"]]],null,5],["text","\\n  "],["open-element","div",[]],["static-attr","class","loot-nav-vertical-rule"],["flush-element"],["close-element"],["text","\\n\\n"],["block",["link-to"],[["get",["routes","SANCTUM"]]],null,4],["text","\\n"],["block",["link-to"],[["get",["routes","MYTHIC_SHOPPEFRONT"]]],null,3],["text","\\n"],["block",["link-to"],[["get",["routes","TIMELESS_TOKEN_SHOPPEFRONT"]]],null,2],["text","\\n"],["block",["if"],[["helper",["riot-future"],null,null]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n        "],["append",["unknown",["tra","loot_nav_item_habanero"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["link-to"],[["get",["routes","HABANERO"]]],null,0]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_timeless_token_shop"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_mythic_shop"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"playUnwatchedMostRecentBannerVideo"],null],null],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_the_sanctum"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_crafting"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+                id: "BL1yKAKg",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-loot\\\\src\\\\app\\\\templates\\\\components\\\\loot-sub-nav.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-loot\\\\src\\\\app\\\\styles\\\\components\\\\loot-sub-nav.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-loot\\\\src\\\\app\\\\components\\\\loot-sub-nav.js\\" "],["text","\\n"],["open-element","lol-uikit-navigation-bar",[]],["static-attr","class","loot-nav"],["static-attr","type","nav-bar-secondary"],["static-attr","selectedindex","0"],["flush-element"],["text","\\n"],["block",["link-to"],[["get",["routes","LOOT"]]],null,6],["text","\\n  "],["open-element","div",[]],["static-attr","class","loot-nav-vertical-rule"],["flush-element"],["close-element"],["text","\\n\\n"],["block",["link-to"],[["get",["routes","SANCTUM"]]],null,5],["text","\\n"],["block",["link-to"],[["get",["routes","MYTHIC_SHOPPEFRONT"]]],null,4],["text","\\n"],["block",["if"],[["get",["timelessTokenShopEnabled"]]],null,3],["text","\\n"],["block",["if"],[["helper",["riot-future"],null,null]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n        "],["append",["unknown",["tra","loot_nav_item_habanero"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["link-to"],[["get",["routes","HABANERO"]]],null,0]],"locals":[]},{"statements":[["text","      "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n        "],["append",["unknown",["tra","loot_nav_item_timeless_token_shop"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["link-to"],[["get",["routes","TIMELESS_TOKEN_SHOPPEFRONT"]]],null,2]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_mythic_shop"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"playUnwatchedMostRecentBannerVideo"],null],null],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_the_sanctum"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","lol-uikit-navigation-item",[]],["static-attr","class","loot-nav-item"],["flush-element"],["text","\\n      "],["append",["unknown",["tra","loot_nav_item_crafting"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
         }, (e, t, n) => {
