@@ -1,33 +1,33 @@
 (() => {
-    var t = [, t => {
+    var e = [, e => {
             "use strict";
-            let e;
+            let t;
 
             function a() {
-                return e || (console.error("The `provider` object has not been set, please do so by calling the `init` method."), null)
+                return t || (console.error("The `provider` object has not been set, please do so by calling the `init` method."), null)
             }
             const n = {
-                init: function(t, a) {
-                    return e = t, this.add(a)
+                init: function(e, a) {
+                    return t = e, this.add(a)
                 },
-                _getValue: function(t, a) {
+                _getValue: function(e, a) {
                     let n;
-                    return "function" == typeof a ? (n = a(e), n || console.warn("The function for key " + t + " returned a falsy value: ", n)) : "string" == typeof a ? (n = e.get(a), n || console.warn("The provider `get` invocation for the key " + t + " returned a falsy value: ", n)) : "object" == typeof a && (n = a), n
+                    return "function" == typeof a ? (n = a(t), n || console.warn("The function for key " + e + " returned a falsy value: ", n)) : "string" == typeof a ? (n = t.get(a), n || console.warn("The provider `get` invocation for the key " + e + " returned a falsy value: ", n)) : "object" == typeof a && (n = a), n
                 },
-                add: function(t) {
-                    t = t || {};
-                    const e = [],
+                add: function(e) {
+                    e = e || {};
+                    const t = [],
                         a = this;
-                    return Object.keys(t).forEach((function(n) {
-                        const s = t[n],
+                    return Object.keys(e).forEach((function(n) {
+                        const s = e[n],
                             l = a._getValue(n, s);
-                        l && l.then ? (l.then((function(t) {
-                            t || console.warn("The promise for the key " + n + " resolved with a falsy value: ", t), a._addValue(n, t)
-                        })), e.push(l)) : a._addValue(n, l)
-                    })), Promise.all(e)
+                        l && l.then ? (l.then((function(e) {
+                            e || console.warn("The promise for the key " + n + " resolved with a falsy value: ", e), a._addValue(n, e)
+                        })), t.push(l)) : a._addValue(n, l)
+                    })), Promise.all(t)
                 },
-                _addValue: function(t, e) {
-                    this[t] = e
+                _addValue: function(e, t) {
+                    this[e] = t
                 },
                 provider: function() {
                     return console.error("The function `provider` has been deprecated, please use `getProvider`", (new Error).stack), a()
@@ -36,41 +36,41 @@
                     return a()
                 }
             };
-            t.exports = n
-        }, (t, e, a) => {
+            e.exports = n
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n, s = (n = a(1)) && n.__esModule ? n : {
                 default: n
             };
             class l {
                 constructor() {
-                    const t = s.default.getProvider();
-                    this.tra = t.get("rcp-fe-lol-l10n").tra().overlay("/fe/lol-l10n/trans.json").overlay("/fe/lol-match-history/trans.json");
-                    const e = a(3);
-                    this.matchSummaryApi = e(t, this.tra);
+                    const e = s.default.getProvider();
+                    this.tra = e.get("rcp-fe-lol-l10n").tra().overlay("/fe/lol-l10n/trans.json").overlay("/fe/lol-match-history/trans.json");
+                    const t = a(3);
+                    this.matchSummaryApi = t(e, this.tra);
                     const n = a(48);
-                    this.matchDetailsApi = n(t, this.tra)
+                    this.matchDetailsApi = n(e, this.tra)
                 }
-                displayMatchSummary(t) {
+                displayMatchSummary(e) {
                     this.tra.ready().then((() => {
-                        this.matchSummaryApi.displayMatchSummary(t)
+                        this.matchSummaryApi.displayMatchSummary(e)
                     }))
                 }
-                hideMatchSummary(t) {
-                    this.matchSummaryApi.hideMatchSummary(t)
+                hideMatchSummary(e) {
+                    this.matchSummaryApi.hideMatchSummary(e)
                 }
-                displayMatchDetails(t) {
-                    this.matchDetailsApi.displayMatchDetails(t)
+                displayMatchDetails(e) {
+                    this.matchDetailsApi.displayMatchDetails(e)
                 }
                 hideMatchDetails() {
                     this.matchDetailsApi.hideMatchDetails()
                 }
             }
-            e.default = () => new l
-        }, (t, e, a) => {
+            t.default = () => new l
+        }, (e, t, a) => {
             "use strict";
             var n, s = (n = a(47)) && n.__esModule ? n : {
                     default: n
@@ -78,41 +78,41 @@
                 l = a(1);
             let o, i;
             class r {
-                constructor(t, e) {
-                    const a = (0, s.default)(l.Ember, e);
-                    this._tra = e, this._traService = a, this._provider = t
+                constructor(e, t) {
+                    const a = (0, s.default)(l.Ember, t);
+                    this._tra = t, this._traService = a, this._provider = e
                 }
-                _destroyMatchHistory(t = {}) {
-                    t.matchHistorySection.component && t.rootElement && (t.rootElement.removeChild(t.matchHistorySection.component.domNode), t.matchHistorySection.component.emberAppInstancePromise.then((t => t.destroy())), t.matchHistorySection.component = null)
+                _destroyMatchHistory(e = {}) {
+                    e.matchHistorySection.component && e.rootElement && (e.rootElement.removeChild(e.matchHistorySection.component.domNode), e.matchHistorySection.component.emberAppInstancePromise.then((e => e.destroy())), e.matchHistorySection.component = null)
                 }
-                displayMatchSummary(t = {}) {
-                    l.Telemetry.startTracingEvent("profile-match-history-rendered"), new Promise((t => {
+                displayMatchSummary(e = {}) {
+                    l.Telemetry.startTracingEvent("profile-match-history-rendered"), new Promise((e => {
                         Promise.resolve().then((() => {
-                            i || (i = a(4)), t(i)
+                            i || (i = a(4)), e(i)
                         }).bind(null, a)).catch(a.oe)
-                    })).then((e => {
-                        this._destroyMatchHistory(t);
-                        const a = !(!t || !t.summonerId) && t.summonerId,
-                            n = e(this._provider, this._traService, a, t.rootElement);
-                        t.matchHistorySection.component = n
+                    })).then((t => {
+                        this._destroyMatchHistory(e);
+                        const a = !(!e || !e.summonerId) && e.summonerId,
+                            n = t(this._provider, this._traService, a, e.rootElement);
+                        e.matchHistorySection.component = n
                     }))
                 }
-                hideMatchSummary(t = {}) {
-                    this._destroyMatchHistory(t)
+                hideMatchSummary(e = {}) {
+                    this._destroyMatchHistory(e)
                 }
             }
-            t.exports = function(t, e) {
-                return void 0 === o && (o = new r(t, e)), o
+            e.exports = function(e, t) {
+                return void 0 === o && (o = new r(e, t)), o
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             const s = "rcp-fe-lol-match-summary-app";
             let l;
             const o = a(5).default;
-            t.exports = function(t, e, i, r) {
+            e.exports = function(e, t, i, r) {
                 n.logger.trace("Creating Match Summary Ember application"), l = r, n.EmberApplicationFactory.setFactoryDefinition(s, {
-                    tra: e,
+                    tra: t,
                     ComponentFactory: n.ComponentFactory,
                     MatchSummaryRootComponent: a(6),
                     MatchSummaryRecentlyPlayedChampionsComponent: a(23),
@@ -143,33 +143,33 @@
                 });
                 return l.appendChild(c.domNode), c
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1);
             const s = [];
             var l = n.Ember.Service.extend({
                 init: function() {
-                    this._super(...arguments), this.clientConfigDataBinding = (0, n.dataBinding)("/lol-client-config", (0, n.getProvider)().getSocket()), s.forEach((t => {
-                        const e = `v3/client-config/${t.path}`;
-                        this.clientConfigDataBinding.observe(e, this, (e => this.setProperty(t, e)))
+                    this._super(...arguments), this.clientConfigDataBinding = (0, n.dataBinding)("/lol-client-config", (0, n.getProvider)().getSocket()), s.forEach((e => {
+                        const t = `v3/client-config/${e.path}`;
+                        this.clientConfigDataBinding.observe(t, this, (t => this.setProperty(e, t)))
                     }))
                 },
-                setProperty(t, e) {
-                    let a = t.default;
-                    "" !== e && (a = e), this.set(t.name, a)
+                setProperty(e, t) {
+                    let a = e.default;
+                    "" !== t && (a = t), this.set(e.name, a)
                 },
                 willDestroy() {
-                    this._super(...arguments), s.forEach((t => {
-                        const e = `v3/client-config/${t.path}`;
-                        this.clientConfigDataBinding.unobserve(e, this)
+                    this._super(...arguments), s.forEach((e => {
+                        const t = `v3/client-config/${e.path}`;
+                        this.clientConfigDataBinding.unobserve(t, this)
                     }))
                 }
             });
-            e.default = l
-        }, (t, e, a) => {
+            t.default = l
+        }, (e, t, a) => {
             "use strict";
             var n = a(1),
                 s = a(7),
@@ -182,9 +182,9 @@
             var c = a(20),
                 m = a(21);
 
-            function p(t) {
-                return t && t.__esModule ? t : {
-                    default: t
+            function p(e) {
+                return e && e.__esModule ? e : {
+                    default: e
                 }
             }
             const {
@@ -193,7 +193,7 @@
                 observer: h,
                 computed: g
             } = n.Ember, f = "CHEATER_TERMINATED", y = "DISRUPTIVE_BEHAVIOR_TERMINATED", _ = "REMAKE", T = "EARLY_SURRENDER_LEAVER", E = "EARLY_SURRENDER_ACCOMPLICE", b = "VICTORY";
-            t.exports = d.extend(s.FixDataBindingMixin, l.default, {
+            e.exports = d.extend(s.FixDataBindingMixin, l.default, {
                 classNames: ["match-history-main", "lol-match-history-bg"],
                 layout: a(22),
                 clubName: "",
@@ -236,8 +236,8 @@
                 atLeastOneMatchInCategory: g.gt("activeMatchList.length", 0),
                 atLeastOneMatch: g.or("atLeastOneGeneralMatch", "allTftMatchesLoaded"),
                 gameCount: g("generalMatches.[]", (function() {
-                    const t = this.get("generalMatches");
-                    return t ? t.length : 0
+                    const e = this.get("generalMatches");
+                    return e ? e.length : 0
                 })),
                 maxChampMasteryLevel: g.readOnly("platformConfig.ChampionMasteryConfig.MaxChampionLevel"),
                 isTftMatchHistoryEnabled: !0,
@@ -246,8 +246,8 @@
                     return !!this.get("summonerId")
                 })),
                 masteries: g("isThirdPersonView", "targetMasteries", "myMasteries", (function() {
-                    let t;
-                    return t = this.get("isThirdPersonView") ? this.get("targetMasteries") : this.get("myMasteries"), n.Lodash.keyBy(t, "championId")
+                    let e;
+                    return e = this.get("isThirdPersonView") ? this.get("targetMasteries") : this.get("myMasteries"), n.Lodash.keyBy(e, "championId")
                 })),
                 summoner: g("isThirdPersonView", "targetSummoner", "mySummoner", (function() {
                     return this.get("isThirdPersonView") ? this.get("targetSummoner") : this.get("mySummoner")
@@ -256,8 +256,8 @@
                     return "general" === this.get("activeMatchListName") ? this.get("generalMatches") : this.get("tftMatches")
                 })),
                 championPortrait: g("participant.championId", (function() {
-                    const t = this.get("participant.championId");
-                    return this.get("champions").get(t)
+                    const e = this.get("participant.championId");
+                    return this.get("champions").get(e)
                 })),
                 thirdPersonAccessibleGameQueues: g.readOnly("platformConfig.Replays.ThirdPersonAccessibleGameQueues"),
                 isTftReplaysEnabled: g.readOnly("platformConfig.Replays.TftReplaysEnabled"),
@@ -278,15 +278,15 @@
                 },
                 _addTftReplayButtons: function() {
                     if (!0 !== this.get("isTftReplaysEnabled")) return;
-                    const t = this.get("tftReplayButtons");
-                    if (0 === t.length) {
-                        const e = this.get("tftMatches");
-                        if (e.length > 0) {
-                            const a = (this.get("thirdPersonAccessibleGameQueues") ? this.get("thirdPersonAccessibleGameQueues").split(",") : []).map((function(t) {
-                                return parseInt(t, 10)
+                    const e = this.get("tftReplayButtons");
+                    if (0 === e.length) {
+                        const t = this.get("tftMatches");
+                        if (t.length > 0) {
+                            const a = (this.get("thirdPersonAccessibleGameQueues") ? this.get("thirdPersonAccessibleGameQueues").split(",") : []).map((function(e) {
+                                return parseInt(e, 10)
                             }));
                             this.$(".tft-player-history-accessory-game-action").toArray().forEach(((s, l) => {
-                                const o = e[l];
+                                const o = t[l];
                                 if (this.get("isThirdPersonView") && !a.includes(o.json.queue_id)) return void n.logger.trace("Queue id for this game is not whitelisted, not adding replay button");
                                 const i = n.Replays.createReplayButton({
                                     gameId: o.json.game_id,
@@ -296,22 +296,22 @@
                                     gameCreation: Math.round(o.json.game_datetime),
                                     gameDuration: o.json.game_length
                                 });
-                                i ? (this.$(s).html(i.domNode), t.push(i)) : n.logger.error("Unable to create replay button for match", o)
+                                i ? (this.$(s).html(i.domNode), e.push(i)) : n.logger.error("Unable to create replay button for match", o)
                             }))
                         }
                     }
                 },
                 _addGeneralReplaysButtons: function() {
-                    const t = this.get("replayButtons");
-                    if (!(t.length > 0))
+                    const e = this.get("replayButtons");
+                    if (!(e.length > 0))
                         if (n.Replays.isGeneralReplaysEnabled() && this.get("areAllGeneralMatchesLoaded") && this.get("atLeastOneMatch")) {
-                            const e = this.$(".player-history-accessory-game-action").toArray();
-                            if (e.length > 0) {
+                            const t = this.$(".player-history-accessory-game-action").toArray();
+                            if (t.length > 0) {
                                 const a = this.get("allGeneralMatches"),
-                                    s = (this.get("thirdPersonAccessibleGameQueues") ? this.get("thirdPersonAccessibleGameQueues").split(",") : []).map((function(t) {
-                                        return parseInt(t, 10)
+                                    s = (this.get("thirdPersonAccessibleGameQueues") ? this.get("thirdPersonAccessibleGameQueues").split(",") : []).map((function(e) {
+                                        return parseInt(e, 10)
                                     }));
-                                e.forEach(((e, l) => {
+                                t.forEach(((t, l) => {
                                     const o = a[l];
                                     if (!o) return;
                                     if (this.get("isThirdPersonView") && !s.includes(o.queueId)) return void n.logger.trace("Queue id for this game is not whitelisted, not adding replay button");
@@ -324,17 +324,17 @@
                                         gameCreation: o.get("gameCreation"),
                                         gameDuration: o.get("gameDuration")
                                     });
-                                    i ? (this.$(e).html(i.domNode), t.push(i)) : n.logger.error("Unable to create replay button for match", o)
+                                    i ? (this.$(t).html(i.domNode), e.push(i)) : n.logger.error("Unable to create replay button for match", o)
                                 }))
                             }
                         } else n.logger.trace("Not adding Replay buttons"), n.logger.trace("replaysEnabled", n.Replays.isGeneralReplaysEnabled()), n.logger.trace("areAllGeneralMatchesLoaded()", this.get("areAllGeneralMatchesLoaded")), n.logger.trace("atLeastOneGeneralMatch", this.get("atLeastOneGeneralMatch"))
                 },
                 destroyReplayButtons() {
-                    n.Lodash.forEach(this.get("replayButtons"), (t => t.destroy())), this.get("replayButtons").length = 0, n.Lodash.forEach(this.get("tftReplayButtons"), (t => t.destroy())), this.get("tftReplayButtons").length = 0
+                    n.Lodash.forEach(this.get("replayButtons"), (e => e.destroy())), this.get("replayButtons").length = 0, n.Lodash.forEach(this.get("tftReplayButtons"), (e => e.destroy())), this.get("tftReplayButtons").length = 0
                 },
                 actions: {
-                    setMatchListSource(t) {
-                        this.set("activeMatchListName", t), this.destroyReplayButtons()
+                    setMatchListSource(e) {
+                        this.set("activeMatchListName", e), this.destroyReplayButtons()
                     }
                 },
                 _updateMatchTypeSubnavigation() {
@@ -349,10 +349,10 @@
                     }])
                 },
                 _updateSummoner() {
-                    this.isDestroying || this.isDestroyed || this.get("platformConfig").get("v1/namespaces/NewMatchHistory/TftMatchHistoryEnabled").then((t => {
-                        null !== t && this.set("isTftMatchHistoryEnabled", t);
-                        const e = this.get("puuid");
-                        this.get("isTftMatchHistoryEnabled") && e ? this._loadTftPlayerData(e) : this.set("tftMatchesLoading", !1)
+                    this.isDestroying || this.isDestroyed || this.get("platformConfig").get("v1/namespaces/NewMatchHistory/TftMatchHistoryEnabled").then((e => {
+                        null !== e && this.set("isTftMatchHistoryEnabled", e);
+                        const t = this.get("puuid");
+                        this.get("isTftMatchHistoryEnabled") && t ? this._loadTftPlayerData(t) : this.set("tftMatchesLoading", !1)
                     })).finally((() => {
                         this.get("isThirdPersonView") ? this.get("summoner") && this._loadFriendData() : (this._loadCurrentPlayerData(this.get("session.summonerId")), this.destroyReplayButtons())
                     }))
@@ -361,61 +361,61 @@
                     this._updateSummoner()
                 })),
                 _endOfGameStateObserver: n.Ember.on("init", (function() {
-                    (0, n.dataBinding)("/lol-end-of-game", (0, n.getProvider)().getSocket()).observe("/v1/state", this, (t => {
-                        t && "BeforeEndOfGame" === t.state && (this.get("generalMatchesLoading") || this.get("isThirdPersonView") || this._loadCurrentPlayerData(this.get("summoner.summonerId"), !0))
+                    (0, n.dataBinding)("/lol-end-of-game", (0, n.getProvider)().getSocket()).observe("/v1/state", this, (e => {
+                        e && "BeforeEndOfGame" === e.state && (this.get("generalMatchesLoading") || this.get("isThirdPersonView") || this._loadCurrentPlayerData(this.get("summoner.summonerId"), !0))
                     }))
                 })),
-                calculateMatchResult: function(t) {
-                    const e = n.Lodash.get(t, "participant.win"),
-                        a = n.Lodash.get(t, "participant.stats.gameEndedInEarlySurrender"),
-                        s = n.Lodash.get(t, "participant.stats.causedEarlySurrender"),
-                        l = n.Lodash.get(t, "participant.stats.earlySurrenderAccomplice"),
-                        o = n.Lodash.get(t, "participant.stats.teamEarlySurrendered"),
-                        i = n.Lodash.get(t, "participant.stats.gameEndedInIGNBSurrender"),
-                        r = n.Lodash.get(t, "endOfGameResult");
-                    return i ? y : "Abort_AntiCheatExit" === r ? f : a && !s && !l ? _ : a && o && s ? T : a && l ? E : e ? b : "DEFEAT"
+                calculateMatchResult: function(e) {
+                    const t = n.Lodash.get(e, "participant.win"),
+                        a = n.Lodash.get(e, "participant.stats.gameEndedInEarlySurrender"),
+                        s = n.Lodash.get(e, "participant.stats.causedEarlySurrender"),
+                        l = n.Lodash.get(e, "participant.stats.earlySurrenderAccomplice"),
+                        o = n.Lodash.get(e, "participant.stats.teamEarlySurrendered"),
+                        i = n.Lodash.get(e, "participant.stats.gameEndedInIGNBSurrender"),
+                        r = n.Lodash.get(e, "endOfGameResult");
+                    return i ? y : "Abort_AntiCheatExit" === r ? f : a && !s && !l ? _ : a && o && s ? T : a && l ? E : t ? b : "DEFEAT"
                 },
-                calculateTitleClass: function(t) {
-                    const e = "defeat",
+                calculateTitleClass: function(e) {
+                    const t = "defeat",
                         a = "terminated";
-                    return t === f || t === y ? a : t === _ ? "earlySurrender" : t === T || t === E ? e : t === b ? "victory" : e
+                    return e === f || e === y ? a : e === _ ? "earlySurrender" : e === T || e === E ? t : e === b ? "victory" : t
                 },
-                calculateMatchResultTitle: function(t) {
-                    return t === f || t === y ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_CHEATER_TERMINATED") : t === _ ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE") : t === T ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE_LEAVER") : t === E ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE_RESTRICTED") : t === b ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_VICTORY") : this.get("tra.MATCH_HISTORY_MATCH_RESULT_DEFEAT")
+                calculateMatchResultTitle: function(e) {
+                    return e === f || e === y ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_CHEATER_TERMINATED") : e === _ ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE") : e === T ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE_LEAVER") : e === E ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE_RESTRICTED") : e === b ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_VICTORY") : this.get("tra.MATCH_HISTORY_MATCH_RESULT_DEFEAT")
                 },
-                _formatChampMasteryIpXpDescription(t) {
-                    const e = [];
-                    return t.champMastery && e.push(t.champMastery), t.ipDelta && e.push(t.ipDelta + " " + this.get("tra.postgame_progress_ip")), t.xpDelta && e.push(t.xpDelta + " " + this.get("tra.postgame_progress_xp")), e.length > 0 ? e.join(" / ") : null
+                _formatChampMasteryIpXpDescription(e) {
+                    const t = [];
+                    return e.champMastery && t.push(e.champMastery), e.ipDelta && t.push(e.ipDelta + " " + this.get("tra.postgame_progress_ip")), e.xpDelta && t.push(e.xpDelta + " " + this.get("tra.postgame_progress_xp")), t.length > 0 ? t.join(" / ") : null
                 },
-                _enrichSummary(t, e, a) {
-                    const s = this.calculateMatchResult(t);
+                _enrichSummary(e, t, a) {
+                    const s = this.calculateMatchResult(e);
                     let l = "";
-                    if (t.gameType === i.CUSTOM_GAME_TYPE) l = this.get("tra.MATCH_HISTORY_QUEUE_MODE_CUSTOM");
+                    if (e.gameType === i.CUSTOM_GAME_TYPE) l = this.get("tra.MATCH_HISTORY_QUEUE_MODE_CUSTOM");
                     else {
-                        const e = a.get(n.Lodash.get(t, "queueId"));
-                        l = e.isCustom ? this.get("tra.MATCH_HISTORY_QUEUE_MODE_CUSTOM") : n.Lodash.get(e, "detailedDescription"), l || (l = n.Lodash.get(e, "description"))
+                        const t = a.get(n.Lodash.get(e, "queueId"));
+                        l = t.isCustom ? this.get("tra.MATCH_HISTORY_QUEUE_MODE_CUSTOM") : n.Lodash.get(t, "detailedDescription"), l || (l = n.Lodash.get(t, "description"))
                     }
-                    return t.titleInfo = {
+                    return e.titleInfo = {
                         title: this.calculateMatchResultTitle(s),
                         titleClass: this.calculateTitleClass(s),
                         subTitle: l
-                    }, t.additionalInfo = {
-                        mapName: this._getMapName(t, e),
-                        duration: n.l10nDuration.formatSeconds(t.gameDuration),
-                        creationTime: o.default.formatDate(t.gameCreation, this.get("tra.MATCH_DETAILS_GAME_CREATION_DATE_FORMAT"), this.get("tra"))
-                    }, t
+                    }, e.additionalInfo = {
+                        mapName: this._getMapName(e, t),
+                        duration: n.l10nDuration.formatSeconds(e.gameDuration),
+                        creationTime: o.default.formatDate(e.gameCreation, this.get("tra.MATCH_DETAILS_GAME_CREATION_DATE_FORMAT"), this.get("tra"))
+                    }, e
                 },
-                _getMapName(t, e) {
-                    const a = (0, m.getMapNameViaMutatorDataList)(this.get("gameModeMutators"), t.mapId, t.gameModeMutators);
-                    return a || n.Lodash.get(e.findBy("id", t.mapId), "name")
+                _getMapName(e, t) {
+                    const a = (0, m.getMapNameViaMutatorDataList)(this.get("gameModeMutators"), e.mapId, e.gameModeMutators);
+                    return a || n.Lodash.get(t.findBy("id", e.mapId), "name")
                 },
-                _loadCurrentPlayerData(t, e = !1) {
+                _loadCurrentPlayerData(e, t = !1) {
                     return u.hashSettled({
                         matchListData: this.retrieveData("matchHistory", "/v1/products/lol/current-summoner/matches", {
                             skipCache: !0
                         })
-                    }).then((t => {
-                        this.get("isDestroyed") || (e || "fulfilled" === t.matchListData.state || (404 === t.matchListData.reason.status ? this.set("generalMatchesLoading", !1) : this.showModal({
+                    }).then((e => {
+                        this.get("isDestroyed") || (t || "fulfilled" === e.matchListData.state || (404 === e.matchListData.reason.status ? this.set("generalMatchesLoading", !1) : this.showModal({
                             type: "DialogAlert",
                             data: {
                                 contents: this.get("tra.MATCH_DETAILS_LOADING_ERROR"),
@@ -424,27 +424,27 @@
                                     this.set("generalMatchesLoading", !1)
                                 }
                             }
-                        })), this._updateMatches(t.matchListData.value), t.matchListData.value && t.matchListData.value.platformId && this.set("acsAccountInfo", {
-                            platformId: t.matchListData.value.platformId,
-                            accountId: t.matchListData.value.accountId
+                        })), this._updateMatches(e.matchListData.value), e.matchListData.value && e.matchListData.value.platformId && this.set("acsAccountInfo", {
+                            platformId: e.matchListData.value.platformId,
+                            accountId: e.matchListData.value.accountId
                         }), this._updateMatchTypeSubnavigation(), this.set("generalMatchesLoading", !1))
                     }))
                 },
-                _loadTftPlayerData(t, e = !1) {
+                _loadTftPlayerData(e, t = !1) {
                     const a = [],
                         n = this.get("tftDefaultSet");
                     n && a.push(n.SetCoreName);
                     const s = this.get("tftEventSet");
                     s && a.push(s.SetCoreName);
                     const l = encodeURIComponent(JSON.stringify(a)),
-                        o = a.length ? `/v1/products/tft/${t}/matches?begin=0&count=20&tags=${l}` : `/v1/products/tft/${t}/matches?begin=0&count=20`;
+                        o = a.length ? `/v1/products/tft/${e}/matches?begin=0&count=20&tags=${l}` : `/v1/products/tft/${e}/matches?begin=0&count=20`;
                     return u.hashSettled({
                         tftMatchListData: this.retrieveData("matchHistory", o, {
                             skipCache: !0
                         })
-                    }).then((t => {
+                    }).then((e => {
                         if (this.get("isDestroyed")) return;
-                        if ("fulfilled" !== t.tftMatchListData.state) return e || 404 !== t.tftMatchListData.reason.status && this.showModal({
+                        if ("fulfilled" !== e.tftMatchListData.state) return t || 404 !== e.tftMatchListData.reason.status && this.showModal({
                             type: "DialogAlert",
                             data: {
                                 contents: this.get("tra.MATCH_DETAILS_LOADING_ERROR"),
@@ -452,67 +452,67 @@
                                 onOk: () => {}
                             }
                         }), this._updateMatchTypeSubnavigation(), void this.set("tftMatchesLoading", !1);
-                        const a = this._enrichTftGames(t.tftMatchListData.value.games);
+                        const a = this._enrichTftGames(e.tftMatchListData.value.games);
                         this.set("tftMatches", a), this.set("tftMatchesLoading", !1)
                     }))
                 },
-                _enrichTftGames(t) {
-                    return n.Lodash.forEach(t, (t => {
-                        t && t.json && t.json.participants && (this._enrichGameVariation(t), n.Lodash.forEach(t.json.participants, (e => {
-                            this._enrichUnits(e), this._enrichTraits(t, e), this._enrichAugments(e)
+                _enrichTftGames(e) {
+                    return n.Lodash.forEach(e, (e => {
+                        e && e.json && e.json.participants && (this._enrichGameVariation(e), n.Lodash.forEach(e.json.participants, (t => {
+                            this._enrichUnits(t), this._enrichTraits(e, t), this._enrichAugments(t)
                         })))
-                    })), t
+                    })), e
                 },
-                _enrichUnits(t) {
-                    const e = this.get("tftChampionsByAlias"),
+                _enrichUnits(e) {
+                    const t = this.get("tftChampionsByAlias"),
                         a = this.get("tftItemsByName"),
                         s = this.get("championsByAlias");
-                    n.Lodash.forEach(t.units, (t => {
-                        let l = e.get(t.character_id.toLowerCase());
-                        if (l) l.character_record ? (t.iconPath = l.character_record.squareIconPath, t.championName = l.character_record.display_name) : (t.iconPath = l.squareIconPath, t.championName = l.display_name);
+                    n.Lodash.forEach(e.units, (e => {
+                        let l = t.get(e.character_id.toLowerCase());
+                        if (l) l.character_record ? (e.iconPath = l.character_record.squareIconPath, e.championName = l.character_record.display_name) : (e.iconPath = l.squareIconPath, e.championName = l.display_name);
                         else {
-                            const e = t.name.replace("TFT_", "").replace("TFT2_", "");
-                            l = s.get(e), l ? (t.iconPath = l.squarePortraitPath, t.championName = l.name) : n.logger.trace("Unknown champion: " + t)
+                            const t = e.name.replace("TFT_", "").replace("TFT2_", "");
+                            l = s.get(t), l ? (e.iconPath = l.squarePortraitPath, e.championName = l.name) : n.logger.trace("Unknown champion: " + e)
                         }
-                        n.Lodash.forEach(t.itemNames, (e => {
-                            const s = a.get(e);
-                            s && (t.equippedItems || (t.equippedItems = n.Ember.A([])), t.equippedItems.pushObject(s))
+                        n.Lodash.forEach(e.itemNames, (t => {
+                            const s = a.get(t);
+                            s && (e.equippedItems || (e.equippedItems = n.Ember.A([])), e.equippedItems.pushObject(s))
                         }))
-                    })), t.units.sort(((t, e) => t.tier > e.tier ? -1 : t.tier < e.tier ? 1 : t.itemNames && (!e.itemNames || t.itemNames.length > e.itemNames.length) ? -1 : e.itemNames && (!t.itemNames || t.itemNames.length < e.itemNames.length) ? 1 : t.rarity > e.rarity ? -1 : t.rarity < e.rarity ? 1 : t.name.localeCompare(e.name)))
+                    })), e.units.sort(((e, t) => e.tier > t.tier ? -1 : e.tier < t.tier ? 1 : e.itemNames && (!t.itemNames || e.itemNames.length > t.itemNames.length) ? -1 : t.itemNames && (!e.itemNames || e.itemNames.length < t.itemNames.length) ? 1 : e.rarity > t.rarity ? -1 : e.rarity < t.rarity ? 1 : e.name.localeCompare(t.name)))
                 },
-                _enrichTraits(t, e) {
+                _enrichTraits(e, t) {
                     const a = this.get("tftTraitsById");
-                    "object" == typeof e.traits && e.traits.length && (n.Lodash.forEach(e.traits, (e => {
-                        if ("object" == typeof e) {
-                            const n = a.get(e.name.toLowerCase());
-                            n && (e.name = n.display_name, e.iconPath = n.icon_path), t.metadata.data_version >= 3 ? e.rank = e.style : e.tier_current === e.tier_total ? e.rank = 3 : 0 === e.tier_current ? e.rank = 0 : 1 === e.tier_current ? e.rank = 1 : e.rank = 2
+                    "object" == typeof t.traits && t.traits.length && (n.Lodash.forEach(t.traits, (t => {
+                        if ("object" == typeof t) {
+                            const n = a.get(t.name.toLowerCase());
+                            n && (t.name = n.display_name, t.iconPath = n.icon_path), e.metadata.data_version >= 3 ? t.rank = t.style : t.tier_current === t.tier_total ? t.rank = 3 : 0 === t.tier_current ? t.rank = 0 : 1 === t.tier_current ? t.rank = 1 : t.rank = 2
                         }
-                    })), e.traits.sort(((t, e) => t.rank === e.rank ? 0 : t.rank > e.rank ? -1 : t.rank < e.rank ? 1 : t.name.localeCompare(e.name))))
+                    })), t.traits.sort(((e, t) => e.rank === t.rank ? 0 : e.rank > t.rank ? -1 : e.rank < t.rank ? 1 : e.name.localeCompare(t.name))))
                 },
-                _enrichAugments(t) {
-                    if (t.augments) {
-                        const e = this.get("tftItemsByName");
-                        t.augments = t.augments.map((t => e.get(t)))
+                _enrichAugments(e) {
+                    if (e.augments) {
+                        const t = this.get("tftItemsByName");
+                        e.augments = e.augments.map((e => t.get(e)))
                     }
                 },
-                _enrichGameVariation(t) {
-                    const e = this.get("tftGameVariationsByAlias");
-                    if (!t.json.game_variation) return;
-                    const a = e.get(t.json.game_variation.toLowerCase());
-                    a && (t.json.gameVariation = {}, t.json.gameVariation.displayName = a.game_variation_display_name, t.json.gameVariation.iconPath = a.icon_path, t.json.gameVariation.description = a.game_variation_description)
+                _enrichGameVariation(e) {
+                    const t = this.get("tftGameVariationsByAlias");
+                    if (!e.json.game_variation) return;
+                    const a = t.get(e.json.game_variation.toLowerCase());
+                    a && (e.json.gameVariation = {}, e.json.gameVariation.displayName = a.game_variation_display_name, e.json.gameVariation.iconPath = a.icon_path, e.json.gameVariation.description = a.game_variation_description)
                 },
                 _loadFriendData() {
                     return u.hash({
                         matchListData: this.retrieveData("matchHistory", `/v1/products/lol/${this.get("summoner.puuid")}/matches`, {
                             skipCache: !0
                         })
-                    }).then((t => {
-                        this._updateMatches(t.matchListData), this.set("acsAccountInfo", {
-                            platformId: t.matchListData.platformId,
-                            accountId: t.matchListData.accountId
+                    }).then((e => {
+                        this._updateMatches(e.matchListData), this.set("acsAccountInfo", {
+                            platformId: e.matchListData.platformId,
+                            accountId: e.matchListData.accountId
                         }), this._updateMatchTypeSubnavigation(), this.set("generalMatchesLoading", !1)
-                    }), (t => {
-                        n.logger.error(`Could not load your friend data because of ${JSON.stringify(t)}`), 404 !== t.status ? this.showModal({
+                    }), (e => {
+                        n.logger.error(`Could not load your friend data because of ${JSON.stringify(e)}`), 404 !== e.status ? this.showModal({
                             type: "DialogAlert",
                             data: {
                                 contents: this.get("tra.MATCH_DETAILS_LOADING_ERROR"),
@@ -524,78 +524,78 @@
                         }) : this.set("generalMatchesLoading", !1)
                     }))
                 },
-                _updateMatches(t) {
-                    const e = this.get("maps"),
+                _updateMatches(e) {
+                    const t = this.get("maps"),
                         a = this.get("queues"),
-                        s = n.Lodash.get(t, "games.games", []),
+                        s = n.Lodash.get(e, "games.games", []),
                         l = r.default.create({
                             games: s
-                        }).get("matchSummaries").map((t => this._enrichSummary(t, e, a)));
+                        }).get("matchSummaries").map((e => this._enrichSummary(e, t, a)));
                     this.set("allGeneralMatches", n.Ember.A(l)), this.set("generalMatches", n.Ember.A(l.slice(0, 6))), this._updateGoldEarned(), n.Ember.run.scheduleOnce("afterRender", this, (() => {
                         (this.get("generalMatches") || n.Ember.A()).pushObjects(l.slice(6)), this.set("areAllGeneralMatchesLoaded", !0)
                     }))
                 },
                 _updateGoldEarned() {
-                    this.get("allGeneralMatches").forEach((t => {
+                    this.get("allGeneralMatches").forEach((e => {
                         const {
-                            goldEarned: e
-                        } = t.participant, a = this.get("tra.metadata.locale.id");
-                        t.participant.goldEarnedDisplay = o.default.formatGold(e, a)
+                            goldEarned: t
+                        } = e.participant, a = this.get("tra.metadata.locale.id");
+                        e.participant.goldEarnedDisplay = o.default.formatGold(t, a)
                     }))
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             const n = a(1).Ember.Mixin.create({
-                retrieveData(t, e, a) {
-                    return this.get(t).get(e, a).then((t => t ? Promise.resolve(t) : Promise.reject(void 0)))
+                retrieveData(e, t, a) {
+                    return this.get(e).get(t, a).then((e => e ? Promise.resolve(e) : Promise.reject(void 0)))
                 }
             });
-            t.exports = {
+            e.exports = {
                 FixDataBindingMixin: n
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
-            t.exports = n.Ember.Mixin.create({
+            e.exports = n.Ember.Mixin.create({
                 ModalManager: (0, n.getProvider)().get("rcp-fe-lol-uikit").getModalManager(),
-                showModal: function(t) {
-                    const e = this.get("ModalManager").add(t);
-                    return n.Ember.get(e, "data.onOk") && e.okPromise ? e.okPromise.then(t.data.onOk) : e.acceptPromise && e.acceptPromise.then((() => {
-                        n.Ember.get(e, "data.onAccept") && e.data.onAccept()
+                showModal: function(e) {
+                    const t = this.get("ModalManager").add(e);
+                    return n.Ember.get(t, "data.onOk") && t.okPromise ? t.okPromise.then(e.data.onOk) : t.acceptPromise && t.acceptPromise.then((() => {
+                        n.Ember.get(t, "data.onAccept") && t.data.onAccept()
                     })).catch((() => {
-                        n.Ember.get(e, "data.onDecline") && e.data.onDecline()
-                    })), e
+                        n.Ember.get(t, "data.onDecline") && t.data.onDecline()
+                    })), t
                 },
-                removeModal: function(t) {
-                    this.get("ModalManager").remove(t)
+                removeModal: function(e) {
+                    this.get("ModalManager").remove(e)
                 }
             })
-        }, (t, e) => {
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var a = {
-                formatGold(t, e) {
-                    const a = e ? e.replace("_", "-") : "en-US",
+                formatGold(e, t) {
+                    const a = t ? t.replace("_", "-") : "en-US",
                         n = "ar-AE" === a ? "en-US" : a;
-                    return t.toLocaleString(n)
+                    return e.toLocaleString(n)
                 },
-                formatDate: (t, e, a) => a.moment(new Date(t)).format(e)
+                formatDate: (e, t, a) => a.moment(new Date(e)).format(t)
             };
-            e.default = a
-        }, t => {
+            t.default = a
+        }, e => {
             "use strict";
-            t.exports = {
+            e.exports = {
                 CUSTOM_GAME_TYPE: "CUSTOM_GAME",
                 DEFAULT_MAP_ID: 11
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n, s = a(1),
                 l = (n = a(12)) && n.__esModule ? n : {
                     default: n
@@ -605,17 +605,17 @@
                 games: s.Ember.A(),
                 init() {
                     this._super(this, arguments);
-                    const t = this.get("games").map((t => new l.default(t))),
-                        e = s.Lodash.orderBy(t, ["gameCreation"], ["desc"]);
-                    this.set("matchSummaries", s.Ember.A(e))
+                    const e = this.get("games").map((e => new l.default(e))),
+                        t = s.Lodash.orderBy(e, ["gameCreation"], ["desc"]);
+                    this.set("matchSummaries", s.Ember.A(t))
                 }
             });
-            e.default = o
-        }, (t, e, a) => {
+            t.default = o
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n, s = a(1),
                 l = (n = a(13)) && n.__esModule ? n : {
                     default: n
@@ -633,58 +633,58 @@
                 participant: null,
                 init() {
                     if (this._super(this, arguments), 0 === arguments.length || !arguments[0]) return;
-                    const t = arguments[0];
-                    this.set("gameId", t.gameId), this.set("gameCreation", t.gameCreation), this.set("gameDuration", t.gameDuration), this.set("queueId", t.queueId), this.set("mapId", t.mapId), this.set("seasonId", t.seasonId), this.set("gameVersion", t.gameVersion), this.set("gameMode", t.gameMode), this.set("gameType", t.gameType);
-                    const e = new l.default(t.participants[0], t.participantIdentities[0]);
-                    this.set("participant", e)
+                    const e = arguments[0];
+                    this.set("gameId", e.gameId), this.set("gameCreation", e.gameCreation), this.set("gameDuration", e.gameDuration), this.set("queueId", e.queueId), this.set("mapId", e.mapId), this.set("seasonId", e.seasonId), this.set("gameVersion", e.gameVersion), this.set("gameMode", e.gameMode), this.set("gameType", e.gameType);
+                    const t = new l.default(e.participants[0], e.participantIdentities[0]);
+                    this.set("participant", t)
                 }
             });
-            e.default = o
-        }, (t, e, a) => {
+            t.default = o
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1);
             const s = a(14);
             var l = n.Ember.Object.extend({
                 spellIds: n.Ember.computed("spell1Id", "spell2Id", (function() {
-                    const t = [];
-                    return n.Lodash.range(1, 3).forEach((e => {
-                        t.push(this.get("spell" + e + "Id"))
-                    })), n.Ember.A(t)
+                    const e = [];
+                    return n.Lodash.range(1, 3).forEach((t => {
+                        e.push(this.get("spell" + t + "Id"))
+                    })), n.Ember.A(e)
                 })),
                 itemIds: n.Ember.computed("item0", "item1", "item2", "item3", "item4", "item5", "item6", (function() {
-                    const t = [];
-                    return n.Lodash.range(0, 7).forEach((e => {
-                        t.push(this.get("item" + e))
-                    })), n.Ember.A(t)
+                    const e = [];
+                    return n.Lodash.range(0, 7).forEach((t => {
+                        e.push(this.get("item" + t))
+                    })), n.Ember.A(e)
                 })),
                 minionsPlusNeutralMonstersCount: n.Ember.computed("totalMinionsKilled", "neutralMinionsKilled", (function() {
                     return this.get("totalMinionsKilled") + this.get("neutralMinionsKilled")
                 })),
                 init() {
                     if (this._super(this, arguments), 2 === arguments.length && arguments[0] && arguments[1]) {
-                        const [t, e] = arguments;
-                        this.set("puuid", t.puuid), this.set("participantId", t.participantId), this.set("teamId", t.teamId), this.set("championId", t.championId), this.set("spell1Id", t.spell1Id), this.set("spell2Id", t.spell2Id), this.set("highestAchievedSeasontier", t.highestAchievedSeasontier), this.set("player", e.player);
-                        const a = n.Lodash.defaults({}, t.stats, s);
+                        const [e, t] = arguments;
+                        this.set("puuid", e.puuid), this.set("participantId", e.participantId), this.set("teamId", e.teamId), this.set("championId", e.championId), this.set("spell1Id", e.spell1Id), this.set("spell2Id", e.spell2Id), this.set("highestAchievedSeasontier", e.highestAchievedSeasontier), this.set("player", t.player);
+                        const a = n.Lodash.defaults({}, e.stats, s);
                         n.Lodash.assign(this, a)
                     } else n.logger.warning(`Could not create Participant instance - invalid arguments: ${arguments}`)
                 }
             });
-            e.default = l
-        }, t => {
+            t.default = l
+        }, e => {
             "use strict";
-            t.exports = JSON.parse('{"kills":"0","deaths":"0","assists":"0","largestKillingSpree":"0","largestMultiKill":"0","firstBloodKill":"0","totalDamageDealtToChampions":"0","physicalDamageDealtToChampions":"0","magicDamageDealtToChampions":"0","trueDamageDealtToChampions":"0","physicalDamageDealt":"0","totalDamageDealt":"0","magicDamageDealt":"0","trueDamageDealt":"0","largestCriticalStrike":"0","totalHeal":"0","totalHealsOnTeammates":"0","totalDamageShieldedOnTeammates":"0","totalDamageTaken":"0","physicalDamageTaken":"0","magicalDamageTaken":"0","trueDamageTaken":"0","damageSelfMitigated":"0","damageDealtToObjectives":"0","damageDealtToTurrets":"0","visionScore":"0","timeCCingOthers":"0","wardsPlaced":"0","wardsKilled":"0","sightWardsBoughtInGame":"0","visionWardsBoughtInGame":"0","goldEarned":"0","goldSpent":"0","totalMinionsKilled":"0","neutralMinionsKilled":"0","neutralMinionsKilledTeamJungle":"0","neutralMinionsKilledEnemyJungle":"0"}')
-        }, (t, e, a) => {
+            e.exports = JSON.parse('{"kills":"0","deaths":"0","assists":"0","largestKillingSpree":"0","largestMultiKill":"0","firstBloodKill":"0","totalDamageDealtToChampions":"0","physicalDamageDealtToChampions":"0","magicDamageDealtToChampions":"0","trueDamageDealtToChampions":"0","physicalDamageDealt":"0","totalDamageDealt":"0","magicDamageDealt":"0","trueDamageDealt":"0","largestCriticalStrike":"0","totalHeal":"0","totalHealsOnTeammates":"0","totalDamageShieldedOnTeammates":"0","totalDamageTaken":"0","physicalDamageTaken":"0","magicalDamageTaken":"0","trueDamageTaken":"0","damageSelfMitigated":"0","damageDealtToObjectives":"0","damageDealtToTurrets":"0","visionScore":"0","timeCCingOthers":"0","wardsPlaced":"0","wardsKilled":"0","sightWardsBoughtInGame":"0","visionWardsBoughtInGame":"0","goldEarned":"0","goldSpent":"0","totalMinionsKilled":"0","neutralMinionsKilled":"0","neutralMinionsKilledTeamJungle":"0","neutralMinionsKilledEnemyJungle":"0"}')
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.SFX = void 0;
+            }), t.SFX = void 0;
             const n = a(1).AudioPlugin.getChannel("sfx-ui");
 
-            function s(t) {
-                return n.createSound(t, {
+            function s(e) {
+                return n.createSound(e, {
                     allowConcurrency: !1
                 })
             }
@@ -693,32 +693,32 @@
                 gridClick: s(a(17)),
                 gridHover: s(a(18))
             };
-            e.SFX = l
-        }, (t, e, a) => {
+            t.SFX = l
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "sfx-uikit-generic-click-small.ogg"
-        }, (t, e, a) => {
+            e.exports = a.p + "sfx-uikit-generic-click-small.ogg"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "sfx-uikit-grid-click.ogg"
-        }, (t, e, a) => {
+            e.exports = a.p + "sfx-uikit-grid-click.ogg"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "sfx-uikit-grid-hover.ogg"
-        }, (t, e, a) => {
+            e.exports = a.p + "sfx-uikit-grid-hover.ogg"
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e) => {
+            a.r(t)
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.STRAWBERRY_GAME_MODE = e.KIWI_JADE_GAME_MODE = e.KIWI_GAME_MODE = e.JADE_GAME_MODE = e.GAME_MODES_WITH_AUGMENTS = e.GAME_MODES_WITHOUT_CS = e.CHERRY_SUBTEAM_SIZE_3 = e.CHERRY_SUBTEAM_SIZE = e.CHERRY_SUBTEAM_DISPLAY_DATA = e.CHERRY_SIZE_3_QUEUES = e.CHERRY_SIZE_3_NUM_TEAMS = e.CHERRY_NUM_TEAMS = e.CHERRY_GAME_MODE = void 0;
+            }), t.STRAWBERRY_GAME_MODE = t.KIWI_JADE_GAME_MODE = t.KIWI_GAME_MODE = t.JADE_GAME_MODE = t.GAME_MODES_WITH_AUGMENTS = t.GAME_MODES_WITHOUT_CS = t.CHERRY_SUBTEAM_SIZE_3 = t.CHERRY_SUBTEAM_SIZE = t.CHERRY_SUBTEAM_DISPLAY_DATA = t.CHERRY_SIZE_3_QUEUES = t.CHERRY_SIZE_3_NUM_TEAMS = t.CHERRY_NUM_TEAMS = t.CHERRY_GAME_MODE = void 0;
             const a = "CHERRY";
-            e.CHERRY_GAME_MODE = a;
-            e.CHERRY_NUM_TEAMS = 8;
-            e.CHERRY_SIZE_3_NUM_TEAMS = 6;
-            e.CHERRY_SUBTEAM_SIZE = 2;
-            e.CHERRY_SUBTEAM_SIZE_3 = 3;
-            e.CHERRY_SIZE_3_QUEUES = [1740, 1750, 1751, 1753, 1756, 1759, 1562, 1565];
-            e.CHERRY_SUBTEAM_DISPLAY_DATA = [{
+            t.CHERRY_GAME_MODE = a;
+            t.CHERRY_NUM_TEAMS = 8;
+            t.CHERRY_SIZE_3_NUM_TEAMS = 6;
+            t.CHERRY_SUBTEAM_SIZE = 2;
+            t.CHERRY_SUBTEAM_SIZE_3 = 3;
+            t.CHERRY_SIZE_3_QUEUES = [1740, 1750, 1751, 1753, 1756, 1759, 1562, 1565];
+            t.CHERRY_SUBTEAM_DISPLAY_DATA = [{
                 subteamId: 1,
                 display: {
                     label: "MATCH_HISTORY_SUBTEAM_DISPLAY_NAME_PORO",
@@ -776,40 +776,40 @@
                 }
             }];
             const n = "STRAWBERRY";
-            e.STRAWBERRY_GAME_MODE = n;
-            e.JADE_GAME_MODE = "JADE";
+            t.STRAWBERRY_GAME_MODE = n;
+            t.JADE_GAME_MODE = "JADE";
             const s = "KIWI";
-            e.KIWI_GAME_MODE = s;
+            t.KIWI_GAME_MODE = s;
             const l = "KIWI_JADE";
-            e.KIWI_JADE_GAME_MODE = l;
+            t.KIWI_JADE_GAME_MODE = l;
             const o = [a, s, l];
-            e.GAME_MODES_WITHOUT_CS = o;
+            t.GAME_MODES_WITHOUT_CS = o;
             const i = [a, n, s, l];
-            e.GAME_MODES_WITH_AUGMENTS = i
-        }, (t, e) => {
+            t.GAME_MODES_WITH_AUGMENTS = i
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.getMapNameViaMutatorDataList = function(t = [], e, a = []) {
-                const n = t.find((t => t.MapId === e));
+            }), t.getMapNameViaMutatorDataList = function(e = [], t, a = []) {
+                const n = e.find((e => e.MapId === t));
                 if (n) {
-                    for (let t = 0; t < a.length; t++) {
-                        const e = a[t].toLowerCase();
-                        for (let t = 0; t < n.Mutators.length; t++)
-                            if (n.Mutators[t].Mutator.ExpandedMutator.toLowerCase() === e) return n.Mutators[t].MapNameOverride
+                    for (let e = 0; e < a.length; e++) {
+                        const t = a[e].toLowerCase();
+                        for (let e = 0; e < n.Mutators.length; e++)
+                            if (n.Mutators[e].Mutator.ExpandedMutator.toLowerCase() === t) return n.Mutators[e].MapNameOverride
                     }
                     return n.MapNameBase
                 }
                 return null
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "CNbmUBGQ",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-root-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history"],["flush-element"],["text","\\n\\n"],["block",["if"],[["get",["isLoading"]]],null,13,12],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["append",["helper",["match-summary-recently-played-champions"],null,[["puuid","atLeastOneMatch","gameCount","areAllMatchesLoaded","champions","matches","masteries"],[["get",["puuid"]],["get",["atLeastOneGeneralMatch"]],["get",["gameCount"]],["get",["areAllGeneralMatchesLoaded"]],["get",["champions"]],["get",["allGeneralMatches"]],["get",["masteries"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["atLeastOneGeneralMatch"]]],null,0]],"locals":[]},{"statements":[["text","          "],["comment"," NO-OP "],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["comment"," no games for this player "],["text","\\n          "],["open-element","div",[]],["static-attr","class","match-history-wrapper loading-fade-in"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","match-history-no-games-header"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_HEADER"]],false],["close-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","match-history-no-games-reason-header"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_HEADER"]],false],["close-element"],["text","\\n            "],["open-element","ul",[]],["static-attr","class","match-history-no-games-reason"],["flush-element"],["text","\\n              "],["open-element","li",[]],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_1"]],false],["close-element"],["text","\\n              "],["open-element","li",[]],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_2"]],false],["close-element"],["text","\\n              "],["open-element","li",[]],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_3"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["append",["helper",["match-summary-general-match-summary"],null,[["champions","match","spells","items"],[["get",["champions"]],["get",["match"]],["get",["spells"]],["get",["items"]]]]],false],["text","\\n"]],"locals":["match"]},{"statements":[["block",["each"],[["get",["activeMatchList"]]],[["key"],["gameId"]],4]],"locals":[]},{"statements":[["text","                  "],["append",["helper",["tft-match-summary"],null,[["puuid","tftSets","companions","champions","match","spells","items","queues"],[["get",["puuid"]],["get",["tftSets"]],["get",["companions"]],["get",["champions"]],["get",["match"]],["get",["spells"]],["get",["items"]],["get",["queues"]]]]],false],["text","\\n"]],"locals":["match"]},{"statements":[["block",["each"],[["get",["activeMatchList"]]],[["key"],["gameId"]],6]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","match-history-wrapper loading-fade-in"],["flush-element"],["text","\\n"],["text","            "],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-history-list"],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isTftSelected"]]],null,7,5],["text","            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","lol-uikit-navigation-item",[]],["dynamic-attr","active",["unknown",["matchListType","defaultActive"]],null],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"setMatchListSource",["get",["matchListType","id"]]],null],null],["flush-element"],["append",["unknown",["matchListType","title"]],false],["close-element"],["text","\\n"]],"locals":["matchListType"]},{"statements":[["text","          "],["open-element","lol-uikit-navigation-bar",[]],["static-attr","type","tabbed"],["static-attr","selectedIndex","0"],["flush-element"],["text","\\n"],["block",["each"],[["get",["matchListTypes"]]],null,9],["text","          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-history-left"],["flush-element"],["text","\\n\\n        "],["open-element","div",[]],["static-attr","class","match-history-left-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENT_GAMES_LABEL"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["isTftMatchHistoryEnabled"]]],null,10],["text","\\n"],["block",["if"],[["get",["atLeastOneMatchInCategory"]]],null,8,3],["text","      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-history-right"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isTftSelected"]]],null,2,1],["text","      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["render-telemetry-sender"],null,[["renderEventName"],["profile-match-history-rendered"]],11]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-history-left-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENT_GAMES_LABEL"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-history-loading-icon-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-history-loading-icon"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "LCIECQHY",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-root-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history"],["flush-element"],["text","\\n\\n"],["block",["if"],[["get",["isLoading"]]],null,13,12],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["append",["helper",["match-summary-recently-played-champions"],null,[["puuid","atLeastOneMatch","gameCount","areAllMatchesLoaded","champions","matches","masteries"],[["get",["puuid"]],["get",["atLeastOneGeneralMatch"]],["get",["gameCount"]],["get",["areAllGeneralMatchesLoaded"]],["get",["champions"]],["get",["allGeneralMatches"]],["get",["masteries"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["atLeastOneGeneralMatch"]]],null,0]],"locals":[]},{"statements":[["text","          "],["comment"," NO-OP "],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["comment"," no games for this player "],["text","\\n          "],["open-element","div",[]],["static-attr","class","match-history-wrapper loading-fade-in"],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","match-history-no-games-header"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_HEADER"]],false],["close-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","match-history-no-games-reason-header"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_HEADER"]],false],["close-element"],["text","\\n            "],["open-element","ul",[]],["static-attr","class","match-history-no-games-reason"],["flush-element"],["text","\\n              "],["open-element","li",[]],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_1"]],false],["close-element"],["text","\\n              "],["open-element","li",[]],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_2"]],false],["close-element"],["text","\\n              "],["open-element","li",[]],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_NO_GAMES_REASON_3"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["append",["helper",["match-summary-general-match-summary"],null,[["champions","match","spells","items"],[["get",["champions"]],["get",["match"]],["get",["spells"]],["get",["items"]]]]],false],["text","\\n"]],"locals":["match"]},{"statements":[["block",["each"],[["get",["activeMatchList"]]],[["key"],["gameId"]],4]],"locals":[]},{"statements":[["text","                  "],["append",["helper",["tft-match-summary"],null,[["puuid","tftSets","companions","champions","match","spells","items","queues"],[["get",["puuid"]],["get",["tftSets"]],["get",["companions"]],["get",["champions"]],["get",["match"]],["get",["spells"]],["get",["items"]],["get",["queues"]]]]],false],["text","\\n"]],"locals":["match"]},{"statements":[["block",["each"],[["get",["activeMatchList"]]],[["key"],["gameId"]],6]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","match-history-wrapper loading-fade-in"],["flush-element"],["text","\\n"],["text","            "],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-history-list"],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isTftSelected"]]],null,7,5],["text","            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","lol-uikit-navigation-item",[]],["dynamic-attr","active",["unknown",["matchListType","defaultActive"]],null],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"setMatchListSource",["get",["matchListType","id"]]],null],null],["flush-element"],["append",["unknown",["matchListType","title"]],false],["close-element"],["text","\\n"]],"locals":["matchListType"]},{"statements":[["text","          "],["open-element","lol-uikit-navigation-bar",[]],["static-attr","type","tabbed"],["static-attr","selectedIndex","0"],["flush-element"],["text","\\n"],["block",["each"],[["get",["matchListTypes"]]],null,9],["text","          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-history-left"],["flush-element"],["text","\\n\\n        "],["open-element","div",[]],["static-attr","class","match-history-left-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENT_GAMES_LABEL"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["isTftMatchHistoryEnabled"]]],null,10],["text","\\n"],["block",["if"],[["get",["atLeastOneMatchInCategory"]]],null,8,3],["text","      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-history-right"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isTftSelected"]]],null,2,1],["text","      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["render-telemetry-sender"],null,[["renderEventName"],["profile-match-history-rendered"]],11]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-history-left-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENT_GAMES_LABEL"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-history-loading-icon-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-history-loading-icon"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(24);
@@ -817,7 +817,7 @@
                 o = (s = a(26)) && s.__esModule ? s : {
                     default: s
                 };
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(27),
                 champRoleList: n.Ember.A(["fighter", "tank", "mage", "assassin", "support", "marksman"]),
                 classNames: ["match-summary-recently-played-champions-component"],
@@ -825,50 +825,50 @@
                     this._super(...arguments), this._setupRecentActivityTooltips()
                 },
                 showHighLightClass: n.Ember.computed("lowSpecModeSettings", (function() {
-                    const t = this.get("lowSpecModeSettings");
-                    return !(t && t.data && !0 === t.data.potatoModeEnabled)
+                    const e = this.get("lowSpecModeSettings");
+                    return !(e && e.data && !0 === e.data.potatoModeEnabled)
                 })),
                 currentLocale: n.Ember.computed("tra.metadata.locale.id", (function() {
                     return (this.get("tra.metadata.locale.id") || "en_US").replace("_", "-")
                 })),
                 champRoles: n.Ember.computed("matches", (function() {
-                    const t = this.get("matches"),
-                        e = new Map;
-                    return t.forEach((t => {
+                    const e = this.get("matches"),
+                        t = new Map;
+                    return e.forEach((e => {
                         const {
                             championId: a
-                        } = t.participant, s = this.get("champions").get(a);
-                        s ? e[s.roles[0]] ? e[s.roles[0]]++ : e[s.roles[0]] = 1 : n.logger.error("Cannot find champ summary for id " + a)
-                    })), e
+                        } = e.participant, s = this.get("champions").get(a);
+                        s ? t[s.roles[0]] ? t[s.roles[0]]++ : t[s.roles[0]] = 1 : n.logger.error("Cannot find champ summary for id " + a)
+                    })), t
                 })),
                 recentlyPlayedChamps: n.Ember.computed("masteries", "matches", "champions", "areAllMatchesLoaded", "atLeastOneMatch", "currentLocale", (function() {
-                    const t = this.get("matches"),
-                        e = this.get("masteries"),
+                    const e = this.get("matches"),
+                        t = this.get("masteries"),
                         a = this.get("champions"),
-                        s = n.Lodash.keyBy(e, "championId");
-                    if (t && 0 !== t.length) {
-                        const e = {},
+                        s = n.Lodash.keyBy(t, "championId");
+                    if (e && 0 !== e.length) {
+                        const t = {},
                             l = [];
-                        n.Lodash.forEach(t, (t => {
+                        n.Lodash.forEach(e, (e => {
                             const {
                                 championId: a
-                            } = t.participant;
-                            if (e[a]) e[a].count++;
+                            } = e.participant;
+                            if (t[a]) t[a].count++;
                             else {
-                                const t = {
+                                const e = {
                                     champId: a,
                                     count: 1
                                 };
-                                e[a] = t, l.push(t)
+                                t[a] = e, l.push(e)
                             }
                         }));
-                        const i = (0, n.Lodash)(l).orderBy(["count"], ["desc"]).take(3).map((e => {
-                            n.logger.trace(`Enriching champ ${JSON.stringify(e)}`);
-                            return n.Lodash.assign({}, a.get(e.champId), {
-                                id: e.champId,
-                                percentage: 100 * e.count / t.length,
-                                mastery: n.Lodash.get(s, e.champId, {
-                                    championId: e.champId,
+                        const i = (0, n.Lodash)(l).orderBy(["count"], ["desc"]).take(3).map((t => {
+                            n.logger.trace(`Enriching champ ${JSON.stringify(t)}`);
+                            return n.Lodash.assign({}, a.get(t.champId), {
+                                id: t.champId,
+                                percentage: 100 * t.count / e.length,
+                                mastery: n.Lodash.get(s, t.champId, {
+                                    championId: t.champId,
                                     championLevel: 0,
                                     championPoints: 0,
                                     championPointsSinceLastLevel: 0,
@@ -877,25 +877,25 @@
                             })
                         })).value();
                         if (i.length < 3) {
-                            const t = i.length;
-                            i.length = 3, i.fill({}, t, 3)
+                            const e = i.length;
+                            i.length = 3, i.fill({}, e, 3)
                         }
                         const r = this.get("currentLocale");
-                        return i.map((t => t.mastery ? {
-                            ...t,
-                            championName: t.name,
-                            roleTitle: o.default.roleTitle([t, this.get("tra")]),
-                            score: o.default.scoreDisplay([t, this.get("tra"), r]),
-                            masteryProgress: o.default.masteryProgress([t]),
-                            masteryLevel: o.default.championLevel([t]),
-                            masteryBannerPath: n.SharedChampionMasteryConstants.getMasteryBannerAsset(t?.mastery?.championLevel)
-                        } : t))
+                        return i.map((e => e.mastery ? {
+                            ...e,
+                            championName: e.name,
+                            roleTitle: o.default.roleTitle([e, this.get("tra")]),
+                            score: o.default.scoreDisplay([e, this.get("tra"), r]),
+                            masteryProgress: o.default.masteryProgress([e]),
+                            masteryLevel: o.default.championLevel([e]),
+                            masteryBannerPath: n.SharedChampionMasteryConstants.getMasteryBannerAsset(e?.mastery?.championLevel)
+                        } : e))
                     }
                     return n.logger.warning("return empty recent champ list"), n.Ember.A([{}, {}, {}])
                 })),
                 recentlyPlayedChampsBottomLabel: n.Ember.computed("matches", (function() {
-                    const t = this.get("matches");
-                    return t && t.length > 0 ? this.get("tra.MATCH_HISTORY_SUMMARY_PERCENTAGE_OF_GAME_PLAYED_LABEL") : this.get("tra.MATCH_HISTORY_SUMMARY_GO_PLAY_SOME_GAMES_LABEL")
+                    const e = this.get("matches");
+                    return e && e.length > 0 ? this.get("tra.MATCH_HISTORY_SUMMARY_PERCENTAGE_OF_GAME_PLAYED_LABEL") : this.get("tra.MATCH_HISTORY_SUMMARY_GO_PLAY_SOME_GAMES_LABEL")
                 })),
                 tooltipConfig: {
                     targetAnchor: {
@@ -913,16 +913,16 @@
                 },
                 _setupRecentActivityTooltips() {
                     if (this.get("areAllMatchesLoaded") && this.get("atLeastOneMatch")) {
-                        const t = this.get("champRoleList"),
-                            e = this.get("champRoles"),
+                        const e = this.get("champRoleList"),
+                            t = this.get("champRoles"),
                             a = this.get("gameCount"),
                             s = this.$(".recent-activity-item").toArray();
-                        t.forEach(((t, o) => {
+                        e.forEach(((e, o) => {
                             const i = s[o],
-                                r = (0, l.recentActivityData)(t, e, a),
+                                r = (0, l.recentActivityData)(e, t, a),
                                 c = {
                                     tra: this.get("tra"),
-                                    roleName: t,
+                                    roleName: e,
                                     champRolePercentage: r.champRolePercentage
                                 },
                                 m = {
@@ -942,45 +942,45 @@
                 },
                 actions: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, t => {
+            a.r(t)
+        }, e => {
             "use strict";
 
-            function e(t, e = new Map) {
-                if (t && e) {
-                    const a = e[t];
+            function t(e, t = new Map) {
+                if (e && t) {
+                    const a = t[e];
                     return a || 0
                 }
                 return 0
             }
 
-            function a(t = 0, e = 0) {
-                return e > 0 ? Math.round(100 * t / e) : 0
+            function a(e = 0, t = 0) {
+                return t > 0 ? Math.round(100 * e / t) : 0
             }
-            t.exports = {
-                roleGamesCount: e,
+            e.exports = {
+                roleGamesCount: t,
                 rolePercentage: a,
-                recentActivityData: function(t, n, s) {
-                    const l = e(t, n);
+                recentActivityData: function(e, n, s) {
+                    const l = t(e, n);
                     return {
                         roleCount: l,
                         champRolePercentage: a(l, s)
                     }
                 }
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             const {
                 Helper: s
             } = n.Ember;
 
-            function l(t) {
-                const [e, a, n = "en-US"] = t, {
+            function l(e) {
+                const [t, a, n = "en-US"] = e, {
                     mastery: s
-                } = e;
+                } = t;
                 if (!a || !a.formatString || !s) return "";
                 const l = Intl.NumberFormat(n.toLowerCase(), {
                     numberingSystem: "latn"
@@ -991,36 +991,36 @@
                 })
             }
 
-            function o(t) {
-                const [e] = t;
-                if (e.mastery) return Math.round(e.mastery.championPointsSinceLastLevel / (e.mastery.championPointsSinceLastLevel + e.mastery.championPointsUntilNextLevel) * 100)
+            function o(e) {
+                const [t] = e;
+                if (t.mastery) return Math.round(t.mastery.championPointsSinceLastLevel / (t.mastery.championPointsSinceLastLevel + t.mastery.championPointsUntilNextLevel) * 100)
             }
 
-            function i(t) {
-                const [e] = t;
-                return e && e.percentage ? +e.percentage.toFixed(0) : null
+            function i(e) {
+                const [t] = e;
+                return t && t.percentage ? +t.percentage.toFixed(0) : null
             }
 
-            function r(t) {
-                const [e] = t;
-                if (e && e.mastery) {
-                    const t = e.mastery.championLevel,
+            function r(e) {
+                const [t] = e;
+                if (t && t.mastery) {
+                    const e = t.mastery.championLevel,
                         a = 10;
-                    return t ? Math.min(t, a) : 0
+                    return e ? Math.min(e, a) : 0
                 }
                 return 0
             }
 
-            function c(t) {
-                const [e, a] = t;
-                if (e && e.roles) {
-                    const t = e.roles[0],
-                        n = e.mastery.championLevel;
-                    return n > 0 ? a.get(`champion_mastery_role_title_${t}_${n}`) : ""
+            function c(e) {
+                const [t, a] = e;
+                if (t && t.roles) {
+                    const e = t.roles[0],
+                        n = t.mastery.championLevel;
+                    return n > 0 ? a.get(`champion_mastery_role_title_${e}_${n}`) : ""
                 }
                 return ""
             }
-            t.exports = {
+            e.exports = {
                 scoreDisplay: l,
                 masteryProgress: o,
                 champPercentageDisplay: i,
@@ -1032,46 +1032,46 @@
                 championLevelHelper: s.helper(r),
                 roleTitleHelper: s.helper(c)
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "0yUwCQWv",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-recently-played-champions-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-recently-played-champions-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-recently-played-champions-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-right-box"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","right-box-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENTLY_PLAYED_CHAMPS_LABEL"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-champs-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["recentlyPlayedChamps"]]],null,7],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-champ-notes"],["flush-element"],["append",["unknown",["recentlyPlayedChampsBottomLabel"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-right-box second-box"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","right-box-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENT_ACTIVITIES_LABEL"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-activity-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["champRoleList"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["recent-activity"],null,[["roleName","index","champRoleMap","gameCount"],[["get",["roleName"]],["get",["index"]],["get",["champRoles"]],["get",["gameCount"]]]]],false],["text","\\n"]],"locals":["roleName","index"]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","recent-champ-percent"],["flush-element"],["text","\\n              "],["open-element","span",[]],["static-attr","class","recent-champ-percent-number"],["flush-element"],["append",["helper",["champ-percentage-display"],[["get",["champ"]]],null],false],["close-element"],["text","%\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","lol-uikit-champion-mastery-tooltip",[]],["dynamic-attr","name",["unknown",["champ","championName"]],null],["dynamic-attr","score",["unknown",["champ","score"]],null],["flush-element"],["text","\\n                  "],["open-element","lol-uikit-radial-progress",[]],["static-attr","slot","lol-uikit-radial-progress"],["static-attr","type","blue"],["dynamic-attr","percent",["unknown",["champ","masteryProgress"]],null],["flush-element"],["text","\\n                    "],["open-element","div",[]],["static-attr","slot","top"],["static-attr","class","top"],["flush-element"],["open-element","h4",[]],["flush-element"],["append",["unknown",["champ","masteryLevel"]],false],["close-element"],["close-element"],["text","\\n                  "],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipConfig"],[["get",["tooltipConfig"]]]],2]],"locals":[]},{"statements":[["text","                "],["append",["helper",["mastery-crest"],null,[["masteryLevel"],[["helper",["champion-level"],[["get",["champ"]]],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","span",[]],["static-attr","class","recent-champ-placeholder"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champ","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","recent-champ-img"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["recent-champ-item recent-champ-",["get",["champIndex"]]]]],["flush-element"],["text","\\n          "],["open-element","lol-uikit-champion-thumbnail",[]],["flush-element"],["text","\\n            "],["open-element","img",[]],["dynamic-attr","class",["concat",["lcm-champion-banner ",["helper",["unless"],[["get",["champ","masteryLevel"]],"no-mastery"],null]]]],["dynamic-attr","src",["concat",[["unknown",["champ","masteryBannerPath"]]]]],["flush-element"],["close-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","thumbnail-square"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","recent-champ-portrait"],["flush-element"],["text","\\n"],["block",["if"],[["get",["champ","squarePortraitPath"]]],null,6,5],["text","              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n            "],["open-element","div",[]],["dynamic-attr","class",["concat",["mastery-crest level-",["helper",["champion-level"],[["get",["champ"]]],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["champ","masteryLevel"]]],null,4],["text","            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","recent-champ-tooltip-anchor"],["flush-element"],["text","\\n"],["block",["if"],[["get",["champ","mastery"]]],null,3],["text","          "],["close-element"],["text","\\n"],["block",["if"],[["get",["champ","percentage"]]],null,1],["text","        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":["champ","champIndex"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "wVXoPtbb",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-recently-played-champions-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-recently-played-champions-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-recently-played-champions-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-right-box"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","right-box-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENTLY_PLAYED_CHAMPS_LABEL"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-champs-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["recentlyPlayedChamps"]]],null,7],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-champ-notes"],["flush-element"],["append",["unknown",["recentlyPlayedChampsBottomLabel"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-right-box second-box"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","right-box-title"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SUMMARY_RECENT_ACTIVITIES_LABEL"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-activity-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["champRoleList"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["recent-activity"],null,[["roleName","index","champRoleMap","gameCount"],[["get",["roleName"]],["get",["index"]],["get",["champRoles"]],["get",["gameCount"]]]]],false],["text","\\n"]],"locals":["roleName","index"]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","recent-champ-percent"],["flush-element"],["text","\\n              "],["open-element","span",[]],["static-attr","class","recent-champ-percent-number"],["flush-element"],["append",["helper",["champ-percentage-display"],[["get",["champ"]]],null],false],["close-element"],["text","%\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                "],["open-element","lol-uikit-champion-mastery-tooltip",[]],["dynamic-attr","name",["unknown",["champ","championName"]],null],["dynamic-attr","score",["unknown",["champ","score"]],null],["flush-element"],["text","\\n                  "],["open-element","lol-uikit-radial-progress",[]],["static-attr","slot","lol-uikit-radial-progress"],["static-attr","type","blue"],["dynamic-attr","percent",["unknown",["champ","masteryProgress"]],null],["flush-element"],["text","\\n                    "],["open-element","div",[]],["static-attr","slot","top"],["static-attr","class","top"],["flush-element"],["open-element","h4",[]],["flush-element"],["append",["unknown",["champ","masteryLevel"]],false],["close-element"],["close-element"],["text","\\n                  "],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["uikit-tooltip"],null,[["tooltipConfig"],[["get",["tooltipConfig"]]]],2]],"locals":[]},{"statements":[["text","                "],["append",["helper",["mastery-crest"],null,[["masteryLevel"],[["helper",["champion-level"],[["get",["champ"]]],null]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","span",[]],["static-attr","class","recent-champ-placeholder"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","                  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champ","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","recent-champ-img"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["recent-champ-item recent-champ-",["get",["champIndex"]]]]],["flush-element"],["text","\\n          "],["open-element","lol-uikit-champion-thumbnail",[]],["flush-element"],["text","\\n            "],["open-element","img",[]],["dynamic-attr","class",["concat",["lcm-champion-banner ",["helper",["unless"],[["get",["champ","masteryLevel"]],"no-mastery"],null]]]],["dynamic-attr","src",["concat",[["unknown",["champ","masteryBannerPath"]]]]],["flush-element"],["close-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","thumbnail-square"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","recent-champ-portrait"],["flush-element"],["text","\\n"],["block",["if"],[["get",["champ","squarePortraitPath"]]],null,6,5],["text","              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n            "],["open-element","div",[]],["dynamic-attr","class",["concat",["mastery-crest level-",["helper",["champion-level"],[["get",["champ"]]],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["champ","masteryLevel"]]],null,4],["text","            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","recent-champ-tooltip-anchor"],["flush-element"],["text","\\n"],["block",["if"],[["get",["champ","mastery"]]],null,3],["text","          "],["close-element"],["text","\\n"],["block",["if"],[["get",["champ","percentage"]]],null,1],["text","        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n"]],"locals":["champ","champIndex"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(29);
             var s = a(15),
                 l = a(20);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(30),
                 classNames: ["match-summary-general-match-summary-component"],
                 hasRoleBoundItem: n.Ember.computed("match", (function() {
-                    const t = this.get("match");
-                    return t && t.participant && t.participant.roleBoundItem && 0 !== t.participant.roleBoundItem
+                    const e = this.get("match");
+                    return e && e.participant && e.participant.roleBoundItem && 0 !== e.participant.roleBoundItem
                 })),
                 actions: {
-                    displayMatchDetails(t) {
-                        const e = t?.gameMode === l.JADE_GAME_MODE ? ["overview", "scoreboard", "stats", "graph"] : ["overview", "scoreboard", "stats", "graph", "runes"];
-                        if (t && t.gameId && t.gameMode !== l.STRAWBERRY_GAME_MODE) {
+                    displayMatchDetails(e) {
+                        const t = e?.gameMode === l.JADE_GAME_MODE ? ["overview", "scoreboard", "stats", "graph"] : ["overview", "scoreboard", "stats", "graph", "runes"];
+                        if (e && e.gameId && e.gameMode !== l.STRAWBERRY_GAME_MODE) {
                             s.SFX.gridClick.play();
                             const {
                                 gameId: a
-                            } = t, {
+                            } = e, {
                                 participant: l
-                            } = t, {
+                            } = e, {
                                 additionalInfo: o
-                            } = t;
+                            } = e;
                             this.get("isThirdPersonView") ? n.MatchApi.displayMatchDetails({
                                 gameId: a,
                                 summonerId: l.player.summonerId,
                                 defaultSection: "scoreboard",
-                                sections: e,
+                                sections: t,
                                 dataSource: "legs",
-                                closeModalCallback: t => {
-                                    this.isDestroying || this.isDestroyed || this.element.dispatchEvent(new Event(t, {
+                                closeModalCallback: e => {
+                                    this.isDestroying || this.isDestroyed || this.element.dispatchEvent(new Event(e, {
                                         bubbles: !0
                                     }))
                                 }
@@ -1080,28 +1080,28 @@
                                 summonerId: l.player.summonerId,
                                 additionalInfo: o,
                                 defaultSection: "scoreboard",
-                                sections: e,
+                                sections: t,
                                 dataSource: "legs"
                             })
                         }
                     }
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "Mpm/LRv0",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-general-match-summary-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-general-match-summary-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-general-match-summary-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-object-wrapper ",["helper",["if"],[["get",["showHighLightClass"]],"high-spec-highlight"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"displayMatchDetails",["get",["match"]]],null],null],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-champion"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-champion-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-icon-border"],["flush-element"],["close-element"],["text","\\n      "],["append",["helper",["champ-portrait"],null,[["champions","id"],[["get",["champions"]],["get",["match","participant","championId"]]]]],false],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-frame"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-lv"],["flush-element"],["append",["unknown",["match","participant","champLevel"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-result"],["flush-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-result-text ",["unknown",["match","titleInfo","titleClass"]]]]],["flush-element"],["append",["unknown",["match","titleInfo","title"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-mode"],["flush-element"],["append",["unknown",["match","titleInfo","subTitle"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-team-name"],["flush-element"],["append",["unknown",["clubName"]],false],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-history-spells"],["flush-element"],["text","\\n"],["block",["each"],[["get",["match","participant","spellIds"]]],null,4],["text","    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-items"],["flush-element"],["text","\\n    "],["open-element","ul",[]],["static-attr","class","player-history-items-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["match","participant","itemIds"]]],null,3],["block",["if"],[["get",["hasRoleBoundItem"]]],null,2],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-stats"],["flush-element"],["text","\\n      "],["open-element","span",[]],["static-attr","class","player-history-stats-kills"],["flush-element"],["text","\\n        "],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["match","participant","mostKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","kills"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["flush-element"],["append",["unknown",["match","participant","deaths"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["match","participant","mostAssists"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","assists"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-minions\\n          ",["helper",["if"],[["get",["match","participant","mostMinionKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","minionsPlusNeutralMonstersCount"]],false],["close-element"],["text","\\n      "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-gold ",["helper",["if"],[["get",["match","participant","mostGoldEarned"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","goldEarnedDisplay"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["match","additionalInfo"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["open-element","div",[]],["static-attr","class","player-history-ip"],["flush-element"],["append",["unknown",["match","additionalInfo","champMasteryIpXpDesc"]],false],["close-element"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","player-history-others"],["flush-element"],["text","\\n      "],["block",["if"],[["get",["match","additionalInfo","champMasteryIpXpDesc"]]],null,0],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-map"],["flush-element"],["append",["unknown",["match","additionalInfo","mapName"]],false],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-date"],["flush-element"],["append",["unknown",["match","additionalInfo","duration"]],false],["open-element","span",[]],["static-attr","class","inline-bullet"],["flush-element"],["text","•"],["close-element"],["append",["unknown",["match","additionalInfo","creationTime"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-accessory-game-action"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item role-bound-item"],["flush-element"],["text","\\n          "],["append",["helper",["spell-item-icon"],null,[["ref","id","class"],[["get",["items"]],["get",["match","participant","roleBoundItem"]],"player-history-item-pic"]]],false],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item"],["flush-element"],["text","\\n          "],["append",["helper",["spell-item-icon"],null,[["ref","id","class"],[["get",["items"]],["get",["itemId"]],"player-history-item-pic"]]],false],["text","\\n        "],["close-element"],["text","\\n"]],"locals":["itemId"]},{"statements":[["text","        "],["append",["helper",["spell-item-icon"],null,[["ref","id","class"],[["get",["spells"]],["get",["spellId"]],"player-history-spell-pic"]]],false],["text","\\n"]],"locals":["spellId"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "zqJdQytd",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-general-match-summary-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-general-match-summary-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-summary-general-match-summary-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-object-wrapper ",["helper",["if"],[["get",["showHighLightClass"]],"high-spec-highlight"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"displayMatchDetails",["get",["match"]]],null],null],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-champion"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-champion-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-icon-border"],["flush-element"],["close-element"],["text","\\n      "],["append",["helper",["champ-portrait"],null,[["champions","id"],[["get",["champions"]],["get",["match","participant","championId"]]]]],false],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-frame"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-lv"],["flush-element"],["append",["unknown",["match","participant","champLevel"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-result"],["flush-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-result-text ",["unknown",["match","titleInfo","titleClass"]]]]],["flush-element"],["append",["unknown",["match","titleInfo","title"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-mode"],["flush-element"],["append",["unknown",["match","titleInfo","subTitle"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-team-name"],["flush-element"],["append",["unknown",["clubName"]],false],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-history-spells"],["flush-element"],["text","\\n"],["block",["each"],[["get",["match","participant","spellIds"]]],null,4],["text","    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-items"],["flush-element"],["text","\\n    "],["open-element","ul",[]],["static-attr","class","player-history-items-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["match","participant","itemIds"]]],null,3],["block",["if"],[["get",["hasRoleBoundItem"]]],null,2],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-stats"],["flush-element"],["text","\\n      "],["open-element","span",[]],["static-attr","class","player-history-stats-kills"],["flush-element"],["text","\\n        "],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["match","participant","mostKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","kills"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["flush-element"],["append",["unknown",["match","participant","deaths"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["match","participant","mostAssists"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","assists"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-minions\\n          ",["helper",["if"],[["get",["match","participant","mostMinionKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","minionsPlusNeutralMonstersCount"]],false],["close-element"],["text","\\n      "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-gold ",["helper",["if"],[["get",["match","participant","mostGoldEarned"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["match","participant","goldEarnedDisplay"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["match","additionalInfo"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["open-element","div",[]],["static-attr","class","player-history-ip"],["flush-element"],["append",["unknown",["match","additionalInfo","champMasteryIpXpDesc"]],false],["close-element"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","player-history-others"],["flush-element"],["text","\\n      "],["block",["if"],[["get",["match","additionalInfo","champMasteryIpXpDesc"]]],null,0],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-map"],["flush-element"],["append",["unknown",["match","additionalInfo","mapName"]],false],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-date"],["flush-element"],["append",["unknown",["match","additionalInfo","duration"]],false],["open-element","span",[]],["static-attr","class","inline-bullet"],["flush-element"],["text","•"],["close-element"],["append",["unknown",["match","additionalInfo","creationTime"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-accessory-game-action"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item role-bound-item"],["flush-element"],["text","\\n          "],["append",["helper",["spell-item-icon"],null,[["ref","id","class"],[["get",["items"]],["get",["match","participant","roleBoundItem"]],"player-history-item-pic"]]],false],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item"],["flush-element"],["text","\\n          "],["append",["helper",["spell-item-icon"],null,[["ref","id","class"],[["get",["items"]],["get",["itemId"]],"player-history-item-pic"]]],false],["text","\\n        "],["close-element"],["text","\\n"]],"locals":["itemId"]},{"statements":[["text","        "],["append",["helper",["spell-item-icon"],null,[["ref","id","class"],[["get",["spells"]],["get",["spellId"]],"player-history-spell-pic"]]],false],["text","\\n"]],"locals":["spellId"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(32);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(33),
                 match: null,
                 classNames: ["tft-match-summary-component"],
@@ -1112,20 +1112,20 @@
                 companionIcon: n.Ember.computed.alias("matchCompanion.loadoutsIcon"),
                 currentPlayerLevel: n.Ember.computed.alias("currentPlayer.level"),
                 modeText: n.Ember.computed("matchData.queue_id", "metadata.tags.[]", "queues", (function() {
-                    const t = this.get("queues").get(this.get("matchData.queue_id"));
-                    if (t) return t.description;
+                    const e = this.get("queues").get(this.get("matchData.queue_id"));
+                    if (e) return e.description;
                     return this.get("metadata.tags").includes("ranked") ? this.get("tra.MATCH_HISTORY_TFT_RANKED") : this.get("tra.MATCH_HISTORY_TFT_NORMAL")
                 })),
                 units: n.Ember.computed("currentPlayer.units", (function() {
-                    let t = this.get("currentPlayer.units");
-                    return t ? (t = t.filter((t => "tft17_bardfollower" !== t.character_id)), t) : n.Ember.A([])
+                    let e = this.get("currentPlayer.units");
+                    return e ? (e = e.filter((e => "tft17_bardfollower" !== e.character_id)), e) : n.Ember.A([])
                 })),
                 unitPlaceholders: n.Ember.computed("units.length", (function() {
-                    const t = this.get("units.length");
-                    if (t >= 10) return n.Ember.A();
-                    const e = 10 - t,
+                    const e = this.get("units.length");
+                    if (e >= 10) return n.Ember.A();
+                    const t = 10 - e,
                         a = n.Ember.A();
-                    for (let t = 0; t < e; t++) a.push(t);
+                    for (let e = 0; e < t; e++) a.push(e);
                     return a
                 })),
                 isPair: n.Ember.computed("gameType", (function() {
@@ -1138,91 +1138,91 @@
                     return this.get("tra.MATCH_HISTORY_TFT_PLACEMENT_" + this.get("placement"))
                 })),
                 augmentContainer: n.Ember.computed("matchData.tft_set_core_name", "tftSets.@each.SetCoreName", (function() {
-                    const t = this.get("matchData.tft_set_core_name"),
-                        e = this.get("tftSets").find((e => e.SetCoreName === t)) || {};
+                    const e = this.get("matchData.tft_set_core_name"),
+                        t = this.get("tftSets").find((t => t.SetCoreName === e)) || {};
                     return {
-                        name: e.SetAugmentName || "",
-                        icon: e.SetAugmentContainer || ""
+                        name: t.SetAugmentName || "",
+                        icon: t.SetAugmentContainer || ""
                     }
                 })),
                 matchLength: n.Ember.computed("matchData.game_length", "matchData.game_datetime", (function() {
-                    const t = this.get("matchData.game_length"),
-                        e = ~~(t / 3600),
-                        a = ~~(t % 3600 / 60),
-                        n = ~~t % 60;
+                    const e = this.get("matchData.game_length"),
+                        t = ~~(e / 3600),
+                        a = ~~(e % 3600 / 60),
+                        n = ~~e % 60;
                     let s = "";
-                    return e > 0 && (s += e + ":" + (a < 10 ? "0" : "")), s += a + ":" + (n < 10 ? "0" : ""), s += "" + n, s
+                    return t > 0 && (s += t + ":" + (a < 10 ? "0" : "")), s += a + ":" + (n < 10 ? "0" : ""), s += "" + n, s
                 })),
                 matchDate: n.Ember.computed("matchData.game_datetime", (function() {
                     return this.get("tra").moment(parseInt(this.get("matchData.game_datetime"))).format("L")
                 })),
                 matchCompanion: n.Ember.computed("companions", "currentPlayer.companion.content_ID", (function() {
-                    const t = this.get("companions"),
-                        e = this.get("currentPlayer.companion.content_ID");
-                    if (!t || !e) return null;
+                    const e = this.get("companions"),
+                        t = this.get("currentPlayer.companion.content_ID");
+                    if (!e || !t) return null;
                     let a;
-                    return t.groups.every((t => t.items.every((t => t.contentId === e ? (a = [t], !1) : (a = t.upgrades.filter((function(t) {
-                        return t.contentId === e
+                    return e.groups.every((e => e.items.every((e => e.contentId === t ? (a = [e], !1) : (a = e.upgrades.filter((function(e) {
+                        return e.contentId === t
                     })), 0 === a.length))))), a.length > 0 ? a[0] : null
                 })),
                 currentPlayer: n.Ember.computed("matchData.participants", "puuid", (function() {
-                    const t = this.get("matchData.participants"),
-                        e = this.get("puuid"),
-                        a = t.filter((function(t) {
-                            return t.puuid === e
+                    const e = this.get("matchData.participants"),
+                        t = this.get("puuid"),
+                        a = e.filter((function(e) {
+                            return e.puuid === t
                         }));
                     return a.length > 0 ? a[0] : null
                 })),
                 activeTraits: n.Ember.computed("currentPlayer.traits.[]", (function() {
-                    const t = this.get("currentPlayer.traits");
-                    return t ? t.filter((t => t.tier_current)) : n.Ember.A([])
+                    const e = this.get("currentPlayer.traits");
+                    return e ? e.filter((e => e.tier_current)) : n.Ember.A([])
                 })),
                 traitRows: n.Ember.computed("activeTraits.[]", (function() {
-                    const t = this.get("activeTraits"),
-                        e = n.Ember.A([]);
-                    for (let a = 0; a < t.length; a += 10) e.push(t.slice(a, a + 10));
-                    return e
+                    const e = this.get("activeTraits"),
+                        t = n.Ember.A([]);
+                    for (let a = 0; a < e.length; a += 10) t.push(e.slice(a, a + 10));
+                    return t
                 })),
                 actions: {
-                    displayMatchDetails(t) {}
+                    displayMatchDetails(e) {}
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "2pMiWzZ0",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\tft-match-summary-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\tft-match-summary-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\tft-match-summary-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-summary-little-legends-container placement_",["unknown",["placement"]]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-champion"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-champion-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-icon-border"],["flush-element"],["close-element"],["text","\\n      "],["open-element","img",[]],["static-attr","class","match-summary-little-legends-img"],["dynamic-attr","src",["unknown",["companionIcon"]],null],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-frame"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-lv"],["flush-element"],["append",["unknown",["currentPlayerLevel"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","match-summary-player-stats"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-placement-display"],["flush-element"],["append",["unknown",["placementText"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-details"],["flush-element"],["text","\\n    "],["append",["unknown",["modeText"]],false],["text","\\n    ●\\n    "],["append",["unknown",["matchLength"]],false],["text","\\n  "],["close-element"],["text","\\n"],["block",["if"],[["get",["matchData","gameVariation"]]],null,13],["text","  "],["open-element","div",[]],["static-attr","class","match-summary-details"],["flush-element"],["text","\\n    "],["append",["unknown",["matchDate"]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["currentPlayer","augments"]]],null,10],["text","\\n"],["open-element","div",[]],["static-attr","class","match-summary-right"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-champions-in-play"],["flush-element"],["text","\\n"],["block",["each"],[["get",["units"]]],[["key"],["name"]],6],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-traits"],["flush-element"],["text","\\n"],["block",["each"],[["get",["traitRows"]]],null,2],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","              "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n                "],["open-element","p",[]],["flush-element"],["append",["unknown",["trait","name"]],false],["close-element"],["text","\\n              "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-summary-trait-img-bg trait_level_",["unknown",["trait","rank"]]]]],["flush-element"],["text","\\n            "],["open-element","img",[]],["dynamic-attr","class",["concat",["match-summary-trait-img ",["unknown",["trait","name"]]]]],["dynamic-attr","src",["unknown",["trait","iconPath"]],null],["flush-element"],["close-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-trait-tooltip"]],0],["text","         "],["close-element"],["text","\\n"]],"locals":["trait","index"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-summary-traits-row"],["flush-element"],["text","\\n"],["block",["each"],[["get",["row"]]],[["key"],["name"]],1],["text","    "],["close-element"],["text","\\n"]],"locals":["row","rowIndex"]},{"statements":[["text","                "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n                  "],["open-element","p",[]],["flush-element"],["append",["unknown",["item","name"]],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-history-tft-player-piece-item"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["item","squareIconPath"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-champion-tooltip"]],3],["text","            "],["close-element"],["text","\\n"]],"locals":["item"]},{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["unit","championName"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["tft-player-piece piece-level-",["unknown",["unit","tier"]]]]],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","piece-inner-border"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["unit","iconPath"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-champion-tooltip"]],5],["text","        "],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["static-attr","class","match-history-tft-player-piece-item-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["unit","equippedItems"]]],null,4],["text","        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n"]],"locals":["unit","index"]},{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["augment","name"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","match-summary-augment-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["augment","squareIconPath"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-augment-tooltip"]],7],["text","        "],["close-element"],["text","\\n"]],"locals":["augment"]},{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["append",["unknown",["augmentContainer","name"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","match-summary-augment"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-summary-augment-inner"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["augmentContainer","icon"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["top","match-summary-augment-tooltip"]],9],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-summary-augment-icon-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["currentPlayer","augments"]]],null,8],["text","    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["unknown",["matchData","gameVariation","description"]],false],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-trait-tooltip"]],11]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-summary-details"],["flush-element"],["text","\\n      "],["append",["unknown",["matchData","gameVariation","displayName"]],false],["text","\\n      "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","match-summary-set-mechanic-tooltip-icon"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["matchData","gameVariation","description"]]],null,12],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "QOZkmlpk",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\tft-match-summary-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\tft-match-summary-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\tft-match-summary-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-summary-little-legends-container placement_",["unknown",["placement"]]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-champion"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-champion-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-icon-border"],["flush-element"],["close-element"],["text","\\n      "],["open-element","img",[]],["static-attr","class","match-summary-little-legends-img"],["dynamic-attr","src",["unknown",["companionIcon"]],null],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-frame"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-lv"],["flush-element"],["append",["unknown",["currentPlayerLevel"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","match-summary-player-stats"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-placement-display"],["flush-element"],["append",["unknown",["placementText"]],false],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-details"],["flush-element"],["text","\\n    "],["append",["unknown",["modeText"]],false],["text","\\n    ●\\n    "],["append",["unknown",["matchLength"]],false],["text","\\n  "],["close-element"],["text","\\n"],["block",["if"],[["get",["matchData","gameVariation"]]],null,13],["text","  "],["open-element","div",[]],["static-attr","class","match-summary-details"],["flush-element"],["text","\\n    "],["append",["unknown",["matchDate"]],false],["text","\\n  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["block",["if"],[["get",["currentPlayer","augments"]]],null,10],["text","\\n"],["open-element","div",[]],["static-attr","class","match-summary-right"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-champions-in-play"],["flush-element"],["text","\\n"],["block",["each"],[["get",["units"]]],[["key"],["name"]],6],["text","  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-summary-traits"],["flush-element"],["text","\\n"],["block",["each"],[["get",["traitRows"]]],null,2],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","              "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n                "],["open-element","p",[]],["flush-element"],["append",["unknown",["trait","name"]],false],["close-element"],["text","\\n              "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-summary-trait-img-bg trait_level_",["unknown",["trait","rank"]]]]],["flush-element"],["text","\\n            "],["open-element","img",[]],["dynamic-attr","class",["concat",["match-summary-trait-img ",["unknown",["trait","name"]]]]],["dynamic-attr","src",["unknown",["trait","iconPath"]],null],["flush-element"],["close-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-trait-tooltip"]],0],["text","         "],["close-element"],["text","\\n"]],"locals":["trait","index"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-summary-traits-row"],["flush-element"],["text","\\n"],["block",["each"],[["get",["row"]]],[["key"],["name"]],1],["text","    "],["close-element"],["text","\\n"]],"locals":["row","rowIndex"]},{"statements":[["text","                "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n                  "],["open-element","p",[]],["flush-element"],["append",["unknown",["item","name"]],false],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-history-tft-player-piece-item"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["item","squareIconPath"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-champion-tooltip"]],3],["text","            "],["close-element"],["text","\\n"]],"locals":["item"]},{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["unit","championName"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["tft-player-piece piece-level-",["unknown",["unit","tier"]]]]],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","piece-inner-border"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["unit","iconPath"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-champion-tooltip"]],5],["text","        "],["close-element"],["text","\\n\\n        "],["open-element","div",[]],["static-attr","class","match-history-tft-player-piece-item-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["unit","equippedItems"]]],null,4],["text","        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n\\n"]],"locals":["unit","index"]},{"statements":[["text","            "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n              "],["open-element","p",[]],["flush-element"],["append",["unknown",["augment","name"]],false],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","match-summary-augment-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["augment","squareIconPath"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-augment-tooltip"]],7],["text","        "],["close-element"],["text","\\n"]],"locals":["augment"]},{"statements":[["text","        "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n          "],["open-element","p",[]],["flush-element"],["append",["unknown",["augmentContainer","name"]],false],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","match-summary-augment"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-summary-augment-inner"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["augmentContainer","icon"]],");"]]],["flush-element"],["text","\\n"],["block",["match-history-tooltip"],null,[["direction","tooltipId"],["top","match-summary-augment-tooltip"]],9],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-summary-augment-icon-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["currentPlayer","augments"]]],null,8],["text","    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["static-attr","class","match-summary-tft-tooltip"],["flush-element"],["text","\\n            "],["open-element","p",[]],["flush-element"],["append",["unknown",["matchData","gameVariation","description"]],false],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["match-history-tooltip"],null,[["direction","tooltipId"],["bottom","match-summary-tft-trait-tooltip"]],11]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-summary-details"],["flush-element"],["text","\\n      "],["append",["unknown",["matchData","gameVariation","displayName"]],false],["text","\\n      "],["open-element","lol-uikit-info-icon",[]],["static-attr","class","match-summary-set-mechanic-tooltip-icon"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["matchData","gameVariation","description"]]],null,12],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             const l = n.Ember.Component.extend({
                 layout: a(35),
@@ -1230,13 +1230,13 @@
                 roleName: "",
                 champRolePercentage: 0,
                 localizedRoleName: n.Ember.computed("tra.metadata", "roleName", (function() {
-                    const t = this.get("roleName").toUpperCase();
-                    return this.get(`tra.MATCH_HISTORY_SUMMARY_RECENT_ROLE_${t}`)
+                    const e = this.get("roleName").toUpperCase();
+                    return this.get(`tra.MATCH_HISTORY_SUMMARY_RECENT_ROLE_${e}`)
                 })),
                 localizedChampRolePercentage: n.Ember.computed("tra.metadata", "champRolePercentage", (function() {
-                    const t = this.get("champRolePercentage");
+                    const e = this.get("champRolePercentage");
                     return this.get("tra").formatString("MATCH_HISTORY_SUMMARY_PLAYED_GAMES_PERCENTAGE", {
-                        percentage: t
+                        percentage: e
                     })
                 }))
             });
@@ -1244,75 +1244,75 @@
                 name: "ChampRolePercentageTooltip",
                 ChampRolePercentageTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "QUT9U8Ua",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-role-percentage-tooltip-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-role-percentage-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["flush-element"],["text","\\n    "],["open-element","h6",[]],["flush-element"],["append",["unknown",["localizedRoleName"]],false],["close-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["unknown",["localizedChampRolePercentage"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "UURY09pf",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-role-percentage-tooltip-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-role-percentage-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-small"],["flush-element"],["text","\\n    "],["open-element","h6",[]],["flush-element"],["append",["unknown",["localizedRoleName"]],false],["close-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["unknown",["localizedChampRolePercentage"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(37),
                 champion: n.Ember.computed("champions", "id", (function() {
-                    const t = this.get("champions"),
-                        e = this.get("id");
-                    return t && e ? t.get(e) : null
+                    const e = this.get("champions"),
+                        t = this.get("id");
+                    return e && t ? e.get(t) : null
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "+bIsMwI8",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-portrait-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-portrait-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["champion"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champion","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-champion-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "YINglSbQ",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-portrait-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\champ-portrait-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["champion"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champion","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-champion-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(39),
                 item: n.Ember.computed("ref", "id", (function() {
-                    const t = this.get("ref"),
-                        e = this.get("id");
-                    return t && e ? t.get(e) : null
+                    const e = this.get("ref"),
+                        t = this.get("id");
+                    return e && t ? e.get(t) : null
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "weLf2DDx",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\spell-item-icon-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\spell-item-icon-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["item"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","alt",""],["dynamic-attr","class",["concat",[["unknown",["class"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "rR/3dHPo",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\spell-item-icon-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\spell-item-icon-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["item"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","alt",""],["dynamic-attr","class",["concat",[["unknown",["class"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1),
                 s = a(25);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(41),
                 champRolePercentage: n.Ember.computed("roleName", "champRoleMap", "gameCount", (function() {
-                    const t = this.get("roleName"),
-                        e = this.get("champRoleMap"),
+                    const e = this.get("roleName"),
+                        t = this.get("champRoleMap"),
                         a = this.get("gameCount");
-                    return (0, s.recentActivityData)(t, e, a).champRolePercentage
+                    return (0, s.recentActivityData)(e, t, a).champRolePercentage
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "tw++BZpp",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\recent-activity-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\recent-activity-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["recent-activity-item item-",["unknown",["index"]]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-activity-bar"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","recent-activity-fill"],["dynamic-attr","style",["concat",["height: ",["unknown",["champRolePercentage"]],"%"]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["recent-activity-icon ",["unknown",["roleName"]],"-icon"]]],["flush-element"],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "LiBE+lsJ",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\recent-activity-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\recent-activity-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["recent-activity-item item-",["unknown",["index"]]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","recent-activity-bar"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","recent-activity-fill"],["dynamic-attr","style",["concat",["height: ",["unknown",["champRolePercentage"]],"%"]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["recent-activity-icon ",["unknown",["roleName"]],"-icon"]]],["flush-element"],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1);
             const s = {
                     targetAnchor: {
@@ -1342,10 +1342,10 @@
                 toolTipAttached: !1,
                 tooltipOptions: s,
                 tooltipSetup() {
-                    const t = this.toolTipAttached;
-                    if (this.tooltipHoverElement = this.element.parentElement, !t && this.tooltipHoverElement) {
-                        const t = this.get("tooltipId");
-                        this.tooltipElement = this.element.querySelector(`#match-history-tooltip-${t}`), this.attachTooltip(), this.toolTipAttached = !0
+                    const e = this.toolTipAttached;
+                    if (this.tooltipHoverElement = this.element.parentElement, !e && this.tooltipHoverElement) {
+                        const e = this.get("tooltipId");
+                        this.tooltipElement = this.element.querySelector(`#match-history-tooltip-${e}`), this.attachTooltip(), this.toolTipAttached = !0
                     }
                 },
                 didInsertElement() {
@@ -1355,92 +1355,92 @@
                     this.detachTooltip(), this._super(...arguments)
                 },
                 attachTooltip: function() {
-                    const t = "bottom" === this.get("direction") ? l : s;
-                    n.TooltipManager.assign(this.tooltipHoverElement, this.tooltipElement, null, t)
+                    const e = "bottom" === this.get("direction") ? l : s;
+                    n.TooltipManager.assign(this.tooltipHoverElement, this.tooltipElement, null, e)
                 },
                 detachTooltip: function() {
                     n.TooltipManager.unassign(this.tooltipHoverElement)
                 }
             });
-            e.default = o
-        }, (t, e, a) => {
+            t.default = o
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "b10ezmLe",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-history-tooltip-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-history-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["dynamic-attr","id",["concat",["match-history-tooltip-",["unknown",["tooltipId"]]]]],["flush-element"],["text","\\n  "],["yield","default"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":["default"],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "DCndscR5",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-history-tooltip-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\summary\\\\match-history-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["dynamic-attr","id",["concat",["match-history-tooltip-",["unknown",["tooltipId"]]]]],["flush-element"],["text","\\n  "],["yield","default"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":["default"],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1).Ember.Router.extend({
                 location: "none"
             });
-            e.default = n
-        }, (t, e, a) => {
+            t.default = n
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1),
                 s = n.Ember.Route.extend({
                     mapsAndGameData: n.Ember.inject.service(),
                     model() {
-                        const t = this.get("mapsAndGameData");
+                        const e = this.get("mapsAndGameData");
                         return n.Ember.RSVP.hash({
-                            augments: t.augments(),
-                            champions: t.champions(),
-                            championsByAlias: t.championsByAlias(),
-                            gameModeMutators: t.gameModeMutators(),
-                            items: t.items(),
-                            maps: t.maps(),
-                            queues: t.queues(),
-                            spells: t.spells(),
-                            runes: t.runes(),
-                            runesStyles: t.runesStyles(),
-                            tftItems: t.tftItems(),
-                            tftItemsByName: t.tftItemsByName(),
-                            tftChampionsByAlias: t.tftChampionsByAlias(),
-                            tftTraitsById: t.tftTraitsById(),
-                            tftGameVariationsByAlias: t.tftGameVariationsByAlias(),
-                            tftDefaultSet: t.tftDefaultSet(),
-                            tftSets: t.tftSets(),
-                            tftEventSet: t.tftEventSet()
-                        }).then((t => Object.assign({}, t, this.componentFactoryApp.model)))
+                            augments: e.augments(),
+                            champions: e.champions(),
+                            championsByAlias: e.championsByAlias(),
+                            gameModeMutators: e.gameModeMutators(),
+                            items: e.items(),
+                            maps: e.maps(),
+                            queues: e.queues(),
+                            spells: e.spells(),
+                            runes: e.runes(),
+                            runesStyles: e.runesStyles(),
+                            tftItems: e.tftItems(),
+                            tftItemsByName: e.tftItemsByName(),
+                            tftChampionsByAlias: e.tftChampionsByAlias(),
+                            tftTraitsById: e.tftTraitsById(),
+                            tftGameVariationsByAlias: e.tftGameVariationsByAlias(),
+                            tftDefaultSet: e.tftDefaultSet(),
+                            tftSets: e.tftSets(),
+                            tftEventSet: e.tftEventSet()
+                        }).then((e => Object.assign({}, e, this.componentFactoryApp.model)))
                     }
                 });
-            e.default = s
-        }, (t, e, a) => {
+            t.default = s
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "yUwp+eKy",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\app\\\\templates\\\\index.hbs\\" style-path=\\"null\\" js-path=\\"null\\" "],["text","\\n"],["append",["helper",["component"],[["get",["model","componentName"]]],[["model"],[["get",["model"]]]]],false]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "Pn8Dunrk",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\app\\\\templates\\\\index.hbs\\" style-path=\\"null\\" js-path=\\"null\\" "],["text","\\n"],["append",["helper",["component"],[["get",["model","componentName"]]],[["model"],[["get",["model"]]]]],false]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, t => {
+        }, e => {
             "use strict";
 
-            function e(t) {
+            function t(e) {
                 const a = {};
-                for (const n in t) "object" == typeof t[n] ? a[n] = e(t[n]) : a[n] = t[n];
+                for (const n in e) "object" == typeof e[n] ? a[n] = t(e[n]) : a[n] = e[n];
                 return a
             }
 
-            function a(t, e, a) {
+            function a(e, t, a) {
                 const {
                     regions: n,
                     region: s,
                     locale: l
-                } = t.metadata();
-                if ((a = a.get("metadata." + e)) && "region" === e && a.id !== s.id) {
-                    const e = n[a.id],
-                        s = e.defaultLocale ? e.defaultLocale.id : e.availableLocales[0].id;
-                    t.setLocale(s, a.id)
-                } else a && "locale" === e && a.id !== l.id && t.setLocale(a.id)
+                } = e.metadata();
+                if ((a = a.get("metadata." + t)) && "region" === t && a.id !== s.id) {
+                    const t = n[a.id],
+                        s = t.defaultLocale ? t.defaultLocale.id : t.availableLocales[0].id;
+                    e.setLocale(s, a.id)
+                } else a && "locale" === t && a.id !== l.id && e.setLocale(a.id)
             }
-            t.exports = function(t, n, s) {
+            e.exports = function(e, n, s) {
                 let l;
                 const o = {
                     metadata: !0,
@@ -1448,67 +1448,67 @@
                 };
                 return n = n.observe((() => {
                     if (l) {
-                        const t = e(n.metadata());
-                        l.set("metadata", t), l.beginPropertyChanges(), Object.keys(o).forEach((t => {
-                            l.propertyWillChange(t), l.propertyDidChange(t)
+                        const e = t(n.metadata());
+                        l.set("metadata", e), l.beginPropertyChanges(), Object.keys(o).forEach((e => {
+                            l.propertyWillChange(e), l.propertyDidChange(e)
                         })), l.endPropertyChanges()
                     }
-                })), l = t.Service.extend({
+                })), l = e.Service.extend({
                     _tra: null,
                     init() {
                         this.wrapTra(n)
                     },
-                    wrapTra(t) {
-                        t && (this._tra = t, this.set("metadata", e(this._tra.metadata())), this.setLocale = this._tra.setLocale.bind(this._tra), this.formatString = this._tra.formatString.bind(this._tra), this.moment = this._tra.moment.bind(this._tra), this.ready = this._tra.ready.bind(this._tra), this.exists = this._tra.exists.bind(this._tra), this.getAsync = this._tra.getAsync.bind(this._tra), this.existsAsync = this._tra.existsAsync.bind(this._tra), this.numeral = this._tra.numeral.bind(this._tra))
+                    wrapTra(e) {
+                        e && (this._tra = e, this.set("metadata", t(this._tra.metadata())), this.setLocale = this._tra.setLocale.bind(this._tra), this.formatString = this._tra.formatString.bind(this._tra), this.moment = this._tra.moment.bind(this._tra), this.ready = this._tra.ready.bind(this._tra), this.exists = this._tra.exists.bind(this._tra), this.getAsync = this._tra.getAsync.bind(this._tra), this.existsAsync = this._tra.existsAsync.bind(this._tra), this.numeral = this._tra.numeral.bind(this._tra))
                     },
-                    unknownProperty(t) {
-                        return o[t] = !0, this._tra.get(t)
+                    unknownProperty(e) {
+                        return o[e] = !0, this._tra.get(e)
                     },
                     willDestroy: () => this._tra.unregister(),
-                    addOverlays: function(t) {
-                        let e = this._tra;
-                        for (const a of t) e = e.overlay(a);
-                        e && this.wrapTra(e)
+                    addOverlays: function(e) {
+                        let t = this._tra;
+                        for (const a of e) t = t.overlay(a);
+                        t && this.wrapTra(t)
                     }
                 }).create(), l.set("service", l), l.addObserver("metadata.region", a.bind(null, n, "region")), l.addObserver("metadata.locale", a.bind(null, n, "locale")), s && (console.warning("deprecated: pass a traService as a property of your Ember application definition"), s.register("tra:main", l, {
                     instantiate: !1
                 }), s.inject("component", "tra", "tra:main"), s.inject("controller", "tra", "tra:main"), s.inject("view", "tra", "tra:main"), s.inject("model", "tra", "tra:main"), s.inject("route", "tra", "tra:main"), s.inject("service", "tra", "tra:main")), l
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n, s = (n = a(47)) && n.__esModule ? n : {
                     default: n
                 },
                 l = a(1);
             class o {
-                constructor(t, e) {
+                constructor(e, t) {
                     l.logger.trace("Creating Match Details Ember application");
-                    const a = e.overlay("/fe/lol-l10n/trans.json").overlay("/fe/lol-shared-components/trans.json"),
+                    const a = t.overlay("/fe/lol-l10n/trans.json").overlay("/fe/lol-shared-components/trans.json"),
                         n = (0, s.default)(l.Ember, a);
-                    this._tra = a, this._traService = n, this._provider = t
+                    this._tra = a, this._traService = n, this._provider = e
                 }
-                displayMatchDetails(t) {
-                    this._matchDetailsApi ? this._matchDetailsApi.showMatchDetails(t) : this._initMatchDetailsApi((e => e.showMatchDetails(t)))
+                displayMatchDetails(e) {
+                    this._matchDetailsApi ? this._matchDetailsApi.showMatchDetails(e) : this._initMatchDetailsApi((t => t.showMatchDetails(e)))
                 }
                 hideMatchDetails() {
                     this._matchDetailsApi && this._matchDetailsApi.hideMatchDetails()
                 }
-                _initMatchDetailsApi(t) {
-                    if (this._matchDetailsApi) return t && t(this._matchDetailsApi), this._matchDetailsApi;
-                    new Promise((t => {
+                _initMatchDetailsApi(e) {
+                    if (this._matchDetailsApi) return e && e(this._matchDetailsApi), this._matchDetailsApi;
+                    new Promise((e => {
                         Promise.resolve().then((() => {
-                            t(a(49))
+                            e(a(49))
                         }).bind(null, a)).catch(a.oe)
-                    })).then((e => {
-                        this._matchDetailsApi = new e(this._provider, this._traService), t(this._matchDetailsApi)
+                    })).then((t => {
+                        this._matchDetailsApi = new t(this._provider, this._traService), e(this._matchDetailsApi)
                     }))
                 }
             }
             let i;
-            t.exports = function(t, e) {
-                return void 0 === i && (i = new o(t, e)), i
+            e.exports = function(e, t) {
+                return void 0 === i && (i = new o(e, t)), i
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n, s = a(1),
                 l = (n = a(50)) && n.__esModule ? n : {
@@ -1563,13 +1563,13 @@
             function y() {
                 r.release(), p && s.Lodash.isFunction(p && !g) && (p("closeMatchDetailModalOnly"), g = !0)
             }
-            t.exports = class {
-                constructor(t, e) {
-                    s.logger.trace("Creating Match Details Ember application"), h || function(t, e) {
+            e.exports = class {
+                constructor(e, t) {
+                    s.logger.trace("Creating Match Details Ember application"), h || function(e, t) {
                         r = s.Viewport.overlay().getScreenRoot("rcp-fe-lol-match-details-overlay"), d = r.getElement(), u = document.createElement("lol-uikit-full-page-modal"), u.className = "rcp-fe-lol-match-details-overlay-content", d.appendChild(u), u.addEventListener("closeButtonClick", f), u.addEventListener("closeMatchDetailModalOnly", y);
                         const n = {
                             ComponentFactory: s.ComponentFactory,
-                            tra: e,
+                            tra: t,
                             MatchDetailsRootComponent: a(51).default,
                             MatchDetailsNavComponent: a(56).default,
                             LayerHeaderComponent: a(58),
@@ -1615,35 +1615,35 @@
                             EMBER_CLI_COMPAT: !0
                         }), s.Viewport.main().getScreenRoot("rcp-fe-lol-profiles-main").on("hide", (function() {
                             f()
-                        })), s.Viewport.overlay().on("remove", (function(t, e) {
-                            e && "rcp-fe-lol-match-details-overlay" === e.name && p && s.Lodash.isFunction(p) && !g && (p("closeButtonClick"), g = !0)
+                        })), s.Viewport.overlay().on("remove", (function(e, t) {
+                            t && "rcp-fe-lol-match-details-overlay" === t.name && p && s.Lodash.isFunction(p) && !g && (p("closeButtonClick"), g = !0)
                         })), s.Navigation.on("navigate", (() => {
                             f()
                         })), h = !0
-                    }(0, e)
+                    }(0, t)
                 }
-                showMatchDetails(t) {
+                showMatchDetails(e) {
                     this.hideMatchDetails(),
-                        function(t) {
-                            let e = !1;
-                            t.closeModalCallback && s.Lodash.isFunction(t.closeModalCallback) ? (p = t.closeModalCallback, e = !0) : p = null;
+                        function(e) {
+                            let t = !1;
+                            e.closeModalCallback && s.Lodash.isFunction(e.closeModalCallback) ? (p = e.closeModalCallback, t = !0) : p = null;
                             g = !1;
-                            const a = s.Lodash.get(t, "sections", []),
+                            const a = s.Lodash.get(e, "sections", []),
                                 n = [];
-                            a.forEach((t => n.push(i.get(t))));
-                            const l = s.Lodash.get(t, "defaultSection"),
-                                d = s.Lodash.get(t, "dataSource", "eogStats"),
-                                h = s.Lodash.get(t, "gameMode", "");
-                            s.logger.trace(`Displaying match details for gameId ${t.gameId} and summoner ${t.summonerId}`), c && (u.removeChild(u.childNodes[0]), c.emberAppInstancePromise.then((function(t) {
-                                t.destroy()
+                            a.forEach((e => n.push(i.get(e))));
+                            const l = s.Lodash.get(e, "defaultSection"),
+                                d = s.Lodash.get(e, "dataSource", "eogStats"),
+                                h = s.Lodash.get(e, "gameMode", "");
+                            s.logger.trace(`Displaying match details for gameId ${e.gameId} and summoner ${e.summonerId}`), c && (u.removeChild(u.childNodes[0]), c.emberAppInstancePromise.then((function(e) {
+                                e.destroy()
                             })));
                             m = {
                                 dataSource: d,
-                                hideHeader: t.hideHeader,
-                                baseGameId: t.gameId,
-                                baseSummonerId: t.summonerId,
-                                additionalInfo: t.additionalInfo,
-                                isThirdPersonView: e,
+                                hideHeader: e.hideHeader,
+                                baseGameId: e.gameId,
+                                baseSummonerId: e.summonerId,
+                                additionalInfo: e.additionalInfo,
+                                isThirdPersonView: t,
                                 currentSelectedSectionName: l,
                                 sections: n,
                                 eogGameMode: h,
@@ -1651,17 +1651,17 @@
                             };
                             const f = s.ComponentFactory.create(o, m);
                             u.appendChild(f.domNode), c = f, r.bump()
-                        }(t)
+                        }(e)
                 }
                 hideMatchDetails() {
                     r.release()
                 }
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1),
                 s = n.Ember.Service.extend({
                     reportedPlayers: null,
@@ -1682,19 +1682,19 @@
                         this.playerReportSenderBinding.removeObserver(this.get("playerReportSenderBasePath"), this)
                     },
                     reportedPlayerObserver: n.Ember.observer("gameId", (function() {
-                        const t = this.get("gameId");
-                        t && (this.playerReportSenderBinding.removeObserver(this.get("playerReportSenderBasePath"), this), this.playerReportSenderBinding.observe(`/v1/reported-players/gameId/${t}`, this, this.handleReportedPlayersUpdate))
+                        const e = this.get("gameId");
+                        e && (this.playerReportSenderBinding.removeObserver(this.get("playerReportSenderBasePath"), this), this.playerReportSenderBinding.observe(`/v1/reported-players/gameId/${e}`, this, this.handleReportedPlayersUpdate))
                     })),
-                    handleReportedPlayersUpdate: function(t) {
-                        this.set("reportedPlayers", t)
+                    handleReportedPlayersUpdate: function(e) {
+                        this.set("reportedPlayers", e)
                     }
                 });
-            e.default = s
-        }, (t, e, a) => {
+            t.default = s
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1),
                 s = c(a(13)),
                 l = c(a(8)),
@@ -1702,9 +1702,9 @@
                 i = a(52),
                 r = a(53);
 
-            function c(t) {
-                return t && t.__esModule ? t : {
-                    default: t
+            function c(e) {
+                return e && e.__esModule ? e : {
+                    default: e
                 }
             }
             a(54);
@@ -1748,45 +1748,45 @@
                 localPuuid: n.Ember.computed.alias("currentSummoner.puuid"),
                 stats: n.Ember.inject.service(),
                 playerReportsService: n.Ember.inject.service("player-reports"),
-                getNameFallback(t, e) {
-                    return void 0 === t || "" === t ? this.get("tra.MATCH_DETAILS_SUMMONER_NAME") + e : t
+                getNameFallback(e, t) {
+                    return void 0 === e || "" === e ? this.get("tra.MATCH_DETAILS_SUMMONER_NAME") + t : e
                 },
                 loadData() {
-                    const t = this.get("baseGameId"),
-                        e = this.get("playerReportsService");
-                    e && e.set("gameId", t);
-                    const a = this.retrieveData("matchHistory", `/v1/games/${t}`),
-                        l = this.retrieveData("matchHistory", `/v1/game-timelines/${t}`);
+                    const e = this.get("baseGameId"),
+                        t = this.get("playerReportsService");
+                    t && t.set("gameId", e);
+                    const a = this.retrieveData("matchHistory", `/v1/games/${e}`),
+                        l = this.retrieveData("matchHistory", `/v1/game-timelines/${e}`);
                     return n.Ember.RSVP.hashSettled({
                         gameData: a,
                         gameTimeline: l
-                    }).then((t => {
+                    }).then((e => {
                         if (this.get("isDestroyed")) return;
-                        const e = t.gameData.value;
-                        if (e.participants && e.participantIdentities && (e.participantIdentities.forEach(((t, a) => {
+                        const t = e.gameData.value;
+                        if (t.participants && t.participantIdentities && (t.participantIdentities.forEach(((e, a) => {
                                 const {
                                     summonerName: n,
                                     gameName: s,
                                     tagLine: l
-                                } = t.player;
+                                } = e.player;
                                 let o;
                                 o = s && l ? this.get("_playerNames")?.formatPlayerName({
                                     summonerName: n,
                                     gameName: s,
                                     tagLine: l
-                                })?.playerName : n, e.participantIdentities[a].player.displayName = o
-                            })), e.participants = e.participants.map((t => {
-                                const a = n.Lodash.find(e.participantIdentities, (e => e.participantId === t.participantId));
-                                return a.player.summonerName = this.getNameFallback(a.player.summonerName, t.participantId), a.player.displayName = this.getNameFallback(a.player.displayName, t.participantId), n.Lodash.set(a.player, "participantId", a.participantId), new s.default(t, a)
+                                })?.playerName : n, t.participantIdentities[a].player.displayName = o
+                            })), t.participants = t.participants.map((e => {
+                                const a = n.Lodash.find(t.participantIdentities, (t => t.participantId === e.participantId));
+                                return a.player.summonerName = this.getNameFallback(a.player.summonerName, e.participantId), a.player.displayName = this.getNameFallback(a.player.displayName, e.participantId), n.Lodash.set(a.player, "participantId", a.participantId), new s.default(e, a)
                             }))), this.get("baseSummonerId")) {
-                            const t = n.Lodash.find(e.participants, (t => t.player.summonerId === this.get("baseSummonerId")));
-                            e.participants = n.Lodash.sortBy(e.participants, ["teamId", function(e) {
-                                return e.player.summonerId === t.player.summonerId ? -1 : 0
-                            }]), this.set("baseCurrentParticipant", t)
+                            const e = n.Lodash.find(t.participants, (e => e.player.summonerId === this.get("baseSummonerId")));
+                            t.participants = n.Lodash.sortBy(t.participants, ["teamId", function(t) {
+                                return t.player.summonerId === e.player.summonerId ? -1 : 0
+                            }]), this.set("baseCurrentParticipant", e)
                         }
-                        this.set("baseGameData", e), "fulfilled" === t.gameTimeline.state ? this.set("baseGameTimeline", t.gameTimeline.value) : this.set("baseGameTimeline", null), this.set("isLoading", !1)
-                    }), (t => {
-                        404 !== t.status && (n.logger.error("Could not load match details data", t), this.showModal({
+                        this.set("baseGameData", t), "fulfilled" === e.gameTimeline.state ? this.set("baseGameTimeline", e.gameTimeline.value) : this.set("baseGameTimeline", null), this.set("isLoading", !1)
+                    }), (e => {
+                        404 !== e.status && (n.logger.error("Could not load match details data", e), this.showModal({
                             type: "DialogAlert",
                             data: {
                                 contents: this.get("tra.MATCH_DETAILS_LOADING_ERROR"),
@@ -1829,11 +1829,11 @@
                     return "match-" + this.get("displaySections")[this.get("selectedSectionIndex")].name
                 })),
                 selectedSectionIndex: n.Ember.computed("displaySections.[]", "displaySections.@each.selected", (function() {
-                    const t = this.get("displaySections");
-                    let e = -1;
-                    return t.forEach((function(t, a) {
-                        t.selected && (e = a)
-                    })), e
+                    const e = this.get("displaySections");
+                    let t = -1;
+                    return e.forEach((function(e, a) {
+                        e.selected && (t = a)
+                    })), t
                 })),
                 subteamGameModeData: n.Ember.computed((function() {
                     return i.GAME_MODES_WITH_SUBTEAMS
@@ -1842,152 +1842,152 @@
                     return !!this.get("subteamGameModeData")[this.get("baseGameData.gameMode")]
                 })),
                 displaySections: n.Ember.computed("tra.metadata", "sections.@each.sectionName", "currentSelectedSectionName", "matchHistoryConfig", "isGameModeWithSubteams", "subteamGameModeData", (function() {
-                    let t = this.get("sections");
-                    const e = this.get("currentSelectedSectionName"),
+                    let e = this.get("sections");
+                    const t = this.get("currentSelectedSectionName"),
                         a = this.get("matchHistoryConfig"),
                         s = [];
                     let l = [];
                     const o = this.get("gameData.gameMode");
-                    this.get("isGameModeWithSubteams") ? l = this.get("subteamGameModeData")[o].disabledSections : i.GAME_MODES_DISABLED_SECTIONS[o] && (l = i.GAME_MODES_DISABLED_SECTIONS[o]), t = n.Lodash.sortBy(t, ["priority"]);
+                    this.get("isGameModeWithSubteams") ? l = this.get("subteamGameModeData")[o].disabledSections : i.GAME_MODES_DISABLED_SECTIONS[o] && (l = i.GAME_MODES_DISABLED_SECTIONS[o]), e = n.Lodash.sortBy(e, ["priority"]);
                     let r = !1;
-                    return t.forEach((t => {
+                    return e.forEach((e => {
                         const o = n.Ember.Object.create({}),
-                            i = a && !1 === a[t.jmxEnabledKey],
-                            c = a && !1 === a[t.jmxVisibleKey],
-                            m = e === t.sectionName,
-                            p = l.includes(t.sectionName);
-                        m && (r = !0), o.set("name", t.sectionName), o.set("displayName", this.get(`tra.${t.locKey}`)), o.set("selected", m), o.set("disabled", !t.enabled || i), o.set("display", (t.display || !c) && !p), s.push(o)
+                            i = a && !1 === a[e.jmxEnabledKey],
+                            c = a && !1 === a[e.jmxVisibleKey],
+                            m = t === e.sectionName,
+                            p = l.includes(e.sectionName);
+                        m && (r = !0), o.set("name", e.sectionName), o.set("displayName", this.get(`tra.${e.locKey}`)), o.set("selected", m), o.set("disabled", !e.enabled || i), o.set("display", (e.display || !c) && !p), s.push(o)
                     })), !r && s.length > 0 && s[0].set("selected", !0), n.Ember.A(s)
                 })),
                 didRender() {
                     this._super(...arguments), this.get("isTransitioning") && this.set("isTransitioning", !1)
                 },
-                showSection: function(t) {
-                    this.get("currentSelectedSectionName") === t || this.get("isTransitioning") || (this.set("currentSelectedSectionName", t), this.set("isTransitioning", !0))
+                showSection: function(e) {
+                    this.get("currentSelectedSectionName") === e || this.get("isTransitioning") || (this.set("currentSelectedSectionName", e), this.set("isTransitioning", !0))
                 },
                 actions: {
-                    handleSectionSelected(t) {
-                        this.showSection(t)
+                    handleSectionSelected(e) {
+                        this.showSection(e)
                     }
                 }
             });
-            e.default = p
-        }, (t, e) => {
+            t.default = p
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.TEAM_ID = e.GAME_MODES_WITH_SUBTEAMS = e.GAME_MODES_DISABLED_SECTIONS = void 0;
-            e.TEAM_ID = {
+            }), t.TEAM_ID = t.GAME_MODES_WITH_SUBTEAMS = t.GAME_MODES_DISABLED_SECTIONS = void 0;
+            t.TEAM_ID = {
                 BLUE: 100,
                 RED: 200
             };
-            e.GAME_MODES_WITH_SUBTEAMS = {
+            t.GAME_MODES_WITH_SUBTEAMS = {
                 CHERRY: {
                     disabledSections: ["overview", "runes"]
                 }
             };
-            e.GAME_MODES_DISABLED_SECTIONS = {
+            t.GAME_MODES_DISABLED_SECTIONS = {
                 KIWI: ["runes"]
             }
-        }, (t, e) => {
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.MATCH_HISTORY_PAGE_DATA_SOURCE = void 0;
-            e.MATCH_HISTORY_PAGE_DATA_SOURCE = {
+            }), t.MATCH_HISTORY_PAGE_DATA_SOURCE = void 0;
+            t.MATCH_HISTORY_PAGE_DATA_SOURCE = {
                 postgame: "eogStats",
                 collections: "legs"
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "rUuOp5Lg",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-root-component\\\\index.js\\" "],["text","\\n"],["append",["helper",["match-details-nav"],null,[["selectedSectionIndex","displaySections","handleSectionSelected"],[["get",["selectedSectionIndex"]],["get",["displaySections"]],["helper",["action"],[["get",[null]],"handleSectionSelected"],null]]]],false],["text","\\n"],["block",["if"],[["get",["isLoading"]]],null,2,1]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["append",["helper",["layer-header"],null,[["gameData","additionalInfo","currentParticipant","platformConfig","isThirdPersonView","maps","queues","gameModeMutators","potatoModeSetting"],[["get",["gameData"]],["get",["additionalInfo"]],["get",["currentParticipant"]],["get",["platformConfig"]],["get",["isThirdPersonView"]],["get",["maps"]],["get",["queues"]],["get",["gameModeMutators"]],["get",["potatoModeSetting"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["unless"],[["get",["hideHeader"]]],null,0],["text","  "],["append",["helper",["component"],[["get",["sectionName"]]],[["isTransitioning","champions","gameData","eogGameMode","gameTimeline","currentParticipant","augments","champions","championsByAlias","items","runes","runesStyles","spells","localPuuid"],[["get",["isTransitioning"]],["get",["champions"]],["get",["gameData"]],["get",["model","eogGameMode"]],["get",["gameTimeline"]],["get",["currentParticipant"]],["get",["augments"]],["get",["champions"]],["get",["championsByAlias"]],["get",["items"]],["get",["runes"]],["get",["runesStyles"]],["get",["spells"]],["get",["localPuuid"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","match-details-loading-icon-container"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-details-loading-icon"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "J1IAkOvL",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-root-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-root-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-root-component\\\\index.js\\" "],["text","\\n"],["append",["helper",["match-details-nav"],null,[["selectedSectionIndex","displaySections","handleSectionSelected"],[["get",["selectedSectionIndex"]],["get",["displaySections"]],["helper",["action"],[["get",[null]],"handleSectionSelected"],null]]]],false],["text","\\n"],["block",["if"],[["get",["isLoading"]]],null,2,1]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["append",["helper",["layer-header"],null,[["gameData","additionalInfo","currentParticipant","platformConfig","isThirdPersonView","maps","queues","gameModeMutators","potatoModeSetting"],[["get",["gameData"]],["get",["additionalInfo"]],["get",["currentParticipant"]],["get",["platformConfig"]],["get",["isThirdPersonView"]],["get",["maps"]],["get",["queues"]],["get",["gameModeMutators"]],["get",["potatoModeSetting"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["block",["unless"],[["get",["hideHeader"]]],null,0],["text","  "],["append",["helper",["component"],[["get",["sectionName"]]],[["isTransitioning","champions","gameData","eogGameMode","gameTimeline","currentParticipant","augments","champions","championsByAlias","items","runes","runesStyles","spells","localPuuid"],[["get",["isTransitioning"]],["get",["champions"]],["get",["gameData"]],["get",["model","eogGameMode"]],["get",["gameTimeline"]],["get",["currentParticipant"]],["get",["augments"]],["get",["champions"]],["get",["championsByAlias"]],["get",["items"]],["get",["runes"]],["get",["runesStyles"]],["get",["spells"]],["get",["localPuuid"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","match-details-loading-icon-container"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-details-loading-icon"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1).Ember.Component.extend({
                 classNames: ["match-details-nav-component"],
                 layout: a(57),
                 actions: {
-                    handleNavItemClicked(t) {
-                        this.sendAction("handleSectionSelected", t)
+                    handleNavItemClicked(e) {
+                        this.sendAction("handleSectionSelected", e)
                     }
                 }
             });
-            e.default = n
-        }, (t, e, a) => {
+            t.default = n
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "3BLA9sbY",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-nav\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-nav\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-navigation-bar",[]],["static-attr","class","rcp-fe-lol-match-details-overlay-sub-nav"],["static-attr","type","nav-bar-secondary"],["dynamic-attr","selectedindex",["unknown",["selectedSectionIndex"]],null],["flush-element"],["text","\\n"],["block",["each"],[["get",["displaySections"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-navigation-item",[]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"handleNavItemClicked",["get",["section","name"]]],null],null],["dynamic-attr","data-name",["concat",[["unknown",["section","name"]]]]],["dynamic-attr","disabled",["unknown",["section","disabled"]],null],["dynamic-attr","active",["unknown",["section","selected"]],null],["flush-element"],["text","\\n        "],["append",["unknown",["section","displayName"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["section","display"]]],null,0]],"locals":["section"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "7qM0xTmV",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-nav\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\match-details-nav\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-navigation-bar",[]],["static-attr","class","rcp-fe-lol-match-details-overlay-sub-nav"],["static-attr","type","nav-bar-secondary"],["dynamic-attr","selectedindex",["unknown",["selectedSectionIndex"]],null],["flush-element"],["text","\\n"],["block",["each"],[["get",["displaySections"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","lol-uikit-navigation-item",[]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"handleNavItemClicked",["get",["section","name"]]],null],null],["dynamic-attr","data-name",["concat",[["unknown",["section","name"]]]]],["dynamic-attr","disabled",["unknown",["section","disabled"]],null],["dynamic-attr","active",["unknown",["section","selected"]],null],["flush-element"],["text","\\n        "],["append",["unknown",["section","displayName"]],false],["text","\\n      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["section","display"]]],null,0]],"locals":["section"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1),
                 s = a(10);
             a(59);
             var l = a(21);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(60),
                 classNames: ["match-details-layer-header"],
                 animationDisabled: n.Ember.computed.bool("potatoModeSetting.data.potatoModeEnabled"),
                 map: n.Ember.computed("maps", "gameData.mapId", "gameData.gameMode", (function() {
-                    const t = n.Lodash.find(this.get("maps"), {
+                    const e = n.Lodash.find(this.get("maps"), {
                         gameMode: this.get("gameData.gameMode"),
                         id: this.get("gameData.mapId")
                     });
-                    return t || n.Lodash.find(this.get("maps"), {
+                    return e || n.Lodash.find(this.get("maps"), {
                         id: s.DEFAULT_MAP_ID
                     })
                 })),
                 mapName: n.Ember.computed("map", (function() {
-                    const t = (0, l.getMapNameViaMutatorDataList)(this.get("gameModeMutators"), this.get("map.id"), this.get("gameData.gameModeMutators"));
-                    return t || this.get("map.name")
+                    const e = (0, l.getMapNameViaMutatorDataList)(this.get("gameModeMutators"), this.get("map.id"), this.get("gameData.gameModeMutators"));
+                    return e || this.get("map.name")
                 })),
                 createdAt: n.Ember.computed("gameData", "tra.MATCH_DETAILS_GAME_CREATION_DATE_FORMAT", (function() {
-                    const t = this.get("gameData").gameCreation;
-                    return (0, n.moment)(new Date(t)).format(this.get("tra.MATCH_DETAILS_GAME_CREATION_DATE_FORMAT"))
+                    const e = this.get("gameData").gameCreation;
+                    return (0, n.moment)(new Date(e)).format(this.get("tra.MATCH_DETAILS_GAME_CREATION_DATE_FORMAT"))
                 })),
                 duration: n.Ember.computed("gameData", (function() {
-                    const t = this.get("gameData").gameDuration;
-                    return n.l10nDuration.formatSeconds(t)
+                    const e = this.get("gameData").gameDuration;
+                    return n.l10nDuration.formatSeconds(e)
                 })),
                 gameId: n.Ember.computed("gameData", (function() {
                     return this.get("gameData.gameId")
                 })),
                 type: n.Ember.computed("gameData.gameType", "gameData.queueId", "queues", "tra.MATCH_HISTORY_QUEUE_MODE_CUSTOM", (function() {
                     if (this.get("gameData.gameType") === s.CUSTOM_GAME_TYPE) return this.get("tra.MATCH_HISTORY_QUEUE_MODE_CUSTOM");
-                    const t = this.get("queues").get(this.get("gameData.queueId"));
-                    return t ? t.detailedDescription ? t.detailedDescription : t.description : ""
+                    const e = this.get("queues").get(this.get("gameData.queueId"));
+                    return e ? e.detailedDescription ? e.detailedDescription : e.description : ""
                 })),
                 outcome: n.Ember.computed("currentParticipant.win", "gameData.endOfGameResult", "tra.postgame_progress_victory", "tra.postgame_progress_defeat", "tra.MATCH_HISTORY_MATCH_RESULT_REMAKE", "tra.MATCH_HISTORY_MATCH_RESULT_CHEATER_TERMINATED_VANGUARD", "currentParticipant.stats.gameEndedInEarlySurrender", "currentParticipant.stats.gameEndedInIGNBSurrender", (function() {
-                    const t = this.get("currentParticipant").win;
-                    return "Abort_AntiCheatExit" === this.get("gameData.endOfGameResult") ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_CHEATER_TERMINATED_VANGUARD") : this.get("currentParticipant.stats.gameEndedInIGNBSurrender") ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_TERMINATED_DISRUPTIVE_BEHAVIOR") : this.get("currentParticipant.stats.gameEndedInEarlySurrender") ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE") : this.get("tra." + (t ? "postgame_progress_victory" : "postgame_progress_defeat"))
+                    const e = this.get("currentParticipant").win;
+                    return "Abort_AntiCheatExit" === this.get("gameData.endOfGameResult") ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_CHEATER_TERMINATED_VANGUARD") : this.get("currentParticipant.stats.gameEndedInIGNBSurrender") ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_TERMINATED_DISRUPTIVE_BEHAVIOR") : this.get("currentParticipant.stats.gameEndedInEarlySurrender") ? this.get("tra.MATCH_HISTORY_MATCH_RESULT_REMAKE") : this.get("tra." + (e ? "postgame_progress_victory" : "postgame_progress_defeat"))
                 })),
                 mapIcon: n.Ember.computed("currentParticipant.win", "gameData.mapId", "animationDisabled", (function() {
-                    const t = this.get("map");
-                    return this.get("animationDisabled") ? this.get("currentParticipant.win") ? n.Lodash.get(t, "assets.icon-victory") : n.Lodash.get(t, "assets.icon-defeat") : this.get("currentParticipant.win") ? n.Lodash.get(t, "assets.icon-victory-video") : n.Lodash.get(t, "assets.icon-defeat-video")
+                    const e = this.get("map");
+                    return this.get("animationDisabled") ? this.get("currentParticipant.win") ? n.Lodash.get(e, "assets.icon-victory") : n.Lodash.get(e, "assets.icon-defeat") : this.get("currentParticipant.win") ? n.Lodash.get(e, "assets.icon-victory-video") : n.Lodash.get(e, "assets.icon-defeat-video")
                 })),
                 isThirdPersonView: !1,
                 thirdPersonAccessibleGameQueues: n.Ember.computed.readOnly("platformConfig.Replays.ThirdPersonAccessibleGameQueues"),
                 whitelistedQueueIds: n.Ember.computed("thirdPersonAccessibleGameQueues", (function() {
-                    return n.Ember.A((this.get("thirdPersonAccessibleGameQueues") || "").split(",").map((function(t) {
-                        return parseInt(t, 10)
+                    return n.Ember.A((this.get("thirdPersonAccessibleGameQueues") || "").split(",").map((function(e) {
+                        return parseInt(e, 10)
                     })))
                 })),
                 replayButton: null,
                 shouldShowReplayButton: n.Ember.computed("gameData", "isThirdPersonView", "whitelistedQueueIds", (function() {
-                    const t = this.get("gameData");
-                    return !(!t || !n.Replays.isGeneralReplaysEnabled()) && (!(this.get("isThirdPersonView") && !this.get("whitelistedQueueIds").includes(t.queueId)) || (n.logger.trace("Queue id for this game is not whitelisted, not adding replay button"), !1))
+                    const e = this.get("gameData");
+                    return !(!e || !n.Replays.isGeneralReplaysEnabled()) && (!(this.get("isThirdPersonView") && !this.get("whitelistedQueueIds").includes(e.queueId)) || (n.logger.trace("Queue id for this game is not whitelisted, not adding replay button"), !1))
                 })),
                 onDidRender: n.Ember.on("didRender", (function() {
                     this._addReplayButton()
@@ -1995,25 +1995,25 @@
                 _addReplayButton: n.Ember.observer("shouldShowReplayButton", (function() {
                     if (this.get("replayButton")) return;
                     if (!this.get("shouldShowReplayButton")) return;
-                    const t = this.element ? this.element.querySelector(".match-layer-header-replay") : null;
-                    if (!t) return;
-                    const e = this.get("gameData"),
+                    const e = this.element ? this.element.querySelector(".match-layer-header-replay") : null;
+                    if (!e) return;
+                    const t = this.get("gameData"),
                         a = n.Replays.createReplayButton({
-                            gameId: e.gameId,
-                            gameVersion: e.gameVersion,
-                            gameType: e.gameType,
-                            queueId: e.queueId,
-                            gameCreation: e.gameCreation,
-                            gameDuration: e.gameDuration
+                            gameId: t.gameId,
+                            gameVersion: t.gameVersion,
+                            gameType: t.gameType,
+                            queueId: t.queueId,
+                            gameCreation: t.gameCreation,
+                            gameDuration: t.gameDuration
                         });
                     if (a) {
-                        for (; t.firstChild;) t.removeChild(t.firstChild);
-                        t.appendChild(a.domNode), this.set("replayButton", a)
+                        for (; e.firstChild;) e.removeChild(e.firstChild);
+                        e.appendChild(a.domNode), this.set("replayButton", a)
                     } else n.logger.error("Unable to create replay button for match")
                 })),
                 destroyReplayButton: n.Ember.on("willDestroyElement", (function() {
-                    const t = this.get("replayButton");
-                    t && (t.destroy(), this.set("replayButton", null))
+                    const e = this.get("replayButton");
+                    e && (e.destroy(), this.set("replayButton", null))
                 })),
                 actions: {
                     backToMatchHistory: function() {
@@ -2023,17 +2023,17 @@
                     }
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "Gl2SxkoG",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\layer-header-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\layer-header-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\layer-header-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-layer-header-wrapper match_details_clearfix"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isThirdPersonView"]]],null,3],["block",["if"],[["get",["animationDisabled"]]],null,2,1],["text","  "],["open-element","div",[]],["static-attr","class","match-layer-header-right"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-layer-header-name"],["flush-element"],["append",["unknown",["outcome"]],false],["close-element"],["text","\\n    "],["open-element","ul",[]],["static-attr","class","match-layer-header-info-list match_details_clearfix"],["flush-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["mapName"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["type"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["duration"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["createdAt"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["helper",["game-id-clipboard-copy"],null,[["gameId"],[["get",["gameId"]]]]],false],["close-element"],["text","\\n      "],["block",["if"],[["get",["additionalInfo","champMasteryIpXpDesc"]]],null,0],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-layer-header-replay"],["flush-element"],["text","\\n"],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["additionalInfo","champMasteryIpXpDesc"]],false],["close-element"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-layer-header-icon"],["flush-element"],["text","\\n      "],["open-element","video",[]],["static-attr","class","match-layer-header-video"],["static-attr","autoplay","true"],["static-attr","loop","true"],["dynamic-attr","src",["concat",[["unknown",["mapIcon"]]]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-layer-header-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-layer-header-icon-img map-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["mapIcon"]],")"]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-layer-header-left"],["modifier",["action"],[["get",[null]],"backToMatchHistory"],[["on"],["click"]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "nD9Oy3tT",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\layer-header-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\layer-header-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\details\\\\layer-header-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-layer-header-wrapper match_details_clearfix"],["flush-element"],["text","\\n"],["block",["if"],[["get",["isThirdPersonView"]]],null,3],["block",["if"],[["get",["animationDisabled"]]],null,2,1],["text","  "],["open-element","div",[]],["static-attr","class","match-layer-header-right"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-layer-header-name"],["flush-element"],["append",["unknown",["outcome"]],false],["close-element"],["text","\\n    "],["open-element","ul",[]],["static-attr","class","match-layer-header-info-list match_details_clearfix"],["flush-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["mapName"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["type"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["duration"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["createdAt"]],false],["close-element"],["text","\\n      "],["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["helper",["game-id-clipboard-copy"],null,[["gameId"],[["get",["gameId"]]]]],false],["close-element"],["text","\\n      "],["block",["if"],[["get",["additionalInfo","champMasteryIpXpDesc"]]],null,0],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-layer-header-replay"],["flush-element"],["text","\\n"],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["open-element","li",[]],["static-attr","class","match-layer-header-info-item"],["flush-element"],["append",["unknown",["additionalInfo","champMasteryIpXpDesc"]],false],["close-element"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-layer-header-icon"],["flush-element"],["text","\\n      "],["open-element","video",[]],["static-attr","class","match-layer-header-video"],["static-attr","autoplay","true"],["static-attr","loop","true"],["dynamic-attr","src",["concat",[["unknown",["mapIcon"]]]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-layer-header-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-layer-header-icon-img map-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["mapIcon"]],")"]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-layer-header-left"],["modifier",["action"],[["get",[null]],"backToMatchHistory"],[["on"],["click"]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(62);
@@ -2048,12 +2048,12 @@
                         return this.get("tra").get(l.default.CHART_TITLES_KEYS[this.get("displayedChart")])
                     })),
                     hasTimelineData: n.Ember.computed("gameTimeline", (function() {
-                        const t = this.get("gameTimeline");
-                        return t.frames && t.frames.length > 0 && !this.shouldSkipTimelineData()
+                        const e = this.get("gameTimeline");
+                        return e.frames && e.frames.length > 0 && !this.shouldSkipTimelineData()
                     })),
                     shouldSkipTimelineData: function() {
-                        const t = this.get("gameData");
-                        return !(!t || !t.gameMode || -1 === o.indexOf(t.gameMode))
+                        const e = this.get("gameData");
+                        return !(!e || !e.gameMode || -1 === o.indexOf(e.gameMode))
                     },
                     init: function() {
                         this._super.apply(this, arguments)
@@ -2067,43 +2067,43 @@
                         return m(this.get("gameData"), this.get("gameTimeline"), this.get("currentParticipant.player.currentAccountId"), this.get("champions"))
                     })),
                     actions: {
-                        selectTimelineChart: function(t) {
-                            this.set("displayed.teamGoldAdvantage", !1), this.set("displayed.teamGold", !1), this.set("displayed.championGold", !1), this.set("displayed." + t, !0), this.set("displayedChart", t)
+                        selectTimelineChart: function(e) {
+                            this.set("displayed.teamGoldAdvantage", !1), this.set("displayed.teamGold", !1), this.set("displayed.championGold", !1), this.set("displayed." + e, !0), this.set("displayedChart", e)
                         }
                     },
                     didInsertElement: function() {
-                        const t = n.Ember.$(this.element).find(".match-details-overview-container")[0];
-                        t.addEventListener("webkitAnimationEnd", (function(e) {
-                            e.target === t && "fade-in" === e.animationName && t.classList.remove("match-details-loading-fade-in")
+                        const e = n.Ember.$(this.element).find(".match-details-overview-container")[0];
+                        e.addEventListener("webkitAnimationEnd", (function(t) {
+                            t.target === e && "fade-in" === t.animationName && e.classList.remove("match-details-loading-fade-in")
                         }))
                     }
                 });
 
-            function r(t, e) {
-                return t[e].teamId
+            function r(e, t) {
+                return e[t].teamId
             }
 
-            function c(t, e) {
+            function c(e, t) {
                 const a = {};
-                return n.Lodash.each(t.participants, (t => {
-                    a[t.participantId] = n.Lodash.extend(t, {
-                        imgSrc: e.get(t.championId).squarePortraitPath
+                return n.Lodash.each(e.participants, (e => {
+                    a[e.participantId] = n.Lodash.extend(e, {
+                        imgSrc: t.get(e.championId).squarePortraitPath
                     })
                 })), a
             }
 
-            function m(t, e, a, s) {
-                const l = n.Lodash.filter(t.participantIdentities, (t => t.player.currentAccountId === a))[0],
-                    o = c(t, s);
+            function m(e, t, a, s) {
+                const l = n.Lodash.filter(e.participantIdentities, (e => e.player.currentAccountId === a))[0],
+                    o = c(e, s);
                 return {
                     participants: o,
-                    timelines: p(e.frames, o, l),
-                    mapId: t.mapId,
+                    timelines: p(t.frames, o, l),
+                    mapId: e.mapId,
                     ownerId: l ? l.participantId : null
                 }
             }
 
-            function p(t, e, a) {
+            function p(e, t, a) {
                 const s = [],
                     o = [],
                     i = [],
@@ -2113,14 +2113,14 @@
                         championDeaths: [],
                         buildingKills: []
                     },
-                    p = r(e, a.participantId),
+                    p = r(t, a.participantId),
                     h = g(p);
-                return n.Lodash.each(t, (t => {
+                return n.Lodash.each(e, (e => {
                     const {
                         timestamp: r
-                    } = t, g = u(t, e);
+                    } = e, g = u(e, t);
                     if (void 0 === g) return;
-                    const f = d(t.events, e, m, a),
+                    const f = d(e.events, t, m, a),
                         y = {
                             timestamp: r
                         };
@@ -2142,93 +2142,93 @@
                 }
             }
 
-            function d(t, e, a, s) {
+            function d(e, t, a, s) {
                 const o = {},
                     i = {};
                 o[l.default.TEAM_BLUE_ID] = o[l.default.TEAM_RED_ID] = 0, i[l.default.TEAM_BLUE_ID] = i[l.default.TEAM_RED_ID] = null;
                 let c = {};
                 c[l.default.TEAM_RED_ID] = {}, c[l.default.TEAM_BLUE_ID] = {};
-                const m = t.filter((t => !!n.Lodash.includes(l.default.RELEVANT_EVENT_TYPES, t.type) && (t.type !== l.default.CHAMP_KILL_EVENT_TYPE || 0 !== t.victimId))),
-                    p = r(e, s.participantId);
-                n.Lodash.each(m, (t => {
+                const m = e.filter((e => !!n.Lodash.includes(l.default.RELEVANT_EVENT_TYPES, e.type) && (e.type !== l.default.CHAMP_KILL_EVENT_TYPE || 0 !== e.victimId))),
+                    p = r(t, s.participantId);
+                n.Lodash.each(m, (e => {
                     const {
                         killerId: n
-                    } = t;
-                    let s = h(t, e);
+                    } = e;
+                    let s = h(e, t);
                     s = s === p ? 100 : 200, c[s][n] || (c[s][n] = []);
                     const r = c[s][n];
-                    switch (t.type) {
+                    switch (e.type) {
                         case l.default.CHAMP_KILL_EVENT_TYPE: {
                             const {
                                 victimId: l
-                            } = t, i = e[l];
+                            } = e, i = t[l];
                             o[s]++, r.push({
                                 isChampion: !0,
                                 class: `champion-${i.championId}`,
                                 imgSrc: i.imgSrc
                             });
-                            const c = t.position;
+                            const c = e.position;
                             a.championKills.push({
                                 playerId: n,
                                 teamId: s,
                                 position: c,
                                 victimId: l,
-                                timestamp: t.timestamp
+                                timestamp: e.timestamp
                             }), a.championDeaths.push({
                                 playerId: l,
                                 teamId: g(s),
                                 position: c,
                                 killerId: n,
-                                timestamp: t.timestamp,
+                                timestamp: e.timestamp,
                                 killerTeamId: s
                             });
                             break
                         }
                         case l.default.BUILD_KILL_EVENT_TYPE: {
-                            const e = l.default.OBJECTIVE_TYPE_DISPLAY_MAP[t.buildingType];
-                            i[s] = f(i[s], e, l.default.OBJECTIVE_GREATENESS_MAP), r.push({
+                            const t = l.default.OBJECTIVE_TYPE_DISPLAY_MAP[e.buildingType];
+                            i[s] = f(i[s], t, l.default.OBJECTIVE_GREATENESS_MAP), r.push({
                                 isChampion: !1,
-                                class: `${e}-${g(s)}`
+                                class: `${t}-${g(s)}`
                             }), a.buildingKills.push({
-                                display: e,
+                                display: t,
                                 playerId: n,
                                 killerTeamId: s,
-                                timestamp: t.timestamp,
+                                timestamp: e.timestamp,
                                 teamId: g(s),
-                                position: t.position
+                                position: e.position
                             });
                             break
                         }
                         case l.default.ELITE_MONSTER_KILL_TYPE: {
-                            let e = l.default.OBJECTIVE_TYPE_DISPLAY_MAP[t.monsterType];
-                            i[s] = f(i[s], e, l.default.OBJECTIVE_GREATENESS_MAP), t.monsterSubType && l.default.OBJECTIVE_TYPE_DISPLAY_MAP[t.monsterSubType] && (e = l.default.OBJECTIVE_TYPE_DISPLAY_MAP[t.monsterSubType]), r.push({
+                            let t = l.default.OBJECTIVE_TYPE_DISPLAY_MAP[e.monsterType];
+                            i[s] = f(i[s], t, l.default.OBJECTIVE_GREATENESS_MAP), e.monsterSubType && l.default.OBJECTIVE_TYPE_DISPLAY_MAP[e.monsterSubType] && (t = l.default.OBJECTIVE_TYPE_DISPLAY_MAP[e.monsterSubType]), r.push({
                                 isChampion: !1,
-                                class: `${e}-${s}`
+                                class: `${t}-${s}`
                             });
                             break
                         }
                     }
                 }));
-                const d = n.Lodash.reduce(o, ((t, e, a) => (e > 0 && t.push({
+                const d = n.Lodash.reduce(o, ((e, t, a) => (t > 0 && e.push({
                         teamId: a,
-                        count: e
-                    }), t)), []),
-                    u = n.Lodash.reduce(i, ((t, e, a) => (e && t.push({
+                        count: t
+                    }), e)), []),
+                    u = n.Lodash.reduce(i, ((e, t, a) => (t && e.push({
                         teamId: a,
-                        objective: e
-                    }), t)), []);
-                return c = n.Lodash.fromPairs(n.Lodash.map(c, ((t, a) => [a, {
-                    isEmpty: n.Lodash.size(t) <= 0,
-                    rows: n.Lodash.map(t, ((t, n) => {
+                        objective: t
+                    }), e)), []);
+                return c = n.Lodash.fromPairs(n.Lodash.map(c, ((e, a) => [a, {
+                    isEmpty: n.Lodash.size(e) <= 0,
+                    rows: n.Lodash.map(e, ((e, n) => {
                         const s = n > 0,
-                            l = s ? e[n].championId : null;
+                            l = s ? t[n].championId : null;
                         return {
                             killer: {
                                 class: s ? `champion-${l}` : `minion-${a}`,
-                                imgSrc: s ? e[n].imgSrc : null,
+                                imgSrc: s ? t[n].imgSrc : null,
                                 imgClass: s ? "" : `event-icon-minions-${a}`
                             },
-                            victims: t
+                            victims: e
                         }
                     }))
                 }]))), {
@@ -2238,46 +2238,46 @@
                 }
             }
 
-            function u(t, e) {
-                if (0 === n.Lodash.size(t.participantFrames)) return;
+            function u(e, t) {
+                if (0 === n.Lodash.size(e.participantFrames)) return;
                 const a = [],
-                    s = n.Lodash.reduce(t.participantFrames, ((t, n) => {
+                    s = n.Lodash.reduce(e.participantFrames, ((e, n) => {
                         const {
                             teamId: s
-                        } = e[n.participantId];
-                        return t.teamGolds[s] || (t.teamGolds[s] = 0, a.push(s)), t.championGolds[n.participantId] = n.totalGold, t.teamGolds[s] += n.totalGold, t
+                        } = t[n.participantId];
+                        return e.teamGolds[s] || (e.teamGolds[s] = 0, a.push(s)), e.championGolds[n.participantId] = n.totalGold, e.teamGolds[s] += n.totalGold, e
                     }), {
                         teamGolds: {},
                         championGolds: {}
                     });
                 if (1 === a.length) {
-                    const t = g(a[0]);
-                    s.teamGolds[t] = 0
+                    const e = g(a[0]);
+                    s.teamGolds[e] = 0
                 }
                 return s
             }
 
-            function h(t, e) {
-                switch (t.type) {
+            function h(e, t) {
+                switch (e.type) {
                     case l.default.CHAMP_KILL_EVENT_TYPE:
-                        return g(e[t.victimId].teamId);
+                        return g(t[e.victimId].teamId);
                     case l.default.BUILD_KILL_EVENT_TYPE:
-                        return g(t.teamId);
+                        return g(e.teamId);
                     case l.default.ELITE_MONSTER_KILL_TYPE:
-                        return t.killerId <= 0 ? -1 : e[t.killerId].teamId;
+                        return e.killerId <= 0 ? -1 : t[e.killerId].teamId;
                     default:
-                        return n.logger.warning("Cannot infer teamId from event: ", t), -1
+                        return n.logger.warning("Cannot infer teamId from event: ", e), -1
                 }
             }
 
-            function g(t) {
-                return l.default.TEAM_BLUE_ID + l.default.TEAM_RED_ID - t
+            function g(e) {
+                return l.default.TEAM_BLUE_ID + l.default.TEAM_RED_ID - e
             }
 
-            function f(t, e, a) {
-                return t && a[t] > a[e] ? t : e
+            function f(e, t, a) {
+                return e && a[e] > a[t] ? e : t
             }
-            t.exports = {
+            e.exports = {
                 OverviewComponent: i,
                 enrichGameDetails: m,
                 prepareTimelineInfo: p,
@@ -2288,14 +2288,14 @@
                 getGreaterObjective: f,
                 participantsByIdMap: c
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e) => {
+            a.r(t)
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var a = {
                 TEAM_BLUE_ID: 100,
                 TEAM_RED_ID: 200,
@@ -2373,10 +2373,10 @@
                             y: [19, 40, 65, 85]
                         },
                         killDotsTransition: {
-                            y: t => t / 2.2 - 10
+                            y: e => e / 2.2 - 10
                         },
                         objectiveIconTransition: {
-                            y: t => t / 2.2 - 40
+                            y: e => e / 2.2 - 40
                         }
                     }
                 },
@@ -2480,15 +2480,15 @@
                     }
                 }
             };
-            e.default = a
-        }, (t, e, a) => {
+            t.default = a
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "VPJ6N60f",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-overview-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-overview-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-overview-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-overview-container\\n    ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasTimelineData"]]],null,1,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-timeline-no-timeline-header"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_NO_TIMELINE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-timeline-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-timeline-display"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["unless"],[["get",["displayed","teamGoldAdvantage"]],"chart-hidden"],null]]]],["flush-element"],["text","\\n          "],["append",["helper",["match-details-timeline-chart"],null,[["chartData","chartType","specs"],[["get",["overviewData"]],"teamGoldAdvantage",["get",["constants","TIMELINE_CHART_SPECS"]]]]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["unless"],[["get",["displayed","teamGold"]],"chart-hidden"],null]]]],["flush-element"],["text","\\n          "],["append",["helper",["match-details-timeline-chart"],null,[["chartData","chartType","specs"],[["get",["overviewData"]],"teamGold",["get",["constants","TIMELINE_CHART_SPECS"]]]]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["unless"],[["get",["displayed","championGold"]],"chart-hidden"],null]]]],["flush-element"],["text","\\n          "],["append",["helper",["match-details-timeline-chart"],null,[["chartData","chartType","specs"],[["get",["overviewData"]],"championGold",["get",["constants","TIMELINE_CHART_SPECS"]]]]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-details-timeline-display-posfix"],["flush-element"],["close-element"],["text","\\n        "],["append",["helper",["match-details-event-chart"],null,[["chartData","specs"],[["get",["overviewData"]],["get",["constants","EVENT_CHART_SPECS"]]]]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-timeline-header"],["flush-element"],["text","\\n        "],["open-element","lol-uikit-flat-dropdown",[]],["static-attr","class","match-details-timeline-chart-dropdown"],["static-attr","direction","downward"],["flush-element"],["text","\\n          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","match-details-timeline-selector-option"],["dynamic-attr","selected",["concat",[["helper",["if"],[["get",["displayed","teamGoldAdvantage"]],"true","false"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectTimelineChart","teamGoldAdvantage"],null],null],["flush-element"],["text","\\n            "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_OPTION"]],false],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","match-details-timeline-selector-option"],["dynamic-attr","selected",["concat",[["helper",["if"],[["get",["displayed","teamGold"]],"true","false"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectTimelineChart","teamGold"],null],null],["flush-element"],["text","\\n            "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_TEAM_GOLD_OPTION"]],false],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","match-details-timeline-selector-option"],["dynamic-attr","selected",["concat",[["helper",["if"],[["get",["displayed","championGold"]],"true","false"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectTimelineChart","championGold"],null],null],["flush-element"],["text","\\n            "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_CHAMPION_GOLD_OPTION"]],false],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-details-map-container"],["flush-element"],["text","\\n      "],["append",["helper",["match-details-map-chart"],null,[["chartData","killType","playerId","specs"],[["get",["overviewData"]],["get",["killType"]],["get",["playerId"]],["get",["constants","MAP_CHART_SPECS"]]]]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "jX6ECm+J",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-overview-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-overview-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-overview-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-overview-container\\n    ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasTimelineData"]]],null,1,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-timeline-no-timeline-header"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_NO_TIMELINE"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-timeline-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-timeline-display"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["unless"],[["get",["displayed","teamGoldAdvantage"]],"chart-hidden"],null]]]],["flush-element"],["text","\\n          "],["append",["helper",["match-details-timeline-chart"],null,[["chartData","chartType","specs"],[["get",["overviewData"]],"teamGoldAdvantage",["get",["constants","TIMELINE_CHART_SPECS"]]]]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["unless"],[["get",["displayed","teamGold"]],"chart-hidden"],null]]]],["flush-element"],["text","\\n          "],["append",["helper",["match-details-timeline-chart"],null,[["chartData","chartType","specs"],[["get",["overviewData"]],"teamGold",["get",["constants","TIMELINE_CHART_SPECS"]]]]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["unless"],[["get",["displayed","championGold"]],"chart-hidden"],null]]]],["flush-element"],["text","\\n          "],["append",["helper",["match-details-timeline-chart"],null,[["chartData","chartType","specs"],[["get",["overviewData"]],"championGold",["get",["constants","TIMELINE_CHART_SPECS"]]]]],false],["text","\\n        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-details-timeline-display-posfix"],["flush-element"],["close-element"],["text","\\n        "],["append",["helper",["match-details-event-chart"],null,[["chartData","specs"],[["get",["overviewData"]],["get",["constants","EVENT_CHART_SPECS"]]]]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-timeline-header"],["flush-element"],["text","\\n        "],["open-element","lol-uikit-flat-dropdown",[]],["static-attr","class","match-details-timeline-chart-dropdown"],["static-attr","direction","downward"],["flush-element"],["text","\\n          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","match-details-timeline-selector-option"],["dynamic-attr","selected",["concat",[["helper",["if"],[["get",["displayed","teamGoldAdvantage"]],"true","false"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectTimelineChart","teamGoldAdvantage"],null],null],["flush-element"],["text","\\n            "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_OPTION"]],false],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","match-details-timeline-selector-option"],["dynamic-attr","selected",["concat",[["helper",["if"],[["get",["displayed","teamGold"]],"true","false"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectTimelineChart","teamGold"],null],null],["flush-element"],["text","\\n            "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_TEAM_GOLD_OPTION"]],false],["text","\\n          "],["close-element"],["text","\\n          "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","match-details-timeline-selector-option"],["dynamic-attr","selected",["concat",[["helper",["if"],[["get",["displayed","championGold"]],"true","false"],null]]]],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectTimelineChart","championGold"],null],null],["flush-element"],["text","\\n            "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_TIMELINE_CHAMPION_GOLD_OPTION"]],false],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-details-map-container"],["flush-element"],["text","\\n      "],["append",["helper",["match-details-map-chart"],null,[["chartData","killType","playerId","specs"],[["get",["overviewData"]],["get",["killType"]],["get",["playerId"]],["get",["constants","MAP_CHART_SPECS"]]]]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(66);
@@ -2504,23 +2504,23 @@
                 r = n.Ember.Component.extend({
                     classNames: ["match-details-timeline-chart-component"],
                     layout: a(87),
-                    draw: function(t, e) {
-                        const a = t.timelines[e],
+                    draw: function(e, t) {
+                        const a = e.timelines[t],
                             s = this.get("specs"),
                             l = this.get("tra.MATCH_HISTORY_THOUSANDS_SUFFIX"),
                             o = this.get("tra.metadata.locale.id"),
-                            r = c(a, e, s, l, o),
+                            r = c(a, t, s, l, o),
                             m = this.get("tra.formatString"),
                             p = this.get("tra.MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_TOOLTIP_TEAM_ONE"),
                             d = this.get("tra.MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_TOOLTIP_TEAM_TWO");
-                        a.ownerId = t.ownerId + "", a.participants = t.participants;
+                        a.ownerId = e.ownerId + "", a.participants = e.participants;
                         const u = n.d3.select(this.$().get(0)).append("svg:svg").attr("width", r.w).attr("height", r.h).attr("class", "match-details-timeline-chart");
-                        u.append("svg:g").attr("class", "match-details-timeline-axis-y").attr("transform", _(r.margin.left, r.margin.top)).call(r.axis.y).selectAll("g").filter((t => 0 === t)).classed("zero-line", !0), u.append("svg:g").attr("class", "match-details-timeline-axis-x").attr("transform", _(r.margin.left, r.innerH + r.margin.top)).call(r.axis.x);
+                        u.append("svg:g").attr("class", "match-details-timeline-axis-y").attr("transform", _(r.margin.left, r.margin.top)).call(r.axis.y).selectAll("g").filter((e => 0 === e)).classed("zero-line", !0), u.append("svg:g").attr("class", "match-details-timeline-axis-x").attr("transform", _(r.margin.left, r.innerH + r.margin.top)).call(r.axis.x);
                         const h = u.append("svg:g").attr("transform", _(r.margin.left, r.margin.top)).attr("class", "match-details-timeline-chart-interact");
                         h.append("svg:line").attr("class", "vertical-rule-sync").attr("y1", 0).attr("y2", r.innerH + r.margin.bottom).style("display", "none"), h.on("mouseover", (() => n.d3.selectAll(".vertical-rule-sync").style("display", "block"))).on("mouseout", (() => n.d3.selectAll(".vertical-rule-sync").style("display", "none"))).on("mousemove", (function() {
-                            const t = n.d3.mouse(this)[0];
-                            n.d3.selectAll(".vertical-rule-sync").attr("x1", t).attr("x2", t)
-                        })), h.append("svg:rect").attr("width", r.innerW).attr("height", r.innerH + r.margin.bottom).attr("class", "background-rect"), i[e]({
+                            const e = n.d3.mouse(this)[0];
+                            n.d3.selectAll(".vertical-rule-sync").attr("x1", e).attr("x2", e)
+                        })), h.append("svg:rect").attr("width", r.innerW).attr("height", r.innerH + r.margin.bottom).attr("class", "background-rect"), i[t]({
                             chartSvg: h,
                             outerSvg: u,
                             chart: r,
@@ -2533,10 +2533,10 @@
                         }), this.createTooltip()
                     },
                     createTooltip: function() {
-                        const t = this.$("circle.timeline-data-point");
-                        n.Lodash.each(t, (t => {
-                            n.TooltipManager.assign(t, o({
-                                text: t.attributes.tooltip.value
+                        const e = this.$("circle.timeline-data-point");
+                        n.Lodash.each(e, (e => {
+                            n.TooltipManager.assign(e, o({
+                                text: e.attributes.tooltip.value
                             }), {}, {
                                 targetAnchor: {
                                     x: "center",
@@ -2554,22 +2554,22 @@
                         }))
                     },
                     didInsertElement: function() {
-                        const t = this.get("chartData");
-                        if (t) {
-                            const e = this.get("chartData.ownerId"),
-                                a = n.Lodash.find(t.participants, {
-                                    participantId: e
+                        const e = this.get("chartData");
+                        if (e) {
+                            const t = this.get("chartData.ownerId"),
+                                a = n.Lodash.find(e.participants, {
+                                    participantId: t
                                 }).teamId;
-                            let s = n.Lodash.sortBy(t.participants, (function(t) {
-                                    return t.participantId === e ? -2 : t.teamId === a ? -1 : 1
+                            let s = n.Lodash.sortBy(e.participants, (function(e) {
+                                    return e.participantId === t ? -2 : e.teamId === a ? -1 : 1
                                 })),
                                 l = 1;
-                            s = n.Lodash.keyBy(s, (() => l++)), this.set("chartData.participants", s), this.draw(t, this.get("chartType"))
+                            s = n.Lodash.keyBy(s, (() => l++)), this.set("chartData.participants", s), this.draw(e, this.get("chartType"))
                         }
                     }
                 });
 
-            function c(t, e, a, s, l) {
+            function c(e, t, a, s, l) {
                 const o = a.width,
                     i = a.height,
                     {
@@ -2578,18 +2578,18 @@
                     c = i - r.top - r.bottom,
                     m = o - r.left - r.right;
                 let p, d = 0;
-                if ("teamGoldAdvantage" === e) p = Math.max(n.d3.max(t, (t => t.gold)), Math.abs(n.d3.min(t, (t => t.gold)))), d = -p;
-                else if ("teamGold" === e) {
-                    const e = t[t.length - 1];
-                    p = n.Lodash.max(n.Lodash.values(n.Lodash.omit(e, "timestamp")))
-                } else "championGold" === e && (p = n.Lodash.max(n.Lodash.values(t[t.length - 1].champions)));
+                if ("teamGoldAdvantage" === t) p = Math.max(n.d3.max(e, (e => e.gold)), Math.abs(n.d3.min(e, (e => e.gold)))), d = -p;
+                else if ("teamGold" === t) {
+                    const t = e[e.length - 1];
+                    p = n.Lodash.max(n.Lodash.values(n.Lodash.omit(t, "timestamp")))
+                } else "championGold" === t && (p = n.Lodash.max(n.Lodash.values(e[e.length - 1].champions)));
                 p = 1e3 * Math.ceil(p / 1e3), d = 1e3 * Math.floor(d / 1e3);
-                const u = n.d3.scale.linear().range([0, m]).domain([0, t[t.length - 1].timestamp]),
+                const u = n.d3.scale.linear().range([0, m]).domain([0, e[e.length - 1].timestamp]),
                     h = n.d3.scale.linear().range([c, 0]).domain([d, p]),
                     g = n.d3.svg.axis().scale(u).ticks(a.ticks.x).tickPadding(a.tickPadding.x).tickSize(0).tickFormat(n.l10nDuration.formatMilliseconds),
-                    f = n.d3.svg.axis().scale(h).orient("left").tickSize(-m).tickPadding(a.tickPadding.y).tickFormat((t => {
-                        let e = n.d3.format("s")(Math.abs(t)).replace("k", s);
-                        return "de_DE" === l && (e = e.replace(".", ",")), e
+                    f = n.d3.svg.axis().scale(h).orient("left").tickSize(-m).tickPadding(a.tickPadding.y).tickFormat((e => {
+                        let t = n.d3.format("s")(Math.abs(e)).replace("k", s);
+                        return "de_DE" === l && (t = t.replace(".", ",")), t
                     }));
                 return {
                     w: o,
@@ -2609,49 +2609,49 @@
                 }
             }
 
-            function m(t) {
+            function m(e) {
                 const {
-                    chartSvg: e,
+                    chartSvg: t,
                     chart: a,
                     data: s,
                     traFormatString: l,
                     locale: o,
                     blue: i,
                     red: r
-                } = t, c = h(s), m = e.append("svg:g");
-                m.selectAll("line").data(c).enter().append("line").attr("class", (t => 0 === t.y1 && 0 === t.y2 ? "data-line data-stroke-even" : t.y1 > 0 || t.y2 > 0 ? "data-line data-stroke-100" : "data-line data-stroke-200")).attr("x1", (t => a.scale.x(t.x1))).attr("y1", a.scale.y(0)).attr("x2", (t => a.scale.x(t.x2))).attr("y2", a.scale.y(0)), m.selectAll("line").data(c).transition().delay(200).duration(430).ease("cubic-out").attr("y1", (t => a.scale.y(t.y1))).attr("y2", (t => a.scale.y(t.y2)));
-                const p = n.d3.svg.area().interpolate("linear").x((t => a.scale.x(t.x))).y0(a.scale.y(0)).y1((t => a.scale.y(t.y))),
-                    d = n.d3.svg.area().interpolate("linear").x((t => a.scale.x(t.x))).y0(a.scale.y(0)).y1(a.scale.y(0)),
+                } = e, c = h(s), m = t.append("svg:g");
+                m.selectAll("line").data(c).enter().append("line").attr("class", (e => 0 === e.y1 && 0 === e.y2 ? "data-line data-stroke-even" : e.y1 > 0 || e.y2 > 0 ? "data-line data-stroke-100" : "data-line data-stroke-200")).attr("x1", (e => a.scale.x(e.x1))).attr("y1", a.scale.y(0)).attr("x2", (e => a.scale.x(e.x2))).attr("y2", a.scale.y(0)), m.selectAll("line").data(c).transition().delay(200).duration(430).ease("cubic-out").attr("y1", (e => a.scale.y(e.y1))).attr("y2", (e => a.scale.y(e.y2)));
+                const p = n.d3.svg.area().interpolate("linear").x((e => a.scale.x(e.x))).y0(a.scale.y(0)).y1((e => a.scale.y(e.y))),
+                    d = n.d3.svg.area().interpolate("linear").x((e => a.scale.x(e.x))).y0(a.scale.y(0)).y1(a.scale.y(0)),
                     u = g(c),
-                    y = e.append("svg:g");
-                y.selectAll("path").data(u).enter().append("path").attr("class", (t => "data-area data-fill-" + t.teamId)).attr("d", (t => d(t.data))), y.selectAll("path").data(u).transition().delay(200).duration(430).ease("cubic-out").attr("d", (t => p(t.data)));
-                const _ = e.append("svg:g");
-                _.selectAll(".timeline-data-point").data(s).enter().append("circle").attr("class", (t => t.gold > 0 ? "timeline-data-point data-fill-100" : t.gold < 0 ? "timeline-data-point data-fill-200" : "timeline-data-point data-fill-even")).attr("cx", (t => a.scale.x(t.timestamp))).attr("cy", a.scale.y(0)).attr("r", (() => a.pointRarius)).attr("tooltip", (t => f(t, l, o, t.gold > 0 ? i : r))), _.selectAll(".timeline-data-point").data(s).transition().delay(200).duration(430).ease("cubic-out").attr("cy", (t => a.scale.y(t.gold)))
+                    y = t.append("svg:g");
+                y.selectAll("path").data(u).enter().append("path").attr("class", (e => "data-area data-fill-" + e.teamId)).attr("d", (e => d(e.data))), y.selectAll("path").data(u).transition().delay(200).duration(430).ease("cubic-out").attr("d", (e => p(e.data)));
+                const _ = t.append("svg:g");
+                _.selectAll(".timeline-data-point").data(s).enter().append("circle").attr("class", (e => e.gold > 0 ? "timeline-data-point data-fill-100" : e.gold < 0 ? "timeline-data-point data-fill-200" : "timeline-data-point data-fill-even")).attr("cx", (e => a.scale.x(e.timestamp))).attr("cy", a.scale.y(0)).attr("r", (() => a.pointRarius)).attr("tooltip", (e => f(e, l, o, e.gold > 0 ? i : r))), _.selectAll(".timeline-data-point").data(s).transition().delay(200).duration(430).ease("cubic-out").attr("cy", (e => a.scale.y(e.gold)))
             }
 
-            function p(t) {
+            function p(e) {
                 const {
-                    chartSvg: e,
+                    chartSvg: t,
                     chart: a,
                     data: s,
                     traFormatString: l,
                     locale: o
-                } = t, i = u(s);
-                n.Lodash.each([100, 200], (t => {
-                    const r = n.d3.svg.line().x((t => a.scale.x(t.timestamp))).y((e => a.scale.y(e[t]))).interpolate("linear");
-                    e.append("svg:g").selectAll(".data-line").data([s]).enter().append("svg:path").attr("class", "data-line data-stroke-" + (t === i ? "100" : "200")).attr("d", r(s)), e.append("svg:g").selectAll(".timeline-data-point").data(s).enter().append("svg:circle").attr("class", "timeline-data-point data-fill-" + (t === i ? "100" : "200")).attr("cx", (t => a.scale.x(t.timestamp))).attr("cy", (e => a.scale.y(e[t]))).attr("r", (() => a.pointRarius)).attr("tooltip", (e => y(e[t], e.timestamp, l, o)))
+                } = e, i = u(s);
+                n.Lodash.each([100, 200], (e => {
+                    const r = n.d3.svg.line().x((e => a.scale.x(e.timestamp))).y((t => a.scale.y(t[e]))).interpolate("linear");
+                    t.append("svg:g").selectAll(".data-line").data([s]).enter().append("svg:path").attr("class", "data-line data-stroke-" + (e === i ? "100" : "200")).attr("d", r(s)), t.append("svg:g").selectAll(".timeline-data-point").data(s).enter().append("svg:circle").attr("class", "timeline-data-point data-fill-" + (e === i ? "100" : "200")).attr("cx", (e => a.scale.x(e.timestamp))).attr("cy", (t => a.scale.y(t[e]))).attr("r", (() => a.pointRarius)).attr("tooltip", (t => y(t[e], t.timestamp, l, o)))
                 }))
             }
 
-            function d(t) {
+            function d(e) {
                 const {
-                    chartSvg: e,
+                    chartSvg: t,
                     chart: a,
                     data: s,
                     traFormatString: l,
                     locale: o,
                     parentElement: i
-                } = t, {
+                } = e, {
                     participants: r
                 } = s, c = document.createElement("div");
                 c.classList.add("match-details-champ-gold-toggle-container"), i.appendChild(c);
@@ -2664,77 +2664,77 @@
                         200: p
                     },
                     h = u(s);
-                n.Lodash.each(r, (t => {
-                    const i = t.participantId + "" === s.ownerId,
-                        r = i ? "owner" : t.teamId === h ? "100" : "200",
+                n.Lodash.each(r, (e => {
+                    const i = e.participantId + "" === s.ownerId,
+                        r = i ? "owner" : e.teamId === h ? "100" : "200",
                         c = i ? "" : "none",
-                        m = e.append("svg:g").attr("class", "data-champ-gold-" + t.participantId).style("display", c).selectAll(".data-champ-gold"),
-                        p = n.d3.svg.line().x((t => a.scale.x(t.timestamp))).y((e => a.scale.y(e.champions[t.participantId]))).interpolate("linear");
-                    m.data([s]).enter().append("svg:path").attr("class", `data-line data-stroke-${r}`).attr("d", p(s)), m.data(s).enter().append("svg:circle").attr("class", `timeline-data-point data-fill-${r}`).attr("cx", (t => a.scale.x(t.timestamp))).attr("cy", (e => a.scale.y(e.champions[t.participantId]))).attr("r", (() => a.pointRarius)).attr("tooltip", (e => y(e.champions[t.participantId], e.timestamp, l, o)));
-                    const u = d[t.teamId === h ? 100 : 200],
+                        m = t.append("svg:g").attr("class", "data-champ-gold-" + e.participantId).style("display", c).selectAll(".data-champ-gold"),
+                        p = n.d3.svg.line().x((e => a.scale.x(e.timestamp))).y((t => a.scale.y(t.champions[e.participantId]))).interpolate("linear");
+                    m.data([s]).enter().append("svg:path").attr("class", `data-line data-stroke-${r}`).attr("d", p(s)), m.data(s).enter().append("svg:circle").attr("class", `timeline-data-point data-fill-${r}`).attr("cx", (e => a.scale.x(e.timestamp))).attr("cy", (t => a.scale.y(t.champions[e.participantId]))).attr("r", (() => a.pointRarius)).attr("tooltip", (t => y(t.champions[e.participantId], t.timestamp, l, o)));
+                    const u = d[e.teamId === h ? 100 : 200],
                         g = document.createElement("div");
                     g.classList.add(`gold-toggle-${r}`, "champ-gold-toggle-icon"), g.setAttribute("status", i ? "shown" : "hidden");
                     const f = document.createElement("img");
-                    f.classList.add("champ-gold-toggle-img"), f.src = t.imgSrc, g.appendChild(f), u.appendChild(g), g.addEventListener("click", (() => {
-                        const a = e.select(".data-champ-gold-" + t.participantId),
+                    f.classList.add("champ-gold-toggle-img"), f.src = e.imgSrc, g.appendChild(f), u.appendChild(g), g.addEventListener("click", (() => {
+                        const a = t.select(".data-champ-gold-" + e.participantId),
                             n = "none" === a.style("display");
                         a.style("display", n ? "" : "none"), g.setAttribute("status", n ? "shown" : "hidden")
                     }))
                 }))
             }
 
-            function u(t) {
-                let e = 100;
-                return n.Lodash.each(t.participants, (a => {
-                    a.participantId + "" === t.ownerId && (e = a.teamId)
-                })), e
+            function u(e) {
+                let t = 100;
+                return n.Lodash.each(e.participants, (a => {
+                    a.participantId + "" === e.ownerId && (t = a.teamId)
+                })), t
             }
 
-            function h(t) {
-                return n.Lodash.reduce(t, ((e, a, n) => {
-                    const s = t[n + 1];
+            function h(e) {
+                return n.Lodash.reduce(e, ((t, a, n) => {
+                    const s = e[n + 1];
                     if (s)
                         if (a.gold * s.gold < 0) {
-                            const t = a.timestamp + Math.abs((s.timestamp - a.timestamp) * a.gold / (s.gold - a.gold));
-                            e.push({
+                            const e = a.timestamp + Math.abs((s.timestamp - a.timestamp) * a.gold / (s.gold - a.gold));
+                            t.push({
                                 x1: a.timestamp,
                                 y1: a.gold,
-                                x2: t,
+                                x2: e,
                                 y2: 0
-                            }), e.push({
-                                x1: t,
+                            }), t.push({
+                                x1: e,
                                 y1: 0,
                                 x2: s.timestamp,
                                 y2: s.gold
                             })
-                        } else e.push({
+                        } else t.push({
                             x1: a.timestamp,
                             y1: a.gold,
                             x2: s.timestamp,
                             y2: s.gold
                         });
-                    return e
+                    return t
                 }), [])
             }
 
-            function g(t) {
-                if (t.length) {
-                    const e = {
-                        x: t[0].x1,
-                        y: t[0].y1
+            function g(e) {
+                if (e.length) {
+                    const t = {
+                        x: e[0].x1,
+                        y: e[0].y1
                     };
-                    return n.Lodash.reduce(t, ((t, e) => {
+                    return n.Lodash.reduce(e, ((e, t) => {
                         const a = {
-                            x: e.x2,
-                            y: e.y2
+                            x: t.x2,
+                            y: t.y2
                         };
-                        return a.y >= 0 && t[0].data.push(a), a.y <= 0 && t[1].data.push(a), t
+                        return a.y >= 0 && e[0].data.push(a), a.y <= 0 && e[1].data.push(a), e
                     }), [{
                         teamId: 100,
-                        data: [e]
+                        data: [t]
                     }, {
                         teamId: 200,
-                        data: [e]
+                        data: [t]
                     }])
                 }
                 return [{
@@ -2752,29 +2752,29 @@
                 }]
             }
 
-            function f(t, e, a, s) {
-                const o = n.l10nDuration.formatMilliseconds(t.timestamp);
-                return 0 === t.gold ? e("MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_TOOLTIP_EVEN", {
+            function f(e, t, a, s) {
+                const o = n.l10nDuration.formatMilliseconds(e.timestamp);
+                return 0 === e.gold ? t("MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_TOOLTIP_EVEN", {
                     time: o
-                }) : e("MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_TOOLTIP_AHEAD", {
+                }) : t("MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_ADVANTAGE_TOOLTIP_AHEAD", {
                     team: s,
-                    gold: l.default.formatGold(Math.abs(t.gold), a),
+                    gold: l.default.formatGold(Math.abs(e.gold), a),
                     time: o
                 })
             }
 
-            function y(t, e, a, s) {
-                const o = n.l10nDuration.formatMilliseconds(e);
+            function y(e, t, a, s) {
+                const o = n.l10nDuration.formatMilliseconds(t);
                 return a("MATCH_HISTORY_OVERVIEW_TIMELINE_GOLD_TOOLTIP", {
-                    gold: l.default.formatGold(t, s),
+                    gold: l.default.formatGold(e, s),
                     time: o
                 })
             }
 
-            function _(t, e) {
-                return `translate(${t},${e})`
+            function _(e, t) {
+                return `translate(${e},${t})`
             }
-            t.exports = {
+            e.exports = {
                 TimelineChartComponent: r,
                 getChartBasicInfo: c,
                 drawTeamGoldAdvantageSpecifics: m,
@@ -2786,16 +2786,16 @@
                 getGoldTooltip: y,
                 getTranslateAttr: _
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             var n = a(68);
-            t.exports = (n.default || n).template({
+            e.exports = (n.default || n).template({
                 compiler: [7, ">= 4.0.0"],
-                main: function(t, e, a, n, s) {
+                main: function(e, t, a, n, s) {
                     var l;
-                    return '<lol-uikit-tooltip>\r\n  <div class="match-details-timeline-tooltip">\r\n    <span class="match-details-timeline-tooltip-text">' + t.escapeExpression("function" == typeof(l = null != (l = a.text || (null != e ? e.text : e)) ? l : a.helperMissing) ? l.call(null != e ? e : t.nullContext || {}, {
+                    return '<lol-uikit-tooltip>\r\n  <div class="match-details-timeline-tooltip">\r\n    <span class="match-details-timeline-tooltip-text">' + e.escapeExpression("function" == typeof(l = null != (l = a.text || (null != t ? t.text : t)) ? l : a.helperMissing) ? l.call(null != t ? t : e.nullContext || {}, {
                         name: "text",
                         hash: {},
                         data: s
@@ -2803,25 +2803,25 @@
                 },
                 useData: !0
             })
-        }, (t, e, a) => {
-            t.exports = a(69).default
-        }, (t, e, a) => {
+        }, (e, t, a) => {
+            e.exports = a(69).default
+        }, (e, t, a) => {
             "use strict";
 
-            function n(t) {
-                return t && t.__esModule ? t : {
-                    default: t
+            function n(e) {
+                return e && e.__esModule ? e : {
+                    default: e
                 }
             }
 
-            function s(t) {
-                if (t && t.__esModule) return t;
-                var e = {};
-                if (null != t)
-                    for (var a in t) Object.prototype.hasOwnProperty.call(t, a) && (e[a] = t[a]);
-                return e.default = t, e
+            function s(e) {
+                if (e && e.__esModule) return e;
+                var t = {};
+                if (null != e)
+                    for (var a in e) Object.prototype.hasOwnProperty.call(e, a) && (t[a] = e[a]);
+                return t.default = e, t
             }
-            e.__esModule = !0;
+            t.__esModule = !0;
             var l = s(a(70)),
                 o = n(a(84)),
                 i = n(a(72)),
@@ -2830,30 +2830,30 @@
                 m = n(a(86));
 
             function p() {
-                var t = new l.HandlebarsEnvironment;
-                return r.extend(t, l), t.SafeString = o.default, t.Exception = i.default, t.Utils = r, t.escapeExpression = r.escapeExpression, t.VM = c, t.template = function(e) {
-                    return c.template(e, t)
-                }, t
+                var e = new l.HandlebarsEnvironment;
+                return r.extend(e, l), e.SafeString = o.default, e.Exception = i.default, e.Utils = r, e.escapeExpression = r.escapeExpression, e.VM = c, e.template = function(t) {
+                    return c.template(t, e)
+                }, e
             }
             var d = p();
-            d.create = p, m.default(d), d.default = d, e.default = d, t.exports = e.default
-        }, (t, e, a) => {
+            d.create = p, m.default(d), d.default = d, t.default = d, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
 
-            function n(t) {
-                return t && t.__esModule ? t : {
-                    default: t
+            function n(e) {
+                return e && e.__esModule ? e : {
+                    default: e
                 }
             }
-            e.__esModule = !0, e.HandlebarsEnvironment = m;
+            t.__esModule = !0, t.HandlebarsEnvironment = m;
             var s = a(71),
                 l = n(a(72)),
                 o = a(73),
                 i = a(81),
                 r = n(a(83));
-            e.VERSION = "4.1.2";
-            e.COMPILER_REVISION = 7;
-            e.REVISION_CHANGES = {
+            t.VERSION = "4.1.2";
+            t.COMPILER_REVISION = 7;
+            t.REVISION_CHANGES = {
                 1: "<= 1.0.rc.2",
                 2: "== 1.0.0-rc.3",
                 3: "== 1.0.0-rc.4",
@@ -2864,68 +2864,68 @@
             };
             var c = "[object Object]";
 
-            function m(t, e, a) {
-                this.helpers = t || {}, this.partials = e || {}, this.decorators = a || {}, o.registerDefaultHelpers(this), i.registerDefaultDecorators(this)
+            function m(e, t, a) {
+                this.helpers = e || {}, this.partials = t || {}, this.decorators = a || {}, o.registerDefaultHelpers(this), i.registerDefaultDecorators(this)
             }
             m.prototype = {
                 constructor: m,
                 logger: r.default,
                 log: r.default.log,
-                registerHelper: function(t, e) {
-                    if (s.toString.call(t) === c) {
-                        if (e) throw new l.default("Arg not supported with multiple helpers");
-                        s.extend(this.helpers, t)
-                    } else this.helpers[t] = e
+                registerHelper: function(e, t) {
+                    if (s.toString.call(e) === c) {
+                        if (t) throw new l.default("Arg not supported with multiple helpers");
+                        s.extend(this.helpers, e)
+                    } else this.helpers[e] = t
                 },
-                unregisterHelper: function(t) {
-                    delete this.helpers[t]
+                unregisterHelper: function(e) {
+                    delete this.helpers[e]
                 },
-                registerPartial: function(t, e) {
-                    if (s.toString.call(t) === c) s.extend(this.partials, t);
+                registerPartial: function(e, t) {
+                    if (s.toString.call(e) === c) s.extend(this.partials, e);
                     else {
-                        if (void 0 === e) throw new l.default('Attempting to register a partial called "' + t + '" as undefined');
-                        this.partials[t] = e
+                        if (void 0 === t) throw new l.default('Attempting to register a partial called "' + e + '" as undefined');
+                        this.partials[e] = t
                     }
                 },
-                unregisterPartial: function(t) {
-                    delete this.partials[t]
+                unregisterPartial: function(e) {
+                    delete this.partials[e]
                 },
-                registerDecorator: function(t, e) {
-                    if (s.toString.call(t) === c) {
-                        if (e) throw new l.default("Arg not supported with multiple decorators");
-                        s.extend(this.decorators, t)
-                    } else this.decorators[t] = e
+                registerDecorator: function(e, t) {
+                    if (s.toString.call(e) === c) {
+                        if (t) throw new l.default("Arg not supported with multiple decorators");
+                        s.extend(this.decorators, e)
+                    } else this.decorators[e] = t
                 },
-                unregisterDecorator: function(t) {
-                    delete this.decorators[t]
+                unregisterDecorator: function(e) {
+                    delete this.decorators[e]
                 }
             };
             var p = r.default.log;
-            e.log = p, e.createFrame = s.createFrame, e.logger = r.default
-        }, (t, e) => {
+            t.log = p, t.createFrame = s.createFrame, t.logger = r.default
+        }, (e, t) => {
             "use strict";
-            e.__esModule = !0, e.extend = o, e.indexOf = function(t, e) {
-                for (var a = 0, n = t.length; a < n; a++)
-                    if (t[a] === e) return a;
+            t.__esModule = !0, t.extend = o, t.indexOf = function(e, t) {
+                for (var a = 0, n = e.length; a < n; a++)
+                    if (e[a] === t) return a;
                 return -1
-            }, e.escapeExpression = function(t) {
-                if ("string" != typeof t) {
-                    if (t && t.toHTML) return t.toHTML();
-                    if (null == t) return "";
-                    if (!t) return t + "";
-                    t = "" + t
+            }, t.escapeExpression = function(e) {
+                if ("string" != typeof e) {
+                    if (e && e.toHTML) return e.toHTML();
+                    if (null == e) return "";
+                    if (!e) return e + "";
+                    e = "" + e
                 }
-                if (!s.test(t)) return t;
-                return t.replace(n, l)
-            }, e.isEmpty = function(t) {
-                return !t && 0 !== t || !(!c(t) || 0 !== t.length)
-            }, e.createFrame = function(t) {
-                var e = o({}, t);
-                return e._parent = t, e
-            }, e.blockParams = function(t, e) {
-                return t.path = e, t
-            }, e.appendContextPath = function(t, e) {
-                return (t ? t + "." : "") + e
+                if (!s.test(e)) return e;
+                return e.replace(n, l)
+            }, t.isEmpty = function(e) {
+                return !e && 0 !== e || !(!c(e) || 0 !== e.length)
+            }, t.createFrame = function(e) {
+                var t = o({}, e);
+                return t._parent = e, t
+            }, t.blockParams = function(e, t) {
+                return e.path = t, e
+            }, t.appendContextPath = function(e, t) {
+                return (e ? e + "." : "") + t
             };
             var a = {
                     "&": "&amp;",
@@ -2939,57 +2939,57 @@
                 n = /[&<>"'`=]/g,
                 s = /[&<>"'`=]/;
 
-            function l(t) {
-                return a[t]
+            function l(e) {
+                return a[e]
             }
 
-            function o(t) {
-                for (var e = 1; e < arguments.length; e++)
-                    for (var a in arguments[e]) Object.prototype.hasOwnProperty.call(arguments[e], a) && (t[a] = arguments[e][a]);
-                return t
+            function o(e) {
+                for (var t = 1; t < arguments.length; t++)
+                    for (var a in arguments[t]) Object.prototype.hasOwnProperty.call(arguments[t], a) && (e[a] = arguments[t][a]);
+                return e
             }
             var i = Object.prototype.toString;
-            e.toString = i;
-            var r = function(t) {
-                return "function" == typeof t
+            t.toString = i;
+            var r = function(e) {
+                return "function" == typeof e
             };
-            r(/x/) && (e.isFunction = r = function(t) {
-                return "function" == typeof t && "[object Function]" === i.call(t)
-            }), e.isFunction = r;
-            var c = Array.isArray || function(t) {
-                return !(!t || "object" != typeof t) && "[object Array]" === i.call(t)
+            r(/x/) && (t.isFunction = r = function(e) {
+                return "function" == typeof e && "[object Function]" === i.call(e)
+            }), t.isFunction = r;
+            var c = Array.isArray || function(e) {
+                return !(!e || "object" != typeof e) && "[object Array]" === i.call(e)
             };
-            e.isArray = c
-        }, (t, e) => {
+            t.isArray = c
+        }, (e, t) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var a = ["description", "fileName", "lineNumber", "message", "name", "number", "stack"];
 
-            function n(t, e) {
-                var s = e && e.loc,
+            function n(e, t) {
+                var s = t && t.loc,
                     l = void 0,
                     o = void 0;
-                s && (t += " - " + (l = s.start.line) + ":" + (o = s.start.column));
-                for (var i = Error.prototype.constructor.call(this, t), r = 0; r < a.length; r++) this[a[r]] = i[a[r]];
+                s && (e += " - " + (l = s.start.line) + ":" + (o = s.start.column));
+                for (var i = Error.prototype.constructor.call(this, e), r = 0; r < a.length; r++) this[a[r]] = i[a[r]];
                 Error.captureStackTrace && Error.captureStackTrace(this, n);
                 try {
                     s && (this.lineNumber = l, Object.defineProperty ? Object.defineProperty(this, "column", {
                         value: o,
                         enumerable: !0
                     }) : this.column = o)
-                } catch (t) {}
+                } catch (e) {}
             }
-            n.prototype = new Error, e.default = n, t.exports = e.default
-        }, (t, e, a) => {
+            n.prototype = new Error, t.default = n, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
 
-            function n(t) {
-                return t && t.__esModule ? t : {
-                    default: t
+            function n(e) {
+                return e && e.__esModule ? e : {
+                    default: e
                 }
             }
-            e.__esModule = !0, e.registerDefaultHelpers = function(t) {
-                s.default(t), l.default(t), o.default(t), i.default(t), r.default(t), c.default(t), m.default(t)
+            t.__esModule = !0, t.registerDefaultHelpers = function(e) {
+                s.default(e), l.default(e), o.default(e), i.default(e), r.default(e), c.default(e), m.default(e)
             };
             var s = n(a(74)),
                 l = n(a(75)),
@@ -2998,210 +2998,210 @@
                 r = n(a(78)),
                 c = n(a(79)),
                 m = n(a(80))
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n = a(71);
-            e.default = function(t) {
-                t.registerHelper("blockHelperMissing", (function(e, a) {
+            t.default = function(e) {
+                e.registerHelper("blockHelperMissing", (function(t, a) {
                     var s = a.inverse,
                         l = a.fn;
-                    if (!0 === e) return l(this);
-                    if (!1 === e || null == e) return s(this);
-                    if (n.isArray(e)) return e.length > 0 ? (a.ids && (a.ids = [a.name]), t.helpers.each(e, a)) : s(this);
+                    if (!0 === t) return l(this);
+                    if (!1 === t || null == t) return s(this);
+                    if (n.isArray(t)) return t.length > 0 ? (a.ids && (a.ids = [a.name]), e.helpers.each(t, a)) : s(this);
                     if (a.data && a.ids) {
                         var o = n.createFrame(a.data);
                         o.contextPath = n.appendContextPath(a.data.contextPath, a.name), a = {
                             data: o
                         }
                     }
-                    return l(e, a)
+                    return l(t, a)
                 }))
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n, s = a(71),
                 l = a(72),
                 o = (n = l) && n.__esModule ? n : {
                     default: n
                 };
-            e.default = function(t) {
-                t.registerHelper("each", (function(t, e) {
-                    if (!e) throw new o.default("Must pass iterator to #each");
-                    var a = e.fn,
-                        n = e.inverse,
+            t.default = function(e) {
+                e.registerHelper("each", (function(e, t) {
+                    if (!t) throw new o.default("Must pass iterator to #each");
+                    var a = t.fn,
+                        n = t.inverse,
                         l = 0,
                         i = "",
                         r = void 0,
                         c = void 0;
 
-                    function m(e, n, l) {
-                        r && (r.key = e, r.index = n, r.first = 0 === n, r.last = !!l, c && (r.contextPath = c + e)), i += a(t[e], {
+                    function m(t, n, l) {
+                        r && (r.key = t, r.index = n, r.first = 0 === n, r.last = !!l, c && (r.contextPath = c + t)), i += a(e[t], {
                             data: r,
-                            blockParams: s.blockParams([t[e], e], [c + e, null])
+                            blockParams: s.blockParams([e[t], t], [c + t, null])
                         })
                     }
-                    if (e.data && e.ids && (c = s.appendContextPath(e.data.contextPath, e.ids[0]) + "."), s.isFunction(t) && (t = t.call(this)), e.data && (r = s.createFrame(e.data)), t && "object" == typeof t)
-                        if (s.isArray(t))
-                            for (var p = t.length; l < p; l++) l in t && m(l, l, l === t.length - 1);
+                    if (t.data && t.ids && (c = s.appendContextPath(t.data.contextPath, t.ids[0]) + "."), s.isFunction(e) && (e = e.call(this)), t.data && (r = s.createFrame(t.data)), e && "object" == typeof e)
+                        if (s.isArray(e))
+                            for (var p = e.length; l < p; l++) l in e && m(l, l, l === e.length - 1);
                         else {
                             var d = void 0;
-                            for (var u in t) t.hasOwnProperty(u) && (void 0 !== d && m(d, l - 1), d = u, l++);
+                            for (var u in e) e.hasOwnProperty(u) && (void 0 !== d && m(d, l - 1), d = u, l++);
                             void 0 !== d && m(d, l - 1, !0)
                         } return 0 === l && (i = n(this)), i
                 }))
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n, s = a(72),
                 l = (n = s) && n.__esModule ? n : {
                     default: n
                 };
-            e.default = function(t) {
-                t.registerHelper("helperMissing", (function() {
+            t.default = function(e) {
+                e.registerHelper("helperMissing", (function() {
                     if (1 !== arguments.length) throw new l.default('Missing helper: "' + arguments[arguments.length - 1].name + '"')
                 }))
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n = a(71);
-            e.default = function(t) {
-                t.registerHelper("if", (function(t, e) {
-                    return n.isFunction(t) && (t = t.call(this)), !e.hash.includeZero && !t || n.isEmpty(t) ? e.inverse(this) : e.fn(this)
-                })), t.registerHelper("unless", (function(e, a) {
-                    return t.helpers.if.call(this, e, {
+            t.default = function(e) {
+                e.registerHelper("if", (function(e, t) {
+                    return n.isFunction(e) && (e = e.call(this)), !t.hash.includeZero && !e || n.isEmpty(e) ? t.inverse(this) : t.fn(this)
+                })), e.registerHelper("unless", (function(t, a) {
+                    return e.helpers.if.call(this, t, {
                         fn: a.inverse,
                         inverse: a.fn,
                         hash: a.hash
                     })
                 }))
-            }, t.exports = e.default
-        }, (t, e) => {
+            }, e.exports = t.default
+        }, (e, t) => {
             "use strict";
-            e.__esModule = !0, e.default = function(t) {
-                t.registerHelper("log", (function() {
-                    for (var e = [void 0], a = arguments[arguments.length - 1], n = 0; n < arguments.length - 1; n++) e.push(arguments[n]);
+            t.__esModule = !0, t.default = function(e) {
+                e.registerHelper("log", (function() {
+                    for (var t = [void 0], a = arguments[arguments.length - 1], n = 0; n < arguments.length - 1; n++) t.push(arguments[n]);
                     var s = 1;
-                    null != a.hash.level ? s = a.hash.level : a.data && null != a.data.level && (s = a.data.level), e[0] = s, t.log.apply(t, e)
+                    null != a.hash.level ? s = a.hash.level : a.data && null != a.data.level && (s = a.data.level), t[0] = s, e.log.apply(e, t)
                 }))
-            }, t.exports = e.default
-        }, (t, e) => {
+            }, e.exports = t.default
+        }, (e, t) => {
             "use strict";
-            e.__esModule = !0, e.default = function(t) {
-                t.registerHelper("lookup", (function(t, e) {
-                    return t ? "constructor" !== e || t.propertyIsEnumerable(e) ? t[e] : void 0 : t
+            t.__esModule = !0, t.default = function(e) {
+                e.registerHelper("lookup", (function(e, t) {
+                    return e ? "constructor" !== t || e.propertyIsEnumerable(t) ? e[t] : void 0 : e
                 }))
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n = a(71);
-            e.default = function(t) {
-                t.registerHelper("with", (function(t, e) {
-                    n.isFunction(t) && (t = t.call(this));
-                    var a = e.fn;
-                    if (n.isEmpty(t)) return e.inverse(this);
-                    var s = e.data;
-                    return e.data && e.ids && ((s = n.createFrame(e.data)).contextPath = n.appendContextPath(e.data.contextPath, e.ids[0])), a(t, {
+            t.default = function(e) {
+                e.registerHelper("with", (function(e, t) {
+                    n.isFunction(e) && (e = e.call(this));
+                    var a = t.fn;
+                    if (n.isEmpty(e)) return t.inverse(this);
+                    var s = t.data;
+                    return t.data && t.ids && ((s = n.createFrame(t.data)).contextPath = n.appendContextPath(t.data.contextPath, t.ids[0])), a(e, {
                         data: s,
-                        blockParams: n.blockParams([t], [s && s.contextPath])
+                        blockParams: n.blockParams([e], [s && s.contextPath])
                     })
                 }))
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0, e.registerDefaultDecorators = function(t) {
-                l.default(t)
+            t.__esModule = !0, t.registerDefaultDecorators = function(e) {
+                l.default(e)
             };
             var n, s = a(82),
                 l = (n = s) && n.__esModule ? n : {
                     default: n
                 }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n = a(71);
-            e.default = function(t) {
-                t.registerDecorator("inline", (function(t, e, a, s) {
-                    var l = t;
-                    return e.partials || (e.partials = {}, l = function(s, l) {
+            t.default = function(e) {
+                e.registerDecorator("inline", (function(e, t, a, s) {
+                    var l = e;
+                    return t.partials || (t.partials = {}, l = function(s, l) {
                         var o = a.partials;
-                        a.partials = n.extend({}, o, e.partials);
-                        var i = t(s, l);
+                        a.partials = n.extend({}, o, t.partials);
+                        var i = e(s, l);
                         return a.partials = o, i
-                    }), e.partials[s.args[0]] = s.fn, l
+                    }), t.partials[s.args[0]] = s.fn, l
                 }))
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0;
+            t.__esModule = !0;
             var n = a(71),
                 s = {
                     methodMap: ["debug", "info", "warn", "error"],
                     level: "info",
-                    lookupLevel: function(t) {
-                        if ("string" == typeof t) {
-                            var e = n.indexOf(s.methodMap, t.toLowerCase());
-                            t = e >= 0 ? e : parseInt(t, 10)
+                    lookupLevel: function(e) {
+                        if ("string" == typeof e) {
+                            var t = n.indexOf(s.methodMap, e.toLowerCase());
+                            e = t >= 0 ? t : parseInt(e, 10)
                         }
-                        return t
+                        return e
                     },
-                    log: function(t) {
-                        if (t = s.lookupLevel(t), "undefined" != typeof console && s.lookupLevel(s.level) <= t) {
-                            var e = s.methodMap[t];
-                            console[e] || (e = "log");
+                    log: function(e) {
+                        if (e = s.lookupLevel(e), "undefined" != typeof console && s.lookupLevel(s.level) <= e) {
+                            var t = s.methodMap[e];
+                            console[t] || (t = "log");
                             for (var a = arguments.length, n = Array(a > 1 ? a - 1 : 0), l = 1; l < a; l++) n[l - 1] = arguments[l];
-                            console[e].apply(console, n)
+                            console[t].apply(console, n)
                         }
                     }
                 };
-            e.default = s, t.exports = e.default
-        }, (t, e) => {
+            t.default = s, e.exports = t.default
+        }, (e, t) => {
             "use strict";
 
-            function a(t) {
-                this.string = t
+            function a(e) {
+                this.string = e
             }
-            e.__esModule = !0, a.prototype.toString = a.prototype.toHTML = function() {
+            t.__esModule = !0, a.prototype.toString = a.prototype.toHTML = function() {
                 return "" + this.string
-            }, e.default = a, t.exports = e.default
-        }, (t, e, a) => {
+            }, t.default = a, e.exports = t.default
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0, e.checkRevision = function(t) {
-                var e = t && t[0] || 1,
+            t.__esModule = !0, t.checkRevision = function(e) {
+                var t = e && e[0] || 1,
                     a = i.COMPILER_REVISION;
-                if (e !== a) {
-                    if (e < a) {
+                if (t !== a) {
+                    if (t < a) {
                         var n = i.REVISION_CHANGES[a],
-                            s = i.REVISION_CHANGES[e];
+                            s = i.REVISION_CHANGES[t];
                         throw new o.default("Template was precompiled with an older version of Handlebars than the current runtime. Please update your precompiler to a newer version (" + n + ") or downgrade your runtime to an older version (" + s + ").")
                     }
-                    throw new o.default("Template was precompiled with a newer version of Handlebars than the current runtime. Please update your runtime to a newer version (" + t[1] + ").")
+                    throw new o.default("Template was precompiled with a newer version of Handlebars than the current runtime. Please update your runtime to a newer version (" + e[1] + ").")
                 }
-            }, e.template = function(t, e) {
-                if (!e) throw new o.default("No environment passed to template");
-                if (!t || !t.main) throw new o.default("Unknown template object: " + typeof t);
-                t.main.decorator = t.main_d, e.VM.checkRevision(t.compiler);
+            }, t.template = function(e, t) {
+                if (!t) throw new o.default("No environment passed to template");
+                if (!e || !e.main) throw new o.default("Unknown template object: " + typeof e);
+                e.main.decorator = e.main_d, t.VM.checkRevision(e.compiler);
                 var a = {
-                    strict: function(t, e) {
-                        if (!(e in t)) throw new o.default('"' + e + '" not defined in ' + t);
-                        return t[e]
+                    strict: function(e, t) {
+                        if (!(t in e)) throw new o.default('"' + t + '" not defined in ' + e);
+                        return e[t]
                     },
-                    lookup: function(t, e) {
-                        for (var a = t.length, n = 0; n < a; n++)
-                            if (t[n] && null != t[n][e]) return t[n][e]
+                    lookup: function(e, t) {
+                        for (var a = e.length, n = 0; n < a; n++)
+                            if (e[n] && null != e[n][t]) return e[n][t]
                     },
-                    lambda: function(t, e) {
-                        return "function" == typeof t ? t.call(e) : t
+                    lambda: function(e, t) {
+                        return "function" == typeof e ? e.call(t) : e
                     },
                     escapeExpression: s.escapeExpression,
                     invokePartial: function(a, n, l) {
-                        l.hash && (n = s.extend({}, n, l.hash), l.ids && (l.ids[0] = !0)), a = e.VM.resolvePartial.call(this, a, n, l);
-                        var i = e.VM.invokePartial.call(this, a, n, l);
-                        if (null == i && e.compile && (l.partials[l.name] = e.compile(a, t.compilerOptions, e), i = l.partials[l.name](n, l)), null != i) {
+                        l.hash && (n = s.extend({}, n, l.hash), l.ids && (l.ids[0] = !0)), a = t.VM.resolvePartial.call(this, a, n, l);
+                        var i = t.VM.invokePartial.call(this, a, n, l);
+                        if (null == i && t.compile && (l.partials[l.name] = t.compile(a, e.compilerOptions, t), i = l.partials[l.name](n, l)), null != i) {
                             if (l.indent) {
                                 for (var r = i.split("\n"), c = 0, m = r.length; c < m && (r[c] || c + 1 !== m); c++) r[c] = l.indent + r[c];
                                 i = r.join("\n")
@@ -3210,76 +3210,76 @@
                         }
                         throw new o.default("The partial " + l.name + " could not be compiled when running in runtime-only mode")
                     },
-                    fn: function(e) {
-                        var a = t[e];
-                        return a.decorator = t[e + "_d"], a
+                    fn: function(t) {
+                        var a = e[t];
+                        return a.decorator = e[t + "_d"], a
                     },
                     programs: [],
-                    program: function(t, e, a, n, s) {
-                        var l = this.programs[t],
-                            o = this.fn(t);
-                        return e || s || n || a ? l = r(this, t, o, e, a, n, s) : l || (l = this.programs[t] = r(this, t, o)), l
+                    program: function(e, t, a, n, s) {
+                        var l = this.programs[e],
+                            o = this.fn(e);
+                        return t || s || n || a ? l = r(this, e, o, t, a, n, s) : l || (l = this.programs[e] = r(this, e, o)), l
                     },
-                    data: function(t, e) {
-                        for (; t && e--;) t = t._parent;
-                        return t
+                    data: function(e, t) {
+                        for (; e && t--;) e = e._parent;
+                        return e
                     },
-                    merge: function(t, e) {
-                        var a = t || e;
-                        return t && e && t !== e && (a = s.extend({}, e, t)), a
+                    merge: function(e, t) {
+                        var a = e || t;
+                        return e && t && e !== t && (a = s.extend({}, t, e)), a
                     },
                     nullContext: Object.seal({}),
-                    noop: e.VM.noop,
-                    compilerInfo: t.compiler
+                    noop: t.VM.noop,
+                    compilerInfo: e.compiler
                 };
 
-                function n(e) {
+                function n(t) {
                     var s = arguments.length <= 1 || void 0 === arguments[1] ? {} : arguments[1],
                         l = s.data;
-                    n._setup(s), !s.partial && t.useData && (l = function(t, e) {
-                        e && "root" in e || ((e = e ? i.createFrame(e) : {}).root = t);
-                        return e
-                    }(e, l));
+                    n._setup(s), !s.partial && e.useData && (l = function(e, t) {
+                        t && "root" in t || ((t = t ? i.createFrame(t) : {}).root = e);
+                        return t
+                    }(t, l));
                     var o = void 0,
-                        r = t.useBlockParams ? [] : void 0;
+                        r = e.useBlockParams ? [] : void 0;
 
-                    function c(e) {
-                        return "" + t.main(a, e, a.helpers, a.partials, l, r, o)
+                    function c(t) {
+                        return "" + e.main(a, t, a.helpers, a.partials, l, r, o)
                     }
-                    return t.useDepths && (o = s.depths ? e != s.depths[0] ? [e].concat(s.depths) : s.depths : [e]), (c = m(t.main, c, a, s.depths || [], l, r))(e, s)
+                    return e.useDepths && (o = s.depths ? t != s.depths[0] ? [t].concat(s.depths) : s.depths : [t]), (c = m(e.main, c, a, s.depths || [], l, r))(t, s)
                 }
                 return n.isTop = !0, n._setup = function(n) {
-                    n.partial ? (a.helpers = n.helpers, a.partials = n.partials, a.decorators = n.decorators) : (a.helpers = a.merge(n.helpers, e.helpers), t.usePartial && (a.partials = a.merge(n.partials, e.partials)), (t.usePartial || t.useDecorators) && (a.decorators = a.merge(n.decorators, e.decorators)))
-                }, n._child = function(e, n, s, l) {
-                    if (t.useBlockParams && !s) throw new o.default("must pass block params");
-                    if (t.useDepths && !l) throw new o.default("must pass parent depths");
-                    return r(a, e, t[e], n, 0, s, l)
+                    n.partial ? (a.helpers = n.helpers, a.partials = n.partials, a.decorators = n.decorators) : (a.helpers = a.merge(n.helpers, t.helpers), e.usePartial && (a.partials = a.merge(n.partials, t.partials)), (e.usePartial || e.useDecorators) && (a.decorators = a.merge(n.decorators, t.decorators)))
+                }, n._child = function(t, n, s, l) {
+                    if (e.useBlockParams && !s) throw new o.default("must pass block params");
+                    if (e.useDepths && !l) throw new o.default("must pass parent depths");
+                    return r(a, t, e[t], n, 0, s, l)
                 }, n
-            }, e.wrapProgram = r, e.resolvePartial = function(t, e, a) {
-                t ? t.call || a.name || (a.name = t, t = a.partials[t]) : t = "@partial-block" === a.name ? a.data["partial-block"] : a.partials[a.name];
-                return t
-            }, e.invokePartial = function(t, e, a) {
+            }, t.wrapProgram = r, t.resolvePartial = function(e, t, a) {
+                e ? e.call || a.name || (a.name = e, e = a.partials[e]) : e = "@partial-block" === a.name ? a.data["partial-block"] : a.partials[a.name];
+                return e
+            }, t.invokePartial = function(e, t, a) {
                 var n = a.data && a.data["partial-block"];
                 a.partial = !0, a.ids && (a.data.contextPath = a.ids[0] || a.data.contextPath);
                 var l = void 0;
                 a.fn && a.fn !== c && function() {
                     a.data = i.createFrame(a.data);
-                    var t = a.fn;
-                    l = a.data["partial-block"] = function(e) {
+                    var e = a.fn;
+                    l = a.data["partial-block"] = function(t) {
                         var a = arguments.length <= 1 || void 0 === arguments[1] ? {} : arguments[1];
-                        return a.data = i.createFrame(a.data), a.data["partial-block"] = n, t(e, a)
-                    }, t.partials && (a.partials = s.extend({}, a.partials, t.partials))
+                        return a.data = i.createFrame(a.data), a.data["partial-block"] = n, e(t, a)
+                    }, e.partials && (a.partials = s.extend({}, a.partials, e.partials))
                 }();
-                void 0 === t && l && (t = l);
-                if (void 0 === t) throw new o.default("The partial " + a.name + " could not be found");
-                if (t instanceof Function) return t(e, a)
-            }, e.noop = c;
-            var n, s = function(t) {
-                    if (t && t.__esModule) return t;
-                    var e = {};
-                    if (null != t)
-                        for (var a in t) Object.prototype.hasOwnProperty.call(t, a) && (e[a] = t[a]);
-                    return e.default = t, e
+                void 0 === e && l && (e = l);
+                if (void 0 === e) throw new o.default("The partial " + a.name + " could not be found");
+                if (e instanceof Function) return e(t, a)
+            }, t.noop = c;
+            var n, s = function(e) {
+                    if (e && e.__esModule) return e;
+                    var t = {};
+                    if (null != e)
+                        for (var a in e) Object.prototype.hasOwnProperty.call(e, a) && (t[a] = e[a]);
+                    return t.default = e, t
                 }(a(71)),
                 l = a(72),
                 o = (n = l) && n.__esModule ? n : {
@@ -3287,101 +3287,101 @@
                 },
                 i = a(70);
 
-            function r(t, e, a, n, s, l, o) {
-                function i(e) {
+            function r(e, t, a, n, s, l, o) {
+                function i(t) {
                     var s = arguments.length <= 1 || void 0 === arguments[1] ? {} : arguments[1],
                         i = o;
-                    return !o || e == o[0] || e === t.nullContext && null === o[0] || (i = [e].concat(o)), a(t, e, t.helpers, t.partials, s.data || n, l && [s.blockParams].concat(l), i)
+                    return !o || t == o[0] || t === e.nullContext && null === o[0] || (i = [t].concat(o)), a(e, t, e.helpers, e.partials, s.data || n, l && [s.blockParams].concat(l), i)
                 }
-                return (i = m(a, i, t, o, n, l)).program = e, i.depth = o ? o.length : 0, i.blockParams = s || 0, i
+                return (i = m(a, i, e, o, n, l)).program = t, i.depth = o ? o.length : 0, i.blockParams = s || 0, i
             }
 
             function c() {
                 return ""
             }
 
-            function m(t, e, a, n, l, o) {
-                if (t.decorator) {
+            function m(e, t, a, n, l, o) {
+                if (e.decorator) {
                     var i = {};
-                    e = t.decorator(e, i, a, n && n[0], l, o, n), s.extend(e, i)
+                    t = e.decorator(t, i, a, n && n[0], l, o, n), s.extend(t, i)
                 }
-                return e
+                return t
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            e.__esModule = !0, e.default = function(t) {
-                var e = void 0 !== a.g ? a.g : window,
-                    n = e.Handlebars;
-                t.noConflict = function() {
-                    return e.Handlebars === t && (e.Handlebars = n), t
+            t.__esModule = !0, t.default = function(e) {
+                var t = void 0 !== a.g ? a.g : window,
+                    n = t.Handlebars;
+                e.noConflict = function() {
+                    return t.Handlebars === e && (t.Handlebars = n), e
                 }
-            }, t.exports = e.default
-        }, (t, e, a) => {
+            }, e.exports = t.default
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "+JuBIHQn",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-timeline-chart-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-timeline-chart-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-timeline-chart-component\\\\index.js\\" "],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "LQoWd0DI",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-timeline-chart-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-timeline-chart-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-timeline-chart-component\\\\index.js\\" "],["text","\\n"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(89);
             const s = a(90);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-event-chart-component"],
                 layout: a(91),
-                draw: function(t) {
+                draw: function(e) {
                     const {
-                        events: e
-                    } = t.timelines, a = this.get("specs"), s = function(t, e) {
-                        const a = e.width,
-                            s = e.height,
+                        events: t
+                    } = e.timelines, a = this.get("specs"), s = function(e, t) {
+                        const a = t.width,
+                            s = t.height,
                             {
                                 margin: l
-                            } = e,
+                            } = t,
                             o = s - l.top - l.bottom,
                             i = a - l.left - l.right,
-                            r = n.d3.max(t, (t => {
-                                const e = n.Lodash.map(t.kills, "count");
-                                return e.length ? n.Lodash.max(e) : 0
+                            r = n.d3.max(e, (e => {
+                                const t = n.Lodash.map(e.kills, "count");
+                                return t.length ? n.Lodash.max(t) : 0
                             })),
-                            c = n.d3.scale.linear().range([0, i]).domain([0, t[t.length - 1].timestamp]),
-                            m = n.d3.scale.linear().range([e.pointRadius.min, e.pointRadius.max]).domain([0, r]);
+                            c = n.d3.scale.linear().range([0, i]).domain([0, e[e.length - 1].timestamp]),
+                            m = n.d3.scale.linear().range([t.pointRadius.min, t.pointRadius.max]).domain([0, r]);
                         return {
                             w: a,
                             h: s,
                             innerW: i,
                             innerH: o,
-                            frameW: i / t.length,
-                            frameH: e.frameHeight,
+                            frameW: i / e.length,
+                            frameH: t.frameHeight,
                             margin: l,
                             scale: {
                                 x: c,
                                 radius: m
                             }
                         }
-                    }(e, a), l = n.d3.select(this.$().get(0)).append("svg:svg").attr("width", s.w).attr("height", s.h).attr("class", "match-details-event-chart"), o = l.append("svg:g").attr("transform", `translate(${s.margin.left}, ${s.margin.top})`).attr("class", "match-details-event-chart-interact");
+                    }(t, a), l = n.d3.select(this.$().get(0)).append("svg:svg").attr("width", s.w).attr("height", s.h).attr("class", "match-details-event-chart"), o = l.append("svg:g").attr("transform", `translate(${s.margin.left}, ${s.margin.top})`).attr("class", "match-details-event-chart-interact");
                     o.append("svg:line").attr("class", "vertical-rule-sync").attr("y1", -s.margin.top).attr("y2", s.innerH + s.margin.top).style("display", "none"), o.on("mouseover", (() => n.d3.selectAll(".vertical-rule-sync").style("display", "block"))).on("mouseout", (() => n.d3.selectAll(".vertical-rule-sync").style("display", "none"))).on("mousemove", (function() {
-                        const t = n.d3.mouse(this)[0];
-                        n.d3.selectAll(".vertical-rule-sync").attr("x1", t).attr("x2", t)
+                        const e = n.d3.mouse(this)[0];
+                        n.d3.selectAll(".vertical-rule-sync").attr("x1", e).attr("x2", e)
                     })), o.append("svg:rect").attr("width", s.innerW).attr("height", s.innerH).attr("class", "background-rect");
-                    const i = o.append("svg:g").selectAll(".match-details-event-frame").data(e).enter().append("svg:g").filter((t => t.kills.length + t.objectives.length > 0)).attr("class", "match-details-event-frame").attr("transform", (t => "translate(" + s.scale.x(t.timestamp) + ", 0)")).attr("tooltipData", (t => JSON.stringify(t.details))).on("mouseover", (function() {
+                    const i = o.append("svg:g").selectAll(".match-details-event-frame").data(t).enter().append("svg:g").filter((e => e.kills.length + e.objectives.length > 0)).attr("class", "match-details-event-frame").attr("transform", (e => "translate(" + s.scale.x(e.timestamp) + ", 0)")).attr("tooltipData", (e => JSON.stringify(e.details))).on("mouseover", (function() {
                         n.d3.select(this).style("filter", 'url("#match-details-brightness-filter")')
                     })).on("mouseout", (function() {
                         n.d3.select(this).style("filter", "none")
                     }));
-                    i.append("svg:rect").attr("x", -s.frameW / 2).attr("y", 0).attr("width", s.frameW).attr("height", s.frameH).attr("class", "background-rect"), i.selectAll(".match-details-event-kills").data((t => t.kills)).enter().append("svg:circle").attr("class", (t => "match-details-event-kills data-point data-fill-" + t.teamId)).attr("cx", 0).attr("cy", (t => a.killDotsTransition.y(t.teamId))).attr("r", (t => s.scale.radius(t.count))), i.selectAll(".match-details-event-objectives").data((t => t.objectives)).enter().append("svg:foreignObject").attr("x", 0).attr("y", (t => a.objectiveIconTransition.y(t.teamId))).append("xhtml:div").attr("class", (t => `match-details-event-objectives event-icon-${t.objective}-${t.teamId}`));
+                    i.append("svg:rect").attr("x", -s.frameW / 2).attr("y", 0).attr("width", s.frameW).attr("height", s.frameH).attr("class", "background-rect"), i.selectAll(".match-details-event-kills").data((e => e.kills)).enter().append("svg:circle").attr("class", (e => "match-details-event-kills data-point data-fill-" + e.teamId)).attr("cx", 0).attr("cy", (e => a.killDotsTransition.y(e.teamId))).attr("r", (e => s.scale.radius(e.count))), i.selectAll(".match-details-event-objectives").data((e => e.objectives)).enter().append("svg:foreignObject").attr("x", 0).attr("y", (e => a.objectiveIconTransition.y(e.teamId))).append("xhtml:div").attr("class", (e => `match-details-event-objectives event-icon-${e.objective}-${e.teamId}`));
                     const r = this.get("tra.MATCH_HISTORY_OVERVIEW_EVENT_OBJECTIVES_LABEL") + " / " + this.get("tra.MATCH_HISTORY_OVERVIEW_EVENT_KILLS_LABEL");
-                    for (let t = 0; t < 4; t++) l.append("svg:text").attr("x", a.textPositions.x).attr("y", a.textPositions.y[t]).attr("class", "match-details-event-label").text(t % 2 == 0 ? r : "");
+                    for (let e = 0; e < 4; e++) l.append("svg:text").attr("x", a.textPositions.x).attr("y", a.textPositions.y[e]).attr("class", "match-details-event-label").text(e % 2 == 0 ? r : "");
                     this.createTooltip()
                 },
                 createTooltip: function() {
-                    const t = this.$("g.match-details-event-frame");
-                    n.Lodash.each(t, (t => {
-                        const e = JSON.parse(t.attributes.tooltipData.value);
-                        n.TooltipManager.assign(t, s({
-                            data: e
+                    const e = this.$("g.match-details-event-frame");
+                    n.Lodash.each(e, (e => {
+                        const t = JSON.parse(e.attributes.tooltipData.value);
+                        n.TooltipManager.assign(e, s({
+                            data: t
                         }), {}, {
                             targetAnchor: {
                                 x: "center",
@@ -3399,32 +3399,32 @@
                     }))
                 },
                 didInsertElement: function() {
-                    const t = this.get("chartData");
-                    t && this.draw(t)
+                    const e = this.get("chartData");
+                    e && this.draw(e)
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             var n = a(68);
-            t.exports = (n.default || n).template({
-                1: function(t, e, a, n, s, l) {
+            e.exports = (n.default || n).template({
+                1: function(e, t, a, n, s, l) {
                     var o;
-                    return null != (o = a.unless.call(null != e ? e : t.nullContext || {}, null != (o = l[0][0]) ? o.isEmpty : o, {
+                    return null != (o = a.unless.call(null != t ? t : e.nullContext || {}, null != (o = l[0][0]) ? o.isEmpty : o, {
                         name: "unless",
                         hash: {},
-                        fn: t.program(2, s, 0, l),
-                        inverse: t.noop,
+                        fn: e.program(2, s, 0, l),
+                        inverse: e.noop,
                         data: s,
                         blockParams: l
                     })) ? o : ""
                 },
-                2: function(t, e, a, n, s, l) {
-                    var o, i, r = null != e ? e : t.nullContext || {},
+                2: function(e, t, a, n, s, l) {
+                    var o, i, r = null != t ? t : e.nullContext || {},
                         c = a.helperMissing,
                         m = "function",
-                        p = t.escapeExpression;
+                        p = e.escapeExpression;
                     return '      <div class="event-tooltip-container-' + p(typeof(i = null != (i = a.key || s && s.key) ? i : c) === m ? i.call(r, {
                         name: "key",
                         hash: {},
@@ -3438,47 +3438,47 @@
                     }) : i) + '">\r\n        <div class="event-tooltip-rows">\r\n' + (null != (o = a.each.call(r, null != (o = l[1][0]) ? o.rows : o, {
                         name: "each",
                         hash: {},
-                        fn: t.program(3, s, 1, l),
-                        inverse: t.noop,
+                        fn: e.program(3, s, 1, l),
+                        inverse: e.noop,
                         data: s,
                         blockParams: l
                     })) ? o : "") + "        </div>\r\n      </div>\r\n"
                 },
-                3: function(t, e, a, n, s, l) {
-                    var o, i = t.lambda,
-                        r = t.escapeExpression;
-                    return '          <div class="event-tooltip-row">\r\n            <div class="event-tooltip-icon event-tooltip-killer event-icon-' + r(i(null != (o = null != (o = l[0][0]) ? o.killer : o) ? o.class : o, e)) + '">\r\n              <div class="event-tooltip-icon-champion">\r\n                <div class="event-tooltip-icon-cover">\r\n                  <img src="' + r(i(null != (o = null != (o = l[0][0]) ? o.killer : o) ? o.imgSrc : o, e)) + '" class="event-tooltip-icon-img ' + r(i(null != (o = null != (o = l[0][0]) ? o.killer : o) ? o.imgClass : o, e)) + '"></img>\r\n                </div>\r\n              </div>\r\n            </div>\r\n            <div class="event-tooltip-kill-sign"></div>\r\n' + (null != (o = a.each.call(null != e ? e : t.nullContext || {}, null != (o = l[0][0]) ? o.victims : o, {
+                3: function(e, t, a, n, s, l) {
+                    var o, i = e.lambda,
+                        r = e.escapeExpression;
+                    return '          <div class="event-tooltip-row">\r\n            <div class="event-tooltip-icon event-tooltip-killer event-icon-' + r(i(null != (o = null != (o = l[0][0]) ? o.killer : o) ? o.class : o, t)) + '">\r\n              <div class="event-tooltip-icon-champion">\r\n                <div class="event-tooltip-icon-cover">\r\n                  <img src="' + r(i(null != (o = null != (o = l[0][0]) ? o.killer : o) ? o.imgSrc : o, t)) + '" class="event-tooltip-icon-img ' + r(i(null != (o = null != (o = l[0][0]) ? o.killer : o) ? o.imgClass : o, t)) + '"></img>\r\n                </div>\r\n              </div>\r\n            </div>\r\n            <div class="event-tooltip-kill-sign"></div>\r\n' + (null != (o = a.each.call(null != t ? t : e.nullContext || {}, null != (o = l[0][0]) ? o.victims : o, {
                         name: "each",
                         hash: {},
-                        fn: t.program(4, s, 1, l),
-                        inverse: t.noop,
+                        fn: e.program(4, s, 1, l),
+                        inverse: e.noop,
                         data: s,
                         blockParams: l
                     })) ? o : "") + "          </div>\r\n"
                 },
-                4: function(t, e, a, n, s, l) {
+                4: function(e, t, a, n, s, l) {
                     var o;
-                    return '              <div class="event-tooltip-icon event-tooltip-victim event-icon-' + t.escapeExpression(t.lambda(null != (o = l[0][0]) ? o.class : o, e)) + '">\r\n' + (null != (o = a.if.call(null != e ? e : t.nullContext || {}, null != (o = l[0][0]) ? o.isChampion : o, {
+                    return '              <div class="event-tooltip-icon event-tooltip-victim event-icon-' + e.escapeExpression(e.lambda(null != (o = l[0][0]) ? o.class : o, t)) + '">\r\n' + (null != (o = a.if.call(null != t ? t : e.nullContext || {}, null != (o = l[0][0]) ? o.isChampion : o, {
                         name: "if",
                         hash: {},
-                        fn: t.program(5, s, 0, l),
-                        inverse: t.noop,
+                        fn: e.program(5, s, 0, l),
+                        inverse: e.noop,
                         data: s,
                         blockParams: l
                     })) ? o : "") + "              </div>\r\n"
                 },
-                5: function(t, e, a, n, s, l) {
+                5: function(e, t, a, n, s, l) {
                     var o;
-                    return '                <div class="event-tooltip-icon-champion">\r\n                  <div class="event-tooltip-icon-cover">\r\n                    <img src="' + t.escapeExpression(t.lambda(null != (o = l[1][0]) ? o.imgSrc : o, e)) + '" class="event-tooltip-icon-img"></img>\r\n                  </div>\r\n                </div>\r\n'
+                    return '                <div class="event-tooltip-icon-champion">\r\n                  <div class="event-tooltip-icon-cover">\r\n                    <img src="' + e.escapeExpression(e.lambda(null != (o = l[1][0]) ? o.imgSrc : o, t)) + '" class="event-tooltip-icon-img"></img>\r\n                  </div>\r\n                </div>\r\n'
                 },
                 compiler: [7, ">= 4.0.0"],
-                main: function(t, e, a, n, s, l) {
+                main: function(e, t, a, n, s, l) {
                     var o;
-                    return '<lol-uikit-tooltip>\r\n  <div class="match-details-event-tooltip">\r\n' + (null != (o = a.each.call(null != e ? e : t.nullContext || {}, null != e ? e.data : e, {
+                    return '<lol-uikit-tooltip>\r\n  <div class="match-details-event-tooltip">\r\n' + (null != (o = a.each.call(null != t ? t : e.nullContext || {}, null != t ? t.data : t, {
                         name: "each",
                         hash: {},
-                        fn: t.program(1, s, 1, l),
-                        inverse: t.noop,
+                        fn: e.program(1, s, 1, l),
+                        inverse: e.noop,
                         data: s,
                         blockParams: l
                     })) ? o : "") + "  </div>\r\n</lol-uikit-tooltip>"
@@ -3486,14 +3486,14 @@
                 useData: !0,
                 useBlockParams: !0
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "usSoWggw",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-event-chart-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-event-chart-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-event-chart-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-event-bg-100"],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-event-bg-200"],["flush-element"],["close-element"],["text","\\n"],["open-element","svg",[]],["static-attr","id","match-details-svg-defs"],["flush-element"],["text","\\n  "],["open-element","defs",[]],["flush-element"],["text","\\n    "],["open-element","filter",[]],["static-attr","id","match-details-brightness-filter"],["flush-element"],["text","\\n      "],["open-element","feComponentTransfer",[]],["flush-element"],["text","\\n        "],["open-element","feFuncR",[]],["static-attr","type","linear"],["static-attr","slope","3"],["flush-element"],["close-element"],["text","\\n        "],["open-element","feFuncG",[]],["static-attr","type","linear"],["static-attr","slope","3"],["flush-element"],["close-element"],["text","\\n        "],["open-element","feFuncB",[]],["static-attr","type","linear"],["static-attr","slope","3"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "wTmddsyC",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-event-chart-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-event-chart-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-event-chart-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-event-bg-100"],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-event-bg-200"],["flush-element"],["close-element"],["text","\\n"],["open-element","svg",[]],["static-attr","id","match-details-svg-defs"],["flush-element"],["text","\\n  "],["open-element","defs",[]],["flush-element"],["text","\\n    "],["open-element","filter",[]],["static-attr","id","match-details-brightness-filter"],["flush-element"],["text","\\n      "],["open-element","feComponentTransfer",[]],["flush-element"],["text","\\n        "],["open-element","feFuncR",[]],["static-attr","type","linear"],["static-attr","slope","3"],["flush-element"],["close-element"],["text","\\n        "],["open-element","feFuncG",[]],["static-attr","type","linear"],["static-attr","slope","3"],["flush-element"],["close-element"],["text","\\n        "],["open-element","feFuncB",[]],["static-attr","type","linear"],["static-attr","slope","3"],["flush-element"],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(93);
@@ -3521,9 +3521,9 @@
                     21: a(104)
                 };
 
-            function o(t, e, a, s, l) {
-                n.TooltipManager.assign(t, "MapTooltip", {
-                    timestamp: e,
+            function o(e, t, a, s, l) {
+                n.TooltipManager.assign(e, "MapTooltip", {
+                    timestamp: t,
                     killerImgSrc: a,
                     victimImgSrc: s,
                     killerTeam: l
@@ -3540,164 +3540,164 @@
                     }
                 })
             }
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-map-chart-component"],
                 layout: a(105),
                 displayType: "champion",
                 displayPlayer: null,
                 playerImgSrcMap: n.Ember.computed("teams", (function() {
-                    const t = {};
-                    return this.get("teams").forEach((e => {
-                        e.forEach((e => {
-                            t[e.participantId] = e.imgSrc
+                    const e = {};
+                    return this.get("teams").forEach((t => {
+                        t.forEach((t => {
+                            e[t.participantId] = t.imgSrc
                         }))
-                    })), t
+                    })), e
                 })),
                 mapBg: n.Ember.computed("chartData.mapId", (function() {
-                    const t = this.get("chartData");
-                    return t && t.mapId in l ? l[t.mapId] : null
+                    const e = this.get("chartData");
+                    return e && e.mapId in l ? l[e.mapId] : null
                 })),
-                draw: function(t) {
+                draw: function(e) {
                     const {
-                        mapsInfo: e
-                    } = t.timelines, a = n.Lodash.extend(this.get("specs"), {
+                        mapsInfo: t
+                    } = e.timelines, a = n.Lodash.extend(this.get("specs"), {
                         mapBg: this.get("mapBg"),
                         images: s
-                    }), l = a.mapDomains[t.mapId], o = n.d3.select(this.$(".map-svg-wrapper").get(0)).append("svg").attr("width", a.mapW).attr("height", a.mapH), i = n.d3.scale.linear().domain([l.min.x, l.max.x]).range([0, a.mapW]), r = n.d3.scale.linear().domain([l.min.y, l.max.y]).range([a.mapH, 0]);
-                    o.append("image").attr("xlink:href", a.mapBg).attr("x", "0").attr("y", "0").attr("width", a.mapW).attr("height", a.mapH), o.append("svg:g").attr("class", "champion-kills").selectAll("champion-kill").data(e.championKills).enter().append("svg:circle").attr("id", (t => "champkill_" + t.timestamp + "_" + t.victimId)).attr("cx", (t => i(t.position.x))).attr("cy", (t => r(t.position.y))).attr("r", a.circleR).attr("class", (t => `map-data champion-event champion-kill player-${t.playerId} data-fill-${t.teamId}`)).attr("display", "none"), o.append("svg:g").attr("class", "champion-deaths").selectAll("champion-death").data(e.championDeaths).enter().append("svg:image").attr("id", (t => "championDeath_" + t.timestamp + "_" + t.playerId)).attr("xlink:href", (t => a.images.death[t.teamId])).attr("x", (t => i(t.position.x) - a.iconW / 2)).attr("y", (t => r(t.position.y) - a.iconH / 2)).attr("width", a.iconW).attr("height", a.iconH).attr("class", (t => `map-data champion-event champion-death player-${t.playerId}`)).attr("display", "none"), o.append("svg:g").attr("class", "building-kills").selectAll("building-kill").data(e.buildingKills).enter().append("svg:image").attr("id", (t => "buildingKill_" + t.timestamp + "_" + t.playerId)).attr("xlink:href", (t => a.images[t.display][t.teamId])).attr("x", (t => i(t.position.x) - a.iconW / 2)).attr("y", (t => r(t.position.y) - a.iconH / 2)).attr("width", a.iconW).attr("height", a.iconH).attr("class", (t => `map-data building-kill player-${t.playerId}`)).attr("display", "none"), this.addTooltips(e)
+                    }), l = a.mapDomains[e.mapId], o = n.d3.select(this.$(".map-svg-wrapper").get(0)).append("svg").attr("width", a.mapW).attr("height", a.mapH), i = n.d3.scale.linear().domain([l.min.x, l.max.x]).range([0, a.mapW]), r = n.d3.scale.linear().domain([l.min.y, l.max.y]).range([a.mapH, 0]);
+                    o.append("image").attr("xlink:href", a.mapBg).attr("x", "0").attr("y", "0").attr("width", a.mapW).attr("height", a.mapH), o.append("svg:g").attr("class", "champion-kills").selectAll("champion-kill").data(t.championKills).enter().append("svg:circle").attr("id", (e => "champkill_" + e.timestamp + "_" + e.victimId)).attr("cx", (e => i(e.position.x))).attr("cy", (e => r(e.position.y))).attr("r", a.circleR).attr("class", (e => `map-data champion-event champion-kill player-${e.playerId} data-fill-${e.teamId}`)).attr("display", "none"), o.append("svg:g").attr("class", "champion-deaths").selectAll("champion-death").data(t.championDeaths).enter().append("svg:image").attr("id", (e => "championDeath_" + e.timestamp + "_" + e.playerId)).attr("xlink:href", (e => a.images.death[e.teamId])).attr("x", (e => i(e.position.x) - a.iconW / 2)).attr("y", (e => r(e.position.y) - a.iconH / 2)).attr("width", a.iconW).attr("height", a.iconH).attr("class", (e => `map-data champion-event champion-death player-${e.playerId}`)).attr("display", "none"), o.append("svg:g").attr("class", "building-kills").selectAll("building-kill").data(t.buildingKills).enter().append("svg:image").attr("id", (e => "buildingKill_" + e.timestamp + "_" + e.playerId)).attr("xlink:href", (e => a.images[e.display][e.teamId])).attr("x", (e => i(e.position.x) - a.iconW / 2)).attr("y", (e => r(e.position.y) - a.iconH / 2)).attr("width", a.iconW).attr("height", a.iconH).attr("class", (e => `map-data building-kill player-${e.playerId}`)).attr("display", "none"), this.addTooltips(t)
                 },
-                addTooltips: function(t) {
-                    const e = o.bind(this);
-                    t.championKills.forEach((t => {
+                addTooltips: function(e) {
+                    const t = o.bind(this);
+                    e.championKills.forEach((e => {
                         const {
                             timestamp: a
-                        } = t, {
+                        } = e, {
                             victimId: s
-                        } = t, l = this.get("playerImgSrcMap")[t.playerId], o = this.get("playerImgSrcMap")[t.victimId], i = this.$().find(`#champkill_${a}_${s}`)[0];
-                        e(i, t.timestamp, l, o, t.teamId), n.TooltipManager.disable(i)
-                    })), t.championDeaths.forEach((t => {
+                        } = e, l = this.get("playerImgSrcMap")[e.playerId], o = this.get("playerImgSrcMap")[e.victimId], i = this.$().find(`#champkill_${a}_${s}`)[0];
+                        t(i, e.timestamp, l, o, e.teamId), n.TooltipManager.disable(i)
+                    })), e.championDeaths.forEach((e => {
                         const {
                             timestamp: a
-                        } = t, {
+                        } = e, {
                             playerId: s
-                        } = t, l = this.get("playerImgSrcMap")[t.killerId], o = this.get("playerImgSrcMap")[t.playerId], i = this.$().find(`#championDeath_${a}_${s}`)[0];
-                        e(i, t.timestamp, l, o, t.killerTeamId), n.TooltipManager.disable(i)
-                    })), t.buildingKills.forEach((t => {
+                        } = e, l = this.get("playerImgSrcMap")[e.killerId], o = this.get("playerImgSrcMap")[e.playerId], i = this.$().find(`#championDeath_${a}_${s}`)[0];
+                        t(i, e.timestamp, l, o, e.killerTeamId), n.TooltipManager.disable(i)
+                    })), e.buildingKills.forEach((e => {
                         const {
                             timestamp: a
-                        } = t, {
+                        } = e, {
                             playerId: s
-                        } = t, l = this.get("playerImgSrcMap")[t.playerId], o = this.$().find(`#buildingKill_${a}_${s}`)[0];
-                        e(o, t.timestamp, l, void 0, t.killerTeamId), n.TooltipManager.disable(o)
+                        } = e, l = this.get("playerImgSrcMap")[e.playerId], o = this.$().find(`#buildingKill_${a}_${s}`)[0];
+                        t(o, e.timestamp, l, void 0, e.killerTeamId), n.TooltipManager.disable(o)
                     }))
                 },
                 resetVisibility: function() {
-                    const t = function(t, e) {
-                            const a = "champion" === t;
-                            return e ? `.player-${e}${a?".champion-event":".building-kill"}` : a ? ".champion-kill" : ".building-kill"
+                    const e = function(e, t) {
+                            const a = "champion" === e;
+                            return t ? `.player-${t}${a?".champion-event":".building-kill"}` : a ? ".champion-kill" : ".building-kill"
                         }(this.get("displayType"), this.get("displayPlayer")),
-                        e = this.$().find(".map-show");
-                    for (let t = 0; t < e.length; t++) n.TooltipManager.disable(e[t]);
+                        t = this.$().find(".map-show");
+                    for (let e = 0; e < t.length; e++) n.TooltipManager.disable(t[e]);
                     n.d3.selectAll(this.$(".map-show")).classed("map-show", !1).style("display", "none");
-                    const a = this.$().find(t);
-                    for (let t = 0; t < a.length; t++) n.TooltipManager.enable(a[t]);
-                    n.d3.selectAll(this.$(t)).classed("map-show", !0).style("display", "inline")
+                    const a = this.$().find(e);
+                    for (let e = 0; e < a.length; e++) n.TooltipManager.enable(a[e]);
+                    n.d3.selectAll(this.$(e)).classed("map-show", !0).style("display", "inline")
                 },
                 actions: {
-                    selectMapChart: function(t) {
-                        this.set("displayType", t), this.resetVisibility()
+                    selectMapChart: function(e) {
+                        this.set("displayType", e), this.resetVisibility()
                     },
-                    toggleChampDisplay: function(t) {
-                        const e = this.get("displayPlayer") === t ? null : t;
-                        this.set("displayPlayer", e);
+                    toggleChampDisplay: function(e) {
+                        const t = this.get("displayPlayer") === e ? null : e;
+                        this.set("displayPlayer", t);
                         const a = this.get("teams");
-                        n.Lodash.each(a, (t => {
-                            n.Lodash.each(t, (t => {
-                                n.Ember.set(t, "disabled", e && t.participantId !== e)
+                        n.Lodash.each(a, (e => {
+                            n.Lodash.each(e, (e => {
+                                n.Ember.set(e, "disabled", t && e.participantId !== t)
                             }))
                         })), this.resetVisibility()
                     }
                 },
                 didInsertElement: function() {
-                    const t = this.get("chartData");
-                    if (t && this.get("mapBg")) {
-                        const e = this.get("chartData.ownerId");
-                        let a = n.Lodash.groupBy(t.participants, "teamId");
-                        a = n.Lodash.sortBy(a, (function(t) {
-                            return n.Lodash.find(t, (t => t.participantId === e)) ? -1 : 1
-                        })), this.set("ownerTeamId", a[0][0].teamId), this.set("teams", a), this.draw(t), this.resetVisibility(), this.$(".map-type-selector")[0].refreshSelected()
+                    const e = this.get("chartData");
+                    if (e && this.get("mapBg")) {
+                        const t = this.get("chartData.ownerId");
+                        let a = n.Lodash.groupBy(e.participants, "teamId");
+                        a = n.Lodash.sortBy(a, (function(e) {
+                            return n.Lodash.find(e, (e => e.participantId === t)) ? -1 : 1
+                        })), this.set("ownerTeamId", a[0][0].teamId), this.set("teams", a), this.draw(e), this.resetVisibility(), this.$(".map-type-selector")[0].refreshSelected()
                     }
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "dead_blue.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "dead_blue.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "dead_red.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "dead_red.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "tower_building_blue.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "tower_building_blue.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "tower_building_red.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "tower_building_red.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "inhibitor_building_blue.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "inhibitor_building_blue.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "inhibitor_building_red.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "inhibitor_building_red.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "nexus_building_blue.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "nexus_building_blue.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "nexus_building_red.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "nexus_building_red.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "map11.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "map11.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "map12.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "map12.png"
+        }, (e, t, a) => {
             "use strict";
-            t.exports = a.p + "map21.png"
-        }, (t, e, a) => {
+            e.exports = a.p + "map21.png"
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "DuO6vGzb",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-map-chart-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-map-chart-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-map-chart-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["mapBg"]]],null,2]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-champ-toggle team-",["get",["index"]]," ",["helper",["if"],[["get",["player","disabled"]],"map-toggle-disabled"],null]]]],["modifier",["action"],[["get",[null]],"toggleChampDisplay",["get",["player","participantId"]]]],["flush-element"],["text","\\n            "],["open-element","img",[]],["dynamic-attr","src",["unknown",["player","imgSrc"]],null],["static-attr","class","map-champ-toggle-img"],["flush-element"],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["player"]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-champ-toggles team-",["get",["index"]]]]],["flush-element"],["text","\\n"],["block",["each"],[["get",["team"]]],null,0],["text","      "],["close-element"],["text","\\n"]],"locals":["index","team"]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","map-chart-header"],["flush-element"],["text","\\n    "],["open-element","lol-uikit-flat-dropdown",[]],["static-attr","class","match-details-timeline-chart-dropdown map-type-selector"],["flush-element"],["text","\\n      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","map-selector-option"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectMapChart","champion"],null],null],["flush-element"],["text","\\n        "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_MAP_CHAMPION_KILLS_OPTION"]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","map-selector-option"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectMapChart","building"],null],null],["flush-element"],["text","\\n        "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_MAP_BUILDING_KILLS_OPTION"]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","map-svg-wrapper"],["flush-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","map-champ-toggle-container"],["flush-element"],["text","\\n    "],["open-element","ul",[]],["flush-element"],["text","\\n    "],["close-element"],["text","\\n"],["block",["each"],[["helper",["-each-in"],[["get",["teams"]]],null]],null,1],["text","  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "jLaKwbBn",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-map-chart-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-map-chart-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\match-details-map-chart-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["mapBg"]]],null,2]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-champ-toggle team-",["get",["index"]]," ",["helper",["if"],[["get",["player","disabled"]],"map-toggle-disabled"],null]]]],["modifier",["action"],[["get",[null]],"toggleChampDisplay",["get",["player","participantId"]]]],["flush-element"],["text","\\n            "],["open-element","img",[]],["dynamic-attr","src",["unknown",["player","imgSrc"]],null],["static-attr","class","map-champ-toggle-img"],["flush-element"],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["player"]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-champ-toggles team-",["get",["index"]]]]],["flush-element"],["text","\\n"],["block",["each"],[["get",["team"]]],null,0],["text","      "],["close-element"],["text","\\n"]],"locals":["index","team"]},{"statements":[["text","  "],["open-element","div",[]],["static-attr","class","map-chart-header"],["flush-element"],["text","\\n    "],["open-element","lol-uikit-flat-dropdown",[]],["static-attr","class","match-details-timeline-chart-dropdown map-type-selector"],["flush-element"],["text","\\n      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","map-selector-option"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectMapChart","champion"],null],null],["flush-element"],["text","\\n        "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_MAP_CHAMPION_KILLS_OPTION"]],false],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","lol-uikit-dropdown-option",[]],["static-attr","slot","lol-uikit-dropdown-option"],["static-attr","class","map-selector-option"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"selectMapChart","building"],null],null],["flush-element"],["text","\\n        "],["append",["unknown",["tra","MATCH_HISTORY_OVERVIEW_MAP_BUILDING_KILLS_OPTION"]],false],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","map-svg-wrapper"],["flush-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","map-champ-toggle-container"],["flush-element"],["text","\\n    "],["open-element","ul",[]],["flush-element"],["text","\\n    "],["close-element"],["text","\\n"],["block",["each"],[["helper",["-each-in"],[["get",["teams"]]],null]],null,1],["text","  "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             a(107);
             const l = n.Ember.Component.extend({
@@ -3707,89 +3707,89 @@
                     return 300 - this.get("killerTeam")
                 })),
                 formattedTime: n.Ember.computed("timestamp", (function() {
-                    const t = Math.floor(this.get("timestamp") / 6e4),
-                        e = (this.get("timestamp") % 6e4 / 1e3).toFixed(0);
-                    return 60 === e ? t + 1 + ":00" : e < 10 ? t + ":0" + e : t + ":" + e
+                    const e = Math.floor(this.get("timestamp") / 6e4),
+                        t = (this.get("timestamp") % 6e4 / 1e3).toFixed(0);
+                    return 60 === t ? e + 1 + ":00" : t < 10 ? e + ":0" + t : e + ":" + t
                 }))
             });
             n.default && n.default.EmberApplicationFactory.setFactoryDefinition({
                 name: "MapTooltip",
                 MapTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "9zN7Wqfv",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\map-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\map-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\map-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-details-map-event-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","map-event-tooltip-row"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-event-tooltip-icon-champion map-event-team-color-",["unknown",["killerTeam"]]]]],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon-cover"],["flush-element"],["text","\\n"],["block",["if"],[["get",["killerImgSrc"]]],null,3,2],["text","          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","map-event-tooltip-kill-sign"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["victimImgSrc"]]],null,1,0],["text","      "],["open-element","span",[]],["static-attr","class","map-event-tooltip-timestamp"],["flush-element"],["append",["unknown",["formattedTime"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","span",[]],["dynamic-attr","class",["concat",["map-event-icon-tower-",["unknown",["victimTeam"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon"],["flush-element"],["text","\\n          "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-event-tooltip-icon-champion map-event-team-color-",["unknown",["victimTeam"]]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon-cover"],["flush-element"],["text","\\n              "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["victimImgSrc"]]]]],["static-attr","class","map-event-tooltip-icon-img"],["flush-element"],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","img",[]],["dynamic-attr","class",["concat",["map-event-tooltip-icon-img map-event-icon-minions-",["unknown",["killerTeam"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["killerImgSrc"]]]]],["static-attr","class","map-event-tooltip-icon-img"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "bC3s318Q",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\map-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\map-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\overview\\\\map-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-details-map-event-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","map-event-tooltip-row"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-event-tooltip-icon-champion map-event-team-color-",["unknown",["killerTeam"]]]]],["flush-element"],["text","\\n          "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon-cover"],["flush-element"],["text","\\n"],["block",["if"],[["get",["killerImgSrc"]]],null,3,2],["text","          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","map-event-tooltip-kill-sign"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["victimImgSrc"]]],null,1,0],["text","      "],["open-element","span",[]],["static-attr","class","map-event-tooltip-timestamp"],["flush-element"],["append",["unknown",["formattedTime"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","span",[]],["dynamic-attr","class",["concat",["map-event-icon-tower-",["unknown",["victimTeam"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon"],["flush-element"],["text","\\n          "],["open-element","div",[]],["dynamic-attr","class",["concat",["map-event-tooltip-icon-champion map-event-team-color-",["unknown",["victimTeam"]]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","map-event-tooltip-icon-cover"],["flush-element"],["text","\\n              "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["victimImgSrc"]]]]],["static-attr","class","map-event-tooltip-icon-img"],["flush-element"],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","img",[]],["dynamic-attr","class",["concat",["map-event-tooltip-icon-img map-event-icon-minions-",["unknown",["killerTeam"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","              "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["killerImgSrc"]]]]],["static-attr","class","map-event-tooltip-icon-img"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1),
                 s = a(110),
                 l = a(113);
 
-            function o(t) {
-                const e = {
+            function o(e) {
+                const t = {
                     kills: 0,
                     assists: 0,
                     minionsPlusNeutralMonstersCount: 0,
                     goldEarned: 0
                 };
-                return n.Lodash.each(t, (t => {
+                return n.Lodash.each(e, (e => {
                     n.Lodash.each(["kills", "assists", "minionsPlusNeutralMonstersCount", "goldEarned"], (a => {
-                        t[a] > e[a] && (e[a] = t[a])
+                        e[a] > t[a] && (t[a] = e[a])
                     }))
-                })), e
+                })), t
             }
-            a(114), t.exports = n.Ember.Component.extend({
+            a(114), e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-scoreboard-component"],
                 layout: a(115),
                 mapsAndGameData: n.Ember.inject.service("mapsAndGameData"),
                 blockedPlayers: n.Ember.computed.alias("mapsAndGameData.blockedPlayers"),
                 friends: n.Ember.computed.alias("mapsAndGameData.friends"),
                 subteams: n.Ember.computed("currentParticipant", "gameData", "hasObjectives", (function() {
-                    const t = this.get("champions"),
-                        e = this.get("gameData"),
+                    const e = this.get("champions"),
+                        t = this.get("gameData"),
                         a = this.get("hasObjectives"),
                         i = this.get("currentParticipant"),
                         r = this.get("tra");
-                    n.logger.trace(`Loading teams for game ID ${e.gameId}`);
-                    let c = (0, s.buildTeamsFromSubteams)(e, t, i);
+                    n.logger.trace(`Loading teams for game ID ${t.gameId}`);
+                    let c = (0, s.buildTeamsFromSubteams)(t, e, i);
                     return n.Lodash.each(c, (s => {
                         s.hasBansOrObjectives = s.hasBans || a, s.placementDisplayText = r.formatString(l.MODE_PLACEMENT_TRA_KEY + s.placement);
-                        const i = l.GAME_MODES_WITH_SUBTEAMS[e.gameMode].subteams.find((t => t.subteamId === s.subteamId));
+                        const i = l.GAME_MODES_WITH_SUBTEAMS[t.gameMode].subteams.find((e => e.subteamId === s.subteamId));
                         if (i) {
-                            const t = i.display;
-                            s.teamNameDisplayText = r.get(t.label), s.teamIcon = t.icon
+                            const e = i.display;
+                            s.teamNameDisplayText = r.get(e.label), s.teamIcon = e.icon
                         }
                         const c = o(s.participants);
-                        n.Lodash.each(s.participants, (t => {
-                            t.mostKills = t.kills === c.kills, t.mostAssists = t.assists === c.assists, t.mostMinionKills = t.minionsPlusNeutralMonstersCount === c.minionsPlusNeutralMonstersCount, t.mostGoldEarned = t.goldEarned === c.goldEarned
-                        })), n.Lodash.each(s.bans, (e => e.squarePortraitPath = t.get(e.championId) ? t.get(e.championId).squarePortraitPath : ""))
-                    })), c = c.sort((function(t, e) {
-                        return t.placement - e.placement
+                        n.Lodash.each(s.participants, (e => {
+                            e.mostKills = e.kills === c.kills, e.mostAssists = e.assists === c.assists, e.mostMinionKills = e.minionsPlusNeutralMonstersCount === c.minionsPlusNeutralMonstersCount, e.mostGoldEarned = e.goldEarned === c.goldEarned
+                        })), n.Lodash.each(s.bans, (t => t.squarePortraitPath = e.get(t.championId) ? e.get(t.championId).squarePortraitPath : ""))
+                    })), c = c.sort((function(e, t) {
+                        return e.placement - t.placement
                     })), c
                 })),
                 platformTeams: n.Ember.computed("currentParticipant", "gameData", "hasObjectives", (function() {
-                    const t = this.get("champions"),
-                        e = this.get("gameData"),
+                    const e = this.get("champions"),
+                        t = this.get("gameData"),
                         a = this.get("hasObjectives"),
                         l = this.get("currentParticipant");
-                    n.logger.trace(`Loading teams for game ID ${e.gameId}`);
-                    let i = (0, s.buildTeams)(e, t, l);
-                    return n.Lodash.each(i, (e => {
-                        e.hasBansOrObjectives = e.hasBans || a;
-                        const s = o(e.participants);
-                        n.Lodash.each(e.participants, (t => {
-                            t.mostKills = t.kills === s.kills, t.mostAssists = t.assists === s.assists, t.mostMinionKills = t.minionsPlusNeutralMonstersCount === s.minionsPlusNeutralMonstersCount, t.mostGoldEarned = t.goldEarned === s.goldEarned
-                        })), n.Lodash.each(e.bans, (e => e.squarePortraitPath = t.get(e.championId).squarePortraitPath))
-                    })), i = n.Lodash.sortBy(i, (function(t) {
-                        return t.teamId === l.teamId ? -1 : 0
+                    n.logger.trace(`Loading teams for game ID ${t.gameId}`);
+                    let i = (0, s.buildTeams)(t, e, l);
+                    return n.Lodash.each(i, (t => {
+                        t.hasBansOrObjectives = t.hasBans || a;
+                        const s = o(t.participants);
+                        n.Lodash.each(t.participants, (e => {
+                            e.mostKills = e.kills === s.kills, e.mostAssists = e.assists === s.assists, e.mostMinionKills = e.minionsPlusNeutralMonstersCount === s.minionsPlusNeutralMonstersCount, e.mostGoldEarned = e.goldEarned === s.goldEarned
+                        })), n.Lodash.each(t.bans, (t => t.squarePortraitPath = e.get(t.championId).squarePortraitPath))
+                    })), i = n.Lodash.sortBy(i, (function(e) {
+                        return e.teamId === l.teamId ? -1 : 0
                     })), i
                 })),
                 teams: n.Ember.computed("isGameModeWithSubteams", (function() {
@@ -3811,89 +3811,89 @@
                     return !l.GAME_MODES_WITHOUT_OBJECTIVES.includes(this.get("gameData.gameMode"))
                 })),
                 rightTitleText: n.Ember.computed("gameData.gameMode", (function() {
-                    const t = this.get("tra"),
-                        e = this.get("hasBans"),
+                    const e = this.get("tra"),
+                        t = this.get("hasBans"),
                         a = this.get("hasObjectives");
                     let n = "";
-                    return e && a ? n = "MATCH_DETAILS_BAN_AND_OBJECTIVES" : a ? n = "MATCH_DETAILS_OBJECTIVES" : e && (n = "MATCH_DETAILS_BAN"), t.get(n)
+                    return t && a ? n = "MATCH_DETAILS_BAN_AND_OBJECTIVES" : a ? n = "MATCH_DETAILS_OBJECTIVES" : t && (n = "MATCH_DETAILS_BAN"), e.get(n)
                 })),
                 removeAnimationWhenDone: n.Ember.on("didInsertElement", (function() {
-                    const t = this.get("isHexakill") ? ".match-details-team-container-hexakill" : ".match-details-team-container",
-                        e = n.Ember.$(this.element).find(t)[0];
-                    e.addEventListener("webkitAnimationEnd", (function(t) {
-                        t.target === e && "fade-in" === t.animationName && e.classList.remove("match-details-loading-fade-in")
+                    const e = this.get("isHexakill") ? ".match-details-team-container-hexakill" : ".match-details-team-container",
+                        t = n.Ember.$(this.element).find(e)[0];
+                    t.addEventListener("webkitAnimationEnd", (function(e) {
+                        e.target === t && "fade-in" === e.animationName && t.classList.remove("match-details-loading-fade-in")
                     }))
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.buildTeams = function(t, e, a) {
+            }), t.buildTeams = function(e, t, a) {
                 const {
                     gameId: s,
                     teams: o,
                     participants: i,
                     participantIdentities: r
-                } = t;
+                } = e;
                 let c = [];
-                o ? c = o.map((t => {
-                    const n = (0, l.fromJson)(t, i, r, e);
+                o ? c = o.map((e => {
+                    const n = (0, l.fromJson)(e, i, r, t);
                     return n.teamId === a.teamId && n.set("isFirstTeam", !0), n
-                })) : (n.logger.error(`Could not load details for game ID ${s} - details are empty or incomplete`), n.logger.trace(`Details fo game ID ${s}: ${JSON.stringify(t)}`));
-                return c = c.filter((t => t.participants.length > 0)), n.Ember.A(c)
-            }, e.buildTeamsFromSubteams = function(t, e, a) {
+                })) : (n.logger.error(`Could not load details for game ID ${s} - details are empty or incomplete`), n.logger.trace(`Details fo game ID ${s}: ${JSON.stringify(e)}`));
+                return c = c.filter((e => e.participants.length > 0)), n.Ember.A(c)
+            }, t.buildTeamsFromSubteams = function(e, t, a) {
                 const {
                     gameId: l,
                     teams: o,
                     participants: i,
                     participantIdentities: r
-                } = t;
+                } = e;
                 let c = [];
-                i ? (i.forEach((function(t) {
-                    const e = t.playerSubteamId;
-                    if (!c.find((e => e.subteamId === t.playerSubteamId))) {
+                i ? (i.forEach((function(e) {
+                    const t = e.playerSubteamId;
+                    if (!c.find((t => t.subteamId === e.playerSubteamId))) {
                         const a = {};
-                        a.subteamId = e, a.teamId = e, a.placement = t.subteamPlacement, a.hasBans = !1, a.placement <= 1 && (a.bans = o[0].bans, a.hasBans = !0), c.push(a)
+                        a.subteamId = t, a.teamId = t, a.placement = e.subteamPlacement, a.hasBans = !1, a.placement <= 1 && (a.bans = o[0].bans, a.hasBans = !0), c.push(a)
                     }
-                })), c = c.map((t => {
-                    const n = (0, s.fromJson)(t, i, r, e);
+                })), c = c.map((e => {
+                    const n = (0, s.fromJson)(e, i, r, t);
                     return n.subteamId === a.playerSubteamId && n.set("isFirstTeam", !0), n
-                }))) : (n.logger.error(`Could not load details for game ID ${l} - details are empty or incomplete`), n.logger.trace(`Details fo game ID ${l}: ${JSON.stringify(t)}`));
-                return c = c.filter((t => t.participants.length > 0)), n.Ember.A(c)
+                }))) : (n.logger.error(`Could not load details for game ID ${l} - details are empty or incomplete`), n.logger.trace(`Details fo game ID ${l}: ${JSON.stringify(e)}`));
+                return c = c.filter((e => e.participants.length > 0)), n.Ember.A(c)
             };
             var n = a(1),
                 s = a(111),
                 l = a(112)
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.fromJson = function(t, e, a, n) {
-                const i = e.filter((e => e.playerSubteamId === t.subteamId)).map((t => {
-                        const e = a.find((e => e.participantId === t.participantId)),
-                            o = new l.default(t, e),
+            }), t.fromJson = function(e, t, a, n) {
+                const i = t.filter((t => t.playerSubteamId === e.subteamId)).map((e => {
+                        const t = a.find((t => t.participantId === e.participantId)),
+                            o = new l.default(e, t),
                             i = n.get(o.championId);
                         return o.titleInfo = {
                             title: i.name,
-                            subTitle: s.Lodash.get(e, "player.displayName", i.name)
+                            subTitle: s.Lodash.get(t, "player.displayName", i.name)
                         }, o
                     })),
-                    r = t.bans ? t.bans.map((t => s.Ember.Object.create(t))) : [];
+                    r = e.bans ? e.bans.map((e => s.Ember.Object.create(e))) : [];
                 return o.create({
                     participants: s.Ember.A(i),
-                    teamId: t.teamId,
-                    towerKills: t.towerKills,
-                    inhibitorKills: t.inhibitorKills,
-                    baronKills: t.baronKills,
-                    dragonKills: t.dragonKills,
-                    vilemawKills: t.vilemawKills,
-                    riftHeraldKills: t.riftHeraldKills,
-                    hordeKills: t.hordeKills,
+                    teamId: e.teamId,
+                    towerKills: e.towerKills,
+                    inhibitorKills: e.inhibitorKills,
+                    baronKills: e.baronKills,
+                    dragonKills: e.dragonKills,
+                    vilemawKills: e.vilemawKills,
+                    riftHeraldKills: e.riftHeraldKills,
+                    hordeKills: e.hordeKills,
                     bans: s.Ember.A(r),
-                    victory: "Win" === t.win,
-                    subteamId: t.subteamId,
-                    placement: t.placement
+                    victory: "Win" === e.win,
+                    subteamId: e.subteamId,
+                    placement: e.placement
                 })
             };
             var n, s = a(1),
@@ -3917,46 +3917,46 @@
                     return this.get("isFirstTeam") ? "blue" : "red"
                 })),
                 kills: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.kills)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.kills)))
                 })),
                 deaths: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.deaths)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.deaths)))
                 })),
                 assists: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.assists)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.assists)))
                 })),
                 gold: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.goldEarned)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.goldEarned)))
                 })),
                 hasBans: s.Ember.computed.gt("bans.length", 0)
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0, e.fromJson = function(t, e, a, n) {
-                const i = e.filter((e => e.teamId === t.teamId)).map((t => {
-                        const e = a.find((e => e.participantId === t.participantId)),
-                            o = new l.default(t, e),
+            }), t.default = void 0, t.fromJson = function(e, t, a, n) {
+                const i = t.filter((t => t.teamId === e.teamId)).map((e => {
+                        const t = a.find((t => t.participantId === e.participantId)),
+                            o = new l.default(e, t),
                             i = n.get(o.championId);
                         return o.titleInfo = {
                             title: i.name,
-                            subTitle: s.Lodash.get(e, "player.displayName", i.name)
+                            subTitle: s.Lodash.get(t, "player.displayName", i.name)
                         }, o
                     })),
-                    r = t.bans.map((t => s.Ember.Object.create(t)));
+                    r = e.bans.map((e => s.Ember.Object.create(e)));
                 return o.create({
                     participants: s.Ember.A(i),
-                    teamId: t.teamId,
-                    towerKills: t.towerKills,
-                    inhibitorKills: t.inhibitorKills,
-                    baronKills: t.baronKills,
-                    dragonKills: t.dragonKills,
-                    vilemawKills: t.vilemawKills,
-                    riftHeraldKills: t.riftHeraldKills,
-                    hordeKills: t.hordeKills,
+                    teamId: e.teamId,
+                    towerKills: e.towerKills,
+                    inhibitorKills: e.inhibitorKills,
+                    baronKills: e.baronKills,
+                    dragonKills: e.dragonKills,
+                    vilemawKills: e.vilemawKills,
+                    riftHeraldKills: e.riftHeraldKills,
+                    hordeKills: e.hordeKills,
                     bans: s.Ember.A(r),
-                    victory: "Win" === t.win
+                    victory: "Win" === e.win
                 })
             };
             var n, s = a(1),
@@ -3980,46 +3980,46 @@
                     return this.get("isFirstTeam") ? "blue" : "red"
                 })),
                 kills: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.kills)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.kills)))
                 })),
                 deaths: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.deaths)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.deaths)))
                 })),
                 assists: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.assists)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.assists)))
                 })),
                 gold: s.Ember.computed("participants.[]", (function() {
-                    return s.Lodash.sum(this.get("participants").map((t => t.stats.goldEarned)))
+                    return s.Lodash.sum(this.get("participants").map((e => e.stats.goldEarned)))
                 })),
                 hasBans: s.Ember.computed.gt("bans.length", 0)
             });
             var i = o;
-            e.default = i
-        }, (t, e, a) => {
+            t.default = i
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.MODE_PLACEMENT_TRA_KEY = e.GAME_MODES_WITH_SUBTEAMS = e.GAME_MODES_WITHOUT_OBJECTIVES = void 0;
+            }), t.MODE_PLACEMENT_TRA_KEY = t.GAME_MODES_WITH_SUBTEAMS = t.GAME_MODES_WITHOUT_OBJECTIVES = void 0;
             var n = a(20);
-            e.MODE_PLACEMENT_TRA_KEY = "MATCH_HISTORY_MODE_PLACEMENT_";
+            t.MODE_PLACEMENT_TRA_KEY = "MATCH_HISTORY_MODE_PLACEMENT_";
             const s = {
                 CHERRY: {
                     subteams: n.CHERRY_SUBTEAM_DISPLAY_DATA
                 }
             };
-            e.GAME_MODES_WITH_SUBTEAMS = s;
-            e.GAME_MODES_WITHOUT_OBJECTIVES = ["CHERRY"]
-        }, (t, e, a) => {
+            t.GAME_MODES_WITH_SUBTEAMS = s;
+            t.GAME_MODES_WITHOUT_OBJECTIVES = ["CHERRY"]
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "dmNEL+Kp",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-scoreboard-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-scoreboard-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-scoreboard-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-scrollable",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["isHexakill"]],"match-details-team-container-hexakill","match-details-team-container"],null],"\\n    match_details_clearfix\\n    ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["each"],[["get",["teams"]]],null,10],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["append",["helper",["match-details-team-objectives"],null,[["team","mapId","gameTimeline"],[["get",["t"]],["get",["gameData","mapId"]],["get",["gameTimeline"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[],"locals":[]},{"statements":[["text","                "],["open-element","div",[]],["static-attr","class","match-details-banned-item"],["flush-element"],["text","\\n                  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["ban","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","match-details-banned-img"],["flush-element"],["close-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","match-details-banned-top"],["flush-element"],["close-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","match-details-banned-btm"],["flush-element"],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":["ban"]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-banned-wrapper"],["flush-element"],["text","\\n"],["block",["each"],[["get",["t","bans"]]],[["key"],["championId"]],2,1],["text","            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-right-title match_details_",["unknown",["t","color"]]]]],["flush-element"],["append",["unknown",["rightTitleText"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["t","hasBans"]]],null,3],["block",["if"],[["get",["hasObjectives"]]],null,0]],"locals":[]},{"statements":[["text","            "],["append",["helper",["player-history-row"],null,[["currentParticipant","participant","titleInfo","showSpellTooltip","showItemTooltip","team","augments","champions","items","spells","runes","friends","blockedPlayers","displayTooltip","mapId","gameId","queueId","gameCreation","localPuuid","session","gameMode"],[["get",["currentParticipant"]],["get",["p"]],["get",["p","titleInfo"]],true,true,["get",["t"]],["get",["augments"]],["get",["champions"]],["get",["items"]],["get",["spells"]],["get",["runes"]],["get",["friends"]],["get",["blockedPlayers"]],true,["get",["gameData","mapId"]],["get",["gameData","gameId"]],["get",["gameData","queueId"]],["get",["gameData","gameCreation"]],["get",["localPuuid"]],["get",["mapsAndGameData","session"]],["get",["gameData","gameMode"]]]]],false],["text","\\n"]],"locals":["p"]},{"statements":[["text","            "],["append",["helper",["match-details-team-data"],null,[["team","gameMode","queueId"],[["get",["t"]],["get",["gameData","gameMode"]],["get",["gameData","queueId"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-subteam-data"],["flush-element"],["text","\\n              "],["append",["helper",["match-details-team-data"],null,[["team","gameMode","queueId"],[["get",["t"]],["get",["gameData","gameMode"]],["get",["gameData","queueId"]]]]],false],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-team-name"],["flush-element"],["text","\\n              "],["append",["helper",["if"],[["get",["t","isFirstTeam"]],["get",["tra","MATCH_HISTORY_MATCH_RESULT_TEAM_1_LABEL"]],["get",["tra","MATCH_HISTORY_MATCH_RESULT_TEAM_2_LABEL"]]],null],false],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-subteam-container"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","match-details-subteam-placement"],["flush-element"],["text","\\n                "],["append",["unknown",["t","placementDisplayText"]],false],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","match-details-subteam-display-data"],["flush-element"],["text","\\n                "],["open-element","div",[]],["static-attr","class","match-details-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["t","teamIcon"]],")"]]],["flush-element"],["close-element"],["text","\\n                "],["open-element","div",[]],["static-attr","class","match-details-subteam-name"],["flush-element"],["text","\\n                  "],["append",["unknown",["t","teamNameDisplayText"]],false],["text","\\n                "],["close-element"],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-team-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-left-wrapper"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-team-header match_details_",["unknown",["t","color"]]," match_details_clearfix"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["isGameModeWithSubteams"]]],null,9,8],["block",["if"],[["get",["isGameModeWithSubteams"]]],null,7,6],["text","        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-details-team-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["t","participants"]]],null,5],["text","        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-wrapper"],["flush-element"],["text","\\n"],["block",["if"],[["get",["t","hasBansOrObjectives"]]],null,4],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":["t"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "n8wNAwK6",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-scoreboard-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-scoreboard-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-scoreboard-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-scrollable",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["isHexakill"]],"match-details-team-container-hexakill","match-details-team-container"],null],"\\n    match_details_clearfix\\n    ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["each"],[["get",["teams"]]],null,10],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","            "],["append",["helper",["match-details-team-objectives"],null,[["team","mapId","gameTimeline"],[["get",["t"]],["get",["gameData","mapId"]],["get",["gameTimeline"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[],"locals":[]},{"statements":[["text","                "],["open-element","div",[]],["static-attr","class","match-details-banned-item"],["flush-element"],["text","\\n                  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["ban","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","match-details-banned-img"],["flush-element"],["close-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","match-details-banned-top"],["flush-element"],["close-element"],["text","\\n                  "],["open-element","div",[]],["static-attr","class","match-details-banned-btm"],["flush-element"],["close-element"],["text","\\n                "],["close-element"],["text","\\n"]],"locals":["ban"]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-banned-wrapper"],["flush-element"],["text","\\n"],["block",["each"],[["get",["t","bans"]]],[["key"],["championId"]],2,1],["text","            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-right-title match_details_",["unknown",["t","color"]]]]],["flush-element"],["append",["unknown",["rightTitleText"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["t","hasBans"]]],null,3],["block",["if"],[["get",["hasObjectives"]]],null,0]],"locals":[]},{"statements":[["text","            "],["append",["helper",["player-history-row"],null,[["currentParticipant","participant","titleInfo","showSpellTooltip","showItemTooltip","team","augments","champions","items","spells","runes","friends","blockedPlayers","displayTooltip","mapId","gameId","queueId","gameCreation","localPuuid","session","gameMode"],[["get",["currentParticipant"]],["get",["p"]],["get",["p","titleInfo"]],true,true,["get",["t"]],["get",["augments"]],["get",["champions"]],["get",["items"]],["get",["spells"]],["get",["runes"]],["get",["friends"]],["get",["blockedPlayers"]],true,["get",["gameData","mapId"]],["get",["gameData","gameId"]],["get",["gameData","queueId"]],["get",["gameData","gameCreation"]],["get",["localPuuid"]],["get",["mapsAndGameData","session"]],["get",["gameData","gameMode"]]]]],false],["text","\\n"]],"locals":["p"]},{"statements":[["text","            "],["append",["helper",["match-details-team-data"],null,[["team","gameMode","queueId"],[["get",["t"]],["get",["gameData","gameMode"]],["get",["gameData","queueId"]]]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-subteam-data"],["flush-element"],["text","\\n              "],["append",["helper",["match-details-team-data"],null,[["team","gameMode","queueId"],[["get",["t"]],["get",["gameData","gameMode"]],["get",["gameData","queueId"]]]]],false],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-team-name"],["flush-element"],["text","\\n              "],["append",["helper",["if"],[["get",["t","isFirstTeam"]],["get",["tra","MATCH_HISTORY_MATCH_RESULT_TEAM_1_LABEL"]],["get",["tra","MATCH_HISTORY_MATCH_RESULT_TEAM_2_LABEL"]]],null],false],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","div",[]],["static-attr","class","match-details-subteam-container"],["flush-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","match-details-subteam-placement"],["flush-element"],["text","\\n                "],["append",["unknown",["t","placementDisplayText"]],false],["text","\\n              "],["close-element"],["text","\\n              "],["open-element","div",[]],["static-attr","class","match-details-subteam-display-data"],["flush-element"],["text","\\n                "],["open-element","div",[]],["static-attr","class","match-details-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["t","teamIcon"]],")"]]],["flush-element"],["close-element"],["text","\\n                "],["open-element","div",[]],["static-attr","class","match-details-subteam-name"],["flush-element"],["text","\\n                  "],["append",["unknown",["t","teamNameDisplayText"]],false],["text","\\n                "],["close-element"],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-team-wrapper"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-left-wrapper"],["flush-element"],["text","\\n        "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-team-header match_details_",["unknown",["t","color"]]," match_details_clearfix"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["isGameModeWithSubteams"]]],null,9,8],["block",["if"],[["get",["isGameModeWithSubteams"]]],null,7,6],["text","        "],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-details-team-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["t","participants"]]],null,5],["text","        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-wrapper"],["flush-element"],["text","\\n"],["block",["if"],[["get",["t","hasBansOrObjectives"]]],null,4],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":["t"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(117);
@@ -4082,9 +4082,9 @@
                     }
                 };
 
-            function p(t, e) {
-                n.TooltipManager.assign(t, "ScoreboardTooltip", {
-                    traString: e,
+            function p(e, t) {
+                n.TooltipManager.assign(e, "ScoreboardTooltip", {
+                    traString: t,
                     tra: this.get("tra")
                 }, {
                     ComponentFactory: n.ComponentFactory,
@@ -4099,7 +4099,7 @@
                     }
                 })
             }
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-team-data-component"],
                 layout: a(118),
                 teamKdaOverride: n.Ember.computed("queueId", (function() {
@@ -4115,62 +4115,62 @@
                     return !o.GAME_MODES_WITHOUT_CS.includes(this.get("gameMode"))
                 })),
                 teamScore: n.Ember.computed("team.participants.0.stats.playerScore0", "teamKdaOverride.scoreStat", "tra.metadata.locale.id", (function() {
-                    const t = this.get("teamKdaOverride.scoreStat");
-                    if (!t) return;
-                    const e = this.get(`team.participants.0.stats.${t}`) || 0;
-                    return l.default.formatGold(e, this.get("tra.metadata.locale.id"))
+                    const e = this.get("teamKdaOverride.scoreStat");
+                    if (!e) return;
+                    const t = this.get(`team.participants.0.stats.${e}`) || 0;
+                    return l.default.formatGold(t, this.get("tra.metadata.locale.id"))
                 })),
                 teamScoreGrade: n.Ember.computed("team.participants.0.stats.playerScore1", "teamKdaOverride.gradeStat", (function() {
-                    const t = this.get("teamKdaOverride.gradeStat");
-                    if (t) {
-                        const e = this.get(`team.participants.0.stats.${t}`) || i.length;
-                        return i[e - 1]
+                    const e = this.get("teamKdaOverride.gradeStat");
+                    if (e) {
+                        const t = this.get(`team.participants.0.stats.${e}`) || i.length;
+                        return i[t - 1]
                     }
                 })),
                 formattedTeamGold: n.Ember.computed("team", "tra.metadata.locale.id", (function() {
-                    const t = this.get("tra.metadata.locale.id"),
-                        e = this.get("team.gold");
-                    return l.default.formatGold(e, t)
+                    const e = this.get("tra.metadata.locale.id"),
+                        t = this.get("team.gold");
+                    return l.default.formatGold(t, e)
                 })),
                 setupTooltip: n.Ember.on("didInsertElement", (function() {
-                    const t = p.bind(this);
+                    const e = p.bind(this);
                     if (this.get("teamKdaOverride")) {
-                        t(n.Ember.$(this.element).find("." + this.get("teamKdaOverride.styleClass"))[0], this.get("teamKdaOverride.traKey"))
+                        e(n.Ember.$(this.element).find("." + this.get("teamKdaOverride.styleClass"))[0], this.get("teamKdaOverride.traKey"))
                     } else {
-                        t(n.Ember.$(this.element).find(".match-details-team-kill")[0], "MATCH_HISTORY_SCOREBOARD_TEAM_KDA")
+                        e(n.Ember.$(this.element).find(".match-details-team-kill")[0], "MATCH_HISTORY_SCOREBOARD_TEAM_KDA")
                     }
-                    const e = n.Ember.$(this.element).find(".match-details-team-gold")[0],
+                    const t = n.Ember.$(this.element).find(".match-details-team-gold")[0],
                         a = n.Ember.$(this.element).find(".match-details-team-kill-icon")[0];
                     if (this.get("playerCSOverride")) {
-                        t(n.Ember.$(this.element).find("." + this.get("playerCSOverride.styleClass")), this.get("playerCSOverride.traKey"))
+                        e(n.Ember.$(this.element).find("." + this.get("playerCSOverride.styleClass")), this.get("playerCSOverride.traKey"))
                     } else {
-                        t(n.Ember.$(this.element).find(".match-details-team-cs-icon")[0], "MATCH_HISTORY_SCOREBOARD_CS_ICON")
+                        e(n.Ember.$(this.element).find(".match-details-team-cs-icon")[0], "MATCH_HISTORY_SCOREBOARD_CS_ICON")
                     }
                     if (this.get("playerGoldOverride")) {
-                        t(n.Ember.$(this.element).find("." + this.get("playerGoldOverride.styleClass")), this.get("playerGoldOverride.traKey"))
+                        e(n.Ember.$(this.element).find("." + this.get("playerGoldOverride.styleClass")), this.get("playerGoldOverride.traKey"))
                     } else {
-                        t(n.Ember.$(this.element).find(".match-details-team-gold-icon")[0], "MATCH_HISTORY_SCOREBOARD_GOLD_ICON")
+                        e(n.Ember.$(this.element).find(".match-details-team-gold-icon")[0], "MATCH_HISTORY_SCOREBOARD_GOLD_ICON")
                     }
-                    t(e, "MATCH_HISTORY_SCOREBOARD_TEAM_GOLD"), t(a, "MATCH_HISTORY_SCOREBOARD_KDA_ICON")
+                    e(t, "MATCH_HISTORY_SCOREBOARD_TEAM_GOLD"), e(a, "MATCH_HISTORY_SCOREBOARD_KDA_ICON")
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "kYIFbJUr",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-data-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-data-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-data-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-team-data"],["flush-element"],["text","\\n"],["block",["if"],[["get",["teamKdaOverride"]]],null,8,5],["text","  "],["open-element","div",[]],["static-attr","class","match-details-team-right"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-details-team-gold"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-team-gold-count"],["flush-element"],["append",["unknown",["formattedTeamGold"]],false],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-team-gold-coin"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-team-kill-icon ",["helper",["if"],[["get",["isGameModeWithCS"]],"","match-details-team-kill-icon-no-cs"],null]]]],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isGameModeWithCS"]]],null,4],["block",["if"],[["get",["playerGoldOverride"]]],null,1,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-details-team-gold-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["unknown",["playerGoldOverride","styleClass"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","match-details-team-cs-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["dynamic-attr","class",["unknown",["playerCSOverride","styleClass"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["playerCSOverride"]]],null,3,2]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-team-kill"],["flush-element"],["text","\\n      "],["append",["unknown",["team","kills"]],false],["open-element","span",[]],["static-attr","class","match-details-team-k-break"],["flush-element"],["text","/"],["close-element"],["append",["unknown",["team","deaths"]],false],["open-element","span",[]],["static-attr","class","match-details-team-k-break"],["flush-element"],["text","/"],["close-element"],["append",["unknown",["team","assists"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["append",["unknown",["teamScore"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["append",["unknown",["teamScoreGrade"]],false],["open-element","span",[]],["static-attr","class","match-details-team-score-break"],["flush-element"],["close-element"],["text","("],["append",["unknown",["teamScore"]],false],["text",")\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["dynamic-attr","class",["unknown",["teamKdaOverride","styleClass"]],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["teamKdaOverride","gradeStat"]]],null,7,6],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "bdFys3hg",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-data-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-data-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-data-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-team-data"],["flush-element"],["text","\\n"],["block",["if"],[["get",["teamKdaOverride"]]],null,8,5],["text","  "],["open-element","div",[]],["static-attr","class","match-details-team-right"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-details-team-gold"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-team-gold-count"],["flush-element"],["append",["unknown",["formattedTeamGold"]],false],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-team-gold-coin"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-team-kill-icon ",["helper",["if"],[["get",["isGameModeWithCS"]],"","match-details-team-kill-icon-no-cs"],null]]]],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["isGameModeWithCS"]]],null,4],["block",["if"],[["get",["playerGoldOverride"]]],null,1,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-details-team-gold-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["dynamic-attr","class",["unknown",["playerGoldOverride","styleClass"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["static-attr","class","match-details-team-cs-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","div",[]],["dynamic-attr","class",["unknown",["playerCSOverride","styleClass"]],null],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["playerCSOverride"]]],null,3,2]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-team-kill"],["flush-element"],["text","\\n      "],["append",["unknown",["team","kills"]],false],["open-element","span",[]],["static-attr","class","match-details-team-k-break"],["flush-element"],["text","/"],["close-element"],["append",["unknown",["team","deaths"]],false],["open-element","span",[]],["static-attr","class","match-details-team-k-break"],["flush-element"],["text","/"],["close-element"],["append",["unknown",["team","assists"]],false],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["append",["unknown",["teamScore"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["append",["unknown",["teamScoreGrade"]],false],["open-element","span",[]],["static-attr","class","match-details-team-score-break"],["flush-element"],["close-element"],["text","("],["append",["unknown",["teamScore"]],false],["text",")\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["dynamic-attr","class",["unknown",["teamKdaOverride","styleClass"]],null],["flush-element"],["text","\\n"],["block",["if"],[["get",["teamKdaOverride","gradeStat"]]],null,7,6],["text","    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
 
-            function s(t, e, a = "ScoreboardTooltip", s = null) {
-                n.TooltipManager.assign(t, a, {
-                    traString: e,
+            function s(e, t, a = "ScoreboardTooltip", s = null) {
+                n.TooltipManager.assign(e, a, {
+                    traString: t,
                     data: s,
                     tra: this.get("tra")
                 }, {
@@ -4200,7 +4200,7 @@
                 c = new Set([11]),
                 m = new Set([11]),
                 p = new Set([10]);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-team-objectives-component"],
                 layout: a(121),
                 showTower: n.Ember.computed("mapId", (function() {
@@ -4225,15 +4225,15 @@
                     return this.isMapIdInSet(p)
                 })),
                 participantMap: n.Ember.computed("team.participants", (function() {
-                    const t = {};
-                    return this.get("team.participants").forEach((e => {
-                        t[e.participantId] = !0
-                    })), t
+                    const e = {};
+                    return this.get("team.participants").forEach((t => {
+                        e[t.participantId] = !0
+                    })), e
                 })),
                 elementalData: n.Ember.computed("gameTimeline", (function() {
-                    const t = [];
+                    const e = [];
                     if (this.get("team.dragonKills") > 0 && this.get("gameTimeline.frames")) {
-                        const e = this.get("participantMap"),
+                        const t = this.get("participantMap"),
                             a = this.get("gameTimeline.frames");
                         for (let n = 0; n < a.length; n++) {
                             const {
@@ -4242,76 +4242,76 @@
                             if (s)
                                 for (let a = 0; a < s.length; a++) {
                                     const n = s[a];
-                                    l[n.monsterSubType] && e[n.killerId] && t.push(l[n.monsterSubType])
+                                    l[n.monsterSubType] && t[n.killerId] && e.push(l[n.monsterSubType])
                                 }
                         }
                     }
-                    return t
+                    return e
                 })),
-                isMapIdInSet(t) {
-                    return t.has(this.get("mapId"))
+                isMapIdInSet(e) {
+                    return e.has(this.get("mapId"))
                 },
                 setupTooltip: n.Ember.on("didInsertElement", (function() {
-                    const t = s.bind(this);
+                    const e = s.bind(this);
                     if (this.get("showTower")) {
-                        t(n.Ember.$(this.element).find(".tower-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_TOWER")
+                        e(n.Ember.$(this.element).find(".tower-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_TOWER")
                     }
                     if (this.get("showInhib")) {
-                        t(n.Ember.$(this.element).find(".inhibitor-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_INHIBITOR")
+                        e(n.Ember.$(this.element).find(".inhibitor-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_INHIBITOR")
                     }
                     if (this.get("showBaron")) {
-                        t(n.Ember.$(this.element).find(".baron-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_BARON")
+                        e(n.Ember.$(this.element).find(".baron-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_BARON")
                     }
                     if (this.get("showDragon")) {
-                        t(n.Ember.$(this.element).find(".dragon-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_DRAGON", "ElementalTooltip", this.get("elementalData"))
+                        e(n.Ember.$(this.element).find(".dragon-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_DRAGON", "ElementalTooltip", this.get("elementalData"))
                     }
                     if (this.get("showRiftHerald")) {
-                        t(n.Ember.$(this.element).find(".rift-herald-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_RIFT_HERALD")
+                        e(n.Ember.$(this.element).find(".rift-herald-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_RIFT_HERALD")
                     }
                     if (this.get("showVilemaw")) {
-                        t(n.Ember.$(this.element).find(".vilemaw-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_VILEMAW")
+                        e(n.Ember.$(this.element).find(".vilemaw-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_VILEMAW")
                     }
                     if (this.get("showHorde")) {
-                        t(n.Ember.$(this.element).find(".horde-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_HORDE")
+                        e(n.Ember.$(this.element).find(".horde-icon")[0], "MATCH_HISTORY_SCOREBOARD_OBJECTIVE_HORDE")
                     }
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "WoVfi4DO",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-objectives-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-objectives-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-objectives-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-right-data"],["flush-element"],["text","\\n"],["block",["if"],[["get",["showTower"]]],null,6],["block",["if"],[["get",["showInhib"]]],null,5],["block",["if"],[["get",["showBaron"]]],null,4],["block",["if"],[["get",["showDragon"]]],null,3],["block",["if"],[["get",["showRiftHerald"]]],null,2],["block",["if"],[["get",["showVilemaw"]]],null,1],["block",["if"],[["get",["showHorde"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon horde-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","hordeKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon vilemaw-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","vilemawKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon rift-herald-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","riftHeraldKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon dragon-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","dragonKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon baron-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","baronKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon inhibitor-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","inhibitorKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon tower-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","towerKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "Gt3oQ/Jq",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-objectives-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-objectives-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\match-details-team-objectives-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-details-right-data"],["flush-element"],["text","\\n"],["block",["if"],[["get",["showTower"]]],null,6],["block",["if"],[["get",["showInhib"]]],null,5],["block",["if"],[["get",["showBaron"]]],null,4],["block",["if"],[["get",["showDragon"]]],null,3],["block",["if"],[["get",["showRiftHerald"]]],null,2],["block",["if"],[["get",["showVilemaw"]]],null,1],["block",["if"],[["get",["showHorde"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon horde-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","hordeKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon vilemaw-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","vilemawKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon rift-herald-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","riftHeraldKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon dragon-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","dragonKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon baron-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","baronKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon inhibitor-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","inhibitorKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-details-right-data-item"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-icon tower-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-details-right-data-text"],["flush-element"],["append",["unknown",["team","towerKills"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             const l = n.Ember.Component.extend({
                 layout: a(123),
@@ -4324,40 +4324,40 @@
                 name: "ScoreboardTooltip",
                 ScoreboardTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "ZboVDGN8",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\scoreboard-tooltip-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\scoreboard-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["unknown",["text"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "NhcN+RfB",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\scoreboard-tooltip-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\scoreboard-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["unknown",["text"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             a(125);
             const l = n.Ember.Component.extend({
@@ -4372,43 +4372,43 @@
                 name: "ElementalTooltip",
                 ElementalTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "jQld4EqC",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\elemental-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\elemental-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\elemental-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["unknown",["text"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["elementalData"]]],null,1],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-elemental-icon ",["get",["d"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["d"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-details-elemental-data"],["flush-element"],["text","\\n"],["block",["each"],[["get",["elementalData"]]],null,0],["text","      "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "zA2c73Nz",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\elemental-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\elemental-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\elemental-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","lol-uikit-content-block",[]],["static-attr","type","tooltip-system"],["flush-element"],["text","\\n    "],["open-element","p",[]],["flush-element"],["append",["unknown",["text"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["elementalData"]]],null,1],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-details-elemental-icon ",["get",["d"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["d"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","match-details-elemental-data"],["flush-element"],["text","\\n"],["block",["each"],[["get",["elementalData"]]],null,0],["text","      "],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             a(128);
             const l = n.Ember.Component.extend({
@@ -4419,43 +4419,43 @@
                 name: "ItemTooltip",
                 ItemTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "ztcDVEfP",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\item-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\item-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\item-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-history-item-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-item-info"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","class","match-item-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-item-right"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-history-tooltip-title"],["flush-element"],["append",["unknown",["item","name"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-item-price"],["flush-element"],["append",["unknown",["item","priceTotal"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["flush-element"],["text","\\n      "],["open-element","lol-uikit-game-data-markup",[]],["static-attr","type","item"],["dynamic-attr","markup",["concat",[["unknown",["item","description"]]]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "z9C6z9Va",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\item-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\item-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\item-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-history-item-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-item-info"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","class","match-item-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-item-right"],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-history-tooltip-title"],["flush-element"],["append",["unknown",["item","name"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-item-price"],["flush-element"],["append",["unknown",["item","priceTotal"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["flush-element"],["text","\\n      "],["open-element","lol-uikit-game-data-markup",[]],["static-attr","type","item"],["dynamic-attr","markup",["concat",[["unknown",["item","description"]]]]],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             a(131);
             const l = n.Ember.Component.extend({
@@ -4469,43 +4469,43 @@
                 name: "SpellTooltip",
                 SpellTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "loK9v924",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\spell-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\spell-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\spell-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-history-item-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-spell-icon-tooltip-header"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["spell","iconPath"]]]]],["static-attr","class","match-spell-icon-tooltip-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-spell-icon-tooltip-name"],["flush-element"],["append",["unknown",["spell","name"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-spell-icon-tooltip-level"],["flush-element"],["append",["unknown",["spellLvlLbl"]],false],["text"," "],["append",["unknown",["spell","summonerLevel"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","match-spell-icon-description"],["flush-element"],["append",["unknown",["spell","description"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "m9DNi4lm",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\spell-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\spell-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\spell-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-history-item-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-spell-icon-tooltip-header"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["spell","iconPath"]]]]],["static-attr","class","match-spell-icon-tooltip-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-spell-icon-tooltip-name"],["flush-element"],["append",["unknown",["spell","name"]],false],["close-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-spell-icon-tooltip-level"],["flush-element"],["append",["unknown",["spellLvlLbl"]],false],["text"," "],["append",["unknown",["spell","summonerLevel"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","match-spell-icon-description"],["flush-element"],["append",["unknown",["spell","description"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            var n = function(t, e) {
-                if (!e && t && t.__esModule) return t;
-                if (null === t || "object" != typeof t && "function" != typeof t) return {
-                    default: t
+            var n = function(e, t) {
+                if (!t && e && e.__esModule) return e;
+                if (null === e || "object" != typeof e && "function" != typeof e) return {
+                    default: e
                 };
-                var a = s(e);
-                if (a && a.has(t)) return a.get(t);
+                var a = s(t);
+                if (a && a.has(e)) return a.get(e);
                 var n = {},
                     l = Object.defineProperty && Object.getOwnPropertyDescriptor;
-                for (var o in t)
-                    if ("default" !== o && Object.prototype.hasOwnProperty.call(t, o)) {
-                        var i = l ? Object.getOwnPropertyDescriptor(t, o) : null;
-                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = t[o]
-                    } n.default = t, a && a.set(t, n);
+                for (var o in e)
+                    if ("default" !== o && Object.prototype.hasOwnProperty.call(e, o)) {
+                        var i = l ? Object.getOwnPropertyDescriptor(e, o) : null;
+                        i && (i.get || i.set) ? Object.defineProperty(n, o, i) : n[o] = e[o]
+                    } n.default = e, a && a.set(e, n);
                 return n
             }(a(1));
 
-            function s(t) {
+            function s(e) {
                 if ("function" != typeof WeakMap) return null;
-                var e = new WeakMap,
+                var t = new WeakMap,
                     a = new WeakMap;
-                return (s = function(t) {
-                    return t ? a : e
-                })(t)
+                return (s = function(e) {
+                    return e ? a : t
+                })(e)
             }
             a(134);
             const l = n.Ember.Component.extend({
@@ -4522,35 +4522,35 @@
                 name: "KeystoneTooltip",
                 KeystoneTooltipComponent: l,
                 ComponentFactory: n.default.ComponentFactory
-            }), t.exports = l
-        }, (t, e, a) => {
+            }), e.exports = l
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "aSWcc8N3",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\keystone-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\keystone-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\keystone-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-history-item-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-keystone-icon-tooltip-header"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["keystone","iconPath"]]]]],["static-attr","class","match-keystone-icon-tooltip-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-keystone-icon-tooltip-name"],["flush-element"],["append",["helper",["sanitize"],[["get",["keystone","name"]]],[["config"],[["get",["sanitizeConfig"]]]]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","match-keystone-icon-description"],["flush-element"],["append",["helper",["sanitize"],[["get",["keystone","shortDesc"]]],[["config"],[["get",["sanitizeConfig"]]]]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "Ab/agxbJ",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\keystone-tooltip-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\keystone-tooltip-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\keystone-tooltip-component\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-tooltip",[]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-history-item-tooltip"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-keystone-icon-tooltip-header"],["flush-element"],["text","\\n      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["keystone","iconPath"]]]]],["static-attr","class","match-keystone-icon-tooltip-icon"],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["flush-element"],["text","\\n        "],["open-element","div",[]],["static-attr","class","match-keystone-icon-tooltip-name"],["flush-element"],["append",["helper",["sanitize"],[["get",["keystone","name"]]],[["config"],[["get",["sanitizeConfig"]]]]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","match-keystone-icon-description"],["flush-element"],["append",["helper",["sanitize"],[["get",["keystone","shortDesc"]]],[["config"],[["get",["sanitizeConfig"]]]]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(137),
                 champIconClass: null,
                 champ: n.Ember.computed("champId", (function() {
                     return this.get("champions").get(this.get("champId"))
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "A6j0iNdU",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\champ-icon-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\champ-icon-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["champ"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champ","squarePortraitPath"]]]]],["static-attr","alt",""],["dynamic-attr","class",["concat",[["unknown",["champIconClass"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "0ohBBXSA",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\champ-icon-component\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\champ-icon-component\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["champ"]]],null,1,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","  "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champ","squarePortraitPath"]]]]],["static-attr","alt",""],["dynamic-attr","class",["concat",[["unknown",["champIconClass"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n, s = a(1),
                 l = (n = a(9)) && n.__esModule ? n : {
@@ -4570,13 +4570,13 @@
                 1001: "playerScore1"
             };
 
-            function d(t, e) {
+            function d(e, t) {
                 return function() {
-                    const a = this.get(t);
-                    return this.get(e).map((t => a.get(t)))
+                    const a = this.get(e);
+                    return this.get(t).map((e => a.get(e)))
                 }
             }
-            t.exports = r.extend({
+            e.exports = r.extend({
                 layout: a(141),
                 classNames: ["player-history-object"],
                 classNameBindings: ["selectable", "isCurrentParticipant:me", "showHighLightClass:high-spec-highlight", "wasSevereTransgressor:has-subtitle"],
@@ -4605,44 +4605,44 @@
                 _playerNames: s.playerNames,
                 playerReportsService: s.Ember.inject.service("player-reports"),
                 goldEarnedDisplay: c("participant.stats", "tra.metadata.locale.id", (function() {
-                    const t = this.get("participant.goldEarned"),
-                        e = this.get("tra.metadata.locale.id");
-                    return l.default.formatGold(t, e)
+                    const e = this.get("participant.goldEarned"),
+                        t = this.get("tra.metadata.locale.id");
+                    return l.default.formatGold(e, t)
                 })),
                 modeHasMinions: s.Ember.computed("gameMode", (function() {
                     return !i.GAME_MODES_WITHOUT_CS.includes(this.get("gameMode"))
                 })),
                 isCurrentParticipant: s.Ember.computed("currentParticipant", "participant", (function() {
                     if (!this.get("currentParticipant.player")) return !1;
-                    const t = this.get("currentParticipant").player,
+                    const e = this.get("currentParticipant").player,
                         {
-                            player: e
+                            player: t
                         } = this.get("participant");
-                    return t.summonerId === e.summonerId
+                    return e.summonerId === t.summonerId
                 })),
                 hasRoleBoundItem: s.Ember.computed("participant", (function() {
-                    const t = this.get("participant");
-                    return t && t.roleBoundItem && 0 !== t.roleBoundItem
+                    const e = this.get("participant");
+                    return e && e.roleBoundItem && 0 !== e.roleBoundItem
                 })),
                 wasSevereTransgressor: s.Ember.computed("participant.stats", (function() {
-                    const t = this.get("participant.stats");
-                    return t && t.wasSevereTransgressor
+                    const e = this.get("participant.stats");
+                    return e && e.wasSevereTransgressor
                 })),
                 roleBoundItemIconPath: s.Ember.computed("hasRoleBoundItem", "participant.roleBoundItem", (function() {
                     if (!this.get("hasRoleBoundItem")) return null;
-                    const t = this.get("items").get(this.get("participant.roleBoundItem"));
-                    return t ? t.iconPath : void 0
+                    const e = this.get("items").get(this.get("participant.roleBoundItem"));
+                    return e ? e.iconPath : void 0
                 })),
                 spellDTOs: c("participant.spellIds.[]", d("spells", "participant.spellIds")),
                 keystone: c("participant.perk0", (function() {
                     if (!this.get("participant.perk0")) return !1;
-                    const t = this.get("participant.perk0");
-                    return this.get("runes").get(t)
+                    const e = this.get("participant.perk0");
+                    return this.get("runes").get(e)
                 })),
                 itemDTOs: c("participant.itemIds.[]", d("items", "participant.itemIds")),
                 champion: c("participant.championId", (function() {
-                    const t = this.get("participant.championId");
-                    return this.get("champions").get(t)
+                    const e = this.get("participant.championId");
+                    return this.get("champions").get(e)
                 })),
                 summonerId: c.readOnly("participant.player.summonerId"),
                 puuid: c.readOnly("participant.player.puuid"),
@@ -4650,43 +4650,43 @@
                 gameName: c.readOnly("participant.player.gameName"),
                 tagLine: c.readOnly("participant.player.tagLine"),
                 playerNames: c("summonerName", "gameName", "tagLine", (function() {
-                    const t = this.get("summonerName"),
-                        e = this.get("gameName"),
+                    const e = this.get("summonerName"),
+                        t = this.get("gameName"),
                         a = this.get("tagLine");
-                    return e && a ? this.get("_playerNames").formatPlayerName({
-                        summonerName: t,
-                        gameName: e,
+                    return t && a ? this.get("_playerNames").formatPlayerName({
+                        summonerName: e,
+                        gameName: t,
                         tagLine: a
-                    }) : t
+                    }) : e
                 })),
                 playerNameFull: c.readOnly("playerNames.playerNameFull"),
                 squarePortraitPath: c("champions", "participant.championId", (function() {
-                    const t = this.get("champions"),
-                        e = this.get("participant.championId");
-                    return t && e ? t.get(e).squarePortraitPath : ""
+                    const e = this.get("champions"),
+                        t = this.get("participant.championId");
+                    return e && t ? e.get(t).squarePortraitPath : ""
                 })),
                 isSummonerBlocked: s.Ember.computed("blockedPlayers.[]", "summonerId", (function() {
-                    return this.get("blockedPlayers").findIndex((t => t.summonerId === this.get("summonerId"))) > -1
+                    return this.get("blockedPlayers").findIndex((e => e.summonerId === this.get("summonerId"))) > -1
                 })),
                 isSummonerFriend: s.Ember.computed("friends.[]", "summonerId", (function() {
-                    return this.get("friends").findIndex((t => t.summonerId === this.get("summonerId"))) > -1
+                    return this.get("friends").findIndex((e => e.summonerId === this.get("summonerId"))) > -1
                 })),
                 showHighLightClass: s.Ember.computed("lowSpecModeSettings", (function() {
-                    const t = this.get("lowSpecModeSettings");
-                    return !(t && t.data && !0 === t.data.potatoModeEnabled)
+                    const e = this.get("lowSpecModeSettings");
+                    return !(e && e.data && !0 === e.data.potatoModeEnabled)
                 })),
                 itemSetsEnabled: c.readOnly("platformConfig.ItemSets.EditorEnabled"),
                 maxItemSets: c("platformConfig.ItemSets.MaxItemSets", (function() {
-                    const t = this.get("platformConfig.ItemSets.MaxItemSets");
-                    return void 0 === t ? 20 : t
+                    const e = this.get("platformConfig.ItemSets.MaxItemSets");
+                    return void 0 === e ? 20 : e
                 })),
                 playerCSDisplay: c("queueId", "participant", (function() {
-                    const t = p[this.get("queueId")];
-                    return t ? this.get(`participant.${t}`) : this.get("participant.minionsPlusNeutralMonstersCount")
+                    const e = p[this.get("queueId")];
+                    return e ? this.get(`participant.${e}`) : this.get("participant.minionsPlusNeutralMonstersCount")
                 })),
                 playerGoldDisplay: c("queueId", "goldEarnedDisplay", (function() {
-                    const t = m[this.get("queueId")];
-                    return t ? this.get(`participant.${t}`) : this.get("goldEarnedDisplay")
+                    const e = m[this.get("queueId")];
+                    return e ? this.get(`participant.${e}`) : this.get("goldEarnedDisplay")
                 })),
                 didInsertElement() {
                     this._super(...arguments), this.addContextMenu()
@@ -4695,40 +4695,40 @@
                     !this.get("hasAssignedTooltip") && this.get("displayTooltip") && this.assignAllTooltips()
                 },
                 addContextMenu() {
-                    this.$()[0].addEventListener("contextmenu", (t => {
-                        const e = this.getMenuItemModel();
-                        e.length > 0 && (s.ContextMenuManager.setMenuItems(e), s.ContextMenuManager.openAtEvent(t))
+                    this.$()[0].addEventListener("contextmenu", (e => {
+                        const t = this.getMenuItemModel();
+                        t.length > 0 && (s.ContextMenuManager.setMenuItems(t), s.ContextMenuManager.openAtEvent(e))
                     }))
                 },
                 isLocalPlayerInGame: c("currentParticipant.player.puuid", "localPuuid", (function() {
                     return this.get("currentParticipant.player.puuid") === this.get("localPuuid")
                 })),
                 hasGameReportWindowExpired: c("gameCreation", (function() {
-                    const t = this.get("gameCreation");
-                    if (!t) return !0;
-                    const e = new Date(t);
-                    return new Date - e > 432e6
+                    const e = this.get("gameCreation");
+                    if (!e) return !0;
+                    const t = new Date(e);
+                    return new Date - t > 432e6
                 })),
                 isPlayerReported: c("playerReportsService.reportedPlayers.[]", "participant.player.puuid", (function() {
-                    const t = this.get("participant.player.puuid"),
-                        e = this.get("playerReportsService.reportedPlayers") || [];
-                    return !!(e && e.length > 0) && e.includes(t)
+                    const e = this.get("participant.player.puuid"),
+                        t = this.get("playerReportsService.reportedPlayers") || [];
+                    return !!(t && t.length > 0) && t.includes(e)
                 })),
                 cannotReportPlayer: c("hasGameReportWindowExpired", "isLocalPlayerInGame", "isPlayerReported", (function() {
-                    const t = this.get("isLocalPlayerInGame"),
-                        e = this.get("hasGameReportWindowExpired");
-                    return this.get("isPlayerReported") || !t || e
+                    const e = this.get("isLocalPlayerInGame"),
+                        t = this.get("hasGameReportWindowExpired");
+                    return this.get("isPlayerReported") || !e || t
                 })),
                 hasAugments: c("gameMode", (function() {
                     return i.GAME_MODES_WITH_AUGMENTS.includes(this.get("gameMode"))
                 })),
                 participantAugments: c("participant", "mapId", (function() {
-                    const t = this.get("participant"),
-                        e = this.get("augments"),
+                    const e = this.get("participant"),
+                        t = this.get("augments"),
                         a = [];
                     for (let n = 1; n <= o.NUMBER_OF_AUGMENTS; ++n) {
-                        const s = t[`playerAugment${n}`] || 0,
-                            l = e.get(s) || {
+                        const s = e[`playerAugment${n}`] || 0,
+                            l = t.get(s) || {
                                 id: 0,
                                 rarity: "none"
                             };
@@ -4737,12 +4737,12 @@
                     return a
                 })),
                 getMenuItemModel: function() {
-                    let t = [];
-                    const e = this.get("participant.player.puuid"),
+                    let e = [];
+                    const t = this.get("participant.player.puuid"),
                         a = this.get("summonerName"),
                         n = this.get("playerNameFull");
                     if (this.get("itemSetsEnabled")) {
-                        const e = this.get("champion"),
+                        const t = this.get("champion"),
                             a = this.get("maxItemSets"),
                             s = this.get("myItemSets"),
                             l = void 0 !== s && void 0 !== s.itemSets && s.itemSets.length >= a,
@@ -4751,16 +4751,16 @@
                                 target: this,
                                 disabled: l,
                                 action: function() {
-                                    this.confirmImportItemSet(e, n)
+                                    this.confirmImportItemSet(t, n)
                                 }
                             };
-                        t.push(o)
+                        e.push(o)
                     }
                     const l = this.get("summonerId");
                     let o;
                     this.get("isSummonerBlocked") ? o = this.get("blockedPlayers").findBy("summonerId", l).id : this.get("isSummonerFriend") && (o = this.get("friends").findBy("summonerId", l).id);
                     const i = this.get("session.summonerId");
-                    if (l === i) return t;
+                    if (l === i) return e;
                     const r = {
                             label: this.get("tra.MATCH_HISTORY_SCOREBOARD_MENU_VIEW_PROFILE"),
                             target: this,
@@ -4804,7 +4804,7 @@
                             summonerName: a,
                             summonerId: l,
                             gameId: this.get("gameId"),
-                            puuid: e
+                            puuid: t
                         }),
                         h = this.get("squarePortraitPath"),
                         g = {
@@ -4815,9 +4815,9 @@
                                 s.SharedReportModalApps.showReportModal(u, h, "LOL", "MATCH_HISTORY")
                             }
                         };
-                    return t = t.concat([r, this.get("isSummonerBlocked") ? m : c, this.get("isSummonerFriend") ? d : p, g]), t
+                    return e = e.concat([r, this.get("isSummonerBlocked") ? m : c, this.get("isSummonerFriend") ? d : p, g]), e
                 },
-                confirmBlockPlayer(t, e, a) {
+                confirmBlockPlayer(e, t, a) {
                     const n = this.get("puuid"),
                         l = (0, s.getProvider)().get("rcp-fe-lol-uikit"),
                         o = l.getTemplateHelper(),
@@ -4837,35 +4837,35 @@
                         m = c.domNode.querySelector(".confirm-friend-actions");
                     m.style.width = "360px", m.querySelector("p").style.textAlign = "left", c.acceptPromise.then((() => {
                         s.db.post("/lol-chat/v1/blocked-players", {
-                            summonerId: t,
+                            summonerId: e,
                             puuid: n,
-                            name: e
+                            name: t
                         })
-                    })).catch((t => {
-                        t && s.logger.error(t)
+                    })).catch((e => {
+                        e && s.logger.error(e)
                     }))
                 },
-                confirmImportItemSet(t, e) {
+                confirmImportItemSet(e, t) {
                     const a = {
-                        items: this.get("itemDTOs").filter(Boolean).map((t => t.id)),
+                        items: this.get("itemDTOs").filter(Boolean).map((e => e.id)),
                         name: this.get("tra").formatString("MATCH_HISTORY_ITEM_SETS_IMPORT_NAME", {
-                            champion: t.name,
-                            summoner: e
+                            champion: e.name,
+                            summoner: t
                         }),
                         maps: [this.get("mapId")],
-                        champions: [t.id]
+                        champions: [e.id]
                     };
-                    (0, s.getProvider)().getOptional("rcp-fe-lol-collections").then((t => t.getItemSetsApi().saveItemSet(a)), (t => s.logger.error("Provider getOptional failure", t)))
+                    (0, s.getProvider)().getOptional("rcp-fe-lol-collections").then((e => e.getItemSetsApi().saveItemSet(a)), (e => s.logger.error("Provider getOptional failure", e)))
                 },
                 assignAllTooltips() {
-                    const t = this.get("spells"),
-                        e = this.get("items"),
+                    const e = this.get("spells"),
+                        t = this.get("items"),
                         a = this.get("runes"),
                         n = this.get("tra"),
                         l = this.$(".player-history-spells img"),
                         o = this.get("participant.spellIds");
-                    l.each((function(e) {
-                        const a = t.get(o[e]);
+                    l.each((function(t) {
+                        const a = e.get(o[t]);
                         a && s.TooltipManager.assign(this, "SpellTooltip", {
                             spell: a,
                             tra: n
@@ -4888,10 +4888,10 @@
                     }));
                     const i = this.$(".player-history-keystone img"),
                         r = this.get("participant.perk0");
-                    i.each((function(t) {
-                        const e = a.get(r);
-                        e && s.TooltipManager.assign(this, "KeystoneTooltip", {
-                            keystone: e,
+                    i.each((function(e) {
+                        const t = a.get(r);
+                        t && s.TooltipManager.assign(this, "KeystoneTooltip", {
+                            keystone: t,
                             tra: n
                         }, {
                             ComponentFactory: s.ComponentFactory,
@@ -4912,8 +4912,8 @@
                     }));
                     const c = this.$(".player-history-item:not(.role-bound-item)"),
                         m = this.get("participant.itemIds");
-                    if (c.each((function(t) {
-                            const a = e.get(m[t]);
+                    if (c.each((function(e) {
+                            const a = t.get(m[e]);
                             a && s.TooltipManager.assign(this, "ItemTooltip", {
                                 item: a
                             }, {
@@ -4932,10 +4932,10 @@
                                 }
                             })
                         })), this.get("hasRoleBoundItem")) {
-                        const t = this.$(".player-history-item.role-bound-item"),
+                        const e = this.$(".player-history-item.role-bound-item"),
                             a = this.get("participant.roleBoundItem"),
-                            n = e.get(a);
-                        n && s.TooltipManager.assign(t[0], "ItemTooltip", {
+                            n = t.get(a);
+                        n && s.TooltipManager.assign(e[0], "ItemTooltip", {
                             item: n
                         }, {
                             ComponentFactory: s.ComponentFactory,
@@ -4954,10 +4954,10 @@
                         })
                     }
                     if (this.get("hasAugments")) {
-                        const t = this.$(".player-history-augment"),
-                            e = this.get("participantAugments");
-                        t.each((function(t) {
-                            const a = e[t];
+                        const e = this.$(".player-history-augment"),
+                            t = this.get("participantAugments");
+                        e.each((function(e) {
+                            const a = t[e];
                             a && a.id && s.TooltipManager.assign(this, "ScoreboardTooltip", {
                                 text: a.simpleNameTRA ? a.simpleNameTRA : a.nameTRA
                             }, {
@@ -4977,30 +4977,30 @@
                     this.set("hasAssignedTooltip", !0)
                 }
             })
-        }, (t, e) => {
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.NUMBER_OF_AUGMENTS = void 0;
-            e.NUMBER_OF_AUGMENTS = 5
-        }, (t, e, a) => {
+            }), t.NUMBER_OF_AUGMENTS = void 0;
+            t.NUMBER_OF_AUGMENTS = 5
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "X5oakMDR",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\player-history-row-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\player-history-row-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\player-history-row-component\\\\index.js\\" "],["text","\\n"],["comment"," add class \\"me\\" to mark my profile to the parent div "],["text","\\n"],["open-element","div",[]],["static-attr","class","player-history-object-wrapper"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-champion"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-champion-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-icon-border"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["champion"]]],null,11,10],["text","      "],["open-element","div",[]],["static-attr","class","player-history-champion-frame"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-lv"],["flush-element"],["append",["unknown",["participant","champLevel"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-result"],["flush-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-result-text ",["unknown",["titleInfo","titleClass"]]]]],["flush-element"],["append",["unknown",["titleInfo","title"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-mode"],["flush-element"],["append",["unknown",["titleInfo","subTitle"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["wasSevereTransgressor"]]],null,9],["text","    "],["open-element","div",[]],["static-attr","class","player-history-team-name"],["flush-element"],["append",["unknown",["clubName"]],false],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-history-keystone"],["flush-element"],["text","\\n"],["block",["if"],[["get",["keystone","iconPath"]]],null,8],["text","    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-history-spells"],["flush-element"],["text","\\n"],["block",["each"],[["get",["spellDTOs"]]],null,7],["text","    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-items ",["helper",["if"],[["get",["hasAugments"]],"player-history-items-with-augments"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasAugments"]]],null,5],["text","    "],["open-element","ul",[]],["static-attr","class","player-history-items-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["itemDTOs"]]],null,3],["block",["if"],[["get",["hasRoleBoundItem"]]],null,1],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["modeHasMinions"]],"player-history-stats","player-history-stats-no-minions"],null]]]],["flush-element"],["text","\\n      "],["open-element","span",[]],["static-attr","class","player-history-stats-kills"],["flush-element"],["text","\\n        "],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["participant","mostKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["participant","kills"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["flush-element"],["append",["unknown",["participant","deaths"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["participant","mostAssists"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["participant","assists"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"],["block",["if"],[["get",["modeHasMinions"]]],null,0],["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-gold ",["helper",["if"],[["get",["participant","mostGoldEarned"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["playerGoldDisplay"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-minions ",["helper",["if"],[["get",["participant","mostMinionKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["playerCSDisplay"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item role-bound-item"],["flush-element"],["text","\\n          "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["roleBoundItemIconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-item-pic"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-item-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item"],["flush-element"],["text","\\n"],["block",["if"],[["get",["item","iconPath"]]],null,2],["text","        "],["close-element"],["text","\\n"]],"locals":["item"]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-augment-border player-history-augment-rarity-",["unknown",["augment","rarity"]]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","player-history-augment"],["dynamic-attr","style",["concat",["-webkit-mask-image: url(",["unknown",["augment","augmentSmallIconPath"]],");"]]],["flush-element"],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["augment"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","player-history-augment-wrapper"],["flush-element"],["text","\\n"],["block",["each"],[["get",["participantAugments"]]],null,4],["text","      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["spell","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-spell-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["spell","iconPath"]]],null,6]],"locals":["spell"]},{"statements":[["text","        "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["keystone","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-keystone-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","player-history-subtitle"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SEVERE_TRANSGRESSOR"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champion","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-champion-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "aqKlx3cA",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\player-history-row-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\player-history-row-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\scoreboard\\\\player-history-row-component\\\\index.js\\" "],["text","\\n"],["comment"," add class \\"me\\" to mark my profile to the parent div "],["text","\\n"],["open-element","div",[]],["static-attr","class","player-history-object-wrapper"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-champion"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-champion-icon"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","player-history-champion-icon-border"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["champion"]]],null,11,10],["text","      "],["open-element","div",[]],["static-attr","class","player-history-champion-frame"],["flush-element"],["close-element"],["text","\\n    "],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-lv"],["flush-element"],["append",["unknown",["participant","champLevel"]],false],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","player-history-result"],["flush-element"],["text","\\n\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-result-text ",["unknown",["titleInfo","titleClass"]]]]],["flush-element"],["append",["unknown",["titleInfo","title"]],false],["close-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","player-history-mode"],["flush-element"],["append",["unknown",["titleInfo","subTitle"]],false],["close-element"],["text","\\n"],["block",["if"],[["get",["wasSevereTransgressor"]]],null,9],["text","    "],["open-element","div",[]],["static-attr","class","player-history-team-name"],["flush-element"],["append",["unknown",["clubName"]],false],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-history-keystone"],["flush-element"],["text","\\n"],["block",["if"],[["get",["keystone","iconPath"]]],null,8],["text","    "],["close-element"],["text","\\n\\n    "],["open-element","div",[]],["static-attr","class","player-history-spells"],["flush-element"],["text","\\n"],["block",["each"],[["get",["spellDTOs"]]],null,7],["text","    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-items ",["helper",["if"],[["get",["hasAugments"]],"player-history-items-with-augments"],null]]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["hasAugments"]]],null,5],["text","    "],["open-element","ul",[]],["static-attr","class","player-history-items-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["itemDTOs"]]],null,3],["block",["if"],[["get",["hasRoleBoundItem"]]],null,1],["text","    "],["close-element"],["text","\\n    "],["open-element","div",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["modeHasMinions"]],"player-history-stats","player-history-stats-no-minions"],null]]]],["flush-element"],["text","\\n      "],["open-element","span",[]],["static-attr","class","player-history-stats-kills"],["flush-element"],["text","\\n        "],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["participant","mostKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["participant","kills"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["flush-element"],["append",["unknown",["participant","deaths"]],false],["close-element"],["text","\\n        /"],["open-element","span",[]],["dynamic-attr","class",["concat",[["helper",["if"],[["get",["participant","mostAssists"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["participant","assists"]],false],["close-element"],["text","\\n      "],["close-element"],["text","\\n"],["block",["if"],[["get",["modeHasMinions"]]],null,0],["text","      "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-gold ",["helper",["if"],[["get",["participant","mostGoldEarned"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["playerGoldDisplay"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["open-element","span",[]],["dynamic-attr","class",["concat",["player-history-stats-minions ",["helper",["if"],[["get",["participant","mostMinionKills"]],"player-history-stats-highest-value"],null]]]],["flush-element"],["append",["unknown",["playerCSDisplay"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item role-bound-item"],["flush-element"],["text","\\n          "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["roleBoundItemIconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-item-pic"],["flush-element"],["close-element"],["text","\\n        "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","            "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-item-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","li",[]],["static-attr","class","player-history-item"],["flush-element"],["text","\\n"],["block",["if"],[["get",["item","iconPath"]]],null,2],["text","        "],["close-element"],["text","\\n"]],"locals":["item"]},{"statements":[["text","          "],["open-element","div",[]],["dynamic-attr","class",["concat",["player-history-augment-border player-history-augment-rarity-",["unknown",["augment","rarity"]]]]],["flush-element"],["text","\\n            "],["open-element","div",[]],["static-attr","class","player-history-augment"],["dynamic-attr","style",["concat",["-webkit-mask-image: url(",["unknown",["augment","augmentSmallIconPath"]],");"]]],["flush-element"],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["augment"]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","player-history-augment-wrapper"],["flush-element"],["text","\\n"],["block",["each"],[["get",["participantAugments"]]],null,4],["text","      "],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","          "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["spell","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-spell-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["spell","iconPath"]]],null,6]],"locals":["spell"]},{"statements":[["text","        "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["keystone","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-keystone-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","div",[]],["static-attr","class","player-history-subtitle"],["flush-element"],["append",["unknown",["tra","MATCH_HISTORY_SEVERE_TRANSGRESSOR"]],false],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champion","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-champion-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(143);
             var s = a(20),
                 l = a(53),
                 o = a(52);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-stats-component"],
                 layout: a(144),
                 stats: n.Ember.inject.service(),
@@ -5013,19 +5013,19 @@
                     })
                 },
                 statsCurrentParticipant: n.Ember.computed("stats.participants", "stats.currentSummonerId", (function() {
-                    const t = this.get("stats.participants"),
-                        e = this.get("stats.currentSummonerId");
-                    if (t) {
-                        const a = t.find((function(t) {
-                            return t.summonerId === e
+                    const e = this.get("stats.participants"),
+                        t = this.get("stats.currentSummonerId");
+                    if (e) {
+                        const a = e.find((function(e) {
+                            return e.summonerId === t
                         }));
-                        return a || t[0]
+                        return a || e[0]
                     }
                 })),
                 myTeamId: n.Ember.computed.alias("statsCurrentParticipant.teamId"),
                 otherTeamId: n.Ember.computed("statsCurrentParticipant", (function() {
-                    const t = this.get("statsCurrentParticipant");
-                    return t && t.teamId === o.TEAM_ID.BLUE ? o.TEAM_ID.RED : o.TEAM_ID.BLUE
+                    const e = this.get("statsCurrentParticipant");
+                    return e && e.teamId === o.TEAM_ID.BLUE ? o.TEAM_ID.RED : o.TEAM_ID.BLUE
                 })),
                 startingSubteamPlacement: null,
                 currentParticipantObserver: n.Ember.observer("stats.participants", "stats.currentSummonerId", (function() {
@@ -5033,13 +5033,13 @@
                 })),
                 sortProperty: ["teamId"],
                 sortedParticipants: n.Ember.computed("stats.participants", "gameMode", "startingSubteamPlacement", "myTeamId", (function() {
-                    let t = this.get("stats.participants");
-                    if (!t || !t.length) return [];
-                    if (this.get("gameMode") === s.CHERRY_GAME_MODE) return this._calculateCherryParticipants(t);
-                    const e = this.get("myTeamId");
-                    return t = t.slice(0).sort((function(t, a) {
-                        return t.teamId === e ? -1 : t.teamId === a.teamId ? 0 : 1
-                    })), t
+                    let e = this.get("stats.participants");
+                    if (!e || !e.length) return [];
+                    if (this.get("gameMode") === s.CHERRY_GAME_MODE) return this._calculateCherryParticipants(e);
+                    const t = this.get("myTeamId");
+                    return e = e.slice(0).sort((function(e, a) {
+                        return e.teamId === t ? -1 : e.teamId === a.teamId ? 0 : 1
+                    })), e
                 })),
                 mapId: n.Ember.computed.alias("gameData.mapId"),
                 gameMode: n.Ember.computed.alias("gameData.gameMode"),
@@ -5050,87 +5050,87 @@
                     return s.CHERRY_SIZE_3_QUEUES.includes(this.get("queueId")) ? s.CHERRY_SUBTEAM_SIZE_3 : s.CHERRY_SUBTEAM_SIZE
                 })),
                 removeAnimationWhenDone: n.Ember.on("didInsertElement", (function() {
-                    const t = n.Ember.$(this.element).find(".match-stats-container")[0];
-                    t.addEventListener("webkitAnimationEnd", (function(e) {
-                        e.target === t && "fade-in" === e.animationName && t.classList.remove("match-details-loading-fade-in")
+                    const e = n.Ember.$(this.element).find(".match-stats-container")[0];
+                    e.addEventListener("webkitAnimationEnd", (function(t) {
+                        t.target === e && "fade-in" === t.animationName && e.classList.remove("match-details-loading-fade-in")
                     }))
                 })),
-                _calculateCherryParticipants(t) {
-                    t = t.slice(0).sort((function(t, e) {
-                        return t.stats.subteamPlacement - e.stats.subteamPlacement
+                _calculateCherryParticipants(e) {
+                    e = e.slice(0).sort((function(e, t) {
+                        return e.stats.subteamPlacement - t.stats.subteamPlacement
                     }));
-                    const e = this.get("subteamSize"),
-                        a = ((this.get("startingSubteamPlacement") || 1) - 1) * e,
-                        n = a + Math.floor(10 / e) * e;
-                    return t.slice(a, n)
+                    const t = this.get("subteamSize"),
+                        a = ((this.get("startingSubteamPlacement") || 1) - 1) * t,
+                        n = a + Math.floor(10 / t) * t;
+                    return e.slice(a, n)
                 },
                 _calculateCherryStartingSubteamPlacement() {
                     if (this.get("gameMode") === s.CHERRY_GAME_MODE) {
                         if (null !== this.get("startingSubteamPlacement")) return;
-                        const t = this.get("stats.participants");
-                        if (!t || !t.length) return;
-                        const e = this.get("statsCurrentParticipant").stats.subteamPlacement || 1,
+                        const e = this.get("stats.participants");
+                        if (!e || !e.length) return;
+                        const t = this.get("statsCurrentParticipant").stats.subteamPlacement || 1,
                             a = Math.floor(10 / this.get("subteamSize")),
-                            n = Math.max(1, e - a + 1);
+                            n = Math.max(1, t - a + 1);
                         this.set("startingSubteamPlacement", n)
                     }
                 },
-                hoverColumn(t) {
-                    n.Lodash.forEach(this.$(".match-history-stats-main"), (e => {
-                        const a = e.querySelectorAll(".match-history-stats-bg-column");
-                        a[t] && a[t].classList.add("hover")
+                hoverColumn(e) {
+                    n.Lodash.forEach(this.$(".match-history-stats-main"), (t => {
+                        const a = t.querySelectorAll(".match-history-stats-bg-column");
+                        a[e] && a[e].classList.add("hover")
                     }));
-                    const e = this.$(".team-avatar-wrapper");
-                    e[t] && e[t].classList.add("hover")
+                    const t = this.$(".team-avatar-wrapper");
+                    t[e] && t[e].classList.add("hover")
                 },
-                removeHoverColumn(t) {
-                    n.Lodash.forEach(this.$(".match-history-stats-main"), (e => {
-                        const a = e.querySelectorAll(".match-history-stats-bg-column");
-                        a[t] && a[t].classList.remove("hover")
+                removeHoverColumn(e) {
+                    n.Lodash.forEach(this.$(".match-history-stats-main"), (t => {
+                        const a = t.querySelectorAll(".match-history-stats-bg-column");
+                        a[e] && a[e].classList.remove("hover")
                     }));
-                    const e = this.$(".team-avatar-wrapper");
-                    e[t] && e[t].classList.remove("hover")
+                    const t = this.$(".team-avatar-wrapper");
+                    t[e] && t[e].classList.remove("hover")
                 },
                 didInsertElement() {
-                    this._super(...arguments), this.element.addEventListener("selectHoverColumnIndex", (t => {
-                        this.hoverColumn(t.columnIndex)
-                    })), this.element.addEventListener("deselectHoverColumnIndex", (t => {
-                        this.removeHoverColumn(t.columnIndex)
+                    this._super(...arguments), this.element.addEventListener("selectHoverColumnIndex", (e => {
+                        this.hoverColumn(e.columnIndex)
+                    })), this.element.addEventListener("deselectHoverColumnIndex", (e => {
+                        this.removeHoverColumn(e.columnIndex)
                     }))
                 },
                 actions: {
                     stopEventPropagation: function() {},
-                    updateStartingSubteamPlacement: function(t) {
+                    updateStartingSubteamPlacement: function(e) {
                         if (this.get("gameMode") === s.CHERRY_GAME_MODE) {
-                            const e = this.get("subteamSize"),
-                                a = Math.floor(10 / e),
+                            const t = this.get("subteamSize"),
+                                a = Math.floor(10 / t),
                                 n = this.get("stats.participants.length"),
-                                s = Math.ceil(n / e);
+                                s = Math.ceil(n / t);
                             let l = this.get("startingSubteamPlacement");
-                            l += t ? 1 : -1, l = Math.min(s - a + 1, l), l = Math.max(1, l), this.set("startingSubteamPlacement", l)
+                            l += e ? 1 : -1, l = Math.min(s - a + 1, l), l = Math.max(1, l), this.set("startingSubteamPlacement", l)
                         }
                     }
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "H3FAG144",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\match-details-stats-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\match-details-stats-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\match-details-stats-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-stats-container ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["modifier",["action"],[["get",[null]],"stopEventPropagation"]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-stats-container-spacer-top"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-stats-teams"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-stats-teams-aligner-spacer"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["showSubteamAvatars"]]],null,2,1],["text","    "],["open-element","div",[]],["static-attr","class","match_details_clearfix"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-stats-table-container"],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["each"],[["get",["tabDescriptions"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["stats-table"],null,[["tab","mapId","gameMode","participants","currentSummonerId"],[["get",["tab"]],["get",["mapId"]],["get",["gameMode"]],["get",["sortedParticipants"]],["get",["stats","currentSummonerId"]]]]],false],["text","\\n"]],"locals":["tab"]},{"statements":[["text","      "],["append",["helper",["team-avatars"],null,[["champions","participants","currentSummonerId","teamId","isMyTeam"],[["get",["champions"]],["get",["sortedParticipants"]],["get",["stats","currentSummonerId"]],["get",["myTeamId"]],true]]],false],["text","\\n      "],["append",["helper",["team-avatars"],null,[["champions","participants","currentSummonerId","teamId","isMyTeam"],[["get",["champions"]],["get",["sortedParticipants"]],["get",["stats","currentSummonerId"]],["get",["otherTeamId"]],false]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["subteam-avatars"],null,[["champions","participants","startingSubteamPlacement","currentSummonerId","subteamSize","updateStartingSubteamPlacement"],[["get",["champions"]],["get",["sortedParticipants"]],["get",["startingSubteamPlacement"]],["get",["stats","currentSummonerId"]],["get",["subteamSize"]],"updateStartingSubteamPlacement"]]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "vzcrs6Fn",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\match-details-stats-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\match-details-stats-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\match-details-stats-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-stats-container ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["modifier",["action"],[["get",[null]],"stopEventPropagation"]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-stats-container-spacer-top"],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-stats-teams"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","match-stats-teams-aligner-spacer"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["showSubteamAvatars"]]],null,2,1],["text","    "],["open-element","div",[]],["static-attr","class","match_details_clearfix"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-stats-table-container"],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["each"],[["get",["tabDescriptions"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["stats-table"],null,[["tab","mapId","gameMode","participants","currentSummonerId"],[["get",["tab"]],["get",["mapId"]],["get",["gameMode"]],["get",["sortedParticipants"]],["get",["stats","currentSummonerId"]]]]],false],["text","\\n"]],"locals":["tab"]},{"statements":[["text","      "],["append",["helper",["team-avatars"],null,[["champions","participants","currentSummonerId","teamId","isMyTeam"],[["get",["champions"]],["get",["sortedParticipants"]],["get",["stats","currentSummonerId"]],["get",["myTeamId"]],true]]],false],["text","\\n      "],["append",["helper",["team-avatars"],null,[["champions","participants","currentSummonerId","teamId","isMyTeam"],[["get",["champions"]],["get",["sortedParticipants"]],["get",["stats","currentSummonerId"]],["get",["otherTeamId"]],false]]],false],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["append",["helper",["subteam-avatars"],null,[["champions","participants","startingSubteamPlacement","currentSummonerId","subteamSize","updateStartingSubteamPlacement"],[["get",["champions"]],["get",["sortedParticipants"]],["get",["startingSubteamPlacement"]],["get",["stats","currentSummonerId"]],["get",["subteamSize"]],"updateStartingSubteamPlacement"]]],false],["text","\\n"]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, t => {
+        }, e => {
             "use strict";
-            t.exports = JSON.parse('[{"name":"MATCH_HISTORY_STATS_TAB_COMBAT","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_KDA","key":["kills","deaths","assists"],"format":"concatKDA"},{"name":"MATCH_HISTORY_STATS_ATTR_LARGEST_KILLING_SPREE","key":"largestKillingSpree"},{"name":"MATCH_HISTORY_STATS_ATTR_LARGEST_MULTI_KILL","key":"largestMultiKill"},{"name":"MATCH_HISTORY_STATS_ATTR_TIME_CCING_OTHERS","key":"timeCCingOthers","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_FIRST_BLOOD","key":"firstBloodKill","format":"firstBloodFormatter"}]},{"name":"MATCH_HISTORY_STATS_TAB_DMG","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_TOTAL","key":"totalDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_PHYSICAL","key":"physicalDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_MAGICAL","key":"magicDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_TRUE","key":"trueDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TOTAL","key":"totalDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_PHYSICAL","key":"physicalDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_MAGICAL","key":"magicDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TRUE","key":"trueDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_LARGEST_CRITICAL_STRIKE","key":"largestCriticalStrike","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TOTAL_TURRETS","key":"damageDealtToTurrets","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TOTAL_OBJECTIVES","key":"damageDealtToObjectives","format":"number"}]},{"name":"MATCH_HISTORY_STATS_TAB_DMG_TAKEN_HEALED","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_DMG_HEALED","key":"totalHeal","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_HEAL_ON_TEAMMATES","key":"totalHealsOnTeammates","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES","key":"totalDamageShieldedOnTeammates","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_TOTAL","key":"totalDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_PHYSICAL","key":"physicalDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_MAGICAL","key":"magicalDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_TRUE","key":"trueDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_SELF_MITIGATED","key":"damageSelfMitigated","format":"number"}]},{"name":"MATCH_HISTORY_STATS_TAB_VISION","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_VISION_SCORE","key":"visionScore"},{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_PLACED","key":"wardsPlaced"},{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_DESTROYED","key":"wardsKilled"},{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_PURCHASED_VISION","key":"visionWardsBoughtInGame"}]},{"name":"MATCH_HISTORY_STATS_TAB_INCOME","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_GOLD_EARNED","key":"goldEarned","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_GOLD_SPENT","key":"goldSpent","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_MINION","key":"totalMinionsKilled","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_NEUTRAL","key":"neutralMinionsKilled","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_NEUTRAL_JUNGLE_TEAM","key":"neutralMinionsKilledTeamJungle","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_NEUTRAL_JUNGLE_ENEMY","key":"neutralMinionsKilledEnemyJungle","hideOnMurderBridge":true}]},{"name":"MATCH_HISTORY_STATS_TAB_MISC","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_MISC_TOWERS_DESTROYED","key":"turretKills"},{"name":"MATCH_HISTORY_STATS_ATTR_MISC_INHIBITORS_DESTROYED","key":"inhibitorKills"}]}]')
-        }, (t, e, a) => {
+            e.exports = JSON.parse('[{"name":"MATCH_HISTORY_STATS_TAB_COMBAT","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_KDA","key":["kills","deaths","assists"],"format":"concatKDA"},{"name":"MATCH_HISTORY_STATS_ATTR_LARGEST_KILLING_SPREE","key":"largestKillingSpree"},{"name":"MATCH_HISTORY_STATS_ATTR_LARGEST_MULTI_KILL","key":"largestMultiKill"},{"name":"MATCH_HISTORY_STATS_ATTR_TIME_CCING_OTHERS","key":"timeCCingOthers","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_FIRST_BLOOD","key":"firstBloodKill","format":"firstBloodFormatter"}]},{"name":"MATCH_HISTORY_STATS_TAB_DMG","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_TOTAL","key":"totalDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_PHYSICAL","key":"physicalDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_MAGICAL","key":"magicDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_CHAMPION_TRUE","key":"trueDamageDealtToChampions","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TOTAL","key":"totalDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_PHYSICAL","key":"physicalDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_MAGICAL","key":"magicDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TRUE","key":"trueDamageDealt","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_LARGEST_CRITICAL_STRIKE","key":"largestCriticalStrike","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TOTAL_TURRETS","key":"damageDealtToTurrets","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_DEALT_TOTAL_OBJECTIVES","key":"damageDealtToObjectives","format":"number"}]},{"name":"MATCH_HISTORY_STATS_TAB_DMG_TAKEN_HEALED","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_DMG_HEALED","key":"totalHeal","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_HEAL_ON_TEAMMATES","key":"totalHealsOnTeammates","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES","key":"totalDamageShieldedOnTeammates","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_TOTAL","key":"totalDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_PHYSICAL","key":"physicalDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_MAGICAL","key":"magicalDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_TAKEN_TRUE","key":"trueDamageTaken","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_DMG_SELF_MITIGATED","key":"damageSelfMitigated","format":"number"}]},{"name":"MATCH_HISTORY_STATS_TAB_VISION","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_VISION_SCORE","key":"visionScore"},{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_PLACED","key":"wardsPlaced"},{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_DESTROYED","key":"wardsKilled"},{"name":"MATCH_HISTORY_STATS_ATTR_WARDS_PURCHASED_VISION","key":"visionWardsBoughtInGame"}]},{"name":"MATCH_HISTORY_STATS_TAB_INCOME","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_GOLD_EARNED","key":"goldEarned","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_GOLD_SPENT","key":"goldSpent","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_MINION","key":"totalMinionsKilled","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_NEUTRAL","key":"neutralMinionsKilled","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_NEUTRAL_JUNGLE_TEAM","key":"neutralMinionsKilledTeamJungle","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_STATS_ATTR_KILLED_NEUTRAL_JUNGLE_ENEMY","key":"neutralMinionsKilledEnemyJungle","hideOnMurderBridge":true}]},{"name":"MATCH_HISTORY_STATS_TAB_MISC","attributes":[{"name":"MATCH_HISTORY_STATS_ATTR_MISC_TOWERS_DESTROYED","key":"turretKills"},{"name":"MATCH_HISTORY_STATS_ATTR_MISC_INHIBITORS_DESTROYED","key":"inhibitorKills"}]}]')
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(147);
             var s = a(20);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(148),
                 classNames: ["subteam-avatars-container"],
                 participants: null,
@@ -5138,44 +5138,44 @@
                 currentSummonerId: "",
                 subteamSize: s.CHERRY_SUBTEAM_SIZE,
                 subteams: n.Ember.computed("participants", "participants.[]", "currentSummonerId", (function() {
-                    const t = [];
-                    let e = [],
+                    const e = [];
+                    let t = [],
                         a = this.get("startingSubteamPlacement") || 1,
                         n = !1;
                     return this.get("participants").forEach(((l, o) => {
-                        if (e.push(l), l.summonerId === this.get("currentSummonerId") && (n = !0), (o + 1) % this.get("subteamSize") == 0) {
-                            const o = s.CHERRY_SUBTEAM_DISPLAY_DATA.find((t => t.subteamId === l.stats.playerSubteamId));
-                            t.push({
+                        if (t.push(l), l.summonerId === this.get("currentSummonerId") && (n = !0), (o + 1) % this.get("subteamSize") == 0) {
+                            const o = s.CHERRY_SUBTEAM_DISPLAY_DATA.find((e => e.subteamId === l.stats.playerSubteamId));
+                            e.push({
                                 placement: this.get(`tra.MATCH_HISTORY_MODE_PLACEMENT_${a}`),
                                 subteamId: l.stats.playerSubteamId,
                                 subteamIcon: o ? o.display.icon : "",
                                 subteamGradient: o ? o.display.iconGradient : "",
                                 isLocalSubteam: n,
-                                participants: [...e]
-                            }), e = [], ++a, n = !1
+                                participants: [...t]
+                            }), t = [], ++a, n = !1
                         }
-                    })), t
+                    })), e
                 })),
                 actions: {
-                    navigateSubteams: function(t) {
-                        this.sendAction("updateStartingSubteamPlacement", t)
+                    navigateSubteams: function(e) {
+                        this.sendAction("updateStartingSubteamPlacement", e)
                     }
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "bWz9+Nm8",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\subteam-avatars-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\subteam-avatars-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\subteam-avatars-component\\\\index.js\\" "],["text","\\n"],["block",["each"],[["get",["subteams"]]],null,1],["open-element","div",[]],["static-attr","class","subteam-navigation-arrow subteam-navigation-left"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"navigateSubteams",false],null],null],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","subteam-navigation-arrow subteam-navigation-right"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"navigateSubteams",true],null],null],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match_details_clearfix"],["flush-element"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["team-avatar"],null,[["champions","participant","participants","currentSummonerId","isHexakill"],[["get",["champions"]],["get",["participant"]],["get",["participants"]],["get",["currentSummonerId"]],false]]],false],["text","\\n"]],"locals":["participant"]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["subteams-avatar-subteam-container ",["helper",["if"],[["get",["subteam","isLocalSubteam"]],"local-subteam"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-placement-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["subteam","subteamIcon"]],")"]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-gradient-overlay"],["dynamic-attr","style",["concat",["background: ",["unknown",["subteam","subteamGradient"]]]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-placement"],["flush-element"],["append",["unknown",["subteam","placement"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"],["block",["each"],[["get",["subteam","participants"]]],null,0],["text","  "],["close-element"],["text","\\n"]],"locals":["subteam"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "x1fckKLp",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\subteam-avatars-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\subteam-avatars-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\subteam-avatars-component\\\\index.js\\" "],["text","\\n"],["block",["each"],[["get",["subteams"]]],null,1],["open-element","div",[]],["static-attr","class","subteam-navigation-arrow subteam-navigation-left"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"navigateSubteams",false],null],null],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","subteam-navigation-arrow subteam-navigation-right"],["dynamic-attr","onclick",["helper",["action"],[["get",[null]],"navigateSubteams",true],null],null],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match_details_clearfix"],["flush-element"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["team-avatar"],null,[["champions","participant","participants","currentSummonerId","isHexakill"],[["get",["champions"]],["get",["participant"]],["get",["participants"]],["get",["currentSummonerId"]],false]]],false],["text","\\n"]],"locals":["participant"]},{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["subteams-avatar-subteam-container ",["helper",["if"],[["get",["subteam","isLocalSubteam"]],"local-subteam"],null]]]],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-placement-container"],["flush-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-icon"],["dynamic-attr","style",["concat",["background-image: url(",["unknown",["subteam","subteamIcon"]],")"]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-gradient-overlay"],["dynamic-attr","style",["concat",["background: ",["unknown",["subteam","subteamGradient"]]]]],["flush-element"],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","subteams-avatar-subteam-placement"],["flush-element"],["append",["unknown",["subteam","placement"]],false],["close-element"],["text","\\n    "],["close-element"],["text","\\n"],["block",["each"],[["get",["subteam","participants"]]],null,0],["text","  "],["close-element"],["text","\\n"]],"locals":["subteam"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
-            a(150), t.exports = n.Ember.Component.extend({
+            a(150), e.exports = n.Ember.Component.extend({
                 layout: a(151),
                 classNames: ["team-avatar-container"],
                 classNameBindings: ["teamStyle"],
@@ -5193,20 +5193,20 @@
                     })
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "2bWakOB1",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatars-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatars-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatars-component\\\\index.js\\" "],["text","\\n"],["block",["each"],[["get",["validParticipants"]]],null,0],["open-element","div",[]],["static-attr","class","match_details_clearfix"],["flush-element"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["team-avatar"],null,[["champions","participant","participants","currentSummonerId","isHexakill"],[["get",["champions"]],["get",["participant"]],["get",["participants"]],["get",["currentSummonerId"]],["get",["isHexakill"]]]]],false],["text","\\n"]],"locals":["participant"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "YNJCzvtK",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatars-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatars-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatars-component\\\\index.js\\" "],["text","\\n"],["block",["each"],[["get",["validParticipants"]]],null,0],["open-element","div",[]],["static-attr","class","match_details_clearfix"],["flush-element"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["append",["helper",["team-avatar"],null,[["champions","participant","participants","currentSummonerId","isHexakill"],[["get",["champions"]],["get",["participant"]],["get",["participants"]],["get",["currentSummonerId"]],["get",["isHexakill"]]]]],false],["text","\\n"]],"locals":["participant"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(153),
                 classNames: ["team-avatar-wrapper"],
                 classNameBindings: ["isCurrent:current", "isHexakill:hexakill"],
@@ -5221,35 +5221,35 @@
                     return this.get("champions").get(this.get("participant.championId")).squarePortraitPath
                 })),
                 mouseEnter: function() {
-                    const t = new Event("selectHoverColumnIndex", {
+                    const e = new Event("selectHoverColumnIndex", {
                         bubbles: !0
                     });
-                    t.columnIndex = this.get("currentParticipantIndex"), this.element.dispatchEvent(t)
+                    e.columnIndex = this.get("currentParticipantIndex"), this.element.dispatchEvent(e)
                 },
                 mouseLeave: function() {
-                    const t = new Event("deselectHoverColumnIndex", {
+                    const e = new Event("deselectHoverColumnIndex", {
                         bubbles: !0
                     });
-                    t.columnIndex = this.get("currentParticipantIndex"), this.element.dispatchEvent(t)
+                    e.columnIndex = this.get("currentParticipantIndex"), this.element.dispatchEvent(e)
                 },
                 isCurrent: n.Ember.computed("currentSummonerId", "summonerId", (function() {
                     return !!this.get("currentSummonerId") && this.get("currentSummonerId") === this.get("summonerId")
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "JIjBZI3J",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatar\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatar\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["team-avatar-outer ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["team-avatar-border ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["team-avatar ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["text","\\n    "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["avatarSrc"]]]]],["static-attr","alt",""],["dynamic-attr","class",["concat",["team-avatar-img ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "l35nFDwW",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatar\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\team-avatar\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["team-avatar-outer ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["team-avatar-border ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["close-element"],["text","\\n  "],["open-element","div",[]],["dynamic-attr","class",["concat",["team-avatar ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["text","\\n    "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["avatarSrc"]]]]],["static-attr","alt",""],["dynamic-attr","class",["concat",["team-avatar-img ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]]]],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(155);
             var s = a(15),
                 l = a(53);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(156),
                 classNames: ["match-history-stats-wrapper"],
                 classNameBindings: ["openStyle"],
@@ -5274,28 +5274,28 @@
                     }
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "pAQfjjVO",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-table-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-table-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-table-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-stats-header"],["modifier",["action"],[["get",[null]],"toggle"]],["flush-element"],["append",["unknown",["headerText"]],false],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-stats-main"],["flush-element"],["text","\\n  "],["append",["helper",["stats-bg"],null,[["currentSummonerId","gameMode","players"],[["get",["currentSummonerId"]],["get",["gameMode"]],["get",["participants"]]]]],false],["text","\\n\\n  "],["open-element","table",[]],["static-attr","class","match-history-stats-tb"],["static-attr","border","0"],["static-attr","cellspacing","0"],["static-attr","cellpadding","0"],["static-attr","ondragstart","return false;"],["static-attr","ondrop","return false;"],["flush-element"],["text","\\n"],["block",["each"],[["get",["tab","attributes"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["stats-row"],null,[["attr","mapId","participants","currentSummonerId"],[["get",["attr"]],["get",["mapId"]],["get",["participants"]],["get",["currentSummonerId"]]]]],false],["text","\\n"]],"locals":["attr"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "9oUTOqgi",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-table-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-table-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-table-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-stats-header"],["modifier",["action"],[["get",[null]],"toggle"]],["flush-element"],["append",["unknown",["headerText"]],false],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-stats-main"],["flush-element"],["text","\\n  "],["append",["helper",["stats-bg"],null,[["currentSummonerId","gameMode","players"],[["get",["currentSummonerId"]],["get",["gameMode"]],["get",["participants"]]]]],false],["text","\\n\\n  "],["open-element","table",[]],["static-attr","class","match-history-stats-tb"],["static-attr","border","0"],["static-attr","cellspacing","0"],["static-attr","cellpadding","0"],["static-attr","ondragstart","return false;"],["static-attr","ondrop","return false;"],["flush-element"],["text","\\n"],["block",["each"],[["get",["tab","attributes"]]],null,0],["text","  "],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","      "],["append",["helper",["stats-row"],null,[["attr","mapId","participants","currentSummonerId"],[["get",["attr"]],["get",["mapId"]],["get",["participants"]],["get",["currentSummonerId"]]]]],false],["text","\\n"]],"locals":["attr"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1),
                 s = o(a(158)),
                 l = o(a(9));
 
-            function o(t) {
-                return t && t.__esModule ? t : {
-                    default: t
+            function o(e) {
+                return e && e.__esModule ? e : {
+                    default: e
                 }
             }
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 tagName: "tr",
                 attr: null,
                 localizedRowName: n.Ember.computed("attr.name", (function() {
@@ -5305,25 +5305,25 @@
                 index: null,
                 participants: null,
                 cellContents: n.Ember.computed("participants", "tra.metadata.locale.id", (function() {
-                    const t = this.get("attr.key"),
-                        e = this.get("attr.format"),
+                    const e = this.get("attr.key"),
+                        t = this.get("attr.format"),
                         a = this.get("tra.metadata.locale.id"),
                         n = this.get("currentSummonerId");
                     return this.get("participants").map((function(o) {
-                        let i = o.stats[t],
+                        let i = o.stats[e],
                             r = !1;
-                        switch (e) {
+                        switch (t) {
                             case "concatKDA":
-                                i = s.default.concatKDA(o.stats[t[0]], o.stats[t[1]], o.stats[t[2]]);
+                                i = s.default.concatKDA(o.stats[e[0]], o.stats[e[1]], o.stats[e[2]]);
                                 break;
                             case "firstBloodFormatter":
-                                i = s.default.firstBloodFormatter(o.stats[t]), r = !0;
+                                i = s.default.firstBloodFormatter(o.stats[e]), r = !0;
                                 break;
                             case "number":
-                                i = l.default.formatGold(o.stats[t], a);
+                                i = l.default.formatGold(o.stats[e], a);
                                 break;
                             default:
-                                i = o.stats[t]
+                                i = o.stats[e]
                         }
                         return {
                             content: i,
@@ -5333,124 +5333,124 @@
                     }))
                 })),
                 isParticipantsPopulated: n.Ember.computed("participants", (function() {
-                    const t = this.get("participants");
-                    return !(!t || Array.isArray(t) && !t[0])
+                    const e = this.get("participants");
+                    return !(!e || Array.isArray(e) && !e[0])
                 })),
                 isAttrWithData: n.Ember.computed("attr", "isParticipantsPopulated", (function() {
                     if (!this.get("isParticipantsPopulated")) return !1;
-                    const t = this.get("attr"),
-                        e = this.get("participants");
-                    if (t && Array.isArray(t.key)) t.key.forEach((function(t) {
-                        if (void 0 === e[0].stats[t]) return !1
+                    const e = this.get("attr"),
+                        t = this.get("participants");
+                    if (e && Array.isArray(e.key)) e.key.forEach((function(e) {
+                        if (void 0 === t[0].stats[e]) return !1
                     }));
-                    else if (t && void 0 === e[0].stats[t.key]) return !1;
+                    else if (e && void 0 === t[0].stats[e.key]) return !1;
                     return !0
                 })),
                 showStat: n.Ember.computed("attr.hideOnMurderBridge", "mapId", (function() {
-                    const t = this.get("mapId"),
-                        e = this.get("attr.hideOnMurderBridge");
-                    return void 0 === e || !0 === e && 12 !== t && 14 !== t
+                    const e = this.get("mapId"),
+                        t = this.get("attr.hideOnMurderBridge");
+                    return void 0 === t || !0 === t && 12 !== e && 14 !== e
                 })),
                 isVisible: n.Ember.computed.and("isAttrWithData", "showStat"),
                 isHexakill: n.Ember.computed("participants", (function() {
                     return 12 === this.get("participants").length
                 })),
                 actions: {
-                    columnHovered: function(t) {
-                        const e = new Event("selectHoverColumnIndex", {
+                    columnHovered: function(e) {
+                        const t = new Event("selectHoverColumnIndex", {
                             bubbles: !0
                         });
-                        e.columnIndex = t, this.element.dispatchEvent(e)
+                        t.columnIndex = e, this.element.dispatchEvent(t)
                     },
-                    columnLoseHover: function(t) {
-                        const e = new Event("deselectHoverColumnIndex", {
+                    columnLoseHover: function(e) {
+                        const t = new Event("deselectHoverColumnIndex", {
                             bubbles: !0
                         });
-                        e.columnIndex = t, this.element.dispatchEvent(e)
+                        t.columnIndex = e, this.element.dispatchEvent(t)
                     }
                 }
             })
-        }, (t, e) => {
+        }, (e, t) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
-            e.default = {
-                concatKDA: function(t, e, a) {
-                    return t + "/" + e + "/" + a
+            }), t.default = void 0;
+            t.default = {
+                concatKDA: function(e, t, a) {
+                    return e + "/" + t + "/" + a
                 },
-                firstBloodFormatter: function(t) {
-                    return t ? "yes" : "no"
+                firstBloodFormatter: function(e) {
+                    return e ? "yes" : "no"
                 }
             }
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "a0mffpvj",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-row\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-row\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["isVisible"]]],null,3]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["append",["unknown",["cellContent","content"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","span",[]],["dynamic-attr","class",["concat",["stats-",["unknown",["cellContent","content"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","td",[]],["dynamic-attr","class",["concat",["stats-td-normal ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]," ",["unknown",["cellContent","currentStyle"]]]]],["modifier",["action"],[["get",[null]],"columnHovered",["get",["index"]]],[["on"],["mouseEnter"]]],["modifier",["action"],[["get",[null]],"columnLoseHover",["get",["index"]]],[["on"],["mouseLeave"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["cellContent","isFirstBlood"]]],null,1,0],["text","    "],["close-element"],["text","\\n"]],"locals":["cellContent","index"]},{"statements":[["text","  "],["open-element","td",[]],["static-attr","class","stats-td-normal stats-td-column-header"],["flush-element"],["append",["unknown",["localizedRowName"]],false],["close-element"],["text","\\n"],["block",["each"],[["get",["cellContents"]]],null,2]],"locals":[]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "u5bL3p/Q",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-row\\\\layout.hbs\\" style-path=\\"null\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-row\\\\index.js\\" "],["text","\\n"],["block",["if"],[["get",["isVisible"]]],null,3]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","        "],["append",["unknown",["cellContent","content"]],false],["text","\\n"]],"locals":[]},{"statements":[["text","        "],["open-element","span",[]],["dynamic-attr","class",["concat",["stats-",["unknown",["cellContent","content"]]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","    "],["open-element","td",[]],["dynamic-attr","class",["concat",["stats-td-normal ",["helper",["if"],[["get",["isHexakill"]],"hexakill"],null]," ",["unknown",["cellContent","currentStyle"]]]]],["modifier",["action"],[["get",[null]],"columnHovered",["get",["index"]]],[["on"],["mouseEnter"]]],["modifier",["action"],[["get",[null]],"columnLoseHover",["get",["index"]]],[["on"],["mouseLeave"]]],["flush-element"],["text","\\n"],["block",["if"],[["get",["cellContent","isFirstBlood"]]],null,1,0],["text","    "],["close-element"],["text","\\n"]],"locals":["cellContent","index"]},{"statements":[["text","  "],["open-element","td",[]],["static-attr","class","stats-td-normal stats-td-column-header"],["flush-element"],["append",["unknown",["localizedRowName"]],false],["close-element"],["text","\\n"],["block",["each"],[["get",["cellContents"]]],null,2]],"locals":[]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(161);
             var s = a(20);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(162),
                 classNames: ["match-history-stats-bg"],
                 isHexakill: n.Ember.computed("players", (function() {
                     return 12 === this.get("players").length
                 })),
                 statsCurrentParticipant: n.Ember.computed("players", "currentSummonerId", (function() {
-                    const t = this.get("players"),
-                        e = this.get("currentSummonerId");
-                    if (t) {
-                        const a = t.find((function(t) {
-                            return t.summonerId === e
+                    const e = this.get("players"),
+                        t = this.get("currentSummonerId");
+                    if (e) {
+                        const a = e.find((function(e) {
+                            return e.summonerId === t
                         }));
-                        return a || t[0]
+                        return a || e[0]
                     }
                 })),
                 myTeamId: n.Ember.computed.alias("statsCurrentParticipant.teamId"),
                 columnContents: n.Ember.computed("players", "myTeamId", "currentSummonerId", "gameMode", (function() {
-                    const t = this.get("isHexakill");
+                    const e = this.get("isHexakill");
                     if (this.get("gameMode") === s.CHERRY_GAME_MODE) return this._calculateCherryColumnContents();
-                    const e = this.get("myTeamId");
+                    const t = this.get("myTeamId");
                     return this.get("players").map((function(a) {
                         return {
-                            team: a.teamId === e ? "team_blue" : "team_red",
-                            isHexakill: t
+                            team: a.teamId === t ? "team_blue" : "team_red",
+                            isHexakill: e
                         }
                     }))
                 })),
                 _calculateCherryColumnContents() {
-                    const t = this.get("currentSummonerId"),
-                        e = this.get("players").find((e => e.summonerId === t)),
-                        a = e ? e.stats.playerSubteamId : null;
-                    return this.get("players").map((function(t) {
+                    const e = this.get("currentSummonerId"),
+                        t = this.get("players").find((t => t.summonerId === e)),
+                        a = t ? t.stats.playerSubteamId : null;
+                    return this.get("players").map((function(e) {
                         return {
-                            team: t.stats.playerSubteamId === a ? "team_blue" : "team_red",
+                            team: e.stats.playerSubteamId === a ? "team_blue" : "team_red",
                             isHexakill: !1
                         }
                     }))
                 },
                 players: null
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "23rUF4PA",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-bg\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-bg\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-bg\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-stats-bg-spacer"],["flush-element"],["close-element"],["text","\\n"],["block",["each"],[["get",["columnContents"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-history-stats-bg-column ",["unknown",["column","team"]]," ",["helper",["if"],[["get",["column","isHexakill"]],"hexakill"],null]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["column"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "N7IjHRiO",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-bg\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-bg\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\stats\\\\stats-bg\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-stats-bg-spacer"],["flush-element"],["close-element"],["text","\\n"],["block",["each"],[["get",["columnContents"]]],null,0]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","  "],["open-element","div",[]],["dynamic-attr","class",["concat",["match-history-stats-bg-column ",["unknown",["column","team"]]," ",["helper",["if"],[["get",["column","isHexakill"]],"hexakill"],null]]]],["flush-element"],["close-element"],["text","\\n"]],"locals":["column"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1),
                 s = a(53);
             a(164);
@@ -5471,28 +5471,28 @@
                 queueId: n.Ember.computed.alias("gameData.queueId"),
                 stats: n.Ember.inject.service(),
                 removeAnimationWhenDone: n.Ember.on("didInsertElement", (function() {
-                    const t = n.Ember.$(this.element).find(".match-graph-container")[0];
-                    t.addEventListener("webkitAnimationEnd", (function(e) {
-                        e.target === t && "fade-in" === e.animationName && t.classList.remove("match-details-loading-fade-in")
+                    const e = n.Ember.$(this.element).find(".match-graph-container")[0];
+                    e.addEventListener("webkitAnimationEnd", (function(t) {
+                        t.target === e && "fade-in" === t.animationName && e.classList.remove("match-details-loading-fade-in")
                     }))
                 }))
             });
-            e.default = l
-        }, (t, e, a) => {
+            t.default = l
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "o/hU61ry",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\match-details-graph-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\match-details-graph-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\match-details-graph-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-graph-container ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["flush-element"],["text","\\n  "],["append",["helper",["graph-categories"],null,[["selectedAttributes","mapId"],[["get",["selectedAttributes"]],["get",["mapId"]]]]],false],["text","\\n  "],["append",["helper",["graph-display"],null,[["selectedAttributes","gameMode","queueId","champions"],[["get",["selectedAttributes"]],["get",["gameMode"]],["get",["queueId"]],["get",["champions"]]]]],false],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "HwFv0wcd",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\match-details-graph-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\match-details-graph-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\match-details-graph-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-graph-container ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["flush-element"],["text","\\n  "],["append",["helper",["graph-categories"],null,[["selectedAttributes","mapId"],[["get",["selectedAttributes"]],["get",["mapId"]]]]],false],["text","\\n  "],["append",["helper",["graph-display"],null,[["selectedAttributes","gameMode","queueId","champions"],[["get",["selectedAttributes"]],["get",["gameMode"]],["get",["queueId"]],["get",["champions"]]]]],false],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            Object.defineProperty(e, "__esModule", {
+            Object.defineProperty(t, "__esModule", {
                 value: !0
-            }), e.default = void 0;
+            }), t.default = void 0;
             var n = a(1);
             a(167);
             var s = a(53);
@@ -5505,87 +5505,87 @@
                 mapId: null,
                 telemetrySent: new Map,
                 statsCategories: n.Ember.computed("tra.metadata", "stats.participants", "mapId", (function() {
-                    const t = l,
-                        e = n.Ember.A([]),
+                    const e = l,
+                        t = n.Ember.A([]),
                         a = this.get("mapId");
-                    return t.forEach((t => {
+                    return e.forEach((e => {
                         const s = n.Ember.Object.create();
-                        s.set("name", t.name), s.set("selected", !1), s.set("attributes", n.Ember.A([])), s.set("locString", this.get(`tra.${t.name}`)), t.attributes.forEach((t => {
-                            const e = n.Ember.Object.create();
-                            e.set("name", t.name), e.set("key", t.key), e.set("locString", this.get(`tra.${t.name}`)), e.set("selected", !1), e.set("disabled", !1);
-                            const l = t.hideOnMurderBridge;
-                            (void 0 === l || !0 === l && 12 !== a && 14 !== a) && void 0 !== this.get(`stats.participants.0.stats.${t.key}`) && s.attributes.push(e)
-                        })), e.push(s)
-                    })), e
+                        s.set("name", e.name), s.set("selected", !1), s.set("attributes", n.Ember.A([])), s.set("locString", this.get(`tra.${e.name}`)), e.attributes.forEach((e => {
+                            const t = n.Ember.Object.create();
+                            t.set("name", e.name), t.set("key", e.key), t.set("locString", this.get(`tra.${e.name}`)), t.set("selected", !1), t.set("disabled", !1);
+                            const l = e.hideOnMurderBridge;
+                            (void 0 === l || !0 === l && 12 !== a && 14 !== a) && void 0 !== this.get(`stats.participants.0.stats.${e.key}`) && s.attributes.push(t)
+                        })), t.push(s)
+                    })), t
                 })),
                 selectFirstCategory: n.Ember.on("didInsertElement", n.Ember.observer("stats.participants", (function() {
                     this.get("statsCategories.0.attributes.0") && (this.set("statsCategories.0.attributes.0.selected", !0), this.send("selectAttribute", this.get("statsCategories.0.attributes.0")))
                 }))),
                 _setSelectedAttributes: function() {
-                    const t = this.get("statsCategories"),
-                        e = n.Ember.A([]);
-                    t.forEach((function(t) {
-                        t.get("attributes").forEach((function(t) {
-                            t.get("selected") && e.push(t)
+                    const e = this.get("statsCategories"),
+                        t = n.Ember.A([]);
+                    e.forEach((function(e) {
+                        e.get("attributes").forEach((function(e) {
+                            e.get("selected") && t.push(e)
                         }))
-                    })), this.set("selectedAttributes", e)
+                    })), this.set("selectedAttributes", t)
                 },
                 _setDisableValues: function() {
-                    let t = 0;
-                    const e = this.get("statsCategories");
-                    e.forEach((function(e) {
-                        e.attributes.forEach((function(e) {
-                            e.get("selected") && t++
+                    let e = 0;
+                    const t = this.get("statsCategories");
+                    t.forEach((function(t) {
+                        t.attributes.forEach((function(t) {
+                            t.get("selected") && e++
                         }))
-                    })), e.forEach((function(e) {
-                        e.attributes.forEach((function(e) {
-                            const a = t >= 6;
-                            !e.get("selected") && a ? e.set("disabled", !0) : e.set("disabled", !1)
+                    })), t.forEach((function(t) {
+                        t.attributes.forEach((function(t) {
+                            const a = e >= 6;
+                            !t.get("selected") && a ? t.set("disabled", !0) : t.set("disabled", !1)
                         }))
                     }))
                 },
                 actions: {
-                    selectCategory: function(t) {
-                        const e = this.get("statsCategories");
-                        t.selected ? e.forEach((function(e) {
-                            e.name === t.name ? (e.set("selected", !0), e.attributes.forEach((function(t) {
-                                t.set("selected", !0)
-                            }))) : (e.set("selected", !1), e.attributes.forEach((function(t) {
-                                t.set("selected", !1)
+                    selectCategory: function(e) {
+                        const t = this.get("statsCategories");
+                        e.selected ? t.forEach((function(t) {
+                            t.name === e.name ? (t.set("selected", !0), t.attributes.forEach((function(e) {
+                                e.set("selected", !0)
+                            }))) : (t.set("selected", !1), t.attributes.forEach((function(e) {
+                                e.set("selected", !1)
                             })))
-                        })) : e.forEach((function(e) {
-                            e.name === t.name && (e.set("selected", !1), e.attributes.forEach((function(t) {
-                                t.set("selected", !1), t.set("disabled", !1)
+                        })) : t.forEach((function(t) {
+                            t.name === e.name && (t.set("selected", !1), t.attributes.forEach((function(e) {
+                                e.set("selected", !1), e.set("disabled", !1)
                             })))
                         })), this._setDisableValues(), this._setSelectedAttributes()
                     },
-                    selectAttribute: function(t) {
-                        this.get("statsCategories").forEach((e => {
+                    selectAttribute: function(e) {
+                        this.get("statsCategories").forEach((t => {
                             let a = 0;
-                            e.attributes.forEach((l => {
-                                l.name === t.get("name") && t.get("selected") && e.set("selected", !0), l.get("selected") && (this.get("telemetrySent").get(t.get("name")) || this.get("stats.dataSource") !== s.MATCH_HISTORY_PAGE_DATA_SOURCE.postgame || (n.TelemetryService.sendTelemetryEvent("eog_advDetails_graph_" + t.get("name"), "featureClick", "postgame", {
+                            t.attributes.forEach((l => {
+                                l.name === e.get("name") && e.get("selected") && t.set("selected", !0), l.get("selected") && (this.get("telemetrySent").get(e.get("name")) || this.get("stats.dataSource") !== s.MATCH_HISTORY_PAGE_DATA_SOURCE.postgame || (n.TelemetryService.sendTelemetryEvent("eog_advDetails_graph_" + e.get("name"), "featureClick", "postgame", {
                                     gameId: this.get("stats.api.paths.root.eogStatsBlock.gameId")
-                                }), this.get("telemetrySent").set(t.get("name"), !0)), a++)
-                            })), 0 === a && e.set("selected", !1)
+                                }), this.get("telemetrySent").set(e.get("name"), !0)), a++)
+                            })), 0 === a && t.set("selected", !1)
                         })), this._setDisableValues(), this._setSelectedAttributes()
                     }
                 }
             });
-            e.default = o
-        }, (t, e, a) => {
+            t.default = o
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, t => {
+            a.r(t)
+        }, e => {
             "use strict";
-            t.exports = JSON.parse('[{"name":"MATCH_HISTORY_GRAPH_TAB_DAMAGE_DEALT_CHAMPIONS","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_TOTAL","key":"totalDamageDealtToChampions"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_PHYSICAL","key":"physicalDamageDealtToChampions"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_MAGICAL","key":"magicDamageDealtToChampions"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_TRUE","key":"trueDamageDealtToChampions"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_TOTAL_DAMAGE_DEALT","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_PHYSICAL","key":"physicalDamageDealt"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_MAGICAL","key":"magicDamageDealt"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_TRUE","key":"trueDamageDealt"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_TURRET","key":"damageDealtToTurrets"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_OBJECTIVES","key":"damageDealtToObjectives"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_DAMAGE_TAKEN_HEALED","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_HEALED","key":"totalHeal"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_HEAL_ON_TEAMMATES","key":"totalHealsOnTeammates","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES","key":"totalDamageShieldedOnTeammates","format":"number"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_TOTAL","key":"totalDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_PHYSICAL","key":"physicalDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_MAGICAL","key":"magicalDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_TRUE","key":"trueDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_SELF_MITIGATED","key":"damageSelfMitigated"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_INCOME","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_GOLD_EARNED","key":"goldEarned"},{"name":"MATCH_HISTORY_GRAPH_ATTR_GOLD_SPENT","key":"goldSpent"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_VISION","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_VISION_SCORE","key":"visionScore"},{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_PLACED","key":"wardsPlaced"},{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_DESTROYED","key":"wardsKilled"},{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_PURCHASED_VISION","key":"visionWardsBoughtInGame"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_MONSTERS_MINIONS","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_MINION","key":"totalMinionsKilled"},{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_NEUTRAL","key":"neutralMinionsKilled","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_NEUTRAL_JUNGLE_TEAM","key":"neutralMinionsKilledTeamJungle","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_NEUTRAL_JUNGLE_ENEMY","key":"neutralMinionsKilledEnemyJungle","hideOnMurderBridge":true}]}]')
-        }, (t, e, a) => {
+            e.exports = JSON.parse('[{"name":"MATCH_HISTORY_GRAPH_TAB_DAMAGE_DEALT_CHAMPIONS","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_TOTAL","key":"totalDamageDealtToChampions"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_PHYSICAL","key":"physicalDamageDealtToChampions"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_MAGICAL","key":"magicDamageDealtToChampions"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_CHAMPION_TRUE","key":"trueDamageDealtToChampions"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_TOTAL_DAMAGE_DEALT","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_PHYSICAL","key":"physicalDamageDealt"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_MAGICAL","key":"magicDamageDealt"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_TRUE","key":"trueDamageDealt"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_TURRET","key":"damageDealtToTurrets"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_DEALT_TOTAL_OBJECTIVES","key":"damageDealtToObjectives"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_DAMAGE_TAKEN_HEALED","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_HEALED","key":"totalHeal"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_HEAL_ON_TEAMMATES","key":"totalHealsOnTeammates","format":"number"},{"name":"MATCH_HISTORY_STATS_ATTR_TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES","key":"totalDamageShieldedOnTeammates","format":"number"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_TOTAL","key":"totalDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_PHYSICAL","key":"physicalDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_MAGICAL","key":"magicalDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_TAKEN_TRUE","key":"trueDamageTaken"},{"name":"MATCH_HISTORY_GRAPH_ATTR_DMG_SELF_MITIGATED","key":"damageSelfMitigated"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_INCOME","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_GOLD_EARNED","key":"goldEarned"},{"name":"MATCH_HISTORY_GRAPH_ATTR_GOLD_SPENT","key":"goldSpent"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_VISION","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_VISION_SCORE","key":"visionScore"},{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_PLACED","key":"wardsPlaced"},{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_DESTROYED","key":"wardsKilled"},{"name":"MATCH_HISTORY_GRAPH_ATTR_WARDS_PURCHASED_VISION","key":"visionWardsBoughtInGame"}]},{"name":"MATCH_HISTORY_GRAPH_TAB_MONSTERS_MINIONS","attributes":[{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_MINION","key":"totalMinionsKilled"},{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_NEUTRAL","key":"neutralMinionsKilled","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_NEUTRAL_JUNGLE_TEAM","key":"neutralMinionsKilledTeamJungle","hideOnMurderBridge":true},{"name":"MATCH_HISTORY_GRAPH_ATTR_KILLED_NEUTRAL_JUNGLE_ENEMY","key":"neutralMinionsKilledEnemyJungle","hideOnMurderBridge":true}]}]')
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "adCLgZxP",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-categories\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-categories\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-categories\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-graph-categories-scrollbar"],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["each"],[["get",["statsCategories"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","match-graph-category-attribute"],["flush-element"],["text","\\n            "],["open-element","lol-uikit-flat-checkbox",[]],["dynamic-attr","class",["concat",["match-graph-attribute-checkbox ",["unknown",["statAttribute","name"]]]]],["modifier",["action"],[["get",[null]],"selectAttribute",["get",["statAttribute"]]]],["flush-element"],["text","\\n              "],["append",["helper",["input"],null,[["slot","class","type","id","checked","disabled","name"],["input","match-history-category-attribute-checkbox","checkbox",["get",["statAttribute","name"]],["get",["statAttribute","selected"]],["get",["statAttribute","disabled"]],["get",["statAttribute","name"]]]]],false],["text","\\n              "],["open-element","label",[]],["static-attr","slot","label"],["static-attr","class","match-history-category-label"],["dynamic-attr","for",["concat",[["unknown",["statAttribute","name"]]]]],["flush-element"],["text","\\n                "],["open-element","span",[]],["static-attr","class","flat-checkbox-span"],["flush-element"],["close-element"],["text","\\n                "],["append",["unknown",["statAttribute","locString"]],false],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["statAttribute"]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-graph-category"],["flush-element"],["text","\\n      "],["open-element","lol-uikit-flat-checkbox",[]],["dynamic-attr","class",["concat",["match-graph-category-checkbox ",["unknown",["statCategory","name"]]]]],["dynamic-attr","disabled",["unknown",["statCategory","disabled"]],null],["modifier",["action"],[["get",[null]],"selectCategory",["get",["statCategory"]]]],["flush-element"],["text","\\n        "],["append",["helper",["input"],null,[["slot","class","type","id","checked","name"],["input","match-history-category-checkbox","checkbox",["get",["statCategory","name"]],["get",["statCategory","selected"]],["get",["statCategory","name"]]]]],false],["text","\\n        "],["open-element","label",[]],["static-attr","slot","label"],["static-attr","class","match-history-category-label"],["dynamic-attr","for",["concat",[["unknown",["statCategory","name"]]]]],["flush-element"],["text","\\n          "],["open-element","span",[]],["static-attr","class","flat-checkbox-span"],["flush-element"],["close-element"],["text","\\n          "],["append",["unknown",["statCategory","locString"]],false],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-graph-category-attributes"],["flush-element"],["text","\\n"],["block",["each"],[["get",["statCategory","attributes"]]],null,0],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":["statCategory"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "sFiRzS9d",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-categories\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-categories\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-categories\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-graph-categories-scrollbar"],["static-attr","overflow-masks","enabled"],["flush-element"],["text","\\n"],["block",["each"],[["get",["statsCategories"]]],null,1],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","div",[]],["static-attr","class","match-graph-category-attribute"],["flush-element"],["text","\\n            "],["open-element","lol-uikit-flat-checkbox",[]],["dynamic-attr","class",["concat",["match-graph-attribute-checkbox ",["unknown",["statAttribute","name"]]]]],["modifier",["action"],[["get",[null]],"selectAttribute",["get",["statAttribute"]]]],["flush-element"],["text","\\n              "],["append",["helper",["input"],null,[["slot","class","type","id","checked","disabled","name"],["input","match-history-category-attribute-checkbox","checkbox",["get",["statAttribute","name"]],["get",["statAttribute","selected"]],["get",["statAttribute","disabled"]],["get",["statAttribute","name"]]]]],false],["text","\\n              "],["open-element","label",[]],["static-attr","slot","label"],["static-attr","class","match-history-category-label"],["dynamic-attr","for",["concat",[["unknown",["statAttribute","name"]]]]],["flush-element"],["text","\\n                "],["open-element","span",[]],["static-attr","class","flat-checkbox-span"],["flush-element"],["close-element"],["text","\\n                "],["append",["unknown",["statAttribute","locString"]],false],["text","\\n              "],["close-element"],["text","\\n            "],["close-element"],["text","\\n          "],["close-element"],["text","\\n"]],"locals":["statAttribute"]},{"statements":[["text","    "],["open-element","div",[]],["static-attr","class","match-graph-category"],["flush-element"],["text","\\n      "],["open-element","lol-uikit-flat-checkbox",[]],["dynamic-attr","class",["concat",["match-graph-category-checkbox ",["unknown",["statCategory","name"]]]]],["dynamic-attr","disabled",["unknown",["statCategory","disabled"]],null],["modifier",["action"],[["get",[null]],"selectCategory",["get",["statCategory"]]]],["flush-element"],["text","\\n        "],["append",["helper",["input"],null,[["slot","class","type","id","checked","name"],["input","match-history-category-checkbox","checkbox",["get",["statCategory","name"]],["get",["statCategory","selected"]],["get",["statCategory","name"]]]]],false],["text","\\n        "],["open-element","label",[]],["static-attr","slot","label"],["static-attr","class","match-history-category-label"],["dynamic-attr","for",["concat",[["unknown",["statCategory","name"]]]]],["flush-element"],["text","\\n          "],["open-element","span",[]],["static-attr","class","flat-checkbox-span"],["flush-element"],["close-element"],["text","\\n          "],["append",["unknown",["statCategory","locString"]],false],["text","\\n        "],["close-element"],["text","\\n      "],["close-element"],["text","\\n      "],["open-element","div",[]],["static-attr","class","match-graph-category-attributes"],["flush-element"],["text","\\n"],["block",["each"],[["get",["statCategory","attributes"]]],null,0],["text","      "],["close-element"],["text","\\n    "],["close-element"],["text","\\n"]],"locals":["statCategory"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(171);
@@ -5593,7 +5593,7 @@
             const l = 16,
                 o = "legs",
                 i = "blue";
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-graph-display"],
                 classNameBindings: ["graphIsScrollable:match-graph-display-scrollable"],
                 layout: a(172),
@@ -5604,8 +5604,8 @@
                     return this.get("stats.participants.length") > 10 && this.get("gameMode") === s.CHERRY_GAME_MODE
                 })),
                 graphData: n.Ember.computed("selectedAttributes", "stats.participants", "stats.currentSummonerId", (function() {
-                    const t = this.get("selectedAttributes"),
-                        e = this.get("stats.currentSummonerId"),
+                    const e = this.get("selectedAttributes"),
+                        t = this.get("stats.currentSummonerId"),
                         a = this.get("stats.participants"),
                         n = this.get("gameMode"),
                         l = [];
@@ -5613,10 +5613,10 @@
                         i = !1;
                     return a && 0 !== a.length ? (a.forEach((function(a) {
                         const r = {},
-                            c = a.summonerId === e;
-                        c && (i = !0), r.isCurrent = c, r.isLocalPlayer = c, r.teamId = a.teamId, r.championId = a.championId, r.graphYAxisIndex = o++, r.stats = [], n === s.CHERRY_GAME_MODE && (r.subteamId = a.stats.playerSubteamId || 0, r.subteamStanding = a.stats.subteamPlacement || 0), t.forEach((function(t) {
-                            const e = {};
-                            e.id = t.key, e.value = a.stats[t.key], e.name = t.locString, e.teamId = a.teamId, r.stats.push(e)
+                            c = a.summonerId === t;
+                        c && (i = !0), r.isCurrent = c, r.isLocalPlayer = c, r.teamId = a.teamId, r.championId = a.championId, r.graphYAxisIndex = o++, r.stats = [], n === s.CHERRY_GAME_MODE && (r.subteamId = a.stats.playerSubteamId || 0, r.subteamStanding = a.stats.subteamPlacement || 0), e.forEach((function(e) {
+                            const t = {};
+                            t.id = e.key, t.value = a.stats[e.key], t.name = e.locString, t.teamId = a.teamId, r.stats.push(t)
                         })), l.push(r)
                     })), i || (l[0].isCurrent = !0), this._applyTeamColors(l)) : l
                 })),
@@ -5624,20 +5624,20 @@
                     this.get("graphData.length") && this.get("championData") && (this.get("isInitialGraphRendered") || (this.renderInitialGraph(), this.set("isInitialGraphRendered", !0)), this.rerenderGraph())
                 }))),
                 renderInitialGraph: function() {
-                    const t = this.get("graphData");
-                    let e = this.get("stats.dataSource") === o ? 500 : 570;
-                    this.get("gameMode") === s.CHERRY_GAME_MODE && (e = 800);
+                    const e = this.get("graphData");
+                    let t = this.get("stats.dataSource") === o ? 500 : 570;
+                    this.get("gameMode") === s.CHERRY_GAME_MODE && (t = 800);
                     const a = 20,
                         i = 20,
                         r = 20,
                         c = 50,
                         m = 700 - c - i,
-                        p = e - a - r,
+                        p = t - a - r,
                         d = n.d3.scale.linear().range([0, m]);
                     let u = p;
                     if (this.get("gameMode") === s.CHERRY_GAME_MODE) {
-                        const t = s.CHERRY_SIZE_3_QUEUES.includes(this.get("queueId")) ? s.CHERRY_SIZE_3_NUM_TEAMS : s.CHERRY_NUM_TEAMS;
-                        u = p - l * (t - 1)
+                        const e = s.CHERRY_SIZE_3_QUEUES.includes(this.get("queueId")) ? s.CHERRY_SIZE_3_NUM_TEAMS : s.CHERRY_NUM_TEAMS;
+                        u = p - l * (e - 1)
                     }
                     const h = n.d3.scale.ordinal().rangeBands([0, u], .4),
                         g = n.d3.scale.ordinal(),
@@ -5645,74 +5645,74 @@
                         y = n.d3.svg.axis().scale(h).orient("left"),
                         _ = n.d3.select(".match-graph-display .match-main-graph").append("svg").attr("width", m + c + i).attr("height", p + a + r),
                         T = _.append("g").attr("transform", "translate(" + c + "," + a + ")");
-                    d.domain([0, 0]), h.domain(t.map((function(t) {
-                        return t.graphYAxisIndex
-                    }))), this._appendAxis(f, y, T, p), this._initialAvatarsRender(t, _, h), this.set("x", d), this.set("y0", h), this.set("y1", g), this.set("xAxis", f), this.set("yAxis", y), this.set("svg", T)
+                    d.domain([0, 0]), h.domain(e.map((function(e) {
+                        return e.graphYAxisIndex
+                    }))), this._appendAxis(f, y, T, p), this._initialAvatarsRender(e, _, h), this.set("x", d), this.set("y0", h), this.set("y1", g), this.set("xAxis", f), this.set("yAxis", y), this.set("svg", T)
                 },
                 rerenderGraph: function() {
-                    const t = this.get("graphData"),
-                        e = this.get("x"),
+                    const e = this.get("graphData"),
+                        t = this.get("x"),
                         a = this.get("y0"),
                         s = this.get("y1"),
                         l = this.get("svg"),
                         o = this.get("xAxis"),
-                        i = this._getStatsIds(t);
-                    e.domain([0, n.d3.max(t, (function(t) {
-                        return n.d3.max(t.stats, (function(t) {
-                            return t.value
+                        i = this._getStatsIds(e);
+                    t.domain([0, n.d3.max(e, (function(e) {
+                        return n.d3.max(e.stats, (function(e) {
+                            return e.value
                         }))
                     }))]), s.domain(i).rangeRoundBands([0, a.rangeBand()]), l.selectAll(".match-graph-x-axis").call(o);
-                    const r = l.selectAll(".match-graph-champion").data(t);
+                    const r = l.selectAll(".match-graph-champion").data(e);
                     this._renderChampions(r);
-                    const c = r.selectAll("rect").data((function(t) {
-                        return t.stats
+                    const c = r.selectAll("rect").data((function(e) {
+                        return e.stats
                     }));
                     this._renderStats(c, i), this._applyTooltips(c, i)
                 },
-                _renderChampions: function(t) {
-                    const e = this.get("y0"),
+                _renderChampions: function(e) {
+                    const t = this.get("y0"),
                         a = this.get("gameMode"),
-                        n = t.enter().append("g").attr("class", "match-graph-champion");
+                        n = e.enter().append("g").attr("class", "match-graph-champion");
                     if (a === s.CHERRY_GAME_MODE) {
-                        const t = (this.get("graphData").find((t => t.isLocalPlayer)) || {}).subteamStanding || 1;
+                        const e = (this.get("graphData").find((e => e.isLocalPlayer)) || {}).subteamStanding || 1;
                         n.attr("transform", (function(a) {
                             let n = 0;
-                            a.subteamStanding > t ? n = (a.subteamStanding - 1) * l : a.subteamStanding < t && (n = a.subteamStanding * l);
-                            return `translate(0, ${e(a.graphYAxisIndex)+n-8})`
+                            a.subteamStanding > e ? n = (a.subteamStanding - 1) * l : a.subteamStanding < e && (n = a.subteamStanding * l);
+                            return `translate(0, ${t(a.graphYAxisIndex)+n-8})`
                         }))
-                    } else n.attr("transform", (function(t) {
-                        const a = t.teamColor === i ? 0 : l;
-                        return `translate(0, ${e(t.graphYAxisIndex)+a-8})`
+                    } else n.attr("transform", (function(e) {
+                        const a = e.teamColor === i ? 0 : l;
+                        return `translate(0, ${t(e.graphYAxisIndex)+a-8})`
                     }))
                 },
-                _renderStats: function(t, e) {
+                _renderStats: function(e, t) {
                     const a = n.d3.scale.ordinal().range(["#1ba9bd", "#098c9e", "#06535d", "#04434a"]),
                         s = n.d3.scale.ordinal().range(["#ec2040", "#be1e37", "#8c1728", "#721220"]),
                         l = this.get("y1"),
                         o = this.get("x");
-                    t.enter().append("rect").attr("width", 0), t.attr("x", 1).attr("id", (function(t) {
-                        return t.id
-                    })).attr("class", (function(t) {
-                        return `match-graph-stat-bar ${t.id}`
-                    })).attr("data-value", (function(t) {
-                        return t.value
-                    })).style("fill", (function(t, e) {
-                        return t.teamColor === i ? a(e) : s(e)
-                    })).transition().attr("y", (function(t, a) {
-                        const n = e.length > 1 ? 4 * a - 2 * e.length : 0,
-                            s = l(e[a]) + n,
+                    e.enter().append("rect").attr("width", 0), e.attr("x", 1).attr("id", (function(e) {
+                        return e.id
+                    })).attr("class", (function(e) {
+                        return `match-graph-stat-bar ${e.id}`
+                    })).attr("data-value", (function(e) {
+                        return e.value
+                    })).style("fill", (function(e, t) {
+                        return e.teamColor === i ? a(t) : s(t)
+                    })).transition().attr("y", (function(e, a) {
+                        const n = t.length > 1 ? 4 * a - 2 * t.length : 0,
+                            s = l(t[a]) + n,
                             o = Math.round(l.rangeBand() / 2 - 15);
                         return l.rangeBand() > 30 ? s + o : s
                     })).attr("height", (function() {
-                        const t = l.rangeBand();
-                        return t > 30 ? 30 : t
-                    })).attr("width", (function(t) {
-                        return o(t.value)
-                    })), t.exit().transition().attr("width", 0).remove()
+                        const e = l.rangeBand();
+                        return e > 30 ? 30 : e
+                    })).attr("width", (function(e) {
+                        return o(e.value)
+                    })), e.exit().transition().attr("width", 0).remove()
                 },
-                _applyTooltips: function(t) {
-                    t.on("mouseover", (t => {
-                        this.$(`.${t.id}`).each(((e, a) => {
+                _applyTooltips: function(e) {
+                    e.on("mouseover", (e => {
+                        this.$(`.${e.id}`).each(((t, a) => {
                             const n = this.get("stats.dataSource") === o ? 218 : 137,
                                 s = this.$(a).offset(),
                                 l = this.$(".match-main-graph-scrollable-wrapper"),
@@ -5721,70 +5721,70 @@
                                 c = Math.abs(s.left) - 244 + i,
                                 m = Math.abs(s.top) - n + r / 2 - 4 + l.scrollTop(),
                                 p = a.getAttribute("data-value");
-                            this.$(".match-main-graph").append(`\n          <div class="math-graph-tooltip ${t.id}-tooltip"\n            style="left: ${c}px; top: ${m}px;">\n            ${p}\n          </div>\n        `)
-                        })), this.$(this.element).append(`\n        <div class="match-main-graph-tooltip-hint">\n          ${t.name}\n        </div>\n      `)
-                    })), t.on("mouseout", (t => {
-                        this.$(`.${t.id}-tooltip`).remove(), this.$(".match-main-graph-tooltip-hint").remove()
+                            this.$(".match-main-graph").append(`\n          <div class="math-graph-tooltip ${e.id}-tooltip"\n            style="left: ${c}px; top: ${m}px;">\n            ${p}\n          </div>\n        `)
+                        })), this.$(this.element).append(`\n        <div class="match-main-graph-tooltip-hint">\n          ${e.name}\n        </div>\n      `)
+                    })), e.on("mouseout", (e => {
+                        this.$(`.${e.id}-tooltip`).remove(), this.$(".match-main-graph-tooltip-hint").remove()
                     }))
                 },
-                _applyTeamColors: function(t) {
-                    const e = this.get("gameMode"),
-                        a = t.find((t => t.isCurrent)),
+                _applyTeamColors: function(e) {
+                    const t = this.get("gameMode"),
+                        a = e.find((e => e.isCurrent)),
                         n = [],
                         l = [];
-                    return a && (a.teamColor = i, a.stats.forEach((t => t.teamColor = i)), n.push(a)), t.forEach((function(t) {
-                        let o = t.teamId === a.teamId;
-                        e === s.CHERRY_GAME_MODE && (o = t.subteamId === a.subteamId), o && !t.isCurrent ? (t.teamColor = i, t.stats.forEach((t => t.teamColor = i)), n.push(t)) : t.isCurrent || (t.teamColor = "red", t.stats.forEach((t => t.teamColor = "red")), l.push(t))
-                    })), e === s.CHERRY_GAME_MODE && l.sort(((t, e) => t.subteamStanding - e.subteamStanding)), n.concat(l)
+                    return a && (a.teamColor = i, a.stats.forEach((e => e.teamColor = i)), n.push(a)), e.forEach((function(e) {
+                        let o = e.teamId === a.teamId;
+                        t === s.CHERRY_GAME_MODE && (o = e.subteamId === a.subteamId), o && !e.isCurrent ? (e.teamColor = i, e.stats.forEach((e => e.teamColor = i)), n.push(e)) : e.isCurrent || (e.teamColor = "red", e.stats.forEach((e => e.teamColor = "red")), l.push(e))
+                    })), t === s.CHERRY_GAME_MODE && l.sort(((e, t) => e.subteamStanding - t.subteamStanding)), n.concat(l)
                 },
-                _appendAxis(t, e, a, n) {
-                    a.append("g").attr("class", "match-graph-axis match-graph-x-axis").attr("transform", "translate(0," + n + ")").classed("grid", !0).call(t), a.append("g").attr("class", "match-graph-axis match-graph-y-axis").call(e)
+                _appendAxis(e, t, a, n) {
+                    a.append("g").attr("class", "match-graph-axis match-graph-x-axis").attr("transform", "translate(0," + n + ")").classed("grid", !0).call(e), a.append("g").attr("class", "match-graph-axis match-graph-y-axis").call(t)
                 },
-                _initialAvatarsRender: function(t, e, a) {
-                    e.select(".match-graph-y-axis").selectAll("text").remove(), e.append("clipPath").attr("id", "avatar-clip").append("circle").attr("cx", 21).attr("cy", 20).attr("r", 13);
-                    const n = e.selectAll(".match-graph-y-axis").selectAll(".tick").data(t).attr("class", (function(t) {
-                        const e = t.isLocalPlayer ? "local-player" : "";
-                        return `tick team-${t.teamColor} ${e}`
+                _initialAvatarsRender: function(e, t, a) {
+                    t.select(".match-graph-y-axis").selectAll("text").remove(), t.append("clipPath").attr("id", "avatar-clip").append("circle").attr("cx", 21).attr("cy", 20).attr("r", 13);
+                    const n = t.selectAll(".match-graph-y-axis").selectAll(".tick").data(e).attr("class", (function(e) {
+                        const t = e.isLocalPlayer ? "local-player" : "";
+                        return `tick team-${e.teamColor} ${t}`
                     }));
                     if (this.get("gameMode") === s.CHERRY_GAME_MODE) {
-                        const t = (this.get("graphData").find((t => t.isLocalPlayer)) || {}).subteamStanding || 1;
-                        n.attr("transform", (function(e) {
+                        const e = (this.get("graphData").find((e => e.isLocalPlayer)) || {}).subteamStanding || 1;
+                        n.attr("transform", (function(t) {
                             let n = 0;
-                            e.subteamStanding > t ? n = (e.subteamStanding - 1) * l : e.subteamStanding < t && (n = e.subteamStanding * l);
-                            return `translate(0, ${a(e.graphYAxisIndex)+n-8+a.rangeBand()/2-15})`
+                            t.subteamStanding > e ? n = (t.subteamStanding - 1) * l : t.subteamStanding < e && (n = t.subteamStanding * l);
+                            return `translate(0, ${a(t.graphYAxisIndex)+n-8+a.rangeBand()/2-15})`
                         }))
-                    } else n.attr("transform", (function(t) {
-                        const e = t.teamColor === i ? 0 : l;
-                        return `translate(0, ${a(t.graphYAxisIndex)+e-8+a.rangeBand()/2-15})`
+                    } else n.attr("transform", (function(e) {
+                        const t = e.teamColor === i ? 0 : l;
+                        return `translate(0, ${a(e.graphYAxisIndex)+t-8+a.rangeBand()/2-15})`
                     }));
                     n.append("circle").attr("class", "avatar-border");
                     const o = this.get("championData");
-                    n.append("svg:image").attr("class", "avatar").attr("xlink:href", (function(t) {
-                        return o.get(t.championId).squarePortraitPath
+                    n.append("svg:image").attr("class", "avatar").attr("xlink:href", (function(e) {
+                        return o.get(e.championId).squarePortraitPath
                     })).attr("clip-path", "url(#avatar-clip)")
                 },
-                _getStatsIds: function(t) {
-                    return t[0].stats.map((function(t) {
-                        return t.id
+                _getStatsIds: function(e) {
+                    return e[0].stats.map((function(e) {
+                        return e.id
                     }))
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "neR7siUY",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-display\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-display\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-display\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-main-graph-scrollable-wrapper"],["dynamic-attr","overflow-masks",["concat",[["helper",["if"],[["get",["graphIsScrollable"]],"enabled"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-main-graph"],["flush-element"],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "D7adaPxU",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-display\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-display\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\graph\\\\graph-display\\\\index.js\\" "],["text","\\n"],["open-element","lol-uikit-scrollable",[]],["static-attr","class","match-main-graph-scrollable-wrapper"],["dynamic-attr","overflow-masks",["concat",[["helper",["if"],[["get",["graphIsScrollable"]],"enabled"],null]]]],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","match-main-graph"],["flush-element"],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1),
                 s = a(53);
             a(174);
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 classNames: ["match-details-runes-component"],
                 layout: a(175),
                 selectedAttributes: n.Ember.A([]),
@@ -5798,41 +5798,41 @@
                 },
                 stats: n.Ember.inject.service(),
                 statsCurrentParticipant: n.Ember.computed("stats.participants", "stats.currentSummonerId", "currentParticipant.summonerId", (function() {
-                    const t = this.get("stats.participants"),
-                        e = this.get("currentParticipant"),
+                    const e = this.get("stats.participants"),
+                        t = this.get("currentParticipant"),
                         a = this.get("stats.currentSummonerId");
-                    if (void 0 !== e.stats) return e;
-                    if (t) {
-                        const e = t.find((function(t) {
-                            return t.summonerId === a
+                    if (void 0 !== t.stats) return t;
+                    if (e) {
+                        const t = e.find((function(e) {
+                            return e.summonerId === a
                         }));
-                        return e || t[0]
+                        return t || e[0]
                     }
                 })),
                 playerStats: n.Ember.computed.readOnly("statsCurrentParticipant.stats"),
                 runesPrimaryStyle: n.Ember.computed("playerStats.perkPrimaryStyle", "runesStyles", (function() {
-                    const t = this.get("playerStats.perkPrimaryStyle");
-                    return (this.get("runesStyles") || n.Ember.Map.create()).get(t)
+                    const e = this.get("playerStats.perkPrimaryStyle");
+                    return (this.get("runesStyles") || n.Ember.Map.create()).get(e)
                 })),
                 runesSubStyle: n.Ember.computed("playerStats.perkSubStyle", "runesStyles", (function() {
-                    const t = this.get("playerStats.perkSubStyle");
-                    return (this.get("runesStyles") || n.Ember.Map.create()).get(t)
+                    const e = this.get("playerStats.perkSubStyle");
+                    return (this.get("runesStyles") || n.Ember.Map.create()).get(e)
                 })),
                 runesStats: n.Ember.computed("playerStats", "runes", (function() {
-                    const t = this.get("playerStats"),
-                        e = this.get("runes");
-                    if (!t || !e) return [];
+                    const e = this.get("playerStats"),
+                        t = this.get("runes");
+                    if (!e || !t) return [];
                     const a = [];
                     for (let n = 0; n < 6; n++) {
                         const s = {},
                             l = "perk" + n,
-                            o = t[l],
-                            i = e.get(o);
+                            o = e[l],
+                            i = t.get(o);
                         if (i) {
                             s.rune = i, s.vars = [];
-                            for (let e = 0; e < 3; e++) {
-                                const a = l + "Var" + (e + 1);
-                                s.vars.push(t[a])
+                            for (let t = 0; t < 3; t++) {
+                                const a = l + "Var" + (t + 1);
+                                s.vars.push(e[a])
                             }
                             a.push(s)
                         }
@@ -5840,22 +5840,22 @@
                     return a
                 }))
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "PXiF+Iqa",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\match-details-runes-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\match-details-runes-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\match-details-runes-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-runes-container ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["flush-element"],["text","\\n"],["text","  "],["append",["helper",["runes-player-stats"],null,[["participant","currentParticipant","champions","items","runes","spells","runesPrimaryStyle","runesSubStyle"],[["get",["statsCurrentParticipant"]],["get",["currentParticipant"]],["get",["champions"]],["get",["items"]],["get",["runes"]],["get",["spells"]],["get",["runesPrimaryStyle"]],["get",["runesSubStyle"]]]]],false],["text","\\n\\n"],["block",["each"],[["get",["runesStats"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["append",["helper",["runes-rune-stats"],null,[["stats","index"],[["get",["stats"]],["get",["index"]]]]],false],["text","\\n"]],"locals":["stats","index"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "04Rz/RjO",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\match-details-runes-component\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\match-details-runes-component\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\match-details-runes-component\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["dynamic-attr","class",["concat",["match-runes-container ",["helper",["if"],[["get",["isTransitioning"]],"match-details-loading-hide","match-details-loading-fade-in"],null]]]],["flush-element"],["text","\\n"],["text","  "],["append",["helper",["runes-player-stats"],null,[["participant","currentParticipant","champions","items","runes","spells","runesPrimaryStyle","runesSubStyle"],[["get",["statsCurrentParticipant"]],["get",["currentParticipant"]],["get",["champions"]],["get",["items"]],["get",["runes"]],["get",["spells"]],["get",["runesPrimaryStyle"]],["get",["runesSubStyle"]]]]],false],["text","\\n\\n"],["block",["each"],[["get",["runesStats"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["append",["helper",["runes-rune-stats"],null,[["stats","index"],[["get",["stats"]],["get",["index"]]]]],false],["text","\\n"]],"locals":["stats","index"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             a(177);
             const s = '<span class="statvalue">#</span>';
-            t.exports = n.Ember.Component.extend({
+            e.exports = n.Ember.Component.extend({
                 layout: a(178),
                 classNames: ["match-history-runes-wrapper"],
                 classNameBindings: ["isKeystone:keystone"],
@@ -5864,32 +5864,32 @@
                 runeName: n.Ember.computed.alias("stats.rune.name"),
                 runeIconPath: n.Ember.computed.alias("stats.rune.iconPath"),
                 statStrings: n.Ember.computed("stats.rune.endOfGameStatDescs", "stats.vars", (function() {
-                    const t = this.get("stats.vars") || [];
-                    let e = this.get("stats.rune.endOfGameStatDescs") || [];
-                    return e.length <= 0 && (e = ["--"]), e.map((e => this.fillInPlaceholders(e, t)))
+                    const e = this.get("stats.vars") || [];
+                    let t = this.get("stats.rune.endOfGameStatDescs") || [];
+                    return t.length <= 0 && (t = ["--"]), t.map((t => this.fillInPlaceholders(t, e)))
                 })),
-                fillInPlaceholders: function(t, e) {
+                fillInPlaceholders: function(e, t) {
                     for (let a = 0; a < 3; a++) {
                         const n = "@eogvar#@".replace("#", a + 1),
-                            l = e.length > a ? e[a] : "",
+                            l = t.length > a ? t[a] : "",
                             o = new RegExp(n, "ig"),
                             i = s.replace("#", l);
-                        t = t.replace(o, i)
+                        e = e.replace(o, i)
                     }
-                    return t
+                    return e
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "WGwq/XLa",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\rune-stats\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\rune-stats\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\rune-stats\\\\index.js\\" "],["text","\\n"],["open-element","img",[]],["static-attr","class","match-history-runes-icon"],["dynamic-attr","src",["concat",[["unknown",["runeIconPath"]]]]],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-runes-name"],["flush-element"],["append",["unknown",["runeName"]],false],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-runes-stats-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["statStrings"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","span",[]],["static-attr","class","match-history-runes-stats-text"],["flush-element"],["append",["helper",["sanitize"],[["get",["statString"]]],null],false],["close-element"],["text","\\n"]],"locals":["statString"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "rZp/VBc/",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\rune-stats\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\rune-stats\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\rune-stats\\\\index.js\\" "],["text","\\n"],["open-element","img",[]],["static-attr","class","match-history-runes-icon"],["dynamic-attr","src",["concat",[["unknown",["runeIconPath"]]]]],["flush-element"],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-runes-name"],["flush-element"],["append",["unknown",["runeName"]],false],["close-element"],["text","\\n"],["open-element","div",[]],["static-attr","class","match-history-runes-stats-container"],["flush-element"],["text","\\n"],["block",["each"],[["get",["statStrings"]]],null,0],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","    "],["open-element","span",[]],["static-attr","class","match-history-runes-stats-text"],["flush-element"],["append",["helper",["sanitize"],[["get",["statString"]]],null],false],["close-element"],["text","\\n"]],"locals":["statString"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n, s = a(1),
                 l = (n = a(9)) && n.__esModule ? n : {
@@ -5901,19 +5901,19 @@
                 computed: i
             } = s.Ember;
 
-            function r(t, e) {
+            function r(e, t) {
                 return function() {
-                    const a = this.get(t);
-                    return this.get(e).map((t => a.get(t)))
+                    const a = this.get(e);
+                    return this.get(t).map((e => a.get(e)))
                 }
             }
-            t.exports = o.extend({
+            e.exports = o.extend({
                 layout: a(181),
                 classNames: ["runes-player-stats"],
                 goldEarnedDisplay: i("participant.goldEarned", "tra.metadata.locale.id", (function() {
-                    const t = this.get("participant.goldEarned"),
-                        e = this.get("tra.metadata.locale.id");
-                    return l.default.formatGold(t, e)
+                    const e = this.get("participant.goldEarned"),
+                        t = this.get("tra.metadata.locale.id");
+                    return l.default.formatGold(e, t)
                 })),
                 kdaDisplay: i("participant.kills", "participant.deaths", "participant.assists", (function() {
                     return `${this.get("participant.kills")} / ${this.get("participant.deaths")} / ${this.get("participant.assists")}`
@@ -5921,8 +5921,8 @@
                 spellDTOs: i("participant.spellIds.[]", r("spells", "participant.spellIds")),
                 itemDTOs: i("participant.itemIds.[]", r("items", "participant.itemIds")),
                 champion: i("participant.championId", (function() {
-                    const t = this.get("participant.championId");
-                    return this.get("champions").get(t)
+                    const e = this.get("participant.championId");
+                    return this.get("champions").get(e)
                 })),
                 summonerId: i.readOnly("participant.player.summonerId"),
                 puuid: i.readOnly("participant.player.puuid"),
@@ -5935,13 +5935,13 @@
                     this._super(...arguments), this.assignAllTooltips()
                 },
                 assignAllTooltips() {
-                    const t = this.get("spells"),
-                        e = this.get("items"),
+                    const e = this.get("spells"),
+                        t = this.get("items"),
                         a = this.get("tra"),
                         n = this.$(".spells img"),
                         l = this.get("participant.spellIds");
-                    n.each((function(e) {
-                        const n = t.get(l[e]);
+                    n.each((function(t) {
+                        const n = e.get(l[t]);
                         n && s.TooltipManager.assign(this, "SpellTooltip", {
                             spell: n,
                             tra: a
@@ -5964,8 +5964,8 @@
                     }));
                     const o = this.$(".item"),
                         i = this.get("participant.itemIds");
-                    o.each((function(t) {
-                        const a = e.get(i[t]);
+                    o.each((function(e) {
+                        const a = t.get(i[e]);
                         a && s.TooltipManager.assign(this, "ItemTooltip", {
                             item: a
                         }, {
@@ -5986,17 +5986,17 @@
                     }))
                 }
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
-            a.r(e)
-        }, (t, e, a) => {
+            a.r(t)
+        }, (e, t, a) => {
             const n = a(1).Ember;
-            t.exports = n.HTMLBars.template({
-                id: "azBvjAre",
-                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\player-stats\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\player-stats\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\player-stats\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","spells"],["flush-element"],["text","\\n"],["block",["each"],[["get",["spellDTOs"]]],null,5],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","champion"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","champion-icon"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-icon-border"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["champion"]]],null,3,2],["text","    "],["open-element","div",[]],["static-attr","class","champion-frame"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","champ-level"],["flush-element"],["append",["unknown",["participant","champLevel"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","player-info"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","name"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","gameName","tagLine"],["short",["get",["puuid"]],["get",["summonerName"]],["get",["gameName"]],["get",["tagLine"]]]]],false],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","styles"],["flush-element"],["append",["unknown",["runesPrimaryStyleName"]],false],["text"," / "],["append",["unknown",["runesSubStyleName"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","items-container"],["flush-element"],["text","\\n  "],["open-element","ul",[]],["static-attr","class","items-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["itemDTOs"]]],null,1],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","stats"],["flush-element"],["text","\\n  "],["open-element","span",[]],["static-attr","class","stats-kills"],["flush-element"],["append",["unknown",["kdaDisplay"]],false],["close-element"],["text","\\n  "],["open-element","span",[]],["static-attr","class","stats-minions"],["flush-element"],["append",["unknown",["participant","minionsPlusNeutralMonstersCount"]],false],["close-element"],["text","\\n  "],["open-element","span",[]],["static-attr","class","stats-gold"],["flush-element"],["append",["unknown",["goldEarnedDisplay"]],false],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","item-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","li",[]],["static-attr","class","item"],["flush-element"],["text","\\n"],["block",["if"],[["get",["item","iconPath"]]],null,0],["text","      "],["close-element"],["text","\\n"]],"locals":["item"]},{"statements":[["text","      "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champion","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","champion-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["spell","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-spell-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["spell","iconPath"]]],null,4]],"locals":["spell"]}],"hasPartials":false}',
+            e.exports = n.HTMLBars.template({
+                id: "J/eAL6U9",
+                block: '{"statements":[["comment","#ember-component template-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\player-stats\\\\layout.hbs\\" style-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\player-stats\\\\style.styl\\" js-path=\\"T:\\\\vfs\\\\mount-Releases\\\\17.1\\\\DevRoot\\\\Client\\\\fe\\\\rcp-fe-lol-match-history\\\\src\\\\components\\\\runes\\\\player-stats\\\\index.js\\" "],["text","\\n"],["open-element","div",[]],["static-attr","class","spells"],["flush-element"],["text","\\n"],["block",["each"],[["get",["spellDTOs"]]],null,5],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","champion"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","champion-icon"],["flush-element"],["text","\\n    "],["open-element","div",[]],["static-attr","class","champion-icon-border"],["flush-element"],["close-element"],["text","\\n"],["block",["if"],[["get",["champion"]]],null,3,2],["text","    "],["open-element","div",[]],["static-attr","class","champion-frame"],["flush-element"],["close-element"],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","champ-level"],["flush-element"],["append",["unknown",["participant","champLevel"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","player-info"],["flush-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","name"],["flush-element"],["text","\\n    "],["append",["helper",["player-name"],null,[["format","puuid","summonerName","gameName","tagLine"],["short",["get",["puuid"]],["get",["summonerName"]],["get",["gameName"]],["get",["tagLine"]]]]],false],["text","\\n  "],["close-element"],["text","\\n  "],["open-element","div",[]],["static-attr","class","styles"],["flush-element"],["append",["unknown",["runesPrimaryStyleName"]],false],["text"," / "],["append",["unknown",["runesSubStyleName"]],false],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","items-container"],["flush-element"],["text","\\n  "],["open-element","ul",[]],["static-attr","class","items-list"],["flush-element"],["text","\\n"],["block",["each"],[["get",["itemDTOs"]]],null,1],["text","  "],["close-element"],["text","\\n"],["close-element"],["text","\\n\\n"],["open-element","div",[]],["static-attr","class","stats"],["flush-element"],["text","\\n  "],["open-element","span",[]],["static-attr","class","stats-kills"],["flush-element"],["append",["unknown",["kdaDisplay"]],false],["close-element"],["text","\\n  "],["open-element","span",[]],["static-attr","class","stats-minions"],["flush-element"],["append",["unknown",["participant","minionsPlusNeutralMonstersCount"]],false],["close-element"],["text","\\n  "],["open-element","span",[]],["static-attr","class","stats-gold"],["flush-element"],["append",["unknown",["goldEarnedDisplay"]],false],["close-element"],["text","\\n"],["close-element"]],"locals":[],"named":[],"yields":[],"blocks":[{"statements":[["text","          "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["item","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","item-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","li",[]],["static-attr","class","item"],["flush-element"],["text","\\n"],["block",["if"],[["get",["item","iconPath"]]],null,0],["text","      "],["close-element"],["text","\\n"]],"locals":["item"]},{"statements":[["text","      "],["open-element","img",[]],["static-attr","class","no-champ-icon"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["champion","squarePortraitPath"]]]]],["static-attr","alt",""],["static-attr","class","champion-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["text","      "],["open-element","img",[]],["dynamic-attr","src",["concat",[["unknown",["spell","iconPath"]]]]],["static-attr","alt",""],["static-attr","class","player-history-spell-pic"],["flush-element"],["close-element"],["text","\\n"]],"locals":[]},{"statements":[["block",["if"],[["get",["spell","iconPath"]]],null,4]],"locals":["spell"]}],"hasPartials":false}',
                 meta: {}
             })
-        }, (t, e, a) => {
+        }, (e, t, a) => {
             "use strict";
             var n = a(1);
             const s = {
@@ -6079,39 +6079,39 @@
                         session: "/lol-login/v1/session"
                     }
                 });
-            t.exports = n.Ember.Service.extend(o, {
+            e.exports = n.Ember.Service.extend(o, {
                 _eogParticipants: n.Ember.computed("eogStatsBlock", (function() {
-                    const t = this.get("eogStatsBlock");
-                    if (!t) return n.Ember.A([]);
-                    const e = (t.teams || []).reduce(((t, e) => t.concat(e.players || [])), []);
+                    const e = this.get("eogStatsBlock");
+                    if (!e) return n.Ember.A([]);
+                    const t = (e.teams || []).reduce(((e, t) => e.concat(t.players || [])), []);
                     let a = n.Ember.A([]);
-                    e.forEach((function(t) {
-                        const e = {};
-                        e.teamId = t.teamId, e.championId = t.championId, e.summonerId = t.summonerId, e.champLevel = t.stats.LEVEL, e.goldEarned = t.stats.GOLD_EARNED, e.championId = t.championId, e.player = {}, e.player.summonerName = t.summonerName, e.player.summonerId = t.summonerId, e.spellIds = [], e.spellIds[0] = t.spell1Id, e.spellIds[1] = t.spell2Id, e.itemIds = t.items, e.stats = {}, Object.keys(s).forEach((function(a) {
-                            e.stats[s[a]] = t.stats[a]
+                    t.forEach((function(e) {
+                        const t = {};
+                        t.teamId = e.teamId, t.championId = e.championId, t.summonerId = e.summonerId, t.champLevel = e.stats.LEVEL, t.goldEarned = e.stats.GOLD_EARNED, t.championId = e.championId, t.player = {}, t.player.summonerName = e.summonerName, t.player.summonerId = e.summonerId, t.spellIds = [], t.spellIds[0] = e.spell1Id, t.spellIds[1] = e.spell2Id, t.itemIds = e.items, t.stats = {}, Object.keys(s).forEach((function(a) {
+                            t.stats[s[a]] = e.stats[a]
                         })), Object.keys(l).forEach((function(a) {
-                            e.stats[l[a]] = t.stats[a]
-                        })), e.minionsPlusNeutralMonstersCount = e.stats.totalMinionsKilled + e.stats.neutralMinionsKilled, e.kills = e.stats.kills, e.deaths = e.stats.deaths, e.assists = e.stats.assists, a.push(e)
+                            t.stats[l[a]] = e.stats[a]
+                        })), t.minionsPlusNeutralMonstersCount = t.stats.totalMinionsKilled + t.stats.neutralMinionsKilled, t.kills = t.stats.kills, t.deaths = t.stats.deaths, t.assists = t.stats.assists, a.push(t)
                     }));
                     const o = this.get("currentSummonerId");
-                    return a = n.Lodash.sortBy(a, ["teamId", function(t) {
-                        return t.summonerId === o ? -1 : 0
+                    return a = n.Lodash.sortBy(a, ["teamId", function(e) {
+                        return e.summonerId === o ? -1 : 0
                     }]), a
                 })),
                 _legsParticipants: n.Ember.computed("legsGameData", (function() {
-                    const t = this.get("legsGameData");
-                    if (!t) return n.Ember.A([]);
-                    const e = t.participants,
+                    const e = this.get("legsGameData");
+                    if (!e) return n.Ember.A([]);
+                    const t = e.participants,
                         a = n.Ember.A([]);
-                    return e.forEach((function(e) {
+                    return t.forEach((function(t) {
                         const n = {},
-                            s = t.participantIdentities.find((t => t.participantId === e.participantId));
-                        n.summonerId = s.player.summonerId, n.teamId = e.teamId, n.championId = e.championId, n.stats = e.stats, a.push(n)
+                            s = e.participantIdentities.find((e => e.participantId === t.participantId));
+                        n.summonerId = s.player.summonerId, n.teamId = t.teamId, n.championId = t.championId, n.stats = t.stats, a.push(n)
                     })), a
                 })),
-                setSourceOptions: function(t) {
+                setSourceOptions: function(e) {
                     if (this.get("dataSource")) throw "rcp-fe-lol-match-history: you should only use setSourceOptions once.";
-                    this.set("dataSource", t.dataSource), this.set("baseGameId", t.baseGameId), this.set("baseSummonerId", t.baseSummonerId)
+                    this.set("dataSource", e.dataSource), this.set("baseGameId", e.baseGameId), this.set("baseSummonerId", e.baseSummonerId)
                 },
                 currentSummonerId: n.Ember.computed("dataSource", "session.summonerId", "baseSummonerId", (function() {
                     return "eogStats" === this.get("dataSource") ? this.get("session.summonerId") : "legs" === this.get("dataSource") ? this.get("baseSummonerId") : -1
@@ -6124,74 +6124,74 @@
                 }))
             })
         }],
-        e = {};
+        t = {};
 
     function a(n) {
-        var s = e[n];
+        var s = t[n];
         if (void 0 !== s) return s.exports;
-        var l = e[n] = {
+        var l = t[n] = {
             exports: {}
         };
-        return t[n](l, l.exports, a), l.exports
+        return e[n](l, l.exports, a), l.exports
     }
     a.g = function() {
         if ("object" == typeof globalThis) return globalThis;
         try {
             return this || new Function("return this")()
-        } catch (t) {
+        } catch (e) {
             if ("object" == typeof window) return window
         }
-    }(), a.r = t => {
-        "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(t, Symbol.toStringTag, {
+    }(), a.r = e => {
+        "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, {
             value: "Module"
-        }), Object.defineProperty(t, "__esModule", {
+        }), Object.defineProperty(e, "__esModule", {
             value: !0
         })
     }, a.p = "/fe/lol-match-history/", (() => {
         "use strict";
-        var t, e = (t = a(1)) && t.__esModule ? t : {
-            default: t
+        var e, t = (e = a(1)) && e.__esModule ? e : {
+            default: e
         };
         const n = "rcp-fe-lol-match-history",
             s = document.currentScript.ownerDocument;
         const l = window.getPluginAnnounceEventName(n);
-        s.addEventListener(l, (function(t) {
-            (0, t.registrationHandler)((function(t) {
-                return e.default.init(t, {
-                    AudioPlugin: t => t.get("rcp-fe-audio"),
-                    ComponentFactory: t => t.get("rcp-fe-common-libs").getComponentFactory(1),
-                    ContextMenuManager: t => t.get("rcp-fe-lol-uikit").getContextMenuManager(),
-                    d3: t => t.get("rcp-fe-common-libs").getD3("3"),
-                    dataBinding: t => t.get("rcp-fe-common-libs").getDataBinding("rcp-fe-lol-match-history"),
-                    Ember: t => t.get("rcp-fe-ember-libs").getEmber(),
-                    EmberDataBinding: t => t.get("rcp-fe-ember-libs").getEmberDataBinding("rcp-fe-lol-match-history"),
-                    l10nDuration: t => t.get("rcp-fe-lol-l10n").duration(),
-                    Lodash: t => t.get("rcp-fe-common-libs").getLodash("4"),
-                    logger: t => t.get("rcp-fe-common-libs").logging.create(n),
-                    ModalManager: t => t.get("rcp-fe-lol-uikit").getModalManager(),
-                    moment: t => t.get("rcp-fe-lol-l10n").moment(),
-                    Navigation: t => t.get("rcp-fe-lol-navigation"),
-                    playerNames: t => t.get("rcp-fe-common-libs").playerNames,
-                    Replays: t => t.get("rcp-fe-lol-shared-components").getApi_Replays(),
-                    SharedReportModalApps: t => t.get("rcp-fe-lol-shared-components").getApi_SharedReportModalApps(),
-                    SharedEmberComponents: t => t.get("rcp-fe-lol-shared-components").getSharedEmberComponents(),
-                    SharedChampionMasteryComponents: t => t.get("rcp-fe-lol-shared-components").getApi_SharedChampionMasteryComponents(),
-                    SharedChampionMasteryConstants: t => t.get("rcp-fe-lol-shared-components").getApi_SharedChampionMasteryConstants(),
-                    Telemetry: t => t.get("rcp-fe-common-libs").getTelemetry(),
-                    TooltipManager: t => t.get("rcp-fe-lol-uikit").getTooltipManager(),
-                    TelemetryService: t => t.get("rcp-fe-lol-shared-components").getApi_TelemetryService(),
-                    Viewport: t => t.get("rcp-fe-lol-shared-components").getApi_Viewport(),
-                    socket: t => t.getSocket()
-                }).then((() => e.default.add({
-                    EmberApplicationFactory: t => t.get("rcp-fe-ember-libs").getEmberApplicationFactory()
+        s.addEventListener(l, (function(e) {
+            (0, e.registrationHandler)((function(e) {
+                return t.default.init(e, {
+                    AudioPlugin: e => e.get("rcp-fe-audio"),
+                    ComponentFactory: e => e.get("rcp-fe-common-libs").getComponentFactory(1),
+                    ContextMenuManager: e => e.get("rcp-fe-lol-uikit").getContextMenuManager(),
+                    d3: e => e.get("rcp-fe-common-libs").getD3("3"),
+                    dataBinding: e => e.get("rcp-fe-common-libs").getDataBinding("rcp-fe-lol-match-history"),
+                    Ember: e => e.get("rcp-fe-ember-libs").getEmber(),
+                    EmberDataBinding: e => e.get("rcp-fe-ember-libs").getEmberDataBinding("rcp-fe-lol-match-history"),
+                    l10nDuration: e => e.get("rcp-fe-lol-l10n").duration(),
+                    Lodash: e => e.get("rcp-fe-common-libs").getLodash("4"),
+                    logger: e => e.get("rcp-fe-common-libs").logging.create(n),
+                    ModalManager: e => e.get("rcp-fe-lol-uikit").getModalManager(),
+                    moment: e => e.get("rcp-fe-lol-l10n").moment(),
+                    Navigation: e => e.get("rcp-fe-lol-navigation"),
+                    playerNames: e => e.get("rcp-fe-common-libs").playerNames,
+                    Replays: e => e.get("rcp-fe-lol-shared-components").getApi_Replays(),
+                    SharedReportModalApps: e => e.get("rcp-fe-lol-shared-components").getApi_SharedReportModalApps(),
+                    SharedEmberComponents: e => e.get("rcp-fe-lol-shared-components").getSharedEmberComponents(),
+                    SharedChampionMasteryComponents: e => e.get("rcp-fe-lol-shared-components").getApi_SharedChampionMasteryComponents(),
+                    SharedChampionMasteryConstants: e => e.get("rcp-fe-lol-shared-components").getApi_SharedChampionMasteryConstants(),
+                    Telemetry: e => e.get("rcp-fe-common-libs").getTelemetry(),
+                    TooltipManager: e => e.get("rcp-fe-lol-uikit").getTooltipManager(),
+                    TelemetryService: e => e.get("rcp-fe-lol-shared-components").getApi_TelemetryService(),
+                    Viewport: e => e.get("rcp-fe-lol-shared-components").getApi_Viewport(),
+                    socket: e => e.getSocket()
+                }).then((() => t.default.add({
+                    EmberApplicationFactory: e => e.get("rcp-fe-ember-libs").getEmberApplicationFactory()
                 }))).then((() => {
-                    const t = a(2).default(),
-                        n = e.default.socket,
-                        s = e.default.dataBinding.bindTo(n);
-                    return e.default.add({
+                    const e = a(2).default(),
+                        n = t.default.socket,
+                        s = t.default.dataBinding.bindTo(n);
+                    return t.default.add({
                         db: s,
-                        MatchApi: () => t
-                    }), t
+                        MatchApi: () => e
+                    }), e
                 }))
             }))
         }), {
